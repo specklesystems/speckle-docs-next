@@ -98,7 +98,7 @@
       "kind": "improvement",
       "area": "Web app",
       "component": "AI Chat",
-      "text": "Project chat answers no longer wait for a second model call to review them; answers state when the data they read was cut off.",
+      "text": "Project chat answers say when the data they read was cut off.",
       "date": "2026-12-11"
     },
     {
@@ -341,7 +341,7 @@
       "kind": "feature",
       "area": "Integrations",
       "component": "Cloud integrations",
-      "text": "Files from Google Drive can sync into a project; on Enterprise workspaces an admin decides whether members may use it, with Google accounts from the workspace's verified domains.",
+      "text": "Google Drive sync (Beta) brings Google Drive files into a project on workspaces it is enabled for; on Enterprise workspaces an admin decides whether members may use it, with Google accounts from the workspace's verified domains.",
       "date": "2026-12-04"
     },
     {

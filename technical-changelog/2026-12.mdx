@@ -1,0 +1,117 @@
+---
+title: 'Speckle Next changelog — December 2026'
+description: 'Speckle Next changes for December 2026.'
+sidebarTitle: 'December 2026'
+---
+
+The Speckle Next changelog starts here, with changes from 1 December 2026.
+
+## Web app
+
+### AI Chat
+
+- **Feature:** A new chat gets a short title from its first message.
+
+- **Feature:** The assistant answers questions about long or scanned PDFs from the relevant pages, tables and page images, and lists the pages it used.
+
+- **Feature:** The assistant can find a model version's drawings by sheet number or title, show a sheet in the chat, and say which elements appear on a sheet.
+
+- **Feature:** On a saved federation, the assistant says why it has no 3D view, asks before moving the 3D to other versions, and names the models a refresh moved.
+
+- **Feature:** Every chat entry point, including those on reports, checks and transforms, opens the project chat with the item beside it.
+
+- **Feature:** The assistant can summarize an uploaded document, table or image before attaching it, and list project files by kind.
+
+- **Feature:** The assistant can isolate, hide, show, select or colour every object with a given property value across all models of a federation, beyond 1,000 objects.
+
+- **Feature:** Uploaded spreadsheets and CSV files get a description of every sheet, which the assistant uses to find the right data.
+
+- **Feature:** You can keep typing while the project chat works: a message sent mid-answer waits as a card, and Steer hands it to the running answer.
+
+- **Improvement:** A sent message shows in the chat at once, and a message that could not be sent stays in place with the reason, Retry and Remove.
+
+- **Improvement:** Project chat answers stream as they are written and arrive with fewer pauses between steps.
+
+- **Improvement:** Each data step in project chat is titled with what it was checking.
+
+- **Improvement:** The Scope card lists each model by name with its folder beneath, and its version number opens that version in 3D.
+
+- **Improvement:** A skill picked with `/` stays where you typed it in the message.
+
+- **Improvement:** Project chat answers no longer wait for a second model call to review them; answers state when the data they read was cut off.
+
+- **Improvement:** The new-agent screen no longer asks you to pick Ask, Workflow or Check before you start.
+
+- **Fix:** Pressing Enter on a model found with `@` picks the model instead of sending the message.
+
+- **Fix:** A new chat appears in the project sidebar without a page reload.
+
+- **Fix:** Deleting a project or workspace also deletes its AI conversations.
+
+### Reports
+
+- **Feature:** Alerts can measure change over time and escalate; alert severity is Info or Needs attention.
+
+- **Feature:** The project chat can set up, change and test-send a report's alerts, and offers an alert when a result is worth watching.
+
+### Projects, Models and Versions
+
+- **Feature:** Dropping a folder on the Data page uploads its files, shows what will be converted, and keeps the folder hierarchy.
+
+- **Feature:** You can download several selected files from Data as one ZIP archive, named by model or project, and drawing PDFs are named by sheet.
+
+- **Improvement:** Drawings on the Data page are grouped under the model they were cut from, and project drawings can be found by title or sheet number.
+
+- **Improvement:** A filter in column view keeps the columns and lets you pick models across subfolders.
+
+- **Fix:** A new folder opens as soon as it is created.
+
+### Model Viewer
+
+- **Feature:** You can walk through a model with a mouse and keyboard: click where to go, with a mark on the door or window you will pass through.
+
+- **Feature:** The Elements table remembers its columns, and a project can save named column sets for everyone on it.
+
+- **Feature:** Section planes can fill the cut faces of solids, and the section toolbar turns this on and off.
+
+- **Feature:** A Revit host model can be opened in 3D without its linked models.
+
+- **Improvement:** The Models panel remembers each card's grouping for each combination of models.
+
+- **Improvement:** Element and check-result table headers show whether a parameter is an instance or a type parameter.
+
+- **Improvement:** On phones and tablets you can measure by touch, and menus open full screen.
+
+- **Improvement:** The viewer shows a ring on the point an orbit turns around.
+
+- **Fix:** A double tap no longer moves the camera while a tool is in use.
+
+### Issues and Markups
+
+- **Feature:** You can raise an issue from the current selection in the 3D viewer by right-clicking.
+
+### Presentations and Sharing
+
+- **Feature:** Saved views can be private or shared with the project, and a toggle sets which kind a new view is.
+
+### Data Validation
+
+- **Feature:** A check or report can run on a saved federation, including one built in chat, and runs again when a followed model gets a new version or the federation's members change.
+
+- **Improvement:** A check's results name the federation it ran on and the model version each result judged.
+
+- **Fix:** When a federation member edit does not start its workflows' runs, the page says so and starts them.
+
+### Workflows
+
+- **Fix:** A workflow run opens only for a viewer who can read every model it read, and starting a workflow from chat respects project permissions.
+
+## Integrations
+
+### Direct uploads
+
+- **Feature:** Archicad `.pla` and `.pln` files can be uploaded.
+
+### Cloud integrations
+
+- **Feature:** Files from Google Drive can sync into a project; on Enterprise workspaces an admin decides whether members may use it, with Google accounts from the workspace's verified domains.

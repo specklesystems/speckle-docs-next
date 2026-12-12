@@ -1,0 +1,402 @@
+{
+  "month": "2026-12",
+  "intro": "The Speckle Next changelog starts here, with changes from 1 December 2026.",
+  "runs": [
+    {
+      "week": "2026-W50",
+      "window": {
+        "from": "2026-12-01T00:00:00Z",
+        "to": "2026-12-12T16:00:00Z"
+      }
+    }
+  ],
+  "entries": [
+    {
+      "sourceHash": "26062233dea70c638aa2d36c2e345051a141c6474db3dedc9d96dca5f9e0f622",
+      "status": "available",
+      "kind": "improvement",
+      "area": "Web app",
+      "component": "AI Chat",
+      "text": "A sent message shows in the chat at once, and a message that could not be sent stays in place with the reason, Retry and Remove.",
+      "date": "2026-12-12"
+    },
+    {
+      "sourceHash": "db546839fd972af9cb7356b56eb03ea1be60f36cc8a7a342e0581d2e24e09bca",
+      "status": "available",
+      "kind": "improvement",
+      "area": "Web app",
+      "component": "AI Chat",
+      "text": "Project chat answers stream as they are written and arrive with fewer pauses between steps.",
+      "date": "2026-12-12"
+    },
+    {
+      "sourceHash": "e51a975694a02441adb46de8a0ab3ac2647f1a4106ebce45ad267752353b5fae",
+      "status": "available",
+      "kind": "improvement",
+      "area": "Web app",
+      "component": "AI Chat",
+      "text": "Each data step in project chat is titled with what it was checking.",
+      "date": "2026-12-12"
+    },
+    {
+      "sourceHash": "7de75cd38e19f8862345b16889244a3b9fa037531a5192d7f2d1b999a4f66f7d",
+      "status": "available",
+      "kind": "feature",
+      "area": "Web app",
+      "component": "Model Viewer",
+      "text": "You can walk through a model with a mouse and keyboard: click where to go, with a mark on the door or window you will pass through.",
+      "date": "2026-12-12"
+    },
+    {
+      "sourceHash": "a5f1deafed31221694f37df04c1730869d7f38586a569dcfafecd45756bfdc60",
+      "status": "available",
+      "kind": "improvement",
+      "area": "Web app",
+      "component": "Projects, Models and Versions",
+      "text": "Drawings on the Data page are grouped under the model they were cut from, and project drawings can be found by title or sheet number.",
+      "date": "2026-12-12"
+    },
+    {
+      "sourceHash": "bb57c25c13d54bf28308dc9d0aa0394e768412799c5d024d62369efd002dca31",
+      "status": "available",
+      "kind": "feature",
+      "area": "Web app",
+      "component": "AI Chat",
+      "text": "The assistant answers questions about long or scanned PDFs from the relevant pages, tables and page images, and lists the pages it used.",
+      "date": "2026-12-11"
+    },
+    {
+      "sourceHash": "263a2109bb110d5a1d066e669411166189459dfe1acb66f692c009e68360c1bd",
+      "status": "available",
+      "kind": "improvement",
+      "area": "Web app",
+      "component": "AI Chat",
+      "text": "The Scope card lists each model by name with its folder beneath, and its version number opens that version in 3D.",
+      "date": "2026-12-11"
+    },
+    {
+      "sourceHash": "be9b5bf87e20af1fe1bd796144e1745ebeb69baf0b2162f950c5f873549bec14",
+      "status": "available",
+      "kind": "improvement",
+      "area": "Web app",
+      "component": "AI Chat",
+      "text": "A skill picked with `/` stays where you typed it in the message.",
+      "date": "2026-12-11"
+    },
+    {
+      "sourceHash": "5c177d62b75282430f166efbe96d6356427d1686e46595773054be25accfdc4d",
+      "status": "available",
+      "kind": "feature",
+      "area": "Web app",
+      "component": "AI Chat",
+      "text": "A new chat gets a short title from its first message.",
+      "date": "2026-12-11"
+    },
+    {
+      "sourceHash": "d1f5fb2242a51be8186224b4798f24b9229e08a9e9ccadf351cd59d0643d0519",
+      "status": "available",
+      "kind": "improvement",
+      "area": "Web app",
+      "component": "AI Chat",
+      "text": "Project chat answers say when the data they read was cut off.",
+      "date": "2026-12-11"
+    },
+    {
+      "sourceHash": "c4b6665c62f3666bb143ffdb8feb6630680926032b8acdbed699c8b30b8275ff",
+      "status": "available",
+      "kind": "fix",
+      "area": "Web app",
+      "component": "AI Chat",
+      "text": "Pressing Enter on a model found with `@` picks the model instead of sending the message.",
+      "date": "2026-12-11"
+    },
+    {
+      "sourceHash": "f491a4dc8cb88016a9756ed252c62f246951a58d063979e7b7929cb691bbcdc6",
+      "status": "available",
+      "kind": "fix",
+      "area": "Web app",
+      "component": "Data Validation",
+      "text": "When a federation member edit does not start its workflows' runs, the page says so and starts them.",
+      "date": "2026-12-11"
+    },
+    {
+      "sourceHash": "c213806d39ef914ee0edfa3585acc93ac42c016019c4aa52f149932e6bfe2447",
+      "status": "available",
+      "kind": "feature",
+      "area": "Web app",
+      "component": "Model Viewer",
+      "text": "Section planes can fill the cut faces of solids, and the section toolbar turns this on and off.",
+      "date": "2026-12-11"
+    },
+    {
+      "sourceHash": "72a732214b4f2837c3786e83673ad65b5dbd557ce18820cd43c86ab2db374240",
+      "status": "available",
+      "kind": "improvement",
+      "area": "Web app",
+      "component": "Model Viewer",
+      "text": "The Models panel remembers each card's grouping for each combination of models.",
+      "date": "2026-12-11"
+    },
+    {
+      "sourceHash": "98403a05a9b28b00c1a9d6ec04a45cde68b2c07e7f1a03cf16e3434fd61d8094",
+      "status": "available",
+      "kind": "feature",
+      "area": "Web app",
+      "component": "Model Viewer",
+      "text": "The Elements table remembers its columns, and a project can save named column sets for everyone on it.",
+      "date": "2026-12-11"
+    },
+    {
+      "sourceHash": "40453f5b337bea7fa4acaf7a0c58c12df34c2b5808fefb659412a85563a5a7ea",
+      "status": "available",
+      "kind": "feature",
+      "area": "Web app",
+      "component": "Projects, Models and Versions",
+      "text": "Dropping a folder on the Data page uploads its files, shows what will be converted, and keeps the folder hierarchy.",
+      "date": "2026-12-11"
+    },
+    {
+      "sourceHash": "feee98bdf26478045856a94987097fb31e669a463cb61ae400931620d5f7ebc2",
+      "status": "available",
+      "kind": "fix",
+      "area": "Web app",
+      "component": "Workflows",
+      "text": "A workflow run opens only for a viewer who can read every model it read, and starting a workflow from chat respects project permissions.",
+      "date": "2026-12-11"
+    },
+    {
+      "sourceHash": "0d4a5c35d142ffc29569acfd6c410185d0257375cb4ec7a5e36c4065a84e075d",
+      "status": "available",
+      "kind": "feature",
+      "area": "Web app",
+      "component": "AI Chat",
+      "text": "The assistant can find a model version's drawings by sheet number or title, show a sheet in the chat, and say which elements appear on a sheet.",
+      "date": "2026-12-10"
+    },
+    {
+      "sourceHash": "3ca848b595e5e4c899fcb58ebf47fb3f72581b11ff39b5dc6f0b37b0e1aac0fe",
+      "status": "available",
+      "kind": "improvement",
+      "area": "Web app",
+      "component": "AI Chat",
+      "text": "The new-agent screen no longer asks you to pick Ask, Workflow or Check before you start.",
+      "date": "2026-12-10"
+    },
+    {
+      "sourceHash": "8662d89353672657b7463db990e866582f9ad762e185c8c3abc3910d6a2eb915",
+      "status": "available",
+      "kind": "feature",
+      "area": "Web app",
+      "component": "AI Chat",
+      "text": "On a saved federation, the assistant says why it has no 3D view, asks before moving the 3D to other versions, and names the models a refresh moved.",
+      "date": "2026-12-09"
+    },
+    {
+      "sourceHash": "3ab6d1c023728a61c311ea275035b44f1065e268a0eed17ad0936a9c5145ad3d",
+      "status": "available",
+      "kind": "fix",
+      "area": "Web app",
+      "component": "AI Chat",
+      "text": "A new chat appears in the project sidebar without a page reload.",
+      "date": "2026-12-09"
+    },
+    {
+      "sourceHash": "b1f54073f40e72b8f16329d4ed5fbe3d57b88346c1e26edf3f1cf5530a122c29",
+      "status": "available",
+      "kind": "improvement",
+      "area": "Web app",
+      "component": "Data Validation",
+      "text": "A check's results name the federation it ran on and the model version each result judged.",
+      "date": "2026-12-09"
+    },
+    {
+      "sourceHash": "104e91620c447b11a4b3ef1615ce36930aeae2957abd3e30030803bc222d70d2",
+      "status": "available",
+      "kind": "feature",
+      "area": "Web app",
+      "component": "Issues and Markups",
+      "text": "You can raise an issue from the current selection in the 3D viewer by right-clicking.",
+      "date": "2026-12-09"
+    },
+    {
+      "sourceHash": "9bcb2414594f8480ba7a989afd02dbed288f83a0210ba1d55a721eeb67e393ca",
+      "status": "available",
+      "kind": "feature",
+      "area": "Web app",
+      "component": "Model Viewer",
+      "text": "A Revit host model can be opened in 3D without its linked models.",
+      "date": "2026-12-09"
+    },
+    {
+      "sourceHash": "88e9a6c5f36bda250df51397b94fa1139333454f68e1211f36db04e1db21992a",
+      "status": "available",
+      "kind": "improvement",
+      "area": "Web app",
+      "component": "Model Viewer",
+      "text": "Element and check-result table headers show whether a parameter is an instance or a type parameter.",
+      "date": "2026-12-09"
+    },
+    {
+      "sourceHash": "3bff3dc558c4aa703022407877c8cc336728ad82fde058f7517da6b35eaf6293",
+      "status": "available",
+      "kind": "feature",
+      "area": "Web app",
+      "component": "Projects, Models and Versions",
+      "text": "You can download several selected files from Data as one ZIP archive, named by model or project, and drawing PDFs are named by sheet.",
+      "date": "2026-12-09"
+    },
+    {
+      "sourceHash": "f9f548b6977ebe783551fa86744814859ff6d6db0c204057faf36499160bc06b",
+      "status": "available",
+      "kind": "fix",
+      "area": "Web app",
+      "component": "Projects, Models and Versions",
+      "text": "A new folder opens as soon as it is created.",
+      "date": "2026-12-09"
+    },
+    {
+      "sourceHash": "2019706da51fc1d11b6a87aef99cd7a01f1b8a6134b8753a460b22062c7db131",
+      "status": "available",
+      "kind": "improvement",
+      "area": "Web app",
+      "component": "Projects, Models and Versions",
+      "text": "A filter in column view keeps the columns and lets you pick models across subfolders.",
+      "date": "2026-12-09"
+    },
+    {
+      "sourceHash": "8e90320723053793282a5dd7ec6d00bcd6d76361077644452fad0bc6cfc1258c",
+      "status": "available",
+      "kind": "fix",
+      "area": "Web app",
+      "component": "AI Chat",
+      "text": "Deleting a project or workspace also deletes its AI conversations.",
+      "date": "2026-12-08"
+    },
+    {
+      "sourceHash": "47640b892fe8df913b2f5de926811b91ff2a859c77deccc43d74430e88382b90",
+      "status": "available",
+      "kind": "feature",
+      "area": "Integrations",
+      "component": "Direct uploads",
+      "text": "Archicad `.pla` and `.pln` files can be uploaded.",
+      "date": "2026-12-08"
+    },
+    {
+      "sourceHash": "246ef7411c43cbbfa9b49540ecbe6935fa2f86940c6697c75c9147ac2c8195bf",
+      "status": "available",
+      "kind": "feature",
+      "area": "Web app",
+      "component": "Presentations and Sharing",
+      "text": "Saved views can be private or shared with the project, and a toggle sets which kind a new view is.",
+      "date": "2026-12-08"
+    },
+    {
+      "sourceHash": "be4505464321ed6b029ef2d8032fbc133191e0a55595b4817a9ff639db580b2e",
+      "status": "available",
+      "kind": "improvement",
+      "area": "Web app",
+      "component": "Model Viewer",
+      "text": "The viewer shows a ring on the point an orbit turns around.",
+      "date": "2026-12-07"
+    },
+    {
+      "sourceHash": "2429c58cf5fc3160575b6de1c2b5a505aa18a226d5fa861d5e96f5006b272c83",
+      "status": "available",
+      "kind": "improvement",
+      "area": "Web app",
+      "component": "Model Viewer",
+      "text": "On phones and tablets you can measure by touch, and menus open full screen.",
+      "date": "2026-12-07"
+    },
+    {
+      "sourceHash": "e912e4b76be5ed39562d2aae49d055f1517485914bf09a6df3144f850986bbdd",
+      "status": "available",
+      "kind": "fix",
+      "area": "Web app",
+      "component": "Model Viewer",
+      "text": "A double tap no longer moves the camera while a tool is in use.",
+      "date": "2026-12-07"
+    },
+    {
+      "sourceHash": "a75621f1342733aa9b63157cccb490c1ea36afb55a9512789cb90d1711f61548",
+      "status": "available",
+      "kind": "feature",
+      "area": "Web app",
+      "component": "AI Chat",
+      "text": "Every chat entry point, including those on reports, checks and transforms, opens the project chat with the item beside it.",
+      "date": "2026-12-04"
+    },
+    {
+      "sourceHash": "f50caa8a7b95a2a03277541ecb680ecf5f8e9e6e41ab7fda419f305fd2d6ecfc",
+      "status": "available",
+      "kind": "feature",
+      "area": "Web app",
+      "component": "AI Chat",
+      "text": "The assistant can summarize an uploaded document, table or image before attaching it, and list project files by kind.",
+      "date": "2026-12-04"
+    },
+    {
+      "sourceHash": "c1f32d5c8986cf309a91267145b54c7150d6a5f7e2ee8dac6d6b7d5e71c6ef79",
+      "status": "available",
+      "kind": "feature",
+      "area": "Integrations",
+      "component": "Cloud integrations",
+      "text": "Google Drive sync (Beta) brings Google Drive files into a project on workspaces it is enabled for; on Enterprise workspaces an admin decides whether members may use it, with Google accounts from the workspace's verified domains.",
+      "date": "2026-12-04"
+    },
+    {
+      "sourceHash": "b6cfbec90f99377202948c4eeef79564bcc557bf2e8ad4169230d0e129dedd69",
+      "status": "available",
+      "kind": "feature",
+      "area": "Web app",
+      "component": "Data Validation",
+      "text": "A check or report can run on a saved federation, including one built in chat, and runs again when a followed model gets a new version or the federation's members change.",
+      "date": "2026-12-04"
+    },
+    {
+      "sourceHash": "20f288605d565bd8ee646b19fbf45df290201a7318368ec9bc7f5f263b0eab84",
+      "status": "available",
+      "kind": "feature",
+      "area": "Web app",
+      "component": "AI Chat",
+      "text": "The assistant can isolate, hide, show, select or colour every object with a given property value across all models of a federation, beyond 1,000 objects.",
+      "date": "2026-12-03"
+    },
+    {
+      "sourceHash": "a7951ddb629b1f0220057e18e79880b4d0800ddba9664ec0d8e5008f6b478dc7",
+      "status": "available",
+      "kind": "feature",
+      "area": "Web app",
+      "component": "AI Chat",
+      "text": "Uploaded spreadsheets and CSV files get a description of every sheet, which the assistant uses to find the right data.",
+      "date": "2026-12-02"
+    },
+    {
+      "sourceHash": "cbc3b684e8e2f62d582ccf525f042a4e4dba1eaebd07e15b543b5c32be3b69ea",
+      "status": "available",
+      "kind": "feature",
+      "area": "Web app",
+      "component": "Reports",
+      "text": "The project chat can set up, change and test-send a report's alerts, and offers an alert when a result is worth watching.",
+      "date": "2026-12-02"
+    },
+    {
+      "sourceHash": "706c28740f98f3158789581d8788546d94513320a0624754809e2f9ba2100252",
+      "status": "available",
+      "kind": "feature",
+      "area": "Web app",
+      "component": "Reports",
+      "text": "Alerts can measure change over time and escalate; alert severity is Info or Needs attention.",
+      "date": "2026-12-02"
+    },
+    {
+      "sourceHash": "d3026f21f1ee4f1bbe17068256c8a29b9f17167aa5a06824046c98ceaa59d19e",
+      "status": "available",
+      "kind": "feature",
+      "area": "Web app",
+      "component": "AI Chat",
+      "text": "You can keep typing while the project chat works: a message sent mid-answer waits as a card, and Steer hands it to the running answer.",
+      "date": "2026-12-01"
+    }
+  ]
+}

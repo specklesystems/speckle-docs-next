@@ -173,11 +173,7 @@ print(f"User ID: {client.account.userInfo.id}")
 
 The client provides access to various resource APIs through these properties. Each resource has its own detailed documentation page.
 
-<Note>
-  On Speckle Next, use `client.workspace.get_projects(workspace_id)` to list projects in a
-  workspace. Use `client.active_user.get_projects()` to list projects the signed-in user can access.
-  These methods replace `stream.list()` in earlier versions of specklepy.
-</Note>
+If you're replacing `stream.list()`, use `client.workspace.get_projects(workspace_id)` to list projects in a workspace or [`client.active_user.get_projects()`](/developers/sdks/python/api-reference/resources/active-user#get_projects) for the signed-in user's projects.
 
 ### project
 
@@ -516,18 +512,11 @@ company.authenticate_with_token(company_token)
 
   </Accordion>
 
-  <Accordion title="How do I check if a server has workspace features?">
-    Speckle Next always has workspaces. If your script also connects to other servers, check
-    [server capabilities](/developers/sdks/python/api-reference/resources/server) before calling
-    workspace methods.
-
-    ```python
-    info = client.server.get()
-    if info.workspaces and info.workspaces.workspacesEnabled:
-        workspaces = client.active_user.get_workspaces()
-    ```
-
-  </Accordion>
+<Accordion title="How do I check if a server has workspace features?">
+  Speckle Next always has workspaces. If you don't know whether the connected server supports
+  workspaces, check the `workspacesEnabled` flag in the [server
+  information](/developers/sdks/python/api-reference/resources/server).
+</Accordion>
 
   <Accordion title="How do I handle different server versions?">
     Check the server version and adapt your code accordingly:

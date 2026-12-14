@@ -254,7 +254,7 @@ else:
 
 ### get_workspaces()
 
-Get workspaces you're a member of (workspace-enabled servers only).
+List the workspaces you belong to.
 
 ```python lines icon="python"
 client.active_user.get_workspaces(
@@ -301,14 +301,9 @@ for workspace in workspaces.items:
 
 See [Workspace](/developers/sdks/python/api-reference/resources/workspace#workspace) for property details.
 
-<Warning>
-  This method only works on workspace-enabled servers (e.g., app.speckle.systems). On other servers,
-  it will raise an error.
-</Warning>
-
 ### get_active_workspace()
 
-Get your currently active workspace (workspace-enabled servers only).
+Get your currently active workspace.
 
 ```python lines icon="python"
 client.active_user.get_active_workspace() -> Optional[LimitedWorkspace]
@@ -334,8 +329,6 @@ if active_workspace:
 else:
     print("No active workspace")
 ```
-
-<Warning>This method only works on workspace-enabled servers (e.g., app.speckle.systems).</Warning>
 
 ## Types
 

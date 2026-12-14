@@ -20,6 +20,11 @@
   "metadata": {
     "timestamp": true
   },
+  "seo": {
+    "metatags": {
+      "canonical": "https://next.docs.speckle.systems"
+    }
+  },
   "markdown": {
     "instructions": [
       "For self-hosted Speckle Next Enterprise, start fresh on Kubernetes with Helm and a valid license key. Track the newest alpha and update frequently. There is no stable server release yet. Apply the update procedure only to running Next releases, never as a migration from a different server product.",

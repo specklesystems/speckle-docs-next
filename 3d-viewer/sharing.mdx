@@ -16,54 +16,74 @@ runs in the browser.
 
 ## Share a link
 
-{/* IMAGE_PLACEHOLDER: Viewer top bar — Share menu open with Share model..., Embed model..., Copy ID, Download image. */}
+{/* IMAGE_PLACEHOLDER: Viewer Share menu — Copy view link, Save as view, Share model…, Embed model…, Download image, Download USDZ, Copy ID. */}
 
-There are two ways to share a model by link:
+The page address is for someone who can already open the project. **Create view link** makes a link
+anyone can open, including someone who is not signed in. The link covers the models open in the
+viewer. To share one model, open only that model.
 
-1. **Copy the page address.** Copy the URL from your browser's address bar. It works for people who
-   already have access to the project.
-2. **Create a share link.** Select **Share** → **Share model...**, then **Copy share link**. Anyone
-   with this link can view the model without signing in.
+<Steps>
+  <Step title="Open the share dialog">
+    Select **Share**. With one model open, select **Share model…**. You should see **Share model**.
+    With more than one model open, select **Share models…**. You should see **Share models**. The
+    dialog says anyone with the link can view this model, or these models, without signing in.
+  </Step>
+  <Step title="Create the view link">
+    Select **Create view link**. **Copy link** appears after the link is created. Select **Copy
+    link**.
+  </Step>
+</Steps>
 
-With several models in the scene, the menu item reads **Share models...**. The **Share** menu also
-offers **Copy ID** (with a single model loaded) and **Download image**, which saves a PNG of the
-canvas.
+<Note>
+  On a link you opened without signing in, **Share model…** or **Share models…**, and **Embed
+  model…**, stay disabled. They read **Sign in to share**. Those rows do not sign you in. This page
+  ends the task. Someone who is not an **Editor** or **Owner** cannot create the link from here. An
+  **Editor** or **Owner** opens the project from their workspace, while signed in, then selects
+  **Share**, **Create view link**, and **Copy link**.
+</Note>
+
+<Note>
+  **Editor** and **Owner** can create a view link. A **Viewer** can open the dialog, and **Create
+  view link** stays disabled. The tooltip says: You do not have enough permissions in the project to
+  perform this action.
+</Note>
+
+<Note>
+  Ask an **Editor** or **Owner** to create the link, or send the page address to someone who can
+  already open the project.
+</Note>
+
+Open **Options** before you create the link to set **Expires at** or **Password protect**.
+**Password protect** asks for a **Password**, which recipients enter before the model loads. Select
+**Create view link** again to add another link. The links are listed in **Project settings**, then
+**Links**. **Owner** also sees that list in the dialog.
+
+**Copy view link** in the same menu copies the current address, including the camera and filters,
+for someone who can already open the project. The menu also includes **Embed model…**, **Save as
+view**, **Download image**, and **Download USDZ**. **Copy ID** is there when one model is loaded.
+**Download image** saves a PNG of the canvas.
 
 <Warning>
   If someone can't open a copied page address, check your project's permissions. You may need to
-  give them access to your workspace or project first, or create a share link instead. See [Managing
+  give them access to your workspace or project first, or create a view link instead. See [Managing
   Access and Permissions](/workspaces/roles-and-seats).
 </Warning>
 
-### Protect a share link
+### Manage links
 
-Before you select **Copy share link**, open **Advanced options** to:
-
-- **Add a password:** recipients enter it on an unlock page before the model loads.
-- **Add a label:** a name, such as `Client review`, shown on the tokens page so you can find the
-  link later.
-- **Set an expiry date:** the link stops working after that date.
-
-Changing an option after copying means your next copy creates a new link.
-
-### Manage share links
-
-Every share link and embed is a share token. Select **Manage share tokens** in the dialog, or open
-**Project settings** → **Tokens**, to see them. From a token's menu you can go to the shared
-resource, view its activity, or delete the token. **Revoke all** removes every token for the
-project.
-
-Creating share links and embeds needs the **Contributor** project role or higher. Without it,
-**Share model...** and **Embed model...** are disabled and show the reason.
+Open **Project settings** → **Links**. From a link's menu you can **Go to what it opens**, **View
+activity**, **Edit…**, or **Revoke…**. **Revoke all** is in **Danger zone** and needs the **Owner**
+role. It stops every link at once, including embeds.
 
 ## Embed the 3D viewer
 
 {/* IMAGE_PLACEHOLDER: Embed model dialog — option switches, Remove Speckle branding, Advanced options, Copy link and Copy iframe code. */}
 
 <Steps>
-  <Step title="Open the embed dialog">Select **Share** → **Embed model...**.</Step>
+  <Step title="Open the embed dialog">Select **Share**, then **Embed model…**.</Step>
   <Step title="Choose the options">
-    Turn on the options you want. Open **Advanced options** to add a password or expiry date.
+    Turn on the options you want. Open **Advanced options** for **Password protect** and **Expires
+    at**.
   </Step>
   <Step title="Copy the embed">
     Select **Copy iframe code** to paste the viewer into a web page, or **Copy link** for a direct
@@ -94,7 +114,7 @@ Check these first:
 
 - User cannot open a copied page address -> confirm project visibility and role permissions, or
   send a share link.
-- User cannot open a share link -> check whether it expired or its token was deleted.
+- User cannot open a share link -> check whether it expired or was revoked.
 - Embed does not load -> confirm the iframe code is complete and the host site allows iframes.
 - Private view still hidden -> sharing a link does not change a saved view's visibility.
 
@@ -103,7 +123,7 @@ Check these first:
 <AccordionGroup>
   <Accordion title="Does sharing a link make a private project public?">
     No. The project's visibility does not change. A share link gives access to the shared model
-    only, and you can delete it at any time.
+    only, and you can revoke it at any time.
   </Accordion>
   <Accordion title="Can recipients view models without installing Speckle connectors?">
     Yes. Recipients can open shared model links in a browser without connector installation.
@@ -113,15 +133,19 @@ Check these first:
     when placing the viewer inside another product or page.
   </Accordion>
   <Accordion title="Can I share a model privately without adding users to a workspace?">
-    Yes. Create a share link with **Share model...**. You can optionally add an expiry date and
-    password. Anyone with the link can view the shared model without signing in.
+    Yes. The link covers the models open in the viewer. Select **Share**. With one model open,
+    select **Share model…**. With more than one model open, select **Share models…**. Select
+    **Create view link**. **Copy link** appears after the link is created. Select **Copy link**.
+    Open **Options** before you create the link to set **Expires at** or **Password protect**.
+    Anyone with the link can view the model without signing in.
   </Accordion>
   <Accordion title="What happens when a share link expires?">
-    The token stops working. Recipients can no longer access the shared model with that link. Create
-    a new share link if access is still needed.
+    The link stops working. Recipients can no longer access the shared model with that link. Create
+    a new view link if access is still needed.
   </Accordion>
   <Accordion title="Can I revoke a share link before it expires?">
-    Yes. Open **Project settings** → **Tokens** and delete the token.
+    Yes. Open **Project settings** → **Links** and select **Revoke…** on that link. **Revoke all**
+    in **Danger zone** needs the **Owner** role.
   </Accordion>
   <Accordion title="Why does my embed show no filters or toolbar?">
     Embeds on another site show the 3D scene only. Open the model in the web app to filter, select,

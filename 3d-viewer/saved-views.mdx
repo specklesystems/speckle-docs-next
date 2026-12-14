@@ -10,23 +10,25 @@ sketches, and measurements — so you and your team can return to it for repeata
 views and viewpoints published from your design application both live in the **Views** panel.
 Open it with Shift+V.
 
-<Frame caption="1 Search views · 2 New group · 3 Save view">
-  <img
-    src="/images/3d-viewer/saved-views/views-panel.png"
-    alt="Views panel with saved views grouped by date, plus Ungrouped."
-  />
-</Frame>
+{/* IMAGE_PLACEHOLDER: Views panel — Search views, the … menu beside Save view with New group inside it, Save view, and views grouped under named groups and Ungrouped. */}
 
 ## Who can create saved views?
 
-Saved views are available on all Speckle plans, including Free. Creating and managing views
-requires the **Contributor** project role or higher. Without it, **Save view** and **New group**
-are disabled. Learn more in [Roles and Permissions](/workspaces/roles-and-seats).
+Creating a view or a group needs the **Editor** project role or the **Owner** role. Without that
+role, **Save view** and **New group** are disabled. **New group** is in the **…** menu beside
+**Save view**. The tooltip says: Your role on this project doesn't give you permission to save
+views. You need the Editor or Owner role. In the **Share** menu the same action is **Save as view**.
+Learn more in [Roles and Permissions](/workspaces/roles-and-seats).
 
 <Note>
   On self-hosted Speckle Next, [saved
   views](/it-admin/server/deployment/enterprise-license#optional-saved-views) are on by default. Ask
   your server administrator if they're unavailable.
+</Note>
+
+<Note>
+  A read-only workspace cannot save views. The message is: The workspace is read-only. Contact your
+  Speckle account team to restore access.
 </Note>
 
 ## Create a view
@@ -37,7 +39,8 @@ are disabled. Learn more in [Roles and Permissions](/workspaces/roles-and-seats)
     measurements you want stored.
   </Step>
   <Step title="Save the view">
-    Select **Save view** in the **Views** panel header, or the bookmark control on the toolbar.
+    Select **Save view** in the **Views** panel header, or the bookmark on the toolbar. The
+    bookmark's tooltip is **Save view**.
   </Step>
   <Step title="Name it">Give the view a name. You should see the new view in the panel.</Step>
 </Steps>
@@ -86,7 +89,7 @@ Choose **Make private** to keep a view to yourself — private views show a lock
 
 ## Group views
 
-Select **New group** to create a group, name it, then drag views into it. Group by discipline,
+Open the **…** menu beside **Save view**, then **New group**. Name the group and drag views into it. Group by discipline,
 review round, or topic.
 
 On a group the **⋯** menu offers **Rename**, **Make all private** or **Make all public**, and
@@ -108,8 +111,9 @@ A home view is applied when anyone opens the model. Choose **Set as home view** 
 ## Share a link to a view
 
 Select **Copy link** on a view card to copy a direct link to that view. Anyone with access to the
-model who opens the link lands on that view. To share the current look without saving a view, use
-**Copy view link** on the toolbar.
+model who opens the link lands on that view. To share the current look without saving a view,
+select **Copy view link** from **Share**, or the link icon on the toolbar. The icon's tooltip is
+**Copy view link**.
 
 Sharing a link does not change a view's visibility: private views stay private, and shared views
 are only visible to people with project access.

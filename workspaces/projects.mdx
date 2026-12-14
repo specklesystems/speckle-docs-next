@@ -148,168 +148,42 @@ When multiple labels are selected, the list shows projects matching any selected
 
 ## Project home
 
-After you open a project from the workspace **Projects** list, you land on **Home**
-for that project. The page scrolls top to bottom: masthead, model activity, models,
-metadata, issues, validation, syncs, and dashboards. Deeper work lives in
-[sidebar navigation](#sidebar-navigation) below.
+Open a project from the workspace **Projects** list.
 
-Project access is in project settings, then **Team**, when your permissions allow it. Workspace
-people stay under **Members & access**.
+Until the project has a model version, the sidebar does not list **Overview** and **Data** is the
+home. After a version exists, **Overview** is the first row. See
+[Sidebar navigation](#sidebar-navigation).
 
-### Masthead, activity, and models
-
-<Frame caption="Project masthead, summary cards, and model activity">
-  <img
-    src="/images/workspaces/project-home-top.png"
-    alt="Project home (top): project name, Invite and New model, description and labels, Models, Versions and Issues summary cards, and a model activity timeline"
-  />
-</Frame>
-
-The masthead shows the project name, workspace badge, summary text, and project
-labels. Summary cards report **Models**, **Versions**, and **Issues** totals.
-
-**Model Activity** is a scrubbable timeline of publishes and events per model in the
-project.
-
-Below the timeline, the **Models** card lists recent models in this project. The
-header links to the full [Models](#models) list and shows the total count (for
-example **46 total**). Search the list, use **+** to add a model, and open any row
-to go to that model. Rows show name, path, last published time, and version count.
-
-### Metadata
-
-<Note>
-  Project metadata is an **Enterprise** feature in active development. **Today**, it mainly powers
-  the **Metadata** card on project **Home**. We are seeking feedback on how you want to use it
-  next—for example **user-facing project filters**, **context for automations**, or **reference
-  bounds for Speckle Intelligence** chat responses. Share feedback on [Speckle
-  Community](https://speckle.community). Template setup: [Project
-  metadata](/workspaces/configuration/project-metadata).
-</Note>
-
-On wide layouts, **Metadata** appears in the column beside **Models** when your workspace has a metadata template configured. If there is no template, **Issues** takes that column instead ([Issues summary](#issues-summary) below). Metadata is not a sidebar item.
-
-<Frame caption="Models and Metadata cards on project home">
-  <img
-    src="/images/workspaces/project-home-models-metadata.png"
-    alt="Project home Models card beside the Metadata card with field labels, values and edit control"
-  />
-</Frame>
-
-{/* IMAGE_PLACEHOLDER: Project home → Metadata card as owner — N problem(s) badge with its popover open, beside Fill out metadata / Edit all. */}
-
-Anyone who can open the project sees the **Metadata** card with template fields. Project members, reviewers, and contributors see read-only values with no edit controls and no drift warnings.
-
-Project owners and workspace admins can **Fill out metadata**, edit a field inline, or use **Edit all**. **N problem(s)** drift warnings appear only to owners and admins when stored values no longer match the workspace template (empty required field, wrong type, or broken rules). Fix warnings from the card header popover or by editing fields until the badge clears.
-
-Deleting the workspace template in **Settings → Project metadata** is irreversible and removes all stored values—see [Delete schema](/workspaces/configuration/project-metadata#delete-schema).
-
-### Issues summary
-
-When metadata is configured, **Issues** spans the full width below **Models** and
-**Metadata**. Otherwise it shares the row beside **Models**.
-
-<Frame caption="Issues card on project home">
-  <img
-    src="/images/workspaces/project-home-issues.png"
-    alt="Project home Issues card: open, in review, and resolved counts, paginated issue list with status and assignee"
-  />
-</Frame>
-
-Status chips summarize **open**, **in review**, and **resolved** work. The card
-lists recent issues with title, ID, age, status, and assignee. **Issues >** opens
-the full [Issues](#issues) list.
-
-### Data validation
-
-**Data Validation** appears below **Issues** when the feature is enabled. The header
-links to the full validation area, shows how many checks exist (for example **11
-checks**), and carries a **Beta** badge.
-
-<Frame caption="Data Validation on project home">
-  <img
-    src="/images/workspaces/project-home-data-validation.png"
-    alt="Data Validation card on project home: checks with status, score and trend"
-  />
-</Frame>
-
-Each check card shows name, pass/fail status, score, trend, and scope (for example
-**10 rules · 41 models**). Use **View check** for results, **New check** to add one,
-or **View all N checks** when the project has more than fit on the card. An empty
-project shows onboarding and **Create your first check**.
-
-For the full validation workspace, open **Data Validation** in the sidebar: **Run check** and
-**Checks**. See [Data Validation Overview](/analytics/data-validation/overview),
-[Checks](/analytics/data-validation/checks), and [Viewing
-Results](/analytics/data-validation/viewing-results).
-
-### Live syncs
-
-**Live Syncs** lists recent cloud integration activity when syncs exist.
-
-<Frame caption="Live Syncs on project home">
-  <img
-    src="/images/workspaces/project-home-live-syncs.png"
-    alt="Project home Live Syncs card with 11 total: Active syncs listing model, model path, source file from Autodesk Construction Cloud, synced by and last update"
-  />
-</Frame>
-
-The header shows the total count (for example **19 total**). Rows include status,
-model, source file, who synced, and last update. Follow the link at the bottom when
-more syncs exist than shown here.
-
-### Dashboards
-
-**Latest dashboards** lists Intelligence dashboards for this project.
-
-<Frame caption="Latest dashboards on project home">
-  <img
-    src="/images/workspaces/project-home-dashboards.png"
-    alt="Project home Latest dashboards: searchable list with dashboard names, creators, and open actions"
-  />
-</Frame>
-
-Search, add with **+**, and open dashboards from the list. **Latest dashboards >**
-opens the full [Intelligence](#intelligence) list. See [Intelligence
-Dashboards](/analytics/intelligence-dashboards),
-[Layout](/analytics/dashboards/layout), [Sharing](/analytics/dashboards/sharing), and
-[Common workflows](/analytics/dashboards/common-workflows).
+Project access is **Project settings**, then **Team**. Workspace people stay under **Members &
+access**.
 
 ## Sidebar navigation
 
-The cards on **Home** are summaries. Use the left sidebar for full lists, settings,
-and workflows.
+The sidebar is titled with the project name. Select the name to switch project.
 
-<Frame>
-  <img
-    src="/images/workspaces/project-sidebar.png"
-    alt="Project sidebar with the Browse and Chat toggle, a Workspace back link, and Home, Models, Issues, Data Validation, Model health, Intelligence, Reports, Integrations, Collaborators and Settings"
-  />
-</Frame>
+Until the project has a model version, **Overview** is not listed and **Data** is the home. After a
+version exists, **Overview** is the first row.
 
-When the workspace includes Speckle Intelligence Chat, the top of the project sidebar switches
-between **Browse** and **Chat**. **Browse** shows the items below. **Chat** opens your project
-conversations. See [Ask questions about your models with Speckle
-Intelligence](/analytics/intelligence).
+**Data** and **Reports** are always listed. **Data** is the project's files and models.
 
-In **Browse**, the sidebar lists:
+The sidebar lists one of these two sets. Use the rows that are there. **Model health** is one set.
+**Checks**, **Transforms**, and **Audit** are the other. **Checks** and **Transforms** show a Beta
+badge. When **Audit** is listed, Revit model health is **Audit**, then **Health**.
 
-- **Workspace**: back to the workspace.
-- **Home**: the project home page described above.
-- **Models**, **Issues**, and **Intelligence**: described below.
-- **Data Validation**: **Run check** and **Checks**, when the feature is enabled. See [Data
-  validation](#data-validation).
-- **Model health**: Revit models in the project. See [Model health](#model-health).
-- **Reports**: Speckle Intelligence reports, when you have access. See
-  [Reports](/analytics/reports).
-- **Integrations**: **ACC**, **ProjectWise**, **Trimble Connect**, and **SharePoint**, plus data-warehouse
-  integrations when they are enabled. See [Cloud integrations](#cloud-integrations).
-- **Team** and **Settings**: project access is under **Team** in project settings. See [Project
-  settings and access](#project-settings-and-access).
+**Clash** shows a Beta badge when that row is present. **Programme** is listed when that row is
+present.
+
+{/* IMAGE_PLACEHOLDER: Project sidebar — project name switcher, Overview once a version exists, Data, Reports, and either Model health or Checks, Transforms, and Audit. Clash and Programme when those rows are present. Agents under the rows when AI is available. */}
+
+**Settings** is not a sidebar row. Look for **Settings** on the left edge. When that edge is not on
+screen, **Settings** is on the bottom bar. Select **Settings**, then **Project settings**.
+The people on the project are under **Team**. Links are under **Links**.
+
+When AI is available for the workspace, **Agents** is listed under the rows.
 
 ### Model health
 
-Open **Model health** to list the Revit models in the project. Models from other applications are not listed. Each row is the latest version of that model.
+When the sidebar lists **Model health**, open it to list the Revit models in the project. When it lists **Audit** instead, open **Audit**, then **Health**. Models from other applications are not listed. Each row is the latest version of that model.
 
 {/* compose.py: region scale 0.57, floor 0.6. Model-through-Size ink is 1107 CSS px, and a 0.6 crop is 1066 px, so it clips the model name or the file size. Trend sits between them, so it cannot be dropped on its own. */}
 
@@ -324,66 +198,27 @@ Open **Model health** to list the Revit models in the project. Models from other
 
 ### Models
 
-Open **Models** in the sidebar to browse every model container in the project.
-
-<Frame>
-  <img
-    src="/images/workspaces/projects/models-nested-tree.png"
-    alt="Project models list as a tree with an Author column: revit folder expanded to snowdon towers (expanded: architecture, structure) and sample house (collapsed)"
-  />
-</Frame>
-
-The models list supports nested structure using `/` in model names as a quasi-folder path.
-For example, `Building A/Floor 01/Architecture` appears in a nested tree view.
-
-You can expand or collapse nested groups, then click a model row to open that model.
+Open **Data** to browse the models in the project. See [Models](/workspaces/models) for how a
+project splits into models.
 
 ### Versions
 
-Select the **Versions** summary card on project **Home** to review published versions in that
-project.
-
-The versions list supports:
-
-- **Search versions...** to quickly find specific versions.
-- A table view with key fields such as **Version**, **Model**, **Author**, **Created**, and **Issues**.
-- Row-level actions from the **...** menu for version-specific workflows.
-
-You can click a version row to open version details, or click the model name in the row to move to that model.
-For version behavior and history, see [Versions](/workspaces/versions).
+Version history for a model is on [Versions](/workspaces/versions).
 
 ### Issues
 
-Open **Issues** in the sidebar to manage issue tracking in that project.
-
-The issues list supports:
-
-- List and detail split view, with issue details opening on the right when you select an issue.
-- Filters such as **Status**, **Priority**, **Assignee**, **Labels**, **Model**, and **Overdue**.
-- A **New issue** action for creating new issues in the project.
-
-When an issue is selected, the detail panel shows status, assignment, due date,
-labels, and discussion details.
-Issue labels used in project issues come from workspace-level label configuration under **Settings -> Issue labels**.
+In the viewer, open the **Issues** panel and select **New issue**. Who can create one is in
+[Issues](/3d-viewer/issues).
 
 ### Intelligence
 
-Open **Intelligence** in the sidebar to review dashboards with content for the current project.
-
-The intelligence list supports:
-
-- A searchable dashboard list for this project.
-- Quick access to create dashboards with **Add dashboard**.
-- Row-level actions from the **...** menu for dashboard-specific workflows.
-
-For dashboard setup and usage details, see [Intelligence Dashboards](/analytics/intelligence-dashboards), [Layout](/analytics/dashboards/layout), [Sharing](/analytics/dashboards/sharing), and [Common workflows](/analytics/dashboards/common-workflows).
+Dashboards are covered in [Intelligence Dashboards](/analytics/intelligence-dashboards).
 
 ### Cloud integrations
 
-Open **Integrations** in the project sidebar, then **ACC** (Autodesk Forma Data Management),
-**ProjectWise**, **Trimble Connect**, or **SharePoint**, to browse the connected source and set up syncs into the
-project. Synced files become Speckle models in the project, alongside models published from
-connectors.
+On **Data**, a connected source is listed when the project has one. Names include **Forma**,
+**ProjectWise**, **Trimble Connect**, and **SharePoint**. Synced files become Speckle models in the
+project, alongside models published from connectors.
 
 For setup details, see [Autodesk Forma Data Management
 (ACC)](/connectors/cloud-integrations/acc), [Bentley
@@ -391,23 +226,19 @@ ProjectWise](/connectors/cloud-integrations/projectwise), [Trimble
 Connect](/connectors/cloud-integrations/trimble-connect), and
 [SharePoint](/connectors/cloud-integrations/sharepoint).
 
-Together, activity, quality, issue, integration, and reporting surfaces give an at-a-glance view of project pulse.
-These signals are surfaced on the project home page so teams can assess project pulse without digging through multiple pages.
-From project home, you can click through to a model home page from either **Model Activity** or the models list.
-
 Use this distinction when navigating:
 
 - Workspace **Projects** page: all projects visible to you in the workspace.
-- Project home page: one selected project and its internal activity.
+- Project home: the one project you opened.
 
 ## Project settings and access
 
 Use [Configuration](/workspaces/configuration#project-configuration) when you need to:
 
 - Change project visibility.
-- Manage project collaborators.
-- Create or revoke share tokens.
-- Review project automations.
+- Manage the people on the project under **Team**.
+- Revoke links under **Links**. **Revoke all** is in **Danger zone** and needs the **Owner** role.
+- Create a view link from **Share** in the viewer.
 - Maintain project and issue labels in workspace settings.
 
 ## FAQ

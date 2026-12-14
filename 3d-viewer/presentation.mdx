@@ -31,10 +31,12 @@ Set up the look you want before you save it:
 
 <Steps>
   <Step title="Save each viewpoint">
-    Select **Save view** on the toolbar or in the **Views** panel header, and give the view a name.
+    Select **Save view** in the **Views** panel header, or the bookmark on the toolbar. The
+    bookmark's tooltip is **Save view**. Give the view a name.
   </Step>
   <Step title="Group the views">
-    Select **New group** in **Views**, name it, and drag your views into it.
+    Open the **…** menu beside **Save view**, then **New group**. Name the group and drag your views
+    into it.
   </Step>
   <Step title="Order the views">
     Drag the views within the group into the order you will present them. You should see the group
@@ -42,7 +44,7 @@ Set up the look you want before you save it:
   </Step>
 </Steps>
 
-Saving views needs the **Contributor** project role or higher. To choose where the model opens for
+Saving a view needs the **Editor** project role or the **Owner** role. To choose where the model opens for
 everyone, set one public view as the home view. See [Set a home view](/3d-viewer/saved-views#set-a-home-view).
 
 <Note>
@@ -64,13 +66,18 @@ of the canvas, including sketches and measurements.
 
 ## Share with people who cannot attend
 
+- **People outside the project:** the link covers the models open in the viewer. To share one
+  model, open only that model. Select **Share**. With one model open, select **Share model…**. You
+  should see **Share model**. With more than one model open, select **Share models…**. You should
+  see **Share models**. Select **Create view link**. **Copy link** appears after the link is
+  created. Select **Copy link**. That link opens without signing in. See [Share your
+  models](/3d-viewer/sharing).
+- **On another site:** select **Embed model…**. That places the model on another site.
 - **A saved view:** select **Copy link** on the view card. People with access to the project open
   the model on that view.
-- **The current look:** select **Copy view link** on the toolbar. You do not need to save a view
-  first.
-- **People outside the project:** use **Share** → **Share model...** for a link that opens without
-  signing in, or **Embed model...** to place the model on another site. See [Share your
-  models](/3d-viewer/sharing).
+- **Someone who can already open the project:** select **Copy view link** from **Share**, or the
+  link icon on the toolbar. The icon's tooltip is **Copy view link**. This is not the link from
+  **Create view link**. You do not need to save a view first.
 
 ## FAQ
 
@@ -83,7 +90,7 @@ of the canvas, including sketches and measurements.
   <Accordion title="What happens to presentation links I shared before?">
     Old presentation links no longer open a presentation; the current web app has no presentation
     viewer for them. Their tokens remain valid project-scoped read credentials until they expire or
-    you revoke them in **Project settings** → **Tokens**. Revoke presentation tokens you no longer
+    you revoke them in **Project settings** → **Links**. Revoke presentation links you no longer
     need. To share the same viewpoints, copy a link from each saved view.
   </Accordion>
 </AccordionGroup>

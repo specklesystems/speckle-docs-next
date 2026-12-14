@@ -26,8 +26,9 @@ it. For the rest of Settings, see [Configuration](/workspaces/configuration#work
     the Settings list.
   </Step>
   <Step title="Open Usage">
-    Under **Plan & billing**, select **Usage**. The page reads "Activity, plan limits and AI spend
-    for this workspace." You should see a filter bar and section tabs.
+    Under **Usage & data**, select **Usage**. The page reads "Activity, plan limits and AI spend for
+    this workspace." You should see a filter bar and section tabs. **Usage** does not change the
+    plan.
   </Step>
 </Steps>
 
@@ -58,8 +59,8 @@ The filter bar applies to the activity sections, not to **Limits**.
   it.
 - **AI**: token spend by user, project, purpose, and tool. This tab appears when the workspace
   includes Speckle Intelligence Chat. Under a project scope, workspace-level chats drop out.
-- **Limits**: what the plan includes and how much of it is used. **Manage plan** opens **Billing
-  and plans**. See [Billing](/workspaces/billing).
+- **Limits**: what the plan includes and how much of it is used. This tab does not change the
+  plan. A server administrator does that in **Server settings**. See [Plans](/workspaces/billing).
 
 Empty activity sections show "No usage data available" until people start working in the workspace.
 If a load fails, the page shows "Couldn't load usage data" and **Try again**.
@@ -74,7 +75,7 @@ If a load fails, the page shows "Couldn't load usage data" and **Try again**.
 <AccordionGroup>
   <Accordion title="Why don't the filters change Limits?">
     **Limits** is workspace-wide. The filters apply to Projects, Users, Integrations, Dashboards &
-    Reports, and AI. Use **Manage plan** on the Limits tab to open **Billing and plans**.
+    Reports, and AI. **Limits** does not open a billing page.
   </Accordion>
   <Accordion title="What happens if the AI tab is missing?">
     **AI** appears when the workspace includes Speckle Intelligence Chat. The other tabs stay. Chat

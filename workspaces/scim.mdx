@@ -2,7 +2,6 @@
 title: 'User provisioning (SCIM)'
 description: 'Sync workspace members from your identity provider'
 sidebarTitle: Provisioning (SCIM)
-tag: Enterprise
 ---
 
 When someone joins or leaves your team, your identity provider (Okta, Azure AD, Authentik, etc.) can push that change directly to Speckle. Speckle's SCIM 2.0 endpoint creates new workspace members, keeps their emails and display name in sync, and removes them from the workspace when they're deprovisioned upstream — no manual invite or cleanup required.
@@ -64,7 +63,7 @@ SCIM is shown in the Security page only when SCIM is enabled for the workspace.
   <Step title="Configure your identity provider">
     In your identity provider, create a new SCIM 2.0 application pointing at:
 
-    - **SCIM endpoint**: the base URL from the previous step, e.g. `https://app.speckle.systems/api/v1/workspaces/{workspace-slug}/scim/v2`
+    - **SCIM endpoint**: the base URL from the previous step, for example `https://next.speckle.systems/api/v1/workspaces/{workspace-slug}/scim/v2`. On a self-hosted server, use that server's address.
     - **Authentication**: bearer token (paste the token you copied)
 
     Filter the identity provider push to the users you want in the workspace.

@@ -9,13 +9,14 @@ description: 'Information about workspace and project invites'
   <Card title="Workspace invite (Team)" icon="user-plus">
     Add people who need ongoing workspace access.
   </Card>
-  <Card title="Project invite (Collaborators)" icon="users">
+  <Card title="Project invite (Team)" icon="users">
     Give access only to specific projects.
   </Card>
 </CardGroup>
 
-Workspace invites are managed in **Team**.
-Project-level invites are managed in a project's **Collaborators** tab.
+Workspace invites are managed in **Team** on the workspace. Project invites are managed in that
+project's settings, then **Team**. Workspace people are under **Members & access**. Project people
+are under the project's **Team**.
 
 ## Choose Member or Guest first
 
@@ -27,9 +28,10 @@ Choose role based on access scope:
 For full role behavior, see
 [Workspace roles](/workspaces/roles-and-seats#workspace-roles).
 
-By default, new users are assigned the **Reviewer** project role when invited to
+By default, new users are assigned the **Viewer** project role when invited to
 a workspace. Workspace admins and project owners can change project roles to
-**Contributor** when users need to publish and load models. Learn more in
+**Editor** when users need to publish and load models. Older docs call these
+Reviewer and Contributor. Learn more in
 [Project roles](/workspaces/roles-and-seats#project-roles).
 
 ## Invite from Team (workspace-level)
@@ -86,11 +88,11 @@ Invite them as a Guest to keep access limited to invited projects. Learn more in
 
 <Steps>
   <Step title="Open project">Open the target project.</Step>
-  <Step title="Open Collaborators">Go to the **Collaborators** tab.</Step>
+  <Step title="Open Team">Open project settings, then **Team**.</Step>
   <Step title="Send invite">Add the person and send the invite.</Step>
 </Steps>
 
-People invited from **Collaborators** always join as Guests.
+People invited from a project's **Team** always join as Guests.
 If a person later needs broad workspace access, update role in **Team**.
 
 ## FAQ
@@ -115,19 +117,19 @@ If a person later needs broad workspace access, update role in **Team**.
   </Accordion>
   <Accordion title="I can invite to projects but not to workspace. Why?">
     Inviting people to the workspace requires workspace admin permissions. Project invitations can
-    be done through **Collaborators** with project-level ownership permissions.
+    be done through that project's settings, then **Team**, with project owner permissions.
   </Accordion>
   <Accordion title="What if a user was denied through workspace discoverability?">
     Send a direct invite from **Team**. A denied discoverability request does not prevent a
     workspace admin from inviting that user directly.
   </Accordion>
-  <Accordion title="Can a Guest be a Contributor on a project?">
-    Yes. A Guest can be assigned the **Contributor** project role in projects where they are added
-    as a collaborator.
+  <Accordion title="Can a Guest be an Editor on a project?">
+    Yes. A Guest can be assigned the **Editor** project role on projects where they are added. Older
+    docs call this Contributor.
   </Accordion>
-  <Accordion title="Can a project collaborator become a workspace Member later?">
-    Yes. People invited through **Collaborators** join as Guests first. A workspace admin can later
-    change their workspace role to Member from **Team**.
+  <Accordion title="Can a project guest become a workspace Member later?">
+    Yes. People invited through a project's **Team** join as Guests first. A workspace admin can
+    later change their workspace role to Member from the workspace **Team**.
   </Accordion>
   <Accordion title="Does changing workspace role remove existing project access?">
     Not automatically. Workspace role changes adjust default behavior, but explicit collaborator

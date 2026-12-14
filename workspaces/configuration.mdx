@@ -20,20 +20,13 @@ appear only when the plan or your role includes them.
   workspace.
 </Note>
 
-<Frame>
-  <img
-    src="/images/workspaces/configuration/workspace-settings-sidebar.png"
-    alt="Workspace settings sidebar with General selected and the Members & access, Projects, Plan & billing, AI and Automate sections"
-  />
-</Frame>
+{/* IMAGE_PLACEHOLDER: Workspace settings — General selected, groups Members & access, Projects, Integrations, Usage & data, and AI. */}
 
 <Steps>
-  <Step title="Open the workspace">
-    Sign in and open the workspace. You should see **Settings** at the bottom of the left sidebar.
-  </Step>
   <Step title="Open Settings">
-    Select **Settings**. The sidebar expands into **General** followed by collapsible sections. The
-    section that holds the current page opens.
+    Select **Settings**. On a wide window it is on the left edge, with the workspace mark. On a
+    narrow window it is in the bottom bar. Then select **Workspace settings**. You should see
+    **General** at the top of the settings list.
   </Step>
 </Steps>
 
@@ -50,14 +43,16 @@ you. A hidden item is gated by plan or permission, not missing from the product.
   workspace](/it-admin/setup#turn-ai-features-off-for-the-workspace) and [Enterprise controls for
   AI](/it-admin/setup#enterprise-controls-for-ai).
 - **Members & access**
+  - **Team**: workspace members, guests, and invites. See [Invites and team
+    membership](/workspaces/inviting).
   - **Roles**: an overview of workspace roles. It appears only where it is enabled for the
     workspace. See [Roles and permissions](/workspaces/roles-and-seats).
+  - **Access**: who can reach each project and restricted folder, and why.
   - **Security**: discoverability, domain protection, SSO, and SCIM. See [Workspace
     discoverability](/workspaces/workspace-discoverability), [Domain
     protection](/workspaces/domain-protection), [SSO](/workspaces/sso), and
     [SCIM](/workspaces/scim).
-  - **Tokens**: workspace share tokens for read-only access to models, dashboards, or
-    Data Validation check results. Revoke one token, or use **Revoke all**.
+  - **Links**: every link in the workspace. Revoke one, or use **Revoke all**.
   - **Support**: support sessions. It appears when Admin Support Mode is enabled. See [Admin Support
     Mode](/it-admin/support-mode).
 - **Projects**
@@ -66,44 +61,49 @@ you. A hidden item is gated by plan or permission, not missing from the product.
   - **Project labels**: labels used to organize projects. See [Project
     labels](/workspaces/projects#project-labels).
   - **Issue labels**: labels used on project issues. See [Issues — labels](/3d-viewer/issues#labels).
-- **Plan & billing**
-  - **Usage**: activity, plan limits, and AI spend. Workspace admins see it when the plan includes
-    usage analytics. See [Usage statistics](/workspaces/usage).
-  - **Billing and plans**: plan, payment, and Customer Portal. See [Billing](/workspaces/billing).
-  - **Data residency**: where workspace data is stored. See [Data
-    residency](/workspaces/data-residency).
+  - **File labels**: labels used on files.
+- **Integrations**
+  - **Notification channels**, **Databricks**, **Snowflake**, and **Microsoft Fabric**, when the
+    workspace includes them.
+- **Usage & data**
+  - **Usage**: activity, plan limits, and AI spend. This page does not change the plan. See
+    [Usage](/workspaces/usage).
+  - **Data residency**: where workspace data is stored. Available on the **Unlimited** and
+    **Enterprise** plans. See [Data residency](/workspaces/data-residency).
 - **AI**
   - **Rules**: standing instructions Speckle Intelligence follows in every conversation. Members
     can open it; only workspace admins can change rules. See [AI
     Rules](/analytics/intelligence-rules).
   - **Skills**: reusable playbooks for Speckle Intelligence Chat. See [Intelligence skills](/analytics/intelligence-skills).
-  - **Conversations**: the workspace-wide list of Chat conversations. Workspace admins only.
-- **Automate** (where available)
-  - **Functions**: the Automate functions available to projects in this workspace, including
-    **Regenerate token...**. See [Speckle Automate](/developers/automate/introduction).
+  - **Agents**: the workspace list of agents. Workspace admins only.
+
+There is no **Billing and plans** item. A server administrator changes the plan in **Server
+settings**. See [Plans](/workspaces/billing).
+
+Self-hosted Speckle Next servers do not include Speckle Automate, and workspace settings has no
+Automate group.
 
 <Note>
   On self-hosted Speckle Next, your server administrator can [enable admin support
   mode](/it-admin/server/deployment/enterprise-license#optional-admin-support-mode).
 </Note>
 
-<Note>Self-hosted Speckle Next servers do not include Speckle Automate.</Note>
-
-Use workspace settings when policies should be consistent across all projects in the workspace.
-For invites and team membership, open **Team** in the workspace sidebar. See [Invites and team
-membership](/workspaces/inviting).
+Use workspace settings when policies should apply to every project in the workspace. For people
+and invites, open **Team** in the workspace sidebar, or **Team** under **Members & access**. See
+[Invites and team membership](/workspaces/inviting).
 
 ## Project configuration
 
-Open a project, then **Settings** in the project sidebar, when your change should affect one project
-only. Project settings has **General**, **Webhooks**, **Tokens**, and **Automations** (when Automate is
-available). Workspace settings do not replace project settings.
+Open the project, select **Settings**, then **Project settings**, when the change should affect one
+project. Project settings has **General**, **Team**, **Webhooks**, and **Links**. Workspace
+settings do not replace project settings.
 
 ### Manage project collaborators
 
 Projects can be shared with workspace members and, depending on workspace rules, with guest collaborators.
 Project visibility and membership together determine who can view and edit project content.
-Open **Collaborators** in the project sidebar to view and manage project access.
+Open project settings, then **Team**, to view and manage project access. Workspace people stay
+under **Members & access**.
 
 ### Access levels
 
@@ -144,7 +144,7 @@ To update visibility in the web interface:
   />
 </Frame>
 
-In **Project settings -> Tokens**, you can create share tokens that give read-only access.
+In project settings, then **Links**, you can create links that give read-only access.
 
 Share tokens are commonly used for:
 
@@ -155,34 +155,20 @@ Share tokens are commonly used for:
 
 Share tokens can be revoked from the tokens list when access is no longer needed.
 
-### Automations
-
-In **Project settings -> Automations**, you can review and manage automations configured for that project.
-
-This can include:
-
-- Active sync automations connected to cloud integrations.
-- Automations running your custom code.
-- Enabled Speckle pre-made automations.
-
-Use this page to check current automation status and manage what runs against project models.
-For setup and implementation guidance, use the developer docs: [Speckle Automate](/developers/automate/introduction) and [Create Automation](/developers/automate/create-automation).
-
 ## FAQ
 
 <AccordionGroup>
-  <Accordion title="Why don't I see Usage, Skills, or Functions?">
-    Those items are gated. **Usage** is for workspace admins on a plan that includes usage
-    analytics. **Skills** appears when the workspace includes Speckle Intelligence Chat.
-    **Functions** appears when Automate is available. The rest of Settings still opens.
+  <Accordion title="Why don't I see Usage or Skills?">
+    **Usage** appears when your role can open usage analytics. **Skills** appears when the
+    workspace includes Speckle Intelligence Chat. The rest of Workspace settings still opens.
   </Accordion>
   <Accordion title="Who can change workspace settings?">
     Workspace admins can change workspace-level settings. Members can view most
     settings pages but cannot apply workspace-level changes.
   </Accordion>
   <Accordion title="Who can change project settings?">
-    Project Owners and Workspace Admins can change project
-    visibility, collaborators, tokens, and automations in project settings.
+    Project owners and workspace admins can change project visibility and the people and links in
+    project settings. People are under **Team**. Links are under **Links**.
   </Accordion>
   <Accordion title="When should I use workspace settings vs project settings?">
     Use workspace settings when policies should apply across all projects in a
@@ -212,13 +198,13 @@ For setup and implementation guidance, use the developer docs: [Speckle Automate
     deprovisioning.
   </Accordion>
   <Accordion title="Can we choose both where data is stored and who controls jurisdiction?">
-    [Data residency](/workspaces/data-residency) is available in Speckle Cloud
-    on Enterprise plans. If you need strict sovereignty and infrastructure
+    [Data residency](/workspaces/data-residency) is available on the Unlimited and Enterprise plans.
+    If you need strict sovereignty and infrastructure
     control in your own jurisdiction, use an Enterprise self-hosted deployment.
   </Accordion>
   <Accordion title="Can governance policy prevent duplicate organization workspaces?">
-    Yes, on Enterprise plans. Governance controls can enforce exclusivity based
-    on verified email domains. Confirm your operating model first if your
-    organization intentionally uses separate regional workspaces.
+    Yes, on the Unlimited and Enterprise plans. Exclusive membership can require a verified email
+    domain. Confirm your operating model first if your organization intentionally uses separate
+    regional workspaces.
   </Accordion>
 </AccordionGroup>

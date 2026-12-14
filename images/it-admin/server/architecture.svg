@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 560" width="720" height="560" role="img" aria-labelledby="title desc">
   <title id="title">Self-hosted Speckle Next: requests and file transfers</title>
-  <desc id="desc">The browser and connectors reach the web app and API through an HTTPS Gateway. The API checks access, uses PostgreSQL and Redis or Valkey, and schedules Kubernetes Jobs. Clients transfer files directly to private object storage using signed URLs. The API and Jobs also access storage.</desc>
+  <desc id="desc">Browsers and connectors reach the web app and API through the HTTPS Gateway and transfer files directly to private storage using signed URLs. The API uses PostgreSQL, Redis or Valkey, and object storage. It starts Kubernetes Jobs that call the API and access storage.</desc>
   <defs>
     <marker id="request" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0 6 3 0 6Z" fill="#52667f"/></marker>
     <marker id="storage" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto-start-reverse"><path d="M0 0 6 3 0 6Z" fill="#4d7c0f"/></marker>
@@ -13,10 +13,11 @@
   <style>
     text { font: 600 18px system-ui, sans-serif; fill: #0a1832; text-anchor: middle; }
     .label { font-size: 16px; fill: #3e5671; }
-    .bucket { fill: #416810; }
+    .transfer-label { fill: #416810; }
     .card { fill: white; stroke: #bac7d6; stroke-width: 1.5; }
     .route { stroke: #52667f; marker-end: url(#request); }
     .transfer { stroke: #4d7c0f; marker-end: url(#storage); }
+    .data { stroke: #92400e; marker-end: url(#data); }
   </style>
   <rect width="720" height="560" fill="white"/>
   <rect x="8" y="126" width="448" height="333" rx="10" stroke="#b4c6de" fill="#f4f8fd"/>
@@ -25,18 +26,19 @@
     <path d="M232 73V171" class="route"/>
     <path d="M120 226V263" class="route"/>
     <path d="M344 226V263" class="route"/>
-    <path d="M344 327V380" class="route"/>
-    <path d="M270 327V354H120V482" stroke="#92400e" marker-end="url(#data)"/>
+    <path d="M320 327V380" class="route"/>
+    <path d="M421 382V329" class="route"/>
+    <path d="M270 327V354H120V482" class="data"/>
     <path d="M440 42H603V243" class="transfer" marker-start="url(#storage)"/>
-    <path d="M438 294H493" class="transfer"/>
+    <path d="M438 294H493" class="data"/>
     <path d="M438 412H603V347" class="transfer"/>
   </g>
   <text x="278" y="108" class="label">HTTPS</text>
   <rect x="500" y="112" width="206" height="59" fill="white"/>
-  <text x="603" y="135" class="label bucket">Direct file transfer</text>
-  <text x="603" y="157" class="label bucket">with signed URLs</text>
-  <text x="388" y="361" class="label">Starts</text>
-  <text x="466" y="282" class="label bucket">S3</text>
+  <text x="603" y="135" class="label transfer-label">Direct file transfer</text>
+  <text x="603" y="157" class="label transfer-label">with signed URLs</text>
+  <text x="284" y="375" class="label">Starts</text>
+  <text x="370" y="361" class="label">Calls API</text>
   <g class="card">
     <rect x="26" y="12" width="412" height="61" rx="7"/>
     <rect x="26" y="173" width="412" height="53" rx="7"/>
@@ -59,5 +61,5 @@
   <text x="232" y="534" class="label">Private network</text>
   <use href="#blob" x="585" y="253"/>
   <text x="603" y="312">Object storage</text>
-  <text x="603" y="334" class="label bucket">Private bucket</text>
+  <text x="603" y="334" class="label transfer-label">Private bucket</text>
 </svg>

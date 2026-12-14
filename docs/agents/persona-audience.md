@@ -2,9 +2,9 @@
 
 The doc-type → reader table and the general voice rules are in `AGENTS.md`. This doc holds what goes into each doc type, the reader tiers inside developer and IT admin docs, and how to split a page across roles.
 
-- Developer docs: env vars, APIs, SDKs, connectors, server setup.
+- Developer docs: APIs, SDKs, connectors and integration settings.
 - User guides: workspaces, connectors (publish/load), 3D viewer, sharing.
-- IT admin docs: deployment, admin support mode, workspace admin flows, enterprise features.
+- IT admin docs: self-hosting, server configuration, connector deployment, admin support mode, workspace admin flows and enterprise features.
 
 ## Developer Docs Audience Hierarchy
 

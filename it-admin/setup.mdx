@@ -4,7 +4,7 @@ description: 'Complete setup resources for IT administrators deploying Speckle i
 noindex: true
 ---
 
-This guide consolidates all technical setup requirements for IT teams deploying Speckle in enterprise environments. Share this page with your IT department for approvals and configuration.
+This guide covers connector rollout, integrations and network access for IT teams. To run Speckle Next on your own infrastructure, see [Self-host Speckle Next](/it-admin/server/introduction).
 
 <Note>
   This page is scoped to IT administrative tasks only. For end-user guides, see [Connector
@@ -27,7 +27,7 @@ see [Speckle's new data model](/workspaces/data-model-migration).
 
 <Note>
   These dates concern connector compatibility. For self-hosted Speckle Next, [start with the newest
-  alpha](/developers/server/getting-started) regardless of the connector rollout date.
+  alpha](/it-admin/server/getting-started) regardless of the connector rollout date.
 </Note>
 
 <CardGroup cols={2}>
@@ -71,7 +71,7 @@ Speckle connectors are updated frequently to stay compatible with the continuous
 
 <Note>
   If you self-host Speckle Next, the server updates often too: self-hosted servers install from the
-  alpha channel. See [Upgrades](/developers/server/upgrades/introduction).
+  alpha channel. See [Upgrades](/it-admin/server/upgrades/introduction).
 </Note>
 
 ### Standard installation
@@ -174,7 +174,7 @@ them until the workspace is back on Enterprise or Unlimited.
 
 <Note>
   On self-hosted Speckle Next, your server administrator [enables Intelligence and configures the AI
-  provider](/developers/server/deployment/enterprise-license#enable-intelligence).
+  provider](/it-admin/server/deployment/enterprise-license#enable-intelligence).
 </Note>
 
 For the rest of workspace Settings, see [Configuration](/workspaces/configuration#workspace-settings).
@@ -244,7 +244,7 @@ File storage:
 If your organization self-hosts Speckle Next, replace `app.speckle.systems` with your server's domain in all URLs above, and replace `*.digitaloceanspaces.com` with your object storage endpoint: connectors and browsers upload and download files from it directly. Ensure both are allowlisted and accessible from user workstations. Connectors still need the connector domains in the table above, such as `dui.speckle.systems`.
 
 <Info>
-  For self-hosted deployments, see the [Server Deployment Guide](/developers/server/getting-started)
+  For self-hosted deployments, see the [Server Deployment Guide](/it-admin/server/getting-started)
   for infrastructure requirements.
 </Info>
 
@@ -330,7 +330,7 @@ Depending on your environment, the IP ranges may need to be added to:
 - [Manual Connector Installation](/connectors/manual-installation/introduction)
 - [Connector Updates](/it-admin/connector-updates) (choosing a target version, host support, known conflicts)
 - [SSO Configuration](/workspaces/sso)
-- [Server Deployment Guide](/developers/server/getting-started) (for self-hosted deployments)
+- [Self-host Speckle Next](/it-admin/server/introduction)
 
 ## FAQ
 

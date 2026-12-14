@@ -9,14 +9,14 @@ A database backup alone won't restore a model. PostgreSQL holds the records that
 
 ## Choose a recovery point
 
-Decide how much recent work you can afford to lose and how long recovery can take. Schedule backups accordingly and take a recovery point before [updating the server](/developers/server/upgrades/introduction).
+Decide how much recent work you can afford to lose and how long recovery can take. Schedule backups accordingly and take a recovery point before [updating the server](/it-admin/server/upgrades/introduction).
 
-| Protect        | What to keep                                                                                                                                                                                                                   |
-| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| PostgreSQL     | A restorable backup or point-in-time recovery for each database, including the main database.                                                                                                                                  |
-| Object storage | Recoverable copies of the objects in each bucket or container, including versions needed to recover deleted or overwritten files.                                                                                              |
-| Configuration  | The Helm package, image versions and all values files for the running release. Include Gateway, DNS and job scheduling configuration.                                                                                          |
-| Secrets        | Secure, recoverable copies of the [license key](/developers/server/deployment/enterprise-license#license-key), session secret, encryption keys, credentials and certificates. Keep secrets separate from the deployment files. |
+| Protect        | What to keep                                                                                                                                                                                                                 |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| PostgreSQL     | A restorable backup or point-in-time recovery for each database, including the main database.                                                                                                                                |
+| Object storage | Recoverable copies of the objects in each bucket or container, including versions needed to recover deleted or overwritten files.                                                                                            |
+| Configuration  | The Helm package, image versions and all values files for the running release. Include Gateway, DNS and job scheduling configuration.                                                                                        |
+| Secrets        | Secure, recoverable copies of the [license key](/it-admin/server/deployment/enterprise-license#license-key), session secret, encryption keys, credentials and certificates. Keep secrets separate from the deployment files. |
 
 ## Take a consistent backup
 
@@ -36,7 +36,7 @@ Account for pending work in Redis or Valkey in your recovery plan. Replaying a q
 <Steps>
   <Step title="Isolate the recovery environment">
     Use a separate cluster for the rehearsal. [Prepare its own Jobs namespace and
-    permissions](/developers/server/deployment/jobs#before-you-install) before starting the restored
+    permissions](/it-admin/server/deployment/jobs#before-you-install) before starting the restored
     server. Never share a Jobs namespace with the live release: the restored database can reference
     the same Jobs. Block outbound traffic to live systems before startup. Allow only the services
     needed for the rehearsal, and keep email and external integrations disabled.
@@ -47,7 +47,7 @@ Account for pending work in Redis or Valkey in your recovery plan. Replaying a q
   </Step>
   <Step title="Reconnect the services">
     Configure the recovery hostname, certificate, storage origins, cache and Secrets. Confirm that
-    the [license key](/developers/server/deployment/enterprise-license#license-key) covers the
+    the [license key](/it-admin/server/deployment/enterprise-license#license-key) covers the
     recovery address, or obtain one that does. Check that no connection points at a live database,
     bucket or queue.
   </Step>

@@ -5,19 +5,19 @@ description: Provide the Speckle Next license key, service credentials and sessi
 tag: Enterprise
 ---
 
-Create the application Secret **before** you install the chart. The example uses the chart's default Secret name, `server-vars`, in the `speckle` namespace. This is separate from the [registry Secret](/developers/server/getting-started#prepare-kubernetes).
+Create the application Secret **before** you install the chart. The example uses the chart's default Secret name, `server-vars`, in the `speckle` namespace. This is separate from the [registry Secret](/it-admin/server/getting-started#prepare-kubernetes).
 
 ## Prepare the required keys
 
 Use your secret manager to supply the following entries. Keep the same session secret across replicas and updates. Never store secret values in `values.yaml`, source control or command history.
 
-| Key in `server-vars` | Value                                                                                                                                 |
-| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| `license_token`      | Your [Speckle Next Enterprise license key](/developers/server/deployment/enterprise-license#license-key), required to run the server. |
-| `session_secret`     | A unique, cryptographically random session secret. Generate it once, for example with `openssl rand -hex 32`, and save it securely.   |
-| `postgres_url`       | The full PostgreSQL connection URI for the new database.                                                                              |
-| `redis_url`          | The connection URI for your Valkey or Redis instance.                                                                                 |
-| `s3_secret_key`      | The secret access key for [object storage](/developers/server/configuration/database-setup#prepare-a-private-bucket).                 |
+| Key in `server-vars` | Value                                                                                                                               |
+| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `license_token`      | Your [Speckle Next Enterprise license key](/it-admin/server/deployment/enterprise-license#license-key), required to run the server. |
+| `session_secret`     | A unique, cryptographically random session secret. Generate it once, for example with `openssl rand -hex 32`, and save it securely. |
+| `postgres_url`       | The full PostgreSQL connection URI for the new database.                                                                            |
+| `redis_url`          | The connection URI for your Valkey or Redis instance.                                                                               |
+| `s3_secret_key`      | The secret access key for [object storage](/it-admin/server/configuration/database-setup#prepare-a-private-bucket).                 |
 
 ## Create the Secret
 
@@ -69,6 +69,6 @@ Set `server.email.workspaceDomainRequestInbox` to copy [domain requests](/worksp
 
 ## Apply credential changes
 
-After rotating a credential, update its Secret and restart the deployments that consume it as an environment variable. For example, [renew a license key](/developers/server/deployment/enterprise-license#license-key) by restarting the API server. For changes to Helm values, [update the release](/developers/server/upgrades/introduction#apply-the-update).
+After rotating a credential, update its Secret and restart the deployments that consume it as an environment variable. For example, [renew a license key](/it-admin/server/deployment/enterprise-license#license-key) by restarting the API server. For changes to Helm values, [update the release](/it-admin/server/upgrades/introduction#apply-the-update).
 
-Next, [configure file processing](/developers/server/deployment/jobs).
+Next, [configure file processing](/it-admin/server/deployment/jobs).

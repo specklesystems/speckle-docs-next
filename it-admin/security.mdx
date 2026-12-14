@@ -14,7 +14,7 @@ This page is for enterprise IT, security reviewers, BIM and VDC technology leads
 
 ## Hosted platform overview
 
-Speckle operates a multi-tenant service at `app.speckle.systems`. Organizations with an Enterprise license key can run Speckle Next on their own infrastructure. Compare [hosting responsibilities](/developers/server/self-hosted-vs-cloud-hosted-speckle).
+Speckle operates a multi-tenant service at `app.speckle.systems`. Organizations with an Enterprise license key can run Speckle Next on their own infrastructure. Compare [hosting responsibilities](/it-admin/server/self-hosted-vs-cloud-hosted-speckle).
 
 Speckle is an object-based data platform, not a file repository. When Speckle ingests data — through connectors or cloud integrations — it stores it as structured, versioned objects within Speckle. Once data exists in Speckle, governance and permissions apply independently of the original source system.
 
@@ -36,7 +36,7 @@ Traffic to and from `app.speckle.systems` and its associated services uses HTTPS
 - Connector traffic to the Speckle API.
 - WebSocket connections are used for real-time features.
 
-For self-hosted deployments, TLS termination is configured by the operator. See [SSL Certificates](/developers/server/configuration/ssl-certificates) and [Kubernetes with Helm](/developers/server/deployment/kubernetes-with-helm).
+For self-hosted deployments, TLS termination is configured by the operator. See [SSL Certificates](/it-admin/server/configuration/ssl-certificates) and [Kubernetes with Helm](/it-admin/server/deployment/kubernetes-with-helm).
 
 ### At rest
 
@@ -166,9 +166,9 @@ Data residency controls where data is stored. Data sovereignty — which jurisdi
 ## Speckle Cloud and self-hosted Speckle Next
 
 - **Speckle Cloud (Team or Enterprise)** — Speckle operates the platform. Governance controls and the SOC 2 attestation apply to the operated service.
-- **Self-hosted Speckle Next (Enterprise license)** — You start with a fresh installation. You choose the infrastructure and jurisdiction, manage backups and monitoring, and [deploy new alpha builds](/developers/server/upgrades/introduction) frequently.
+- **Self-hosted Speckle Next (Enterprise license)** — You start with a fresh installation. You choose the infrastructure and jurisdiction, manage backups and monitoring, and [deploy new alpha builds](/it-admin/server/upgrades/introduction) frequently.
 
-See [hosting responsibilities](/developers/server/self-hosted-vs-cloud-hosted-speckle) and [Self-host Speckle Next](/developers/server/introduction).
+See [hosting responsibilities](/it-admin/server/self-hosted-vs-cloud-hosted-speckle) and [Self-host Speckle Next](/it-admin/server/introduction).
 
 Self-hosted Speckle Next does not include [Automate](/developers/automate/introduction). Self-hosted deployments can integrate with external compute through webhooks.
 
@@ -196,7 +196,7 @@ Operational reliability for Speckle Cloud is managed by Speckle. Specific backup
 
 ### Self-hosted
 
-For self-hosted deployments, the operator owns backup policy, restore testing, and recovery operations. See [Backup, Upgrade, and Restore](/developers/server/deployment/backup-upgrade-restore) and the production guidance in [Kubernetes with Helm](/developers/server/deployment/kubernetes-with-helm).
+For self-hosted deployments, the operator owns backup policy, restore testing, and recovery operations. See [Backup, Upgrade, and Restore](/it-admin/server/deployment/backup-upgrade-restore) and the production guidance in [Kubernetes with Helm](/it-admin/server/deployment/kubernetes-with-helm).
 
 ### What customers should define before going live
 
@@ -237,7 +237,7 @@ This page does not list certifications that Speckle does not hold. If your evalu
 - Not a feature matrix. See [Plans and Governance](/workspaces/plans-and-governance) and [Billing](/workspaces/billing).
 - Not a permission matrix. See [Roles and Permissions](/workspaces/roles-and-seats).
 - Not a residency table. See [Data Residency](/workspaces/data-residency).
-- Not a self-host operations runbook. See [Self-host Speckle Next](/developers/server/introduction).
+- Not a self-host operations runbook. See [Self-host Speckle Next](/it-admin/server/introduction).
 - Not an exhaustive list of every administrative control.
 
 ## Related pages
@@ -247,6 +247,6 @@ This page does not list certifications that Speckle does not hold. If your evalu
 - [Projects](/workspaces/projects) — project structure, visibility, and access.
 - [Configuration](/workspaces/configuration) — workspace and project configuration surfaces.
 - [Data Residency](/workspaces/data-residency) — region selection and project-level residency.
-- [Self-host Speckle Next](/developers/server/introduction) — installation and operation.
-- [Hosting responsibilities](/developers/server/self-hosted-vs-cloud-hosted-speckle) — who manages each service.
+- [Self-host Speckle Next](/it-admin/server/introduction) — installation and operation.
+- [Hosting responsibilities](/it-admin/server/self-hosted-vs-cloud-hosted-speckle) — who manages each service.
 - [IT Setup Guide](/it-admin/setup) — network, allowlisting, and email deliverability.

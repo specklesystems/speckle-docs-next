@@ -11,7 +11,7 @@ Every self-hosted Speckle Next server requires a valid Enterprise license key to
 
 The server checks its configured origin against the addresses allowed by the key. Before changing the hostname or setting up a test or recovery environment, confirm that the key covers the new address. If it doesn't, get a key for that address before starting the server.
 
-Store the key in the `license_token` entry of the [`server-vars` Secret](/developers/server/configuration/environment-variables#prepare-the-required-keys) in the application namespace. The Helm chart passes it to the API server at startup. If the key is missing or invalid, the server won't start successfully.
+Store the key in the `license_token` entry of the [`server-vars` Secret](/it-admin/server/configuration/environment-variables#prepare-the-required-keys) in the application namespace. The Helm chart passes it to the API server at startup. If the key is missing or invalid, the server won't start successfully.
 
 ### Renew the key
 
@@ -24,17 +24,17 @@ kubectl -n speckle rollout restart deployment/speckle-server
 kubectl -n speckle rollout status deployment/speckle-server
 ```
 
-Sign in and open a project. If the rollout fails, [check the API logs](/developers/server/management/monitoring#check-the-rollout). Don't send the key in a support request.
+Sign in and open a project. If the rollout fails, [check the API logs](/it-admin/server/management/monitoring#check-the-rollout). Don't send the key in a support request.
 
 ## Workspaces
 
-Workspaces are already on. Every project belongs to a workspace. After the [first administrator signs in](/developers/server/deployment/kubernetes-with-helm#secure-the-first-account), create a workspace and configure membership before inviting your team.
+Workspaces are already on. Every project belongs to a workspace. After the [first administrator signs in](/it-admin/server/deployment/kubernetes-with-helm#secure-the-first-account), create a workspace and configure membership before inviting your team.
 
-For the options below, merge settings into your Helm overrides, then [apply the update](/developers/server/upgrades/introduction#apply-the-update). A server setting doesn't grant a user access to a workspace or an external data source.
+For the options below, merge settings into your Helm overrides, then [apply the update](/it-admin/server/upgrades/introduction#apply-the-update). A server setting doesn't grant a user access to a workspace or an external data source.
 
 ## File imports
 
-Configure [Kubernetes Jobs](/developers/server/deployment/jobs) before accepting uploads. Jobs handle file conversion, viewer data generation and file processing. You don't need a separate conversion service. Some formats need additional credentials, including [Rhino conversion for 3dm and obj](/developers/server/deployment/jobs#rhino-conversion-for-3dm-and-obj).
+Configure [Kubernetes Jobs](/it-admin/server/deployment/jobs) before accepting uploads. Jobs handle file conversion, viewer data generation and file processing. You don't need a separate conversion service. Some formats need additional credentials, including [Rhino conversion for 3dm and obj](/it-admin/server/deployment/jobs#rhino-conversion-for-3dm-and-obj).
 
 ## (Optional) Admin support mode
 
@@ -80,13 +80,13 @@ Chat uses the OpenRouter settings directly. `ai.provider.kind` selects the provi
 
 ### Databricks tools in the assistant
 
-To connect Databricks, set `featureFlags.databricksIntegrationEnabled: true` and configure encryption for stored credentials. The application reads `keys.json` from the `encryption-keys` Secret. Supply a JSON array of libsodium `crypto_box` key pairs with `publicKey` and `privateKey` encoded in padded Base64. Put the active pair first. Retain every pair needed to decrypt existing credentials, including in your [backups](/developers/server/deployment/backup-upgrade-restore).
+To connect Databricks, set `featureFlags.databricksIntegrationEnabled: true` and configure encryption for stored credentials. The application reads `keys.json` from the `encryption-keys` Secret. Supply a JSON array of libsodium `crypto_box` key pairs with `publicKey` and `privateKey` encoded in padded Base64. Put the active pair first. Retain every pair needed to decrypt existing credentials, including in your [backups](/it-admin/server/deployment/backup-upgrade-restore).
 
 An authorized user still needs to connect the data source and grant access. Enabling Chat alone doesn't give the assistant access to Databricks.
 
 ## (Optional) ACC integration
 
-To sync Autodesk Construction Cloud files, prepare [file processing](/developers/server/deployment/jobs) and register the application with Autodesk. Use the same HTTPS origin as the server. For `speckle.example.com`, register `https://speckle.example.com/api/v1/acc/auth/callback` for sign-in.
+To sync Autodesk Construction Cloud files, prepare [file processing](/it-admin/server/deployment/jobs) and register the application with Autodesk. Use the same HTTPS origin as the server. For `speckle.example.com`, register `https://speckle.example.com/api/v1/acc/auth/callback` for sign-in.
 
 Configure webhook signing in every Autodesk region in use. Store `clientSecret` and the signing secret `webhookSecret` in the `acc-integration` Secret. Set `accIntegration.clientId` to the registered ID, `accIntegration.webhookSignatureRequired: true` and `featureFlags.accIntegrationEnabled: true`. Only then allow Autodesk to reach `https://speckle.example.com/api/v1/acc/webhook/callback` and [authorize the integration](/it-admin/integrations/acc) for the workspace.
 

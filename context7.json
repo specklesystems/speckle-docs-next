@@ -9,6 +9,7 @@
     "connectors",
     "workflows",
     "developers",
+    "it-admin/server",
     "migration"
   ],
   "excludeFolders": ["images", "legacy/user", "static", "logo", "snippets"],

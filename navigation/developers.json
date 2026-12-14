@@ -409,39 +409,6 @@
       ]
     },
     {
-      "tab": "Server",
-      "groups": [
-        {
-          "group": "Self-host Speckle Next",
-          "pages": [
-            "developers/server/introduction",
-            "developers/server/self-hosted-vs-cloud-hosted-speckle",
-            "developers/server/architecture"
-          ]
-        },
-        {
-          "group": "Install a new server",
-          "pages": [
-            "developers/server/getting-started",
-            "developers/server/configuration/database-setup",
-            "developers/server/configuration/ssl-certificates",
-            "developers/server/configuration/environment-variables",
-            "developers/server/deployment/jobs",
-            "developers/server/deployment/kubernetes-with-helm"
-          ]
-        },
-        {
-          "group": "Operate your server",
-          "pages": [
-            "developers/server/deployment/enterprise-license",
-            "developers/server/upgrades/introduction",
-            "developers/server/deployment/backup-upgrade-restore",
-            "developers/server/management/monitoring"
-          ]
-        }
-      ]
-    },
-    {
       "tab": "Automate",
       "groups": [
         {

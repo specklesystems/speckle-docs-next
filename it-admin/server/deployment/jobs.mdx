@@ -7,12 +7,12 @@ tag: Enterprise
 
 <Note>
   Self-hosted Speckle Next Enterprise requires a valid [license
-  key](/developers/server/deployment/enterprise-license#license-key).
+  key](/it-admin/server/deployment/enterprise-license#license-key).
 </Note>
 
 Without the job system, your server accepts no file uploads, and a publish that arrives without its viewer data never becomes a version. The server does this work in one-shot Kubernetes Jobs. It launches them in a namespace you create, on nodes you label, with the registry credentials you provide.
 
-This page covers everything the job system needs. It assumes the setup of the [Kubernetes install guide](/developers/server/deployment/kubernetes-with-helm): Helm release `speckle` in namespace `speckle`, the server ServiceAccount `speckle-server`, and the registry pull Secret `speckle-registry`. You put the job settings in their own `jobs.yaml`, next to your `values.yaml`, and pass both files to every `helm install` and `helm upgrade`.
+This page covers everything the job system needs. It assumes the setup of the [Kubernetes install guide](/it-admin/server/deployment/kubernetes-with-helm): Helm release `speckle` in namespace `speckle`, the server ServiceAccount `speckle-server`, and the registry pull Secret `speckle-registry`. You put the job settings in their own `jobs.yaml`, next to your `values.yaml`, and pass both files to every `helm install` and `helm upgrade`.
 
 ## What runs as a Job
 
@@ -160,7 +160,7 @@ The Secret must pull two images: the converter image and the Speckle server imag
 
 Imports and viewer data run from the converter image `ghcr.io/specklesystems/speckle-converters`. The chart defaults to its `latest` tag, which changes under a running server. Always pin an exact tag.
 
-When installing or updating, select the newest converter alpha independently of the server version. Test the two together before promoting them. With the registry credentials from [cluster preparation](/developers/server/getting-started#download-the-newest-alpha), list the newest tag:
+When installing or updating, select the newest converter alpha independently of the server version. Test the two together before promoting them. With the registry credentials from [cluster preparation](/it-admin/server/getting-started#download-the-newest-alpha), list the newest tag:
 
 ```bash
 crane ls ghcr.io/specklesystems/speckle-converters \
@@ -252,7 +252,7 @@ Each setting below adds keys to `jobs.yaml`. Merge them into the blocks the file
 
 `3dm` and `obj` files convert through Rhino under McNeel's core-hour billing, with a token you supply. Generate a core-hour billing token in the [McNeel licenses portal](https://www.rhino3d.com/licenses) for your own Rhino account or team, so usage bills to your organization.
 
-Use a protected file with no trailing newline to create the Secret in the server namespace. Follow the [server Secret instructions](/developers/server/configuration/environment-variables#create-the-secret) to set `SECRET_DIR`.
+Use a protected file with no trailing newline to create the Secret in the server namespace. Follow the [server Secret instructions](/it-admin/server/configuration/environment-variables#create-the-secret) to set `SECRET_DIR`.
 
 ```bash
 kubectl -n speckle create secret generic rhino-token \

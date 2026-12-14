@@ -5,22 +5,22 @@ description: Deploy the newest alpha to a fresh Kubernetes namespace, secure the
 tag: Enterprise
 ---
 
-Use this procedure once per new server. For a running Speckle Next server, [update the existing release](/developers/server/upgrades/introduction) instead.
+Use this procedure once per new server. For a running Speckle Next server, [update the existing release](/it-admin/server/upgrades/introduction) instead.
 
 <Note>
   You need a valid Enterprise [license
-  key](/developers/server/deployment/enterprise-license#license-key) to start the server. There is
-  no stable Speckle Next server release yet.
+  key](/it-admin/server/deployment/enterprise-license#license-key) to start the server. There is no
+  stable Speckle Next server release yet.
 </Note>
 
 ## Check the prerequisites
 
 Before installing, you should have:
 
-- The [newest alpha package](/developers/server/getting-started#download-the-newest-alpha) in your working directory, with `CHART` set to its path.
-- The `speckle` namespace, priority classes and registry pull Secret from [cluster preparation](/developers/server/getting-started#prepare-kubernetes).
-- [Dedicated data services](/developers/server/configuration/database-setup), a [Gateway controller and certificate](/developers/server/configuration/ssl-certificates) and the [server Secret](/developers/server/configuration/environment-variables).
-- The node pool, permissions and `jobs.yaml` from [Configure file processing](/developers/server/deployment/jobs).
+- The [newest alpha package](/it-admin/server/getting-started#download-the-newest-alpha) in your working directory, with `CHART` set to its path.
+- The `speckle` namespace, priority classes and registry pull Secret from [cluster preparation](/it-admin/server/getting-started#prepare-kubernetes).
+- [Dedicated data services](/it-admin/server/configuration/database-setup), a [Gateway controller and certificate](/it-admin/server/configuration/ssl-certificates) and the [server Secret](/it-admin/server/configuration/environment-variables).
+- The node pool, permissions and `jobs.yaml` from [Configure file processing](/it-admin/server/deployment/jobs).
 
 <Warning>
   The first user to register becomes a server administrator. Restrict access at the network boundary
@@ -61,7 +61,7 @@ s3:
 
 Keep `namespace` aligned with Helm's `--namespace`. The chart uses the value to place resources and look up Secrets. Keep the secret access key in `server-vars`, not in `s3.access_key`.
 
-Merge any [private CA or storage settings](/developers/server/configuration/database-setup) and [email settings](/developers/server/configuration/environment-variables#email) into this file. Keep a single copy of each YAML key. If you set a value in both files, `jobs.yaml` takes precedence in the commands below.
+Merge any [private CA or storage settings](/it-admin/server/configuration/database-setup) and [email settings](/it-admin/server/configuration/environment-variables#email) into this file. Keep a single copy of each YAML key. If you set a value in both files, `jobs.yaml` takes precedence in the commands below.
 
 ## Install the release
 
@@ -81,17 +81,17 @@ helm status speckle --namespace speckle
 kubectl -n speckle get deployments,pods,gateway,httproute
 ```
 
-Expect Helm to report `deployed` and the desired replicas to be ready. If installation times out, [inspect the existing release](/developers/server/management/monitoring) before retrying. Don't create a second release or clear the database.
+Expect Helm to report `deployed` and the desired replicas to be ready. If installation times out, [inspect the existing release](/it-admin/server/management/monitoring) before retrying. Don't create a second release or clear the database.
 
 ## Secure the first account
 
-[Point DNS at the Gateway](/developers/server/configuration/ssl-certificates#point-dns-at-the-gateway-after-installation). Open your HTTPS URL from the allowed workstation. Register with an email address your organization controls. The example uses email and password sign-in.
+[Point DNS at the Gateway](/it-admin/server/configuration/ssl-certificates#point-dns-at-the-gateway-after-installation). Open your HTTPS URL from the allowed workstation. Register with an email address your organization controls. The example uses email and password sign-in.
 
 Confirm you can access server administration. Review who can register and how your team will sign in before opening access to other users. If the first account doesn't have administrative access, keep the server restricted and investigate which account registered first.
 
 ## Verify the installation
 
-After securing the first account, allow the Job pods to reach the server through the load balancer, or [configure in-cluster access](/developers/server/deployment/jobs#report-to-the-server-inside-the-cluster). Keep other users out until the checks pass. Use an authorized workstation for the upload.
+After securing the first account, allow the Job pods to reach the server through the load balancer, or [configure in-cluster access](/it-admin/server/deployment/jobs#report-to-the-server-inside-the-cluster). Keep other users out until the checks pass. Use an authorized workstation for the upload.
 
 <Steps>
   <Step title="Create a test project">
@@ -107,4 +107,4 @@ After securing the first account, allow the Job pods to reach the server through
   </Step>
 </Steps>
 
-If any check fails, [troubleshoot by symptom](/developers/server/management/monitoring#troubleshoot-by-symptom). Before inviting the team, [test a restore](/developers/server/deployment/backup-upgrade-restore) and set up [regular alpha updates](/developers/server/upgrades/introduction).
+If any check fails, [troubleshoot by symptom](/it-admin/server/management/monitoring#troubleshoot-by-symptom). Before inviting the team, [test a restore](/it-admin/server/deployment/backup-upgrade-restore) and set up [regular alpha updates](/it-admin/server/upgrades/introduction).

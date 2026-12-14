@@ -5,11 +5,11 @@ description: Identify the services the Helm chart runs, the infrastructure you p
 tag: Enterprise
 ---
 
-A successful sign-in proves that users can reach the web app. Opening a model also depends on storage and background processing. Plan for both paths before you [install the chart](/developers/server/deployment/kubernetes-with-helm).
+A successful sign-in proves that users can reach the web app. Opening a model also depends on storage and background processing. Plan for both paths before you [install the chart](/it-admin/server/deployment/kubernetes-with-helm).
 
 ## What runs in Kubernetes
 
-The [Enterprise license key](/developers/server/deployment/enterprise-license#license-key) lets the API server start. The installation in this guide runs these components:
+The [Enterprise license key](/it-admin/server/deployment/enterprise-license#license-key) lets the API server start. The installation in this guide runs these components:
 
 | Component        | What it does                                                                                                       |
 | ---------------- | ------------------------------------------------------------------------------------------------------------------ |
@@ -21,10 +21,10 @@ The [Enterprise license key](/developers/server/deployment/enterprise-license#li
 
 ## What you provide
 
-- A [Gateway and TLS certificate](/developers/server/configuration/ssl-certificates) for one HTTPS hostname. The Gateway routes web, API and WebSocket traffic.
-- [PostgreSQL, object storage and a Redis-compatible service](/developers/server/configuration/database-setup). PostgreSQL holds accounts, permissions and project records. Object storage holds model data and files. Redis or Valkey supports queues and caching.
-- Registry access for your deployment tools and the nodes that pull images. The server needs Kubernetes permissions to [run Jobs](/developers/server/deployment/jobs).
-- An [SMTP service](/developers/server/configuration/environment-variables#email) for invitations, verification and password resets.
+- A [Gateway and TLS certificate](/it-admin/server/configuration/ssl-certificates) for one HTTPS hostname. The Gateway routes web, API and WebSocket traffic.
+- [PostgreSQL, object storage and a Redis-compatible service](/it-admin/server/configuration/database-setup). PostgreSQL holds accounts, permissions and project records. Object storage holds model data and files. Redis or Valkey supports queues and caching.
+- Registry access for your deployment tools and the nodes that pull images. The server needs Kubernetes permissions to [run Jobs](/it-admin/server/deployment/jobs).
+- An [SMTP service](/it-admin/server/configuration/environment-variables#email) for invitations, verification and password resets.
 
 ## Check the data path
 

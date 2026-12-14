@@ -5,14 +5,14 @@ description: Get Enterprise access, download the newest alpha chart and prepare 
 tag: Enterprise
 ---
 
-Use a new Kubernetes namespace and dedicated data services for each server. This guide uses `speckle` for both the application namespace and the Helm release name. For a server that's already running, [update the existing release](/developers/server/upgrades/introduction) instead.
+Use a new Kubernetes namespace and dedicated data services for each server. This guide uses `speckle` for both the application namespace and the Helm release name. For a server that's already running, [update the existing release](/it-admin/server/upgrades/introduction) instead.
 
 ## Get Enterprise access
 
 Ask your Speckle representative for:
 
-- A valid Speckle Next Enterprise [license key](/developers/server/deployment/enterprise-license#license-key) that covers the HTTPS address of each installation, including test and recovery servers.
-- Read access to the private Next chart, application images and [converter image](/developers/server/deployment/jobs#choose-the-converter-image-tag). Registry access doesn't license the server.
+- A valid Speckle Next Enterprise [license key](/it-admin/server/deployment/enterprise-license#license-key) that covers the HTTPS address of each installation, including test and recovery servers.
+- Read access to the private Next chart, application images and [converter image](/it-admin/server/deployment/jobs#choose-the-converter-image-tag). Registry access doesn't license the server.
 
 Use a workstation with Bash, `kubectl`, Helm with OCI support, [crane](https://github.com/google/go-containerregistry/tree/main/cmd/crane) and GNU `sort`. Keep the shell open and run the examples from the same working directory.
 
@@ -42,7 +42,7 @@ Check that `version` and `appVersion` match the selected alpha. Keep the package
 
 ## Prepare Kubernetes
 
-Use a cluster with a Gateway API controller, a working `GatewayClass` and enough capacity for the [application and its Jobs](/developers/server/architecture). You need permission to create namespaces and set up cluster-wide scheduling and access rules. Coordinate these with your cluster administrator.
+Use a cluster with a Gateway API controller, a working `GatewayClass` and enough capacity for the [application and its Jobs](/it-admin/server/architecture). You need permission to create namespaces and set up cluster-wide scheduling and access rules. Coordinate these with your cluster administrator.
 
 <Warning>
   The first registered account becomes a server administrator. Before installation, restrict inbound
@@ -52,7 +52,7 @@ Use a cluster with a Gateway API controller, a working `GatewayClass` and enough
   account.
 </Warning>
 
-Confirm the target cluster and node architecture before creating resources. The converter image runs on `linux/amd64`. If your cluster uses Arm nodes, provide a separate pool of x86-64 Linux nodes for [file processing](/developers/server/deployment/jobs#provide-a-node-pool).
+Confirm the target cluster and node architecture before creating resources. The converter image runs on `linux/amd64`. If your cluster uses Arm nodes, provide a separate pool of x86-64 Linux nodes for [file processing](/it-admin/server/deployment/jobs#provide-a-node-pool).
 
 ```bash
 kubectl config current-context
@@ -78,6 +78,6 @@ kubectl -n speckle create secret generic speckle-registry \
 kubectl -n speckle get secret speckle-registry
 ```
 
-You should see type `kubernetes.io/dockerconfigjson`. You'll also provide registry access in the [Jobs namespace](/developers/server/deployment/jobs).
+You should see type `kubernetes.io/dockerconfigjson`. You'll also provide registry access in the [Jobs namespace](/it-admin/server/deployment/jobs).
 
-Next, [prepare the data services](/developers/server/configuration/database-setup).
+Next, [prepare the data services](/it-admin/server/configuration/database-setup).

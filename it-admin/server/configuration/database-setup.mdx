@@ -5,7 +5,7 @@ description: Set up dedicated data services for a new Speckle Next server and al
 tag: Enterprise
 ---
 
-Provision these services before installing the Helm chart. Use a separate database, cache and bucket for each environment. Keep the connection details in your secret manager for [server configuration](/developers/server/configuration/environment-variables).
+Provision these services before installing the Helm chart. Use a separate database, cache and bucket for each environment. Keep the connection details in your secret manager for [server configuration](/it-admin/server/configuration/environment-variables).
 
 ## Create an empty PostgreSQL database
 
@@ -27,7 +27,7 @@ The default installation shares this service with the preview queue. Monitor mem
 
 ## Prepare a private bucket
 
-Create an empty S3-compatible bucket. Give the server an access key with permission to list the bucket, read, write and delete objects and perform multipart uploads. Store the **secret** access key as `s3_secret_key`. The access key **ID**, region, bucket name and endpoints go in [the Helm values](/developers/server/deployment/kubernetes-with-helm#configure-your-deployment).
+Create an empty S3-compatible bucket. Give the server an access key with permission to list the bucket, read, write and delete objects and perform multipart uploads. Store the **secret** access key as `s3_secret_key`. The access key **ID**, region, bucket name and endpoints go in [the Helm values](/it-admin/server/deployment/kubernetes-with-helm#configure-your-deployment).
 
 - Set `s3.endpoint` to the storage service URL, including `https://`, without the bucket name.
 - If that address is private to the cluster, also set `s3.publicEndpoint` to the HTTPS endpoint accessible from users' browsers, connectors and processing Jobs. Keep anonymous bucket access off.
@@ -68,6 +68,6 @@ Use a dedicated storage account and container. Set `s3.protocol` to `azure`, `s3
 
 ## Check connectivity
 
-From the application network, verify that the database and cache accept authenticated TLS connections and that the storage credentials can write and read a test object. From a user workstation, verify DNS and certificate trust for the client-facing storage endpoint. A signed upload and download during the [first model check](/developers/server/deployment/kubernetes-with-helm#verify-the-installation) will test the access rules.
+From the application network, verify that the database and cache accept authenticated TLS connections and that the storage credentials can write and read a test object. From a user workstation, verify DNS and certificate trust for the client-facing storage endpoint. A signed upload and download during the [first model check](/it-admin/server/deployment/kubernetes-with-helm#verify-the-installation) will test the access rules.
 
-Next, [set up HTTPS](/developers/server/configuration/ssl-certificates).
+Next, [set up HTTPS](/it-admin/server/configuration/ssl-certificates).

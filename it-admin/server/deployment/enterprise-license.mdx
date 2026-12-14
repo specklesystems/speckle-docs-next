@@ -86,11 +86,11 @@ An authorized user still needs to connect the data source and grant access. Enab
 
 ## Speckle MCP
 
-**Keep `mcpViewer.enabled` set to `false`**, the chart default. Speckle MCP lets an external AI client use the Model Context Protocol (MCP) to list projects, open models and query data with the user's permissions. Enabling Speckle Intelligence Chat doesn't enable MCP.
+Speckle MCP lets an external AI client use the Model Context Protocol (MCP) to list projects, open models and query data with the user's permissions. **It can only sign users in to Speckle Next servers that Speckle hosts.** On your own server, leave `mcpViewer.enabled` at its default of `false`. Enabling Speckle Intelligence Chat doesn't enable MCP.
 
-The current alpha chart can deploy `mcp-viewer`, but the service accepts only Speckle-hosted Next servers for OAuth sign-in. Speckle also sets the viewer's asset hostname when building the image. Changing `mcpViewer.domain` changes where clients reach MCP, not which servers it accepts or where the viewer loads its assets.
+The chart can deploy `mcp-viewer` with its own HTTPS hostname (`mcpViewer.domain`) and Gateway listener. AI clients connect to `/mcp` on that hostname. The service handles OAuth sign-in, calls the Speckle API on the user's behalf and stores encrypted credentials in Redis.
 
-Don't point `mcpViewer.speckleOrigin` at a hosted server as a workaround. Users would sign in to that server and see projects there, not on your installation.
+Changing the MCP hostname doesn't change which servers the service accepts or where the viewer loads its assets. Speckle sets the asset hostname when building the image. Don't point `mcpViewer.speckleOrigin` at a hosted server as a workaround. Users would sign in to that server and see projects there, not on your installation.
 
 When you [render the chart](/it-admin/server/deployment/kubernetes-with-helm#install-the-release), check that there's no `mcp-viewer` Deployment or HTTPRoute. If either appears, remove the override that enables MCP and render again. You don't need MCP credentials for the web app, connectors or Chat.
 

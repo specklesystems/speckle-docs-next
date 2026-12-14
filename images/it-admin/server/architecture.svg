@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 700" width="720" height="700" role="img" aria-labelledby="title desc">
   <title id="title">Self-hosted Speckle Next and the separate Speckle MCP service</title>
-  <desc id="desc">Browsers and connectors reach the web app and API through the HTTPS Gateway. They transfer files directly to private storage using signed URLs. The API uses PostgreSQL, Redis or Valkey, and object storage. It starts Kubernetes Jobs that access storage and, by default, call the API through the server's public URL. AI clients connect to Speckle MCP over HTTPS at /mcp. MCP supports sign-in to Speckle-hosted Next, not this installation.</desc>
+  <desc id="desc">Browsers and connectors reach the web app and API through the HTTPS Gateway. They transfer files directly to private storage using signed URLs. The API uses PostgreSQL, Redis or Valkey, and object storage. It starts Kubernetes Jobs that access storage and, by default, call the API through the server's public URL. AI clients connect to Speckle MCP on its own HTTPS hostname. MCP signs users in to Speckle Next hosted by Speckle, not this installation.</desc>
   <defs>
     <marker id="request" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0 6 3 0 6Z" fill="#52667f"/></marker>
     <marker id="storage" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto-start-reverse"><path d="M0 0 6 3 0 6Z" fill="#4d7c0f"/></marker>
@@ -64,7 +64,7 @@
   <text x="603" y="312">Object storage</text>
   <text x="603" y="334" class="label transfer-label">Private bucket</text>
   <rect x="8" y="568" width="704" height="124" rx="10" stroke="#bab1dc" fill="#f7f5fc"/>
-  <text x="360" y="598" style="fill:#514085">Speckle MCP can't sign in to a self-hosted server</text>
+  <text x="360" y="598" style="fill:#514085">Separate from your installation: Speckle's hosted service</text>
   <g fill="none" stroke-width="2.5">
     <path d="M176 645H223" class="route"/>
     <path d="M411 645H458" class="route"/>
@@ -76,7 +76,7 @@
   </g>
   <text x="101" y="651">AI client</text>
   <text x="318" y="640">Speckle MCP</text>
-  <text x="318" y="662" class="label">HTTPS /mcp</text>
-  <text x="577" y="640">Speckle-hosted Next</text>
+  <text x="318" y="662" class="label">Own HTTPS host</text>
+  <text x="577" y="640">Speckle Next</text>
   <text x="577" y="662" class="label">OAuth and API</text>
 </svg>

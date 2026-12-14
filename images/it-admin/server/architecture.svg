@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 810" width="720" height="810" role="img" aria-labelledby="title desc">
   <title id="title">Self-hosted Speckle Next with optional Speckle MCP</title>
-  <desc id="desc">Browsers and connectors reach the web app and API through the HTTPS Gateway and transfer files directly to private storage. The API uses PostgreSQL, Redis or Valkey, and object storage. It starts Jobs that access storage and call the API through the public URL by default. AI clients and browsers reach Speckle MCP on a second Gateway hostname. MCP uses this server's API, Redis and signed storage URLs.</desc>
+  <desc id="desc">Browsers and connectors reach the web app and API through the HTTPS Gateway and transfer files directly to private storage. The API uses PostgreSQL, Redis or Valkey, and object storage. It starts Jobs that access storage and call the API through the public URL by default. AI clients and browsers reach Speckle MCP on a second Gateway hostname. MCP uses the server's API and signed storage URLs, and a separate Redis or Valkey instance for sign-ins.</desc>
   <defs>
     <marker id="request" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0 6 3 0 6Z" fill="#52667f"/></marker>
     <marker id="storage" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto-start-reverse"><path d="M0 0 6 3 0 6Z" fill="#4d7c0f"/></marker>

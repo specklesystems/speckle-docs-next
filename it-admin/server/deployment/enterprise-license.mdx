@@ -96,7 +96,7 @@ After you [secure the first account](/it-admin/server/deployment/kubernetes-with
 
 Cloud clients such as ChatGPT and Claude must reach the MCP hostname from outside your network. Users' browsers must reach both hostnames for sign-in. If the Gateway is private, verify that you can allow access to the MCP hostname without exposing your private server. Otherwise, leave MCP off.
 
-Forward all paths on the MCP hostname, including OAuth discovery and callbacks. Allow streaming and WebSockets. Rate-limit sign-in requests at the Gateway.
+Forward all paths on the MCP hostname, including OAuth discovery and callbacks. Allow streaming and WebSockets. Use your Gateway controller's rate limiting policy or an upstream proxy to limit requests to `/oauth/*`, especially `/oauth/authorize`.
 
 The MCP pod must reach your server at its public HTTPS hostname, not a Kubernetes Service name. Check DNS and routing from inside the cluster. The MCP image must trust the certificates for the server and signed storage URLs. The chart doesn't mount a private CA in this pod. Don't disable certificate verification.
 
@@ -105,6 +105,8 @@ With the default OAuth client, allow outbound HTTPS from the MCP pod to `https:/
 ### Isolate MCP sign-in data
 
 Use a separate private Redis or Valkey instance for MCP. Sign-in requests create temporary records even before a user connects. A separate instance keeps a surge of requests from filling the server's queue storage.
+
+Enable persistence to keep account links across restarts. Set the eviction policy to `noeviction` and alert on memory use. If the instance fills up, new sign-ins fail. If it loses its data, everyone must reconnect.
 
 Store the connection URI in the `redis_url` key of a Secret named `mcp-redis` in `speckle`. Allow access from the MCP pod, not from clients. For TLS, use `rediss://` with a certificate the MCP image trusts. The server's `redis.caCertificate.data` setting doesn't install a private CA in the MCP pod.
 
@@ -115,7 +117,7 @@ Store the connection URI in the `redis_url` key of a Secret named `mcp-redis` in
 3. For the default tools, grant `user.profile.read`, `workspace.core.read`, `project.core.read`, `project.externalDataSource.read`, `project.core.write`, `project.version.write` and `project.issue.write`. Write includes read for the same feature.
 4. Create the application. Copy the application ID and choose **Reveal secret** from its menu. Use your secret manager to create a Kubernetes Secret named `mcp-viewer` in `speckle` with `mcp_speckle_app_id`, `mcp_speckle_app_secret` and `mcp_auth_encryption_key`. Generate a separate random encryption key of at least 32 characters and keep it across upgrades. Don't give these values to the AI client.
 
-MCP stores the link between each AI client sign-in and the user's Speckle account in Redis. Losing the encryption key breaks those links. Changing the application's permissions signs everyone using that application out.
+MCP stores the link between each AI client sign-in and the user's Speckle account in Redis. Losing the encryption key breaks those links. Saving any edit to the application, including a change to its permissions, signs out everyone who uses it.
 
 To let the client read workspace rules and skills, grant `workspace.aiRule.read` and `workspace.aiSkill.read` before setting `mcpViewer.workspaceSkillsEnabled: true`. Leave this option off if you don't need it.
 
@@ -155,7 +157,9 @@ Check that consent opens on **your Speckle server**. Use a test account to list 
 
 ### Turn off MCP
 
-Set `mcpViewer.enabled: false` and apply the update. That removes the service and its route, not the application registration, Secrets or stored connections. To retire the integration, revoke the application's access on your server and remove the dedicated Secrets and Redis data according to your retention policy.
+Set `mcpViewer.enabled: false` and apply the update. That removes the service and its route, not the application registration, Secrets or stored connections.
+
+To retire the integration for everyone, open **Developer** in your account settings. Under **Applications**, open the MCP application's menu and choose **Remove application…**. This revokes all users' grants. **Revoke access** only disconnects your own account. Remove the dedicated Secrets and Redis data according to your retention policy.
 
 ## (Optional) ACC integration
 

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 560" width="720" height="560" role="img" aria-labelledby="title desc">
   <title id="title">Self-hosted Speckle Next: requests and file transfers</title>
-  <desc id="desc">Browsers and connectors reach the web app and API through the HTTPS Gateway and transfer files directly to private storage using signed URLs. The API uses PostgreSQL, Redis or Valkey, and object storage. It starts Kubernetes Jobs that call the API and access storage.</desc>
+  <desc id="desc">Browsers and connectors reach the web app and API through the HTTPS Gateway. They transfer files directly to private storage using signed URLs. The API uses PostgreSQL, Redis or Valkey, and object storage. It starts Kubernetes Jobs that access storage and, by default, call the API through the server's public URL.</desc>
   <defs>
     <marker id="request" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0 6 3 0 6Z" fill="#52667f"/></marker>
     <marker id="storage" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto-start-reverse"><path d="M0 0 6 3 0 6Z" fill="#4d7c0f"/></marker>
@@ -26,19 +26,20 @@
     <path d="M232 73V171" class="route"/>
     <path d="M120 226V263" class="route"/>
     <path d="M344 226V263" class="route"/>
-    <path d="M320 327V380" class="route"/>
-    <path d="M421 382V329" class="route"/>
+    <path d="M344 327V380" class="route"/>
     <path d="M270 327V354H120V482" class="data"/>
     <path d="M440 42H603V243" class="transfer" marker-start="url(#storage)"/>
     <path d="M438 294H493" class="data"/>
-    <path d="M438 412H603V347" class="transfer"/>
+    <path d="M438 426H603V347" class="transfer"/>
+    <path d="M469 286V302" stroke="white" stroke-width="8"/>
+    <path d="M438 397H469V199H440" class="route"/>
   </g>
   <text x="278" y="108" class="label">HTTPS</text>
   <rect x="500" y="112" width="206" height="59" fill="white"/>
   <text x="603" y="135" class="label transfer-label">Direct file transfer</text>
   <text x="603" y="157" class="label transfer-label">with signed URLs</text>
-  <text x="284" y="375" class="label">Starts</text>
-  <text x="370" y="361" class="label">Calls API</text>
+  <text x="388" y="361" class="label">Starts</text>
+  <text x="530" y="205" class="label">Public URL</text>
   <g class="card">
     <rect x="26" y="12" width="412" height="61" rx="7"/>
     <rect x="26" y="173" width="412" height="53" rx="7"/>

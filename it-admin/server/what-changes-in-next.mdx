@@ -26,10 +26,10 @@ If your scripts read individual objects through `/objects` or export properties 
 
 You still use Kubernetes, Helm, PostgreSQL, Redis or Valkey, and private object storage. Browsers and connectors still need [direct access to the storage endpoint](/it-admin/server/architecture#check-the-data-path). You also need a valid Enterprise [license key](/it-admin/server/deployment/enterprise-license#license-key) covering the new HTTPS address.
 
-<Frame caption="Speckle Next has no separate objects service. The API checks access and issues signed URLs so clients can transfer files directly to storage.">
+<Frame caption="Speckle Next runs without a separate speckle-objects deployment. Green arrows show direct file transfers. Brown arrows show how the API accesses storage, the database and the cache.">
   <img
     src="/images/it-admin/server/architecture.svg"
-    alt="Browsers and connectors reach the web app and API through the HTTPS Gateway and transfer files directly to private storage using signed URLs. The API uses PostgreSQL, Redis or Valkey, and object storage. It starts Kubernetes Jobs that call the API and access storage."
+    alt="Browsers and connectors reach the web app and API through the HTTPS Gateway. They transfer files directly to private storage using signed URLs. The API uses PostgreSQL, Redis or Valkey, and object storage. It starts Kubernetes Jobs that access storage and, by default, call the API through the server's public URL."
   />
 </Frame>
 

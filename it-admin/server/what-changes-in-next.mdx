@@ -26,10 +26,10 @@ If your scripts read individual objects through `/objects` or export properties 
 
 You still use Kubernetes, Helm, PostgreSQL, Redis or Valkey, and private object storage. Browsers and connectors still need [direct access to the storage endpoint](/it-admin/server/architecture#check-the-data-path). You also need a valid Enterprise [license key](/it-admin/server/deployment/enterprise-license#license-key) covering the new HTTPS address.
 
-<Frame caption="Green arrows show direct file transfers. Brown arrows show connections to data services. The optional MCP service uses the same Gateway, API, cache and storage as the rest of the installation.">
+<Frame caption="Green arrows show direct file transfers. Brown arrows show connections to data services. The optional MCP service uses the same Gateway, API and object storage, with a separate Redis or Valkey instance for sign-ins.">
   <img
     src="/images/it-admin/server/architecture.svg"
-    alt="Browsers and connectors reach the web app and API through the HTTPS Gateway and transfer files directly to private storage. The API uses PostgreSQL, Redis or Valkey, and object storage. It starts Jobs that access storage and call the API through the public URL by default. AI clients can reach Speckle MCP on a second Gateway hostname. MCP uses this server's API, Redis and signed storage URLs."
+    alt="Browsers and connectors reach the web app and API through the HTTPS Gateway and transfer files directly to private storage. The API uses PostgreSQL, Redis or Valkey, and object storage. It starts Jobs that access storage and call the API through the public URL by default. AI clients and browsers reach Speckle MCP on a second Gateway hostname. MCP uses this server's API, Redis and signed storage URLs."
   />
 </Frame>
 

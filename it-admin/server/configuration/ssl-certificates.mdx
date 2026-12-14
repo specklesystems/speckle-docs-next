@@ -7,6 +7,8 @@ tag: Enterprise
 
 Choose one hostname for the web app, connectors and API. This guide uses `speckle.example.com`. Use your own name everywhere, including the [storage CORS rule](/it-admin/server/configuration/database-setup#prepare-a-private-bucket).
 
+If you plan to [enable Speckle MCP](/it-admin/server/deployment/enterprise-license#speckle-mcp), reserve a second hostname and TLS certificate on the same Gateway.
+
 ## Prepare the Gateway
 
 Install a Gateway API controller that supports `gateway.networking.k8s.io/v1` Gateways and HTTPRoutes, WebSockets and route timeouts. Check that the controller has accepted its class:

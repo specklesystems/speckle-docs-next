@@ -19,7 +19,7 @@ The [Enterprise license key](/it-admin/server/deployment/enterprise-license#lice
 | Preview service  | Generates model thumbnails. The default CPU renderer doesn't require a GPU.                                        |
 | Database monitor | Collects PostgreSQL metrics for your monitoring system.                                                            |
 
-[Speckle MCP](/it-admin/server/deployment/enterprise-license#speckle-mcp) is optional. It lets external AI clients work with projects on your server. It runs in a separate pod, uses Redis for account links and needs its own HTTPS hostname on the same Gateway.
+[Speckle MCP](/it-admin/server/deployment/enterprise-license#speckle-mcp) is optional. It lets external AI clients work with projects on your server. It runs in a separate pod and needs its own HTTPS hostname on the same Gateway. Use a separate Redis or Valkey instance for MCP sign-ins so they don't compete with queued work.
 
 ## What you provide
 

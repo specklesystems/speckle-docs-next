@@ -7,7 +7,9 @@ tag: Enterprise
 
 ## License key
 
-Every self-hosted Speckle Next server requires a valid Enterprise license key to run. Get the key from your Speckle representative before installation. It isn't a personal access token or a password for the image registry.
+Every self-hosted Speckle Next server requires a valid Enterprise license key to run. Give your Speckle representative the server's full HTTPS origin, for example `https://speckle.example.com`, when requesting the key. It isn't a personal access token or a password for the image registry.
+
+The server checks its configured origin against the addresses allowed by the key. Before changing the hostname or setting up a test or recovery environment, confirm that the key covers the new address. If it doesn't, get a key for that address before starting the server.
 
 Store the key in the `license_token` entry of the [`server-vars` Secret](/developers/server/configuration/environment-variables#prepare-the-required-keys) in the application namespace. The Helm chart passes it to the API server at startup. If the key is missing or invalid, the server won't start successfully.
 

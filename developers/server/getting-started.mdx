@@ -11,7 +11,7 @@ Use a new Kubernetes namespace and dedicated data services for each server. This
 
 Ask your Speckle representative for:
 
-- A valid Speckle Next Enterprise [license key](/developers/server/deployment/enterprise-license#license-key). The server checks it at startup.
+- A valid Speckle Next Enterprise [license key](/developers/server/deployment/enterprise-license#license-key) that covers the HTTPS address of each installation, including test and recovery servers.
 - Read access to the private Next chart, application images and [converter image](/developers/server/deployment/jobs#choose-the-converter-image-tag). Registry access doesn't license the server.
 
 Use a workstation with Bash, `kubectl`, Helm with OCI support, [crane](https://github.com/google/go-containerregistry/tree/main/cmd/crane) and GNU `sort`. Keep the shell open and run the examples from the same working directory.
@@ -45,9 +45,11 @@ Check that `version` and `appVersion` match the selected alpha. Keep the package
 Use a cluster with a Gateway API controller, a working `GatewayClass` and enough capacity for the [application and its Jobs](/developers/server/architecture). You need permission to create namespaces and set up cluster-wide scheduling and access rules. Coordinate these with your cluster administrator.
 
 <Warning>
-  The first registered account becomes a server administrator. Before installing, restrict inbound
-  access at the firewall or load balancer to the administrator's workstation. Keep public access off
-  until the administrator has signed in and secured the account.
+  The first registered account becomes a server administrator. Before installation, restrict inbound
+  access at the firewall to the administrator's workstation or configure the Gateway controller to
+  provision a private load balancer. Don't wait for a public load balancer to appear before
+  restricting it. Keep public access off until the administrator has signed in and secured the
+  account.
 </Warning>
 
 Confirm the target cluster and node architecture before creating resources. The converter image runs on `linux/amd64`. If your cluster uses Arm nodes, provide a separate pool of x86-64 Linux nodes for [file processing](/developers/server/deployment/jobs#provide-a-node-pool).
@@ -62,8 +64,8 @@ kubectl get priorityclass
 The API and web app use `high-priority`. Previews and monitoring use `low-priority`. If either class is missing, have the cluster administrator create it. These example priorities are relative to each other; check them against the other workloads on your cluster first. Don't replace existing classes.
 
 ```bash
-kubectl create priorityclass high-priority --value=100
-kubectl create priorityclass low-priority --value=-100
+kubectl create priorityclass high-priority --value=100 --preemption-policy=Never
+kubectl create priorityclass low-priority --value=-100 --preemption-policy=Never
 ```
 
 Create the application namespace and its image pull Secret. Helm's access to the registry doesn't give Kubernetes access.

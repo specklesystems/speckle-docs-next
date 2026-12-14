@@ -4,6 +4,12 @@ sidebarTitle: Low-code flows
 description: Get every element property of a Speckle model version as JSON in a Power Automate, Zapier, or n8n flow, from the properties export.
 ---
 
+<Note>
+  This guide uses the properties export on `app.speckle.systems`. Self-hosted Speckle Next doesn't
+  serve the `v1` properties export. Read [model properties from the
+  bundle](/developers/api/graphql#get-element-data-from-a-version) instead.
+</Note>
+
 Use this guide if you build automations in Power Automate, Zapier, or n8n and want the
 properties of a Speckle model in your flow: every element's type, name, dimensions, and parameters,
 as rows you can filter, count, and send on.
@@ -66,11 +72,6 @@ its type's properties too.
   project ([Building with PATs](/developers/authentication/pats))
 - Power Automate with the premium **HTTP** action, Zapier with **Webhooks by Zapier**, or n8n
 
-<Note>
-  The properties export is available on Speckle Cloud and Speckle Enterprise Server 2026.9 and
-  later, not on the open-source Speckle Server.
-</Note>
-
 ## Find your IDs
 
 Open the model version in Speckle and read the IDs from the address bar:
@@ -89,8 +90,6 @@ The export's address for a version is:
 ```text
 https://app.speckle.systems/api/v1/projects/{projectId}/models/{modelId}/versions/{versionId}/eav/query
 ```
-
-On your own Speckle Enterprise Server, use its address in place of `app.speckle.systems`.
 
 Every request sends three headers:
 

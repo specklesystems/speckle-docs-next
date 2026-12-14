@@ -1,63 +1,57 @@
 ---
-title: Database Setup
-description: Guide to setting up PostgreSQL database for Speckle server. Learn Docker setup, manual installation, environment variables, migrations, and production best practices including SSL and backups.
+title: Prepare the database, cache and object storage
+sidebarTitle: Data services
+description: Set up dedicated data services for a new Speckle Next server and allow clients to transfer model data securely.
+tag: Enterprise
 ---
 
-## Requirements
+Provision these services before installing the Helm chart. Use a separate database, cache and bucket for each environment. Keep the connection details in your secret manager for [server configuration](/developers/server/configuration/environment-variables).
 
-PostgreSQL 18 or higher
+## Create an empty PostgreSQL database
 
-## Quick Setup
+Use PostgreSQL 18 for this setup. Give the application its own database role with permission to create tables, indexes and other objects in the database schema. Make the `pgcrypto` extension available in the database. If the role can't create the extension, ask your database administrator to enable it first.
 
-### Docker (Recommended)
+Save the full connection URI, including the database name, as `postgres_url`. Use a hostname covered by the database certificate. Percent-encode special characters in the username and password.
 
-```bash
-# Start PostgreSQL with Docker
-docker-compose up postgres -d
+```text
+postgresql://USER:PASSWORD@DB_HOST:5432/DB_NAME
 ```
 
-Default configuration:
+The server initializes the schema at startup. There is no separate database setup command. Keep TLS verification enabled. For a private certificate authority, set `db.useCertificate: true` and supply the CA certificate in PEM format as a multiline string in `db.certificate` in `values.yaml`.
 
-- Host: localhost
-- Port: 5432
-- Database: speckle
-- Username: speckle
-- Password: speckle
+## Create a Redis-compatible service
 
-### Manual Setup
+Use a dedicated, non-clustered Valkey or Redis instance. Allow access from Speckle pods, not from user workstations. Save the connection URI as `redis_url`. For TLS, use `rediss://` and provide `redis.caCertificate.data` if the certificate uses a private CA.
 
-```sql
--- Create database and user
-CREATE DATABASE speckle;
-CREATE USER speckle WITH PASSWORD 'speckle';
-GRANT ALL PRIVILEGES ON DATABASE speckle TO speckle;
+The default installation shares this service with the preview queue. Monitor memory and choose a policy that doesn't evict queued work under pressure.
+
+## Prepare a private bucket
+
+Create an empty S3-compatible bucket. Give the server an access key with permission to list the bucket, read, write and delete objects and perform multipart uploads. Store the **secret** access key as `s3_secret_key`. The access key **ID**, region, bucket name and endpoints go in [the Helm values](/developers/server/deployment/kubernetes-with-helm#configure-your-deployment).
+
+- Set `s3.endpoint` to the storage service URL, including `https://`, without the bucket name.
+- If that address is private to the cluster, also set `s3.publicEndpoint` to the HTTPS endpoint accessible from users' browsers, connectors and processing Jobs. Keep anonymous bucket access off.
+- Allow cross-origin requests from your exact Speckle origin, including `https://`. Expose `ETag` so the browser can confirm uploaded parts.
+
+For example, this S3 CORS rule allows clients at `https://speckle.example.com` to publish and read files. Replace the origin before applying it using your storage provider's tools.
+
+```json
+[
+  {
+    "AllowedOrigins": ["https://speckle.example.com"],
+    "AllowedMethods": ["GET", "HEAD", "PUT", "POST"],
+    "AllowedHeaders": ["*"],
+    "ExposeHeaders": ["ETag", "Content-Encoding", "Content-Length", "Content-Range"]
+  }
+]
 ```
 
-## Environment Variables
+### Use Azure Blob Storage instead
 
-```env
-POSTGRES_DB=speckle
-POSTGRES_USER=speckle
-POSTGRES_PASSWORD=speckle
-POSTGRES_HOST=localhost
-POSTGRES_PORT=5432
-```
+Use a dedicated storage account and container. Set `s3.protocol` to `azure`, `s3.endpoint` to the account's Blob service URL, `s3.bucket` to the container name and `s3.access_key` to the storage account name. Store the account key as `s3_secret_key`. The server sets CORS on the Blob service at startup, so it needs permission to change service properties. This affects the whole storage account.
 
-## Migrations
+## Check connectivity
 
-```bash
-# Run migrations
-yarn db:migrate
+From the application network, verify that the database and cache accept authenticated TLS connections and that the storage credentials can write and read a test object. From a user workstation, verify DNS and certificate trust for the client-facing storage endpoint. A signed upload and download during the [first model check](/developers/server/deployment/kubernetes-with-helm#verify-the-installation) will test the access rules.
 
-# Reset database
-yarn db:reset
-```
-
-## Production
-
-For production, consider:
-
-- Using a managed PostgreSQL service (AWS RDS, Google Cloud SQL, etc.)
-- Using strong passwords
-- Enabling SSL connections
-- Setting up automated backups
+Next, [set up HTTPS](/developers/server/configuration/ssl-certificates).

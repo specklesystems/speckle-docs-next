@@ -107,8 +107,8 @@ Get all projects you have access to.
 
 <Note>
 When to use this method:
-- **Non-workspace servers** (self-hosted/open-source): Use this method to list all projects you have access to.
-- **Workspace-enabled servers** (e.g., app.speckle.systems): Use `client.workspace.get_projects(workspace_id)` to list projects in a workspace.
+- **Non-workspace servers** (older servers, such as the open-source Speckle Server, a separate product): Use this method to list all projects you have access to.
+- **Workspace-enabled servers** (app.speckle.systems and every self-hosted Speckle Next server): Use `client.workspace.get_projects(workspace_id)` to list projects in a workspace.
 
 **Note:** In earlier versions of specklepy, this functionality was provided by the `stream` resource with a `list()` method.
 

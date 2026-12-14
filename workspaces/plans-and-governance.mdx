@@ -143,30 +143,29 @@ Use this checklist when setting up a new governed workspace:
 ### Commercial model and plans
 
 <AccordionGroup>
-  <Accordion title="Is Speckle open source, commercial, or both?">
-    Both.
+  <Accordion title="Can we run Speckle on our own infrastructure?">
+    Yes, with an Enterprise license key.
 
-    Speckle core platform is open source, including self-hosted deployment
-    options. Commercial offerings add hosted operations, enterprise controls, and
-    licensed capabilities for organizations that need managed service, stronger
-    contractual assurances, or expanded governance features.
-
-  </Accordion>
-  <Accordion title="What is the governance difference between open source and commercial deployments?">
-    Open-source self-hosting gives you direct infrastructure control and
-    implementation responsibility.
-
-    Commercial offerings can provide additional governance capabilities and
-    operating models (for example managed hosting, enterprise identity features,
-    and licensing terms) depending on your plan and deployment type.
+    Speckle Next runs on Speckle Cloud or as a self-hosted Enterprise
+    deployment. Connectors and SDKs are open source. The open-source Speckle
+    Server is a separate product that these docs do not cover. See [Cloud vs
+    self-hosted Speckle](/developers/server/self-hosted-vs-cloud-hosted-speckle).
 
   </Accordion>
-  <Accordion title="Can we start on open source and move to commercial later?">
-    Yes. This is a common path.
+  <Accordion title="What is the governance difference between Speckle Cloud and a self-hosted deployment?">
+    Self-hosting gives you direct infrastructure control and implementation
+    responsibility: backups, monitoring, and frequent updates from the alpha
+    channel.
 
-    Teams often begin with open-source self-hosted or lightweight workspace use,
-    then move to Team or Enterprise plans as governance, procurement, compliance,
-    or scale requirements become stricter.
+    On Speckle Cloud, Speckle operates the platform, and governance
+    capabilities such as enterprise identity features depend on your plan.
+
+  </Accordion>
+  <Accordion title="Can we move an existing self-hosted Speckle server to Speckle Next?">
+    No. Self-hosted Speckle Next is a new install. It does not upgrade or
+    migrate an existing server, open source or Enterprise. Keep an existing
+    server on matching connector versions; see [Self-hosted
+    servers](/developers/migration/data-model-migration#self-hosted-servers).
 
   </Accordion>
   <Accordion title="How should we choose between Team and Enterprise for governance?">
@@ -304,13 +303,12 @@ Forma Data Management (ACC) integration is available on the **Enterprise** plan.
   <Accordion title="Can Speckle support air-gapped or isolated recovery requirements?">
     Speckle Cloud is internet-hosted and is not an air-gapped deployment model.
 
-    An air-gapped Speckle deployment is possible, but it is typically bespoke and
-    more complex to operate.
-
-    In practice, this usually aligns with self-hosted, open-source-core style
-    deployments and a reduced set of cloud-dependent integrations. Backup,
-    recovery, and operational controls are then implemented under your internal
-    standards.
+    A self-hosted Speckle Next deployment runs on your infrastructure, with a
+    reduced set of cloud-dependent integrations. It updates often from the
+    alpha channel, and connectors load Desktop UI from `dui.speckle.systems`,
+    so plan an isolated network with Speckle before you deploy. Backup,
+    recovery, and operational controls are then implemented under your
+    internal standards.
 
     Speckle has also been deployed in highly security-sensitive environments.
 

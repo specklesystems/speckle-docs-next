@@ -1,90 +1,43 @@
 ---
-title: Hosting Your Own Speckle Server
+title: Self-host Speckle Next
 sidebarTitle: Overview
-description: The Speckle Server is the core backend that powers all Speckle functionality. This section focuses on hosting and deploying your own Speckle server instance, giving you complete control over your data and infrastructure.
+description: Run a new Speckle Next Enterprise server on Kubernetes and keep it up to date on the alpha channel.
+tag: Enterprise
 ---
 
-<Warning>
-  The open-source Speckle Server does not support 2026.9. If you run the open-source server, pin
-  your connectors to 2026.8 or earlier. 2026.9 connectors will not work against it.
-</Warning>
+Use this guide to set up a **new Speckle Next Enterprise server** on your own infrastructure. You need a valid [license key](/developers/server/deployment/enterprise-license#license-key) to run it and separate registry credentials to download the Helm chart and images.
 
 <Note>
-  This does not apply to Speckle Enterprise Server, including deployments on third-party
-  infrastructure. If you maintain or operate an Enterprise-licensed server, see [Upgrading to
-  2026.9](/developers/server/upgrades/2026-9) and work with your infrastructure support agent to
-  plan the move.
+  Speckle Next has no stable server release yet. Install the newest alpha and keep updating as new
+  builds arrive. Alpha releases can change configuration and behavior frequently.
 </Note>
 
-## What is the Speckle Server?
+## Start a new server
 
-Speckle Cloud is the standard deployment for most organisations. This section is for readers who
-have deliberately chosen to operate Speckle infrastructure themselves, whether because doing so
-creates architectural value or because a concrete requirement calls for customer-controlled
-infrastructure. Start with [Choosing a Speckle
-Deployment](/developers/server/self-hosted-vs-cloud-hosted-speckle) if you have not yet made that
-decision.
+Start with an empty database, a new bucket and a dedicated cache. You don't need an earlier release or a data migration. Never point a fresh install at another server's data.
 
-The Speckle Server is a complete solution that provides:
+<Steps>
+  <Step title="Prepare your cluster">
+    [Check access and select an alpha](/developers/server/getting-started). You'll have a versioned
+    Helm package and a namespace for Speckle.
+  </Step>
+  <Step title="Connect your services">
+    [Prepare storage](/developers/server/configuration/database-setup), [set up
+    HTTPS](/developers/server/configuration/ssl-certificates) and [create the server
+    Secret](/developers/server/configuration/environment-variables) with your license key.
+  </Step>
+  <Step title="Set up file processing">
+    [Configure Kubernetes Jobs](/developers/server/deployment/jobs) so the server can convert
+    uploads and prepare models for the viewer.
+  </Step>
+  <Step title="Install and verify Speckle">
+    [Install with Helm](/developers/server/deployment/kubernetes-with-helm), register the first
+    administrator and open a test model before inviting your team.
+  </Step>
+</Steps>
 
-- **Data Storage & Management**: Secure storage for your 3D models and project data
-- **User Authentication**: Built-in user management and access control
-- **API Services**: REST and GraphQL APIs for integrations
-- **Web Interface**: Complete web application for managing projects
-- **3D Viewer**: Integrated 3D visualization and collaboration tools
-- **Real-time Collaboration**: Live updates and team coordination features
+## Operate your server
 
-## When Self-Hosting Creates Value
+For an existing Speckle Next deployment, [update the same Helm release](/developers/server/upgrades/introduction). Keep your data and configuration in place. [Test recovery](/developers/server/deployment/backup-upgrade-restore) and [monitor the server](/developers/server/management/monitoring) between updates.
 
-Open-source self-hosting can be a rational production architecture. It is appropriate when your
-organisation values control over the infrastructure and deployment lifecycle enough to own the
-associated operations.
-
-Self-hosting can provide:
-
-- **Change control**: Decide when and how to deploy versions, upgrades, and migrations
-- **Infrastructure and data control**: Operate storage and processing within your architecture
-- **Integration control**: Build and operate connections to internal systems and infrastructure
-- **Constraint satisfaction**: Meet requirements that call for customer-controlled infrastructure
-- **Performance control**: Optimise the deployment for your workloads and network topology
-- **Customisation**: Modify and extend the open-source platform for specialised needs
-
-Data residency can be one relevant constraint, but determine whether Speckle Cloud's [data residency
-controls](/workspaces/data-residency) satisfy it before treating self-hosting as necessary.
-
-## The Operational Trade-Off
-
-Self-hosting Speckle gives you full control, but it also means you are operating the platform yourself rather than using a managed one.
-
-In practice, that means:
-
-- **You own operations**: infrastructure, deployment, scaling, monitoring, backups, recovery, security patching, and incident response
-- **You own product currency**: upgrades, migrations, and deployment-specific compatibility are yours to plan and execute
-- **You own integrations**: ingestion and integration pipelines are yours to implement and maintain
-- **No managed services layer**: you do not get the continuously operated services that ship with Speckle Cloud
-
-The open-source server provides the core platform. Speckle Cloud builds on that with continuously operated services and ongoing product development.
-
-If operating Speckle infrastructure does not create value for your organisation, Speckle Cloud is
-the recommended option because Speckle can keep the complete environment current and investigate
-support cases against a known deployment.
-
-See [Choosing a Speckle Deployment](/developers/server/self-hosted-vs-cloud-hosted-speckle).
-
-## Getting Started
-
-Ready to deploy your own Speckle server? Check out the [Deployment Options](/developers/server/deployment-options)
-to choose the right method, and the [Getting Started](/developers/server/getting-started) guide for detailed instructions.
-
-## Support & Resources
-
-- **Community Forum**: [speckle.community](https://speckle.community)
-- **GitHub Issues**: [speckle-server issues](https://github.com/specklesystems/speckle-server/)
-- **Documentation**: Check other deployment guides for advanced topics
-- **Professional Support**: Available for enterprise deployments
-
-<Note>
-  **Development vs Hosting**: While the server code is open source and can be modified, this
-  documentation focuses on hosting and deployment. For development and code modification, see the
-  [GitHub repository](https://github.com/specklesystems/speckle-server) and local development guide.
-</Note>
+Still deciding who should run the server? [Compare responsibilities](/developers/server/self-hosted-vs-cloud-hosted-speckle).

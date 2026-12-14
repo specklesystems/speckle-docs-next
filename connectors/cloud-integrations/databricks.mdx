@@ -53,9 +53,9 @@ When you register a table, Speckle reads the columns you selected and stores a c
 ## Use Databricks from AI chat
 
 <Note>
-  On a self-hosted Speckle Enterprise Server, your server administrator turns these tools on. See
-  [Databricks tools in the
-  assistant](/developers/server/deployment/enterprise-license#databricks-tools-in-the-assistant).
+  On self-hosted Speckle Next, your server administrator must [configure the Databricks
+  integration](/developers/server/deployment/enterprise-license#databricks-tools-in-the-assistant)
+  first.
 </Note>
 
 When the Databricks tools are on for AI chat, a workspace admin can ask the chat to find a table in the catalog, register or refresh it, read live rows, and update values in an existing table. Finding a table reads only the catalog. Every other action runs on your SQL warehouse, so the chat shows a card and waits. Select **Allow** to run the action, or **Skip** to cancel it.

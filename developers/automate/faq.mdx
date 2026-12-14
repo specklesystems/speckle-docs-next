@@ -22,10 +22,10 @@ description: Frequently asked questions about Speckle Automate covering pricing,
   </Accordion>
   <Accordion title="Is Speckle Automate part of the Speckle Server? How do I install or access it?">
     Automate is a separate service that works alongside a Speckle Server, built into the web app. On
-    app.speckle.systems it runs on Speckle-hosted infrastructure. Speckle Enterprise Server
-    deployments can run it on their own infrastructure; see [Enterprise
-    Automate](/developers/server/deployment/enterprise-license-automate). The open-source server
-    does not include Automate.
+    app.speckle.systems it runs on Speckle-hosted infrastructure. It is not part of Speckle Next: a
+    self-hosted Speckle Next server does not include Automate, and its Helm chart does not install
+    it. To run your own code when a self-hosted server gets a new version, consume
+    [webhook](/developers/api/webhooks) events.
   </Accordion>
   <Accordion title="What do I need to get started with Speckle Automate?">
     An Enterprise workspace and at least one Function repository connected through GitHub or another

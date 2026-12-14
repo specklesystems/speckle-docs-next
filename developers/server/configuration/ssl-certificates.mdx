@@ -1,88 +1,47 @@
 ---
-title: SSL Certificates
-description: Guide to configuring SSL/TLS certificates for Speckle server. Learn how to set up self-signed certificates for development, Let's Encrypt for production, auto-renewal, and Docker with Nginx configurations.
+title: Set up HTTPS for Speckle Next
+sidebarTitle: HTTPS and DNS
+description: Prepare a trusted TLS certificate and route browser, API and WebSocket traffic to your Kubernetes Gateway.
+tag: Enterprise
 ---
 
-## Overview
+Choose one hostname for the web app, connectors and API. This guide uses `speckle.example.com`. Use your own name everywhere, including the [storage CORS rule](/developers/server/configuration/database-setup#prepare-a-private-bucket).
 
-SSL certificates encrypt communication between clients and the server.
+## Prepare the Gateway
 
-## Development
-
-Generate a self-signed certificate:
+Install a Gateway API controller that supports `gateway.networking.k8s.io/v1` Gateways and HTTPRoutes, WebSockets and route timeouts. Check that the controller has accepted its class:
 
 ```bash
-# Generate private key and certificate
-openssl genrsa -out server.key 2048
-openssl req -new -key server.key -out server.csr
-openssl x509 -req -days 365 -in server.csr -signkey server.key -out server.crt
+kubectl get gatewayclass
 ```
 
-Configure in `.env`:
+Use the accepted class name in `gatewayAPI.gateway.gatewayClassName`. The [install example](/developers/server/deployment/kubernetes-with-helm#configure-your-deployment) uses `cilium` and lets the chart create the Gateway and routes. The chart doesn't install the controller.
 
-```env
-SSL_ENABLED=true
-SSL_KEY_PATH=./server.key
-SSL_CERT_PATH=./server.crt
-```
+## Supply a certificate
 
-## Production
-
-### Let's Encrypt (Recommended)
+Get a certificate covering the hostname. Users, connectors and cluster workloads must trust its issuer. Store the certificate chain and matching private key in the `speckle` namespace. The example expects a TLS Secret called `server-tls`.
 
 ```bash
-# Install certbot
-sudo apt install certbot
-
-# Obtain certificate
-sudo certbot certonly --standalone -d your-domain.com
-
-# Configure
-SSL_ENABLED=true
-SSL_KEY_PATH=/etc/letsencrypt/live/your-domain.com/privkey.pem
-SSL_CERT_PATH=/etc/letsencrypt/live/your-domain.com/fullchain.pem
+kubectl -n speckle create secret tls server-tls \
+  --cert=fullchain.pem --key=privkey.pem
+kubectl -n speckle get secret server-tls
 ```
 
-### Auto-renewal
+The type should be `kubernetes.io/tls`. Arrange renewal and monitor expiry. The example sets `gatewayAPI.gateway.certManagerIssuer` to an empty string so the chart uses the certificate you manage.
+
+If you use cert-manager instead, enable its Gateway integration and set `gatewayAPI.gateway.certManagerIssuer` to your production `ClusterIssuer` name. Let cert-manager create and renew `server-tls` rather than creating it manually. Make sure the issuer's validation method works with your DNS and access restrictions.
+
+## Point DNS at the Gateway after installation
+
+Keep access restricted while you [install the chart](/developers/server/deployment/kubernetes-with-helm). Once the controller assigns an address, check the Gateway and routes:
 
 ```bash
-# Add to crontab
-0 12 * * * /usr/bin/certbot renew --quiet
+kubectl -n speckle get gateway speckle-server
+kubectl -n speckle get httproute
 ```
 
-## Docker with Nginx
+Point the hostname to the Gateway address. Use an A or AAAA record for an IP address, or a CNAME for a load balancer hostname. Check the `Programmed` condition on the Gateway and the `Accepted` and `ResolvedRefs` conditions on the routes.
 
-```yaml
-version: '3.8'
-services:
-  nginx:
-    image: nginx:alpine
-    ports:
-      - '80:80'
-      - '443:443'
-    volumes:
-      - ./nginx.conf:/etc/nginx/nginx.conf
-      - /etc/letsencrypt:/etc/letsencrypt:ro
+Open the HTTPS address from an administrator's workstation. Resolve any certificate warning before signing in. Check the hostname, certificate chain and issuer trust rather than disabling TLS verification.
 
-  speckle-server:
-    image: speckle/speckle-server
-    environment:
-      - SSL_ENABLED=false # Let nginx handle SSL
-```
-
-<Warning>
-  Run nginx 1.30.7 or later (stable) or 1.31.9 or later (mainline). Earlier releases are affected by
-  [CVE-2026-123007](https://www.cve.org/CVERecord?id=CVE-2026-123007) and
-  [CVE-2026-123633](https://www.cve.org/CVERecord?id=CVE-2026-123633) (HTTP/2) and
-  [CVE-2026-118899](https://www.cve.org/CVERecord?id=CVE-2026-118899) (TLS 1.3). If you cannot
-  upgrade yet, set `ssl_protocols TLSv1.2;` and leave `http2` off in your `nginx.conf`.
-</Warning>
-
-## Environment Variables
-
-| Variable        | Description                       |
-| --------------- | --------------------------------- |
-| `SSL_ENABLED`   | Enable SSL/TLS                    |
-| `SSL_KEY_PATH`  | Path to private key               |
-| `SSL_CERT_PATH` | Path to certificate               |
-| `SSL_CA_PATH`   | Path to CA certificate (optional) |
+Next, [create the server Secret](/developers/server/configuration/environment-variables).

@@ -9,6 +9,11 @@ noindex: true
 
 If you're running a dedicated enterprise deployment and can't use the GitHub App integration, you can register and publish Automate functions directly through the Speckle server and the Automate API. This guide walks you through the full process: registering a function, building and pushing a Docker image, publishing a version, and making the function available to workspaces.
 
+<Note>
+  This applies to dedicated Speckle deployments that run Automate. A self-hosted Speckle Next server
+  does not include Automate.
+</Note>
+
 ## Prerequisites
 
 - **Server admin access** — Function registration is restricted to users with the `server:admin` role, since it affects server-wide function availability.

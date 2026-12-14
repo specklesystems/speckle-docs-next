@@ -1,80 +1,74 @@
 ---
-title: Environment Variables
-description: Complete reference for environment variables used to configure Speckle server. Learn about server settings, database configuration, storage options, security settings, and production requirements.
+title: Configure server credentials and email
+sidebarTitle: Secrets and email
+description: Provide the Speckle Next license key, service credentials and session secret without storing their values in Helm configuration.
+tag: Enterprise
 ---
 
-## Environment Files
+Create the application Secret **before** you install the chart. The example uses the chart's default Secret name, `server-vars`, in the `speckle` namespace. This is separate from the [registry Secret](/developers/server/getting-started#prepare-kubernetes).
 
-Copy the example files to configure your environment:
+## Prepare the required keys
+
+Use your secret manager to supply the following entries. Keep the same session secret across replicas and updates. Never store secret values in `values.yaml`, source control or command history.
+
+| Key in `server-vars` | Value                                                                                                                                 |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `license_token`      | Your [Speckle Next Enterprise license key](/developers/server/deployment/enterprise-license#license-key), required to run the server. |
+| `session_secret`     | A unique, cryptographically random session secret. Generate it once, for example with `openssl rand -hex 32`, and save it securely.   |
+| `postgres_url`       | The full PostgreSQL connection URI for the new database.                                                                              |
+| `redis_url`          | The connection URI for your Valkey or Redis instance.                                                                                 |
+| `s3_secret_key`      | The secret access key for [object storage](/developers/server/configuration/database-setup#prepare-a-private-bucket).                 |
+
+## Create the Secret
+
+If your secret manager creates Kubernetes Secrets directly, configure the entries above and skip the creation command. Otherwise, mount each value as a separate file named after its key in a protected directory outside your repository. Use raw values with no trailing newline. Set `SECRET_DIR` to the directory path.
 
 ```bash
-cp packages/server/.env.example packages/server/.env
-cp packages/server/.env.test-example packages/server/.env.test
-cp packages/frontend-2/.env.example packages/frontend-2/.env
+kubectl -n speckle create secret generic server-vars \
+  --from-file=license_token="${SECRET_DIR:?Set SECRET_DIR first}/license_token" \
+  --from-file=session_secret="$SECRET_DIR/session_secret" \
+  --from-file=postgres_url="$SECRET_DIR/postgres_url" \
+  --from-file=redis_url="$SECRET_DIR/redis_url" \
+  --from-file=s3_secret_key="$SECRET_DIR/s3_secret_key"
 ```
 
-## Key Variables
+Verify the key names and sizes without printing the values:
 
-### Server Configuration
-
-```env
-SPECKLE_SERVER_URL=http://localhost:3000
-NODE_ENV=development
-PORT=3000
+```bash
+kubectl -n speckle describe secret server-vars
 ```
 
-### Database
-
-```env
-POSTGRES_DB=speckle
-POSTGRES_USER=speckle
-POSTGRES_PASSWORD=speckle
-POSTGRES_HOST=localhost
-POSTGRES_PORT=5432
-```
-
-### Storage
-
-```env
-REDIS_URL=redis://localhost:6379
-MINIO_ROOT_USER=minioadmin
-MINIO_ROOT_PASSWORD=minioadmin
-MINIO_ENDPOINT=localhost
-MINIO_PORT=9000
-```
-
-### Security
-
-```env
-SESSION_SECRET=your-session-secret
-```
+All five entries must be present and nonempty. Restrict read access to Secrets and remove any temporary copies of the files once your secret manager has retained them.
 
 ## Email
 
-### Workspace domain requests
+To send invitations, password resets and verification messages, configure an SMTP account. Add `email_password` to `server-vars` before enabling email. If you use the command above, include `--from-file=email_password="$SECRET_DIR/email_password"` when creating the Secret.
 
-When a workspace admin [requests a domain](/workspaces/domain-protection#request-a-domain-you-cannot-verify) they have no verified email on, server admins are notified in the app and by email. Set this variable to copy that email to another inbox:
+Merge this example into `values.yaml` for an SMTP server using STARTTLS on port 587. Replace the host, addresses and username with your provider's values.
 
-```env
-WORKSPACE_DOMAIN_REQUEST_SUPPORT_EMAIL=
+```yaml
+server:
+  email:
+    enabled: true
+    host: smtp.example.com
+    port: '587'
+    username: speckle@example.com
+    from: speckle@example.com
+    secure: false
+    requireTLS: true
+    workspaceDomainRequestInbox: admins@example.com
 ```
 
-Leave it unset to use the server's admin contact (Server settings, **Admin contact**). If that contact is empty too, only server admins are notified. If the inbox is the same address as a server admin, that person receives one email.
+`secure: false` starts the connection without implicit TLS. `requireTLS: true` requires the upgrade to TLS. For implicit TLS, use your provider's port and `secure: true`.
 
-A self-hosted server has no Speckle address built in. Speckle receives these requests only if this variable, or the admin contact, is set to an address at Speckle.
+Send a test invitation and confirm delivery before requiring verified email. If email is unavailable during setup, leave `server.email.enabled` off and don't require verification.
 
-On Kubernetes, set `server.email.workspaceDomainRequestInbox`. See [Configure your deployment](/developers/server/deployment/kubernetes-with-helm#configure-your-deployment).
+### Workspace domain requests
 
-## Production
+Set `server.email.workspaceDomainRequestInbox` to copy [domain requests](/workspaces/domain-protection#request-a-domain-you-cannot-verify) to another inbox. Leave it unset to use the server's admin contact. If neither is configured, only server admins receive the notifications.
 
-For production, ensure you:
+## Apply credential changes
 
-- Use strong secrets for SESSION_SECRET
-- Set NODE_ENV=production
-- Configure proper email settings
-- Use secure database credentials
+After rotating a credential, update its Secret and restart the deployments that consume it as an environment variable. For example, [renew a license key](/developers/server/deployment/enterprise-license#license-key) by restarting the API server. For changes to Helm values, [update the release](/developers/server/upgrades/introduction#apply-the-update).
 
-<Note>
-  For complete environment variable reference, see the `.env.example` files in the [Speckle server
-  repository](https://github.com/specklesystems/speckle-server).
-</Note>
+Next, [configure file processing](/developers/server/deployment/jobs).

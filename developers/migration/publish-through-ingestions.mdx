@@ -6,11 +6,14 @@ noindex: true
 ---
 
 <Warning>
-  **This page is for developers who publish data to Speckle from code**: scripts calling
-  `client.version.create` (specklepy) or `client.Version.Create` (Speckle.Sdk for .NET), older
-  scripts calling the `commitCreate` GraphQL mutation (including SketchUp-era tooling), and Speckle
-  Automate function authors. If a deprecation warning in your SDK pointed you here, this is the
-  right place. Desktop connector and web app users are not affected.
+  **This page covers older publishing calls on `app.speckle.systems`.** Speckle Next doesn't expose `commitCreate` or `versionMutations.create`. For Speckle Next, [publish via an ingestion](#what-to-call-instead) rather than waiting on an older call.
+
+The examples below cover scripts calling
+`client.version.create` (specklepy) or `client.Version.Create` (Speckle.Sdk for .NET), older
+scripts calling the `commitCreate` GraphQL mutation (including SketchUp-era tooling), and Speckle
+Automate function authors. If a deprecation warning in your SDK pointed you here, this is the
+right place. Desktop connector and web app users are not affected.
+
 </Warning>
 
 ## What changed
@@ -28,8 +31,8 @@ The practical consequence: **code that creates a version and immediately reads i
 You do not create this ingestion yourself: on these calls the server creates and drives it, and your job is only to observe it. Creating your own ingestion is part of the upload paths that replace these calls, such as `SendPipeline` in the .NET SDK.
 
 <Note>
-  This applies to app.speckle.systems and to self-hosted servers running **2026.9 or later**. It is
-  part of the wider [data model migration](/developers/migration/data-model-migration).
+  This describes a change to the publishing API, not a server upgrade. See the [data model
+  migration](/developers/migration/data-model-migration) for other changes to client code.
 </Note>
 
 ## What to call instead

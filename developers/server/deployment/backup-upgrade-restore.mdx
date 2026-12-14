@@ -1,127 +1,55 @@
 ---
-title: Server Maintenance
-description: Complete guide to backing up, upgrading, and restoring Speckle server databases. Learn how to set up pgAdmin, create backups, perform upgrades, and restore data using Docker Compose.
+title: Back up and restore Speckle Next
+sidebarTitle: Backup and recovery
+description: Protect your database, model files and configuration together, then verify you can recover a working server.
+tag: Enterprise
 ---
 
-We recommend backing up your database regularly, especially before upgrading Speckle. Backing up a database is often required for a database upgrade, migrating your database between servers, or recovering from an incident.
+A database backup alone won't restore a model. PostgreSQL holds the records that identify each version. Object storage holds the files and model data those records refer to. Plan to recover both to a consistent point.
 
-Speckle's preferred method of backing up and restoring data in a Postgres database is with pgAdmin. This guide assumes you are running Speckle via Docker Compose.
+## Choose a recovery point
 
-## Prerequisites
+Decide how much recent work you can afford to lose and how long recovery can take. Schedule backups accordingly and take a recovery point before [updating the server](/developers/server/upgrades/introduction).
 
-1. Docker should be installed and running
-2. Manual installation instructions should have been completed
+| Protect        | What to keep                                                                                                                                                                                                                   |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| PostgreSQL     | A restorable backup or point-in-time recovery for each database, including the main database.                                                                                                                                  |
+| Object storage | Recoverable copies of the objects in each bucket or container, including versions needed to recover deleted or overwritten files.                                                                                              |
+| Configuration  | The Helm package, image versions and all values files for the running release. Include Gateway, DNS and job scheduling configuration.                                                                                          |
+| Secrets        | Secure, recoverable copies of the [license key](/developers/server/deployment/enterprise-license#license-key), session secret, encryption keys, credentials and certificates. Keep secrets separate from the deployment files. |
 
-## Setup pgAdmin
+## Take a consistent backup
 
-<Steps>
-<Step title="Check and start pgAdmin">
-Check if pgAdmin is already running:
-```bash
-docker ps --filter name='pgadmin'
-```
+1. Pause scheduled updates. For a coordinated snapshot, block new writes, let uploads and processing Jobs finish and stop background writers before capturing the data.
+2. Use your providers' backup tools to capture the databases and object stores. Record the time, backup identifiers and exact chart version together. Cover every configured region.
+3. Confirm each backup completed, protect it from deletion with the live service's credentials and resume traffic. Check that queued work resumes.
 
-If not running, create `docker-compose-pgadmin.yml` with the following configuration:
+Account for pending work in Redis or Valkey in your recovery plan. Replaying a queue against a different database state can repeat operations. Don't use a cache snapshot as the backup of your projects.
 
-```yaml
-version: '3'
-services:
-  pgadmin:
-    image: dpage/pgadmin4
-    restart: always
-    environment:
-      PGADMIN_DEFAULT_EMAIL: 'admin@localhost.com'
-      PGADMIN_DEFAULT_PASSWORD: 'admin'
-    volumes:
-      - pgadmin-data:/var/lib/pgadmin
-    ports:
-      - '127.0.0.1:16543:80'
-networks:
-  default:
-    name: speckle-server
-volumes:
-  pgadmin-data:
-```
+## Rehearse a restore
 
-Then start pgAdmin:
-
-```bash
-docker compose --file docker-compose-pgadmin.yml up --detach
-```
-
-</Step>
-
-<Step title="Access pgAdmin">
-Find the pgAdmin port and access the dashboard:
-```bash
-docker ps --filter name='pgadmin'
-```
-
-Open `http://127.0.0.1:16543/` in your browser (replace 16543 with your actual port).
-
-</Step>
-</Steps>
-
-## Backup
+<Warning>
+  Restore to isolated resources first. Keep the original data intact and prevent the recovery
+  environment from sending invitations, webhooks or sync requests to live systems.
+</Warning>
 
 <Steps>
-  <Step title="Backup database">
-    Connect to pgAdmin, then connect to your Postgres server. Right-click on the `speckle` database,
-    select `Backup...`, choose a location, and click `Backup` to start the process.
+  <Step title="Restore the data">
+    Restore PostgreSQL and object storage to separate destinations for the same recovery point.
+    Check that the restored database and files are accessible only to the recovery environment.
+  </Step>
+  <Step title="Reconnect the services">
+    Configure the recovery hostname, certificate, storage origins, cache and Secrets. Check that no
+    connection points at a live database, bucket or queue.
+  </Step>
+  <Step title="Start the recorded build">
+    Use the chart, image versions and keys saved with the backup. Confirm that the deployments
+    become ready and sign in with an existing administrator account.
+  </Step>
+  <Step title="Check the recovered models">
+    Open project versions from before the recovery point, including a recent one. Check geometry,
+    file downloads and permissions, then upload a test file and confirm it finishes processing.
   </Step>
 </Steps>
 
-## Upgrade
-
-<Steps>
-<Step title="Deploy new version">
-Clone the Speckle Server repository and deploy the updated version:
-```bash
-git clone https://github.com/specklesystems/speckle-server.git
-cd speckle-server
-git checkout tags/2.9.0 -b main
-docker compose -f ./docker-compose-deps.yml up --detach
-```
-</Step>
-
-<Step title="Verify deployment">Check that all containers are running: ```bash docker ps```</Step>
-
-<Step title="Stop and clean up old database">
-⚠️ **CAUTION** This will cause Speckle to stop working until restored. Notify users before proceeding.
-
-Stop and remove the old Postgres container:
-
-```bash
-docker stop speckle-server-postgres-1
-docker rm speckle-server-postgres-1
-```
-
-Find and delete the database volume:
-
-```bash
-docker volume ls --filter name='postgres'
-docker volume rm speckle-server_postgres-data
-```
-
-</Step>
-</Steps>
-
-## Restore
-
-<Steps>
-<Step title="Transfer and restore backup">
-If needed, transfer your backup file to the host machine, then copy it to the pgAdmin container:
-```bash
-docker cp BACKUP_FILE_NAME speckle-server-pgadmin-1:'/var/lib/pgadmin/storage/admin_localhost.com/'
-```
-
-Connect to pgAdmin, create a new `speckle` database, then right-click it and select `restore` to load your backup.
-
-</Step>
-
-<Step title="Verify restoration">
-Deploy the Speckle server if it is not already running, and verify the data is correct.
-</Step>
-</Steps>
-
-Your database has been successfully backed up, upgraded, and restored. Regular backups are recommended as part of your maintenance routine, regardless of whether you're performing upgrades.
+Record the recovery time and any missing work. During an incident, prevent writes to the original deployment before routing users to the recovered one. Confirm only one deployment is accepting writes before resuming integrations and alpha updates.

@@ -412,29 +412,32 @@
       "tab": "Server",
       "groups": [
         {
-          "group": "Speckle Server",
+          "group": "Self-host Speckle Next",
           "pages": [
             "developers/server/introduction",
             "developers/server/self-hosted-vs-cloud-hosted-speckle",
-            "developers/server/getting-started",
-            "developers/server/architecture",
-            "developers/server/deployment-options"
+            "developers/server/architecture"
           ]
         },
         {
-          "group": "Deployment",
+          "group": "Install a new server",
           "pages": [
-            "developers/server/deployment/kubernetes-with-helm",
-            "developers/server/deployment/backup-upgrade-restore",
-            "developers/server/deployment/enterprise-license",
-            "developers/server/deployment/enterprise-license-automate",
-            "developers/server/deployment/enterprise-license-intelligence",
-            "developers/server/deployment/enterprise-license-desktop-ui"
+            "developers/server/getting-started",
+            "developers/server/configuration/database-setup",
+            "developers/server/configuration/ssl-certificates",
+            "developers/server/configuration/environment-variables",
+            "developers/server/deployment/jobs",
+            "developers/server/deployment/kubernetes-with-helm"
           ]
         },
         {
-          "group": "Local Development",
-          "pages": ["developers/server/development/setup"]
+          "group": "Operate your server",
+          "pages": [
+            "developers/server/deployment/enterprise-license",
+            "developers/server/upgrades/introduction",
+            "developers/server/deployment/backup-upgrade-restore",
+            "developers/server/management/monitoring"
+          ]
         }
       ]
     },

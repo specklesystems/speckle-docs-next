@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Speckle Preview Service API",
-    "description": "Preview images and videos of Speckle projects, models, versions, and objects. The paths keep the server's original names: `streamId` is the project id, `branchName` the model name, and `commitId` the version id.",
+    "description": "Get preview images and videos for projects, models and versions. Speckle Next uses `streamId` for the project ID, `branchName` for the model name and `commitId` for the version ID. Object ID previews are specific to `app.speckle.systems`.",
     "version": "1.0.0",
     "contact": {
       "name": "Speckle Support",
@@ -12,11 +12,11 @@
   "servers": [
     {
       "url": "https://app.speckle.systems",
-      "description": "Speckle Cloud (Production)"
+      "description": "Speckle Cloud"
     },
     {
       "url": "https://YOUR_SERVER_URL",
-      "description": "Self-hosted instance (replace with your server URL)"
+      "description": "Self-hosted Speckle Next Enterprise (replace with your server hostname)"
     }
   ],
   "security": [
@@ -30,7 +30,7 @@
       "bearerAuth": {
         "type": "http",
         "scheme": "bearer",
-        "description": "Personal access token with the `streams:read` scope. Only needed for private projects."
+        "description": "Personal access token with read access to the project and version. Public projects need no token."
       }
     }
   },
@@ -48,7 +48,7 @@
           },
           {}
         ],
-        "description": "The preview of the project's newest version on any model. Public projects need no token; otherwise send a token with read access to the project. On Speckle Cloud and Speckle Enterprise Server, a token restricted to particular models or versions must also cover the version the preview comes from. The response is an image even when there is nothing to show: a project, model or version without a preview gets a placeholder PNG, and the first request for an object without a preview queues its render. While a render is queued, running, or failed, the placeholder carries `X-Preview-Error: true` and is not cached. Append `/{angle}` to pick another image of the same preview; see the endpoint's angle variant. Add `?postprocess=og` for a 1200×627 Open Graph image with the project name over the preview.",
+        "description": "Get the preview of the newest model version you can access in the project. Public projects need no token. Otherwise, your token must allow access to the project and the version. An unavailable preview returns a placeholder PNG. While the render is queued, running or failed, the placeholder carries `X-Preview-Error: true` and is not cached. Append `/{angle}` to choose the preview format. Add `?postprocess=og` to the still image URL for a 1200×627 Open Graph image.",
         "parameters": [
           {
             "name": "streamId",
@@ -105,7 +105,7 @@
             }
           },
           "401": {
-            "description": "No valid token for a non-public project. Speckle Cloud and Enterprise Server answer with this status and a placeholder image; the open-source server answers 200 with an error image.",
+            "description": "No valid token for a non-public project. The response includes a placeholder image.",
             "content": {
               "image/png": {
                 "schema": {
@@ -127,7 +127,7 @@
             }
           },
           "404": {
-            "description": "No such project. On Speckle Cloud and Enterprise Server, also an archived project or a missing preview file.",
+            "description": "The requested resource or preview file was not found.",
             "content": {
               "image/png": {
                 "schema": {
@@ -153,7 +153,7 @@
           },
           {}
         ],
-        "description": "The preview of the project's newest version on any model. Public projects need no token; otherwise send a token with read access to the project. On Speckle Cloud and Speckle Enterprise Server, a token restricted to particular models or versions must also cover the version the preview comes from. The response is an image even when there is nothing to show: a project, model or version without a preview gets a placeholder PNG, and the first request for an object without a preview queues its render. While a render is queued, running, or failed, the placeholder carries `X-Preview-Error: true` and is not cached.",
+        "description": "Get the preview of the newest model version you can access in the project. Public projects need no token. Otherwise, your token must allow access to the project and the version. An unavailable preview returns a placeholder PNG. While the render is queued, running or failed, the placeholder carries `X-Preview-Error: true` and is not cached.",
         "parameters": [
           {
             "name": "streamId",
@@ -171,7 +171,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "The preview key. On Speckle Cloud and Speckle Enterprise Server: `0` (the still image), `spin` (a WebM turntable video), or `all` (a stitched sprite, on previews without a video). On the open-source Speckle Server: `0` to `23` (24 angles around the model) or `all` (all of them in one sprite)."
+            "description": "Use `0` for a still image or `spin` for a WebM turntable video. Older previews on `app.speckle.systems` may have a stitched sprite (`all`) instead of a video."
           },
           {
             "name": "postprocess",
@@ -219,7 +219,7 @@
             }
           },
           "401": {
-            "description": "No valid token for a non-public project. Speckle Cloud and Enterprise Server answer with this status and a placeholder image; the open-source server answers 200 with an error image.",
+            "description": "No valid token for a non-public project. The response includes a placeholder image.",
             "content": {
               "image/png": {
                 "schema": {
@@ -241,7 +241,7 @@
             }
           },
           "404": {
-            "description": "No such project. On Speckle Cloud and Enterprise Server, also an archived project or a missing preview file.",
+            "description": "The requested resource or preview file was not found.",
             "content": {
               "image/png": {
                 "schema": {
@@ -267,7 +267,7 @@
           },
           {}
         ],
-        "description": "The preview of the newest version of the model with this name. Public projects need no token; otherwise send a token with read access to the project. On Speckle Cloud and Speckle Enterprise Server, a token restricted to particular models or versions must also cover the version the preview comes from. The response is an image even when there is nothing to show: a project, model or version without a preview gets a placeholder PNG, and the first request for an object without a preview queues its render. While a render is queued, running, or failed, the placeholder carries `X-Preview-Error: true` and is not cached. Append `/{angle}` to pick another image of the same preview; see the endpoint's angle variant. Add `?postprocess=og` for a 1200×627 Open Graph image with the project name over the preview.",
+        "description": "Get the latest preview for the named model. Public projects need no token. Otherwise, your token must allow access to the project and the version. An unavailable preview returns a placeholder PNG. While the render is queued, running or failed, the placeholder carries `X-Preview-Error: true` and is not cached. Append `/{angle}` to choose the preview format. Add `?postprocess=og` to the still image URL for a 1200×627 Open Graph image.",
         "parameters": [
           {
             "name": "streamId",
@@ -333,7 +333,7 @@
             }
           },
           "401": {
-            "description": "No valid token for a non-public project. Speckle Cloud and Enterprise Server answer with this status and a placeholder image; the open-source server answers 200 with an error image.",
+            "description": "No valid token for a non-public project. The response includes a placeholder image.",
             "content": {
               "image/png": {
                 "schema": {
@@ -355,7 +355,7 @@
             }
           },
           "404": {
-            "description": "No such project. On Speckle Cloud and Enterprise Server, also an archived project or a missing preview file.",
+            "description": "The requested resource or preview file was not found.",
             "content": {
               "image/png": {
                 "schema": {
@@ -381,7 +381,7 @@
           },
           {}
         ],
-        "description": "The preview of the newest version of the model with this name. Public projects need no token; otherwise send a token with read access to the project. On Speckle Cloud and Speckle Enterprise Server, a token restricted to particular models or versions must also cover the version the preview comes from. The response is an image even when there is nothing to show: a project, model or version without a preview gets a placeholder PNG, and the first request for an object without a preview queues its render. While a render is queued, running, or failed, the placeholder carries `X-Preview-Error: true` and is not cached.",
+        "description": "Get the latest preview for the named model. Public projects need no token. Otherwise, your token must allow access to the project and the version. An unavailable preview returns a placeholder PNG. While the render is queued, running or failed, the placeholder carries `X-Preview-Error: true` and is not cached.",
         "parameters": [
           {
             "name": "streamId",
@@ -408,7 +408,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "The preview key. On Speckle Cloud and Speckle Enterprise Server: `0` (the still image), `spin` (a WebM turntable video), or `all` (a stitched sprite, on previews without a video). On the open-source Speckle Server: `0` to `23` (24 angles around the model) or `all` (all of them in one sprite)."
+            "description": "Use `0` for a still image or `spin` for a WebM turntable video. Older previews on `app.speckle.systems` may have a stitched sprite (`all`) instead of a video."
           },
           {
             "name": "postprocess",
@@ -456,7 +456,7 @@
             }
           },
           "401": {
-            "description": "No valid token for a non-public project. Speckle Cloud and Enterprise Server answer with this status and a placeholder image; the open-source server answers 200 with an error image.",
+            "description": "No valid token for a non-public project. The response includes a placeholder image.",
             "content": {
               "image/png": {
                 "schema": {
@@ -478,7 +478,7 @@
             }
           },
           "404": {
-            "description": "No such project. On Speckle Cloud and Enterprise Server, also an archived project or a missing preview file.",
+            "description": "The requested resource or preview file was not found.",
             "content": {
               "image/png": {
                 "schema": {
@@ -504,7 +504,7 @@
           },
           {}
         ],
-        "description": "The preview of a specific version. Public projects need no token; otherwise send a token with read access to the project. On Speckle Cloud and Speckle Enterprise Server, a token restricted to particular models or versions must also cover the version the preview comes from. The response is an image even when there is nothing to show: a project, model or version without a preview gets a placeholder PNG, and the first request for an object without a preview queues its render. While a render is queued, running, or failed, the placeholder carries `X-Preview-Error: true` and is not cached. Append `/{angle}` to pick another image of the same preview; see the endpoint's angle variant. Add `?postprocess=og` for a 1200×627 Open Graph image with the project name over the preview.",
+        "description": "Get the preview of a specific version. Public projects need no token. Otherwise, your token must allow access to the project and the version. An unavailable preview returns a placeholder PNG. While the render is queued, running or failed, the placeholder carries `X-Preview-Error: true` and is not cached. Append `/{angle}` to choose the preview format. Add `?postprocess=og` to the still image URL for a 1200×627 Open Graph image.",
         "parameters": [
           {
             "name": "streamId",
@@ -570,7 +570,7 @@
             }
           },
           "401": {
-            "description": "No valid token for a non-public project. Speckle Cloud and Enterprise Server answer with this status and a placeholder image; the open-source server answers 200 with an error image.",
+            "description": "No valid token for a non-public project. The response includes a placeholder image.",
             "content": {
               "image/png": {
                 "schema": {
@@ -592,7 +592,7 @@
             }
           },
           "404": {
-            "description": "No such project. On Speckle Cloud and Enterprise Server, also an archived project or a missing preview file.",
+            "description": "The requested resource or preview file was not found.",
             "content": {
               "image/png": {
                 "schema": {
@@ -618,7 +618,7 @@
           },
           {}
         ],
-        "description": "The preview of a specific version. Public projects need no token; otherwise send a token with read access to the project. On Speckle Cloud and Speckle Enterprise Server, a token restricted to particular models or versions must also cover the version the preview comes from. The response is an image even when there is nothing to show: a project, model or version without a preview gets a placeholder PNG, and the first request for an object without a preview queues its render. While a render is queued, running, or failed, the placeholder carries `X-Preview-Error: true` and is not cached.",
+        "description": "Get the preview of a specific version. Public projects need no token. Otherwise, your token must allow access to the project and the version. An unavailable preview returns a placeholder PNG. While the render is queued, running or failed, the placeholder carries `X-Preview-Error: true` and is not cached.",
         "parameters": [
           {
             "name": "streamId",
@@ -645,7 +645,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "The preview key. On Speckle Cloud and Speckle Enterprise Server: `0` (the still image), `spin` (a WebM turntable video), or `all` (a stitched sprite, on previews without a video). On the open-source Speckle Server: `0` to `23` (24 angles around the model) or `all` (all of them in one sprite)."
+            "description": "Use `0` for a still image or `spin` for a WebM turntable video. Older previews on `app.speckle.systems` may have a stitched sprite (`all`) instead of a video."
           },
           {
             "name": "postprocess",
@@ -693,7 +693,7 @@
             }
           },
           "401": {
-            "description": "No valid token for a non-public project. Speckle Cloud and Enterprise Server answer with this status and a placeholder image; the open-source server answers 200 with an error image.",
+            "description": "No valid token for a non-public project. The response includes a placeholder image.",
             "content": {
               "image/png": {
                 "schema": {
@@ -715,7 +715,7 @@
             }
           },
           "404": {
-            "description": "No such project. On Speckle Cloud and Enterprise Server, also an archived project or a missing preview file.",
+            "description": "The requested resource or preview file was not found.",
             "content": {
               "image/png": {
                 "schema": {
@@ -732,6 +732,12 @@
       "get": {
         "summary": "Get an Object's Preview",
         "operationId": "getObjectPreview",
+        "servers": [
+          {
+            "url": "https://app.speckle.systems",
+            "description": "Speckle Cloud"
+          }
+        ],
         "tags": [
           "Previews"
         ],
@@ -741,7 +747,7 @@
           },
           {}
         ],
-        "description": "The preview rendered for an object id. The first request for an object without a preview queues its render. Public projects need no token; otherwise send a token with read access to the project. On Speckle Cloud and Speckle Enterprise Server, a token restricted to particular models or versions must also cover the version the preview comes from. The response is an image even when there is nothing to show: a project, model or version without a preview gets a placeholder PNG, and the first request for an object without a preview queues its render. While a render is queued, running, or failed, the placeholder carries `X-Preview-Error: true` and is not cached. Append `/{angle}` to pick another image of the same preview; see the endpoint's angle variant. Add `?postprocess=og` for a 1200×627 Open Graph image with the project name over the preview.",
+        "description": "Available on `app.speckle.systems`, not on Speckle Next. For Speckle Next, request a preview by version ID instead. Public projects need no token. Otherwise, your token must allow access to the project and the version. An unavailable preview returns a placeholder PNG. While the render is queued, running or failed, the placeholder carries `X-Preview-Error: true` and is not cached. Append `/{angle}` to choose the preview format. Add `?postprocess=og` to the still image URL for a 1200×627 Open Graph image.",
         "parameters": [
           {
             "name": "streamId",
@@ -807,7 +813,7 @@
             }
           },
           "401": {
-            "description": "No valid token for a non-public project. Speckle Cloud and Enterprise Server answer with this status and a placeholder image; the open-source server answers 200 with an error image.",
+            "description": "No valid token for a non-public project. The response includes a placeholder image.",
             "content": {
               "image/png": {
                 "schema": {
@@ -829,7 +835,7 @@
             }
           },
           "404": {
-            "description": "No such project. On Speckle Cloud and Enterprise Server, also an archived project or a missing preview file.",
+            "description": "The requested resource or preview file was not found.",
             "content": {
               "image/png": {
                 "schema": {
@@ -846,6 +852,12 @@
       "get": {
         "summary": "Get an Object's Preview at an Angle",
         "operationId": "getObjectPreviewAtAngle",
+        "servers": [
+          {
+            "url": "https://app.speckle.systems",
+            "description": "Speckle Cloud"
+          }
+        ],
         "tags": [
           "Previews"
         ],
@@ -855,7 +867,7 @@
           },
           {}
         ],
-        "description": "The preview rendered for an object id. The first request for an object without a preview queues its render. Public projects need no token; otherwise send a token with read access to the project. On Speckle Cloud and Speckle Enterprise Server, a token restricted to particular models or versions must also cover the version the preview comes from. The response is an image even when there is nothing to show: a project, model or version without a preview gets a placeholder PNG, and the first request for an object without a preview queues its render. While a render is queued, running, or failed, the placeholder carries `X-Preview-Error: true` and is not cached.",
+        "description": "Available on `app.speckle.systems`, not on Speckle Next. For Speckle Next, request a preview by version ID instead. Public projects need no token. Otherwise, your token must allow access to the project and the version. An unavailable preview returns a placeholder PNG. While the render is queued, running or failed, the placeholder carries `X-Preview-Error: true` and is not cached.",
         "parameters": [
           {
             "name": "streamId",
@@ -882,7 +894,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "The preview key. On Speckle Cloud and Speckle Enterprise Server: `0` (the still image), `spin` (a WebM turntable video), or `all` (a stitched sprite, on previews without a video). On the open-source Speckle Server: `0` to `23` (24 angles around the model) or `all` (all of them in one sprite)."
+            "description": "Use `0` for a still image or `spin` for a WebM turntable video. Older previews on `app.speckle.systems` may have a stitched sprite (`all`) instead of a video."
           },
           {
             "name": "postprocess",
@@ -930,7 +942,7 @@
             }
           },
           "401": {
-            "description": "No valid token for a non-public project. Speckle Cloud and Enterprise Server answer with this status and a placeholder image; the open-source server answers 200 with an error image.",
+            "description": "No valid token for a non-public project. The response includes a placeholder image.",
             "content": {
               "image/png": {
                 "schema": {
@@ -952,7 +964,7 @@
             }
           },
           "404": {
-            "description": "No such project. On Speckle Cloud and Enterprise Server, also an archived project or a missing preview file.",
+            "description": "The requested resource or preview file was not found.",
             "content": {
               "image/png": {
                 "schema": {

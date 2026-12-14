@@ -1,204 +1,81 @@
 ---
-title: Docker Compose Quickstart
-sidebarTitle: Getting Started
-description: Run the public Speckle server with Docker Compose for development, evaluation, and testing.
+title: Prepare a fresh Speckle Next installation
+sidebarTitle: Prepare the cluster
+description: Get Enterprise access, download the newest alpha chart and prepare Kubernetes for your first Speckle Next release.
+tag: Enterprise
 ---
 
+Use a new Kubernetes namespace and dedicated data services for each server. This guide uses `speckle` for both the application namespace and the Helm release name. For a server that's already running, [update the existing release](/developers/server/upgrades/introduction) instead.
+
+## Get Enterprise access
+
+Ask your Speckle representative for:
+
+- A valid Speckle Next Enterprise [license key](/developers/server/deployment/enterprise-license#license-key). The server checks it at startup.
+- Read access to the private Next chart, application images and converter image. Confirm which converter image to use with your alpha build. Registry access doesn't license the server.
+
+Use a workstation with Bash, `kubectl`, Helm with OCI support, [crane](https://github.com/google/go-containerregistry/tree/main/cmd/crane) and GNU `sort`. Keep the shell open and run the examples from the same working directory.
+
+## Download the newest alpha
+
+Speckle Next has no stable server release yet. The alpha channel consists of versioned charts ending in `-alpha.` and a run number. Choose the highest matching version, not a branch build or a floating image tag.
+
+Use a private directory outside your repository for registry authentication. Set `DOCKER_CONFIG` to that directory. Have your secret manager supply a Docker `config.json` there with **only** read credentials for `ghcr.io` under `auths`. A workstation credential helper alone won't work for the Kubernetes pull Secret.
+
+```bash
+export HELM_REGISTRY_CONFIG="${DOCKER_CONFIG:?Set DOCKER_CONFIG first}/config.json"
+REPO=ghcr.io/specklesystems/speckle-next/speckle-server-chart
+VERSION=$(crane ls "$REPO" | grep -E '^[0-9]+\.[0-9]+\.[0-9]+-alpha\.[0-9]+$' | sort -V | tail -n 1)
+echo "Selected alpha: $VERSION"
+```
+
+If no version appears, stop and check your registry access. On macOS, use GNU `gsort` in place of `sort` if your `sort` doesn't support `-V`.
+
+```bash
+helm pull "oci://$REPO" --version "${VERSION:?No alpha selected}"
+CHART="./speckle-server-chart-${VERSION}.tgz"
+helm show chart "$CHART"
+helm show values "$CHART" > "defaults-${VERSION}.yaml"
+```
+
+Check that `version` and `appVersion` match the selected alpha. Keep the package and defaults for comparison on the next update. Put only your overrides in `values.yaml` and `jobs.yaml`; copying the defaults would also pin the application's images to this build.
+
+## Prepare Kubernetes
+
+Use a cluster with a Gateway API controller, a working `GatewayClass` and enough capacity for the [application and its Jobs](/developers/server/architecture). You need permission to create namespaces and set up cluster-wide scheduling and access rules. Coordinate these with your cluster administrator.
+
 <Warning>
-  This Docker Compose path is for development, evaluation, and testing. Speckle does not recommend
-  Docker Compose for production deployments. For a customer-operated production environment, use
-  [Kubernetes](/developers/server/deployment/kubernetes-with-helm). Speckle Enterprise Server also
-  requires Kubernetes.
+  Restrict access to the new hostname to the person setting up the server. The first registered
+  account becomes a server administrator. Keep the restriction in place until that account is
+  secured.
 </Warning>
 
-## Prerequisites
-
-- **Linux VM** with at least 4GB RAM
-- **x86_64** CPU architecture
-- **Docker** and **Docker Compose** installed
-
-## Quick Start
-
-<Steps>
-<Step title="Create Directory">
+Confirm the target cluster and node architecture before creating resources. The converter image runs on `linux/amd64`. If your cluster uses Arm nodes, provide a separate pool of x86-64 Linux nodes for [file processing](/developers/server/deployment/jobs#provide-a-node-pool).
 
 ```bash
-mkdir /opt/speckle/
-cd /opt/speckle/
+kubectl config current-context
+kubectl get nodes -L kubernetes.io/os,kubernetes.io/arch
+kubectl get gatewayclass
+kubectl get priorityclass
 ```
 
-</Step>
-<Step title="Create Object Storage Config">
-
-Speckle stores files and 3D data in S3-compatible object storage. This guide uses
-[Garage](https://garagehq.deuxfleurs.fr/), which needs a small config file. Create
-`garage.toml` next to the compose file:
-
-```toml
-metadata_dir = "/data/meta"
-data_dir = "/data/blocks"
-db_engine = "sqlite"
-replication_factor = 1
-
-rpc_bind_addr = "[::]:3901"
-rpc_public_addr = "127.0.0.1:3901"
-# replace with your own: `openssl rand -hex 32`
-rpc_secret = "5a3e2c6d8f0b1e4a7c9d2f5b8e1a4c7d0f3b6e9a2c5d8f1b4e7a0c3d6f9b2e5a"
-
-[s3_api]
-s3_region = "us-east-1"
-api_bind_addr = "[::]:9000"
-root_domain = ".s3.garage.localhost"
-```
-
-</Step>
-<Step title="Create Docker Compose File">
-
-Create a file named `docker-compose.yml` with the following content:
-
-```yaml
-version: '2.3'
-name: 'speckle-server'
-
-services:
-  postgres:
-    image: 'postgres:18.3-alpine3.23'
-    restart: always
-    environment:
-      POSTGRES_DB: speckle
-      POSTGRES_USER: speckle
-      POSTGRES_PASSWORD: speckle
-    volumes:
-      - ./postgres-data:/var/lib/postgresql/data/
-
-  redis:
-    image: 'valkey/valkey:8-alpine'
-    restart: always
-    volumes:
-      - ./redis-data:/data
-
-  garage:
-    image: 'dxflrs/garage:v2.4.1'
-    command: /garage server --single-node --default-access-key --default-bucket
-    restart: always
-    environment:
-      GARAGE_DEFAULT_ACCESS_KEY: 'minioadmin'
-      GARAGE_DEFAULT_SECRET_KEY: 'minioadminminioadmin'
-      GARAGE_DEFAULT_BUCKET: 'speckle-server'
-    ports:
-      - '127.0.0.1:9000:9000'
-    volumes:
-      - ./garage.toml:/etc/garage.toml:ro
-      - ./garage-data:/data
-
-  speckle-ingress:
-    image: speckle/speckle-docker-compose-ingress:latest
-    restart: always
-    ports:
-      - '127.0.0.1:80:8080'
-
-  speckle-frontend-2:
-    image: speckle/speckle-frontend-2:latest
-    restart: always
-    environment:
-      NUXT_PUBLIC_SERVER_NAME: 'local'
-      NUXT_PUBLIC_API_ORIGIN: 'http://127.0.0.1'
-      NUXT_PUBLIC_BACKEND_API_ORIGIN: 'http://speckle-server:3000'
-      NUXT_PUBLIC_BASE_URL: 'http://127.0.0.1'
-      NUXT_REDIS_URL: 'redis://redis'
-      # Set to true if running it w/ SSL
-      NUXT_PUBLIC_SSL_ENABLED: 'false'
-
-  speckle-server:
-    image: speckle/speckle-server:latest
-    restart: always
-    depends_on:
-      - postgres
-      - redis
-      - garage
-    environment:
-      CANONICAL_URL: 'http://127.0.0.1'
-      SESSION_SECRET: 'your-secret-key-here'
-      STRATEGY_LOCAL: 'true'
-      POSTGRES_URL: 'postgres'
-      POSTGRES_USER: 'speckle'
-      POSTGRES_PASSWORD: 'speckle'
-      POSTGRES_DB: 'speckle'
-      # File-import jobs are queued in this database; must match the ifc-import-service below
-      FILEIMPORT_QUEUE_POSTGRES_URL: 'postgresql://speckle:speckle@postgres/speckle'
-      # Required on public Speckle Server releases so IFC jobs are queued for ifc-import-service
-      FF_NEXT_GEN_FILE_IMPORTER_ENABLED: 'true'
-      REDIS_URL: 'redis://redis'
-      S3_ENDPOINT: 'http://garage:9000'
-      S3_PUBLIC_ENDPOINT: 'http://127.0.0.1:9000'
-      S3_ACCESS_KEY: 'minioadmin'
-      S3_SECRET_KEY: 'minioadminminioadmin'
-      S3_BUCKET: 'speckle-server'
-      FRONTEND_ORIGIN: 'http://127.0.0.1'
-      EMAIL: 'true'
-      EMAIL_HOST: 'your-email-host-domain-here'
-      EMAIL_PORT: '587' # or another SMTP compatible port as defined by your transactional (SMTP relay) email provider
-      EMAIL_USERNAME: 'your-email-service-username'
-      EMAIL_PASSWORD: 'your-email-service-password'
-      EMAIL_SECURE: 'false' # enable to require SSL (Note that TLS is often preferred; see EMAIL_REQUIRE_TLS)
-      EMAIL_REQUIRE_TLS: 'true' # enable to require TLS. Disable if SSL is used instead.
-      EMAIL_FROM: 'an-email-address-you-own-and-configured-with-your-transactional-email-provider@example.org'
-
-  preview-service:
-    image: speckle/speckle-preview-service:latest
-    restart: always
-    depends_on:
-      - speckle-server
-    environment:
-      REDIS_URL: 'redis://redis'
-
-  webhook-service:
-    image: speckle/speckle-webhook-service:latest
-    restart: always
-    depends_on:
-      - speckle-server
-    environment:
-      PG_CONNECTION_STRING: 'postgres://speckle:speckle@postgres/speckle'
-
-  ifc-import-service:
-    image: speckle/speckle-ifc-import-service:latest
-    restart: always
-    depends_on:
-      - speckle-server
-    environment:
-      FILEIMPORT_QUEUE_POSTGRES_URL: 'postgresql://speckle:speckle@postgres/speckle'
-```
-
-</Step>
-<Step title="Start the Server">
+The API and web app use `high-priority`. Previews and monitoring use `low-priority`. If either class is missing, have the cluster administrator create it. These example priorities are relative to each other; check them against the other workloads on your cluster first. Don't replace existing classes.
 
 ```bash
-docker compose up -d
+kubectl create priorityclass high-priority --value=100
+kubectl create priorityclass low-priority --value=-100
 ```
 
-</Step>
-</Steps>
+Create the application namespace and its image pull Secret. Helm's access to the registry doesn't give Kubernetes access.
 
-## Access Your Server
+```bash
+kubectl create namespace speckle
+kubectl -n speckle create secret generic speckle-registry \
+  --type=kubernetes.io/dockerconfigjson \
+  --from-file=.dockerconfigjson="$HELM_REGISTRY_CONFIG"
+kubectl -n speckle get secret speckle-registry
+```
 
-Once running, access your Speckle server at:
+You should see type `kubernetes.io/dockerconfigjson`. You'll also provide registry access in the [Jobs namespace](/developers/server/deployment/jobs).
 
-- **Frontend**: `http://your-server-ip`
-
-## Next Steps
-
-1. **Create your first user** by visiting the frontend URL
-2. **Configure your server** - a full example is [part of the server repo](https://github.com/specklesystems/speckle-server/blob/main/docker-compose-speckle.yml)
-3. **Use non-default credentials and secrets** before sharing the environment with other testers
-4. **Review logs and resource use** while evaluating your expected workload
-
-## Getting Help
-
-- **Community Forum**: [speckle.community](https://speckle.community)
-- **Professional Support**: [https://speckle.systems/pricing/](https://speckle.systems/pricing/)
-
-<Note>
-  Do not promote this Docker Compose environment into production. Use the [Kubernetes deployment
-  guide](/developers/server/deployment/kubernetes-with-helm) to design a customer-operated
-  production environment.
-</Note>
+Next, [prepare the data services](/developers/server/configuration/database-setup).

@@ -4,10 +4,10 @@ description: 'API reference for workspace operations in SpecklePy'
 ---
 
 <Warning>
-Hosted Server Feature:
-The `WorkspaceResource` is only available on workspace-enabled Speckle deployments, primarily the hosted server at **app.speckle.systems**.
+Workspace Servers Only:
+The `WorkspaceResource` is available on workspace-enabled Speckle servers: the hosted server at **app.speckle.systems** and every self-hosted Speckle Next server.
 
-**Self-hosted/open-source server deployments do not include workspace features.** Attempting to use workspace methods on non-workspace servers will raise an error.
+**Older servers without workspaces, such as the open-source Speckle Server (a separate product), do not have it.** Attempting to use workspace methods on non-workspace servers will raise an error.
 
 </Warning>
 
@@ -276,11 +276,11 @@ Fields:
   <Accordion title="Which servers support workspaces?">
     Workspace features are available on:
     - **app.speckle.systems** (hosted Speckle server)
-    - Enterprise deployments with workspace features enabled
+    - Every self-hosted Speckle Next server
 
     Workspace features are **NOT** available on:
-    - Self-hosted open-source Speckle servers
-    - Community edition deployments
+    - The open-source Speckle Server, a separate product
+    - Older self-hosted servers that run without workspaces
 
     Check before using by wrapping calls in try/except blocks.
 

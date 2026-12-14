@@ -26,8 +26,8 @@ closed, so upgrade. Models already published stay readable. For the summary for 
 see [Speckle's new data model](/workspaces/data-model-migration).
 
 <Note>
-  On a self-hosted server running a release before 2026.9, these dates and steps differ. See
-  [Self-hosted servers](/developers/migration/data-model-migration#self-hosted-servers).
+  These dates concern connector compatibility. For self-hosted Speckle Next, [start with the newest
+  alpha](/developers/server/getting-started) regardless of the connector rollout date.
 </Note>
 
 <CardGroup cols={2}>
@@ -70,8 +70,8 @@ When deploying connectors manually, you only need to update connector addons. DU
 Speckle connectors are updated frequently to stay compatible with the continuously updated Speckle server. Connectors are open source and can be inspected for security and compliance. If your organization requires approval for every software update, factor this frequent update cadence into your deployment process: consider a faster approval workflow or allowing automatic updates for patch releases.
 
 <Note>
-  The Speckle server is also open source with delayed releases, so you can inspect changes before
-  deployment if you run a self-hosted instance.
+  If you self-host Speckle Next, the server updates often too: self-hosted servers install from the
+  alpha channel. See [Upgrades](/developers/server/upgrades/introduction).
 </Note>
 
 ### Standard installation
@@ -173,9 +173,8 @@ If the workspace moves to a lower plan, the values you set stay in force, but yo
 them until the workspace is back on Enterprise or Unlimited.
 
 <Note>
-  On a self-hosted Speckle Enterprise Server, your server administrator turns on Intelligence and
-  connects it to your organisation's AI provider. See [Enable
-  Intelligence](/developers/server/deployment/enterprise-license#enable-intelligence).
+  On self-hosted Speckle Next, your server administrator [enables Intelligence and configures the AI
+  provider](/developers/server/deployment/enterprise-license#enable-intelligence).
 </Note>
 
 For the rest of workspace Settings, see [Configuration](/workspaces/configuration#workspace-settings).
@@ -242,7 +241,7 @@ File storage:
 
 ### Self-hosted servers
 
-If your organization uses a self-hosted Speckle server, replace `app.speckle.systems` with your server's domain in all URLs above. Ensure your server domain is allowlisted and accessible from user workstations.
+If your organization self-hosts Speckle Next, replace `app.speckle.systems` with your server's domain in all URLs above, and replace `*.digitaloceanspaces.com` with your object storage endpoint: connectors and browsers upload and download files from it directly. Ensure both are allowlisted and accessible from user workstations. Connectors still need the connector domains in the table above, such as `dui.speckle.systems`.
 
 <Info>
   For self-hosted deployments, see the [Server Deployment Guide](/developers/server/getting-started)
@@ -267,8 +266,9 @@ If your organization requires IP-based firewall rules, you can refer to [Cloudfl
 </Info>
 
 <Note>
-  For organizations with strict egress controls, consider deploying a self-hosted Speckle server to
-  keep all traffic within your network.
+  For organizations with strict egress controls, a self-hosted Speckle Next server keeps API and
+  model traffic on your own infrastructure. It requires an Enterprise license key, and connectors
+  still reach the connector domains listed above.
 </Note>
 
 ## Email deliverability: IP allowlisting
@@ -377,8 +377,11 @@ Depending on your environment, the IP ranges may need to be added to:
 </Accordion>
 
   <Accordion title="Can we deploy connectors without internet access?">
-    No. Connectors require internet access to authenticate users and transfer
-    data. For air-gapped environments, deploy a self-hosted Speckle server
-    within your network.
+    No. Connectors require internet access to authenticate users, load
+    Desktop UI from `dui.speckle.systems`, and transfer data. A self-hosted
+    Speckle Next server keeps your model data on your own infrastructure. For
+    an isolated network, contact
+    [support@speckle.systems](mailto:support@speckle.systems) before you plan
+    the deployment.
   </Accordion>
 </AccordionGroup>

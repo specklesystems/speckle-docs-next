@@ -1,75 +1,36 @@
 ---
-title: Server Architecture
-description: The Speckle server is designed as a modular, scalable system that can handle everything from small team deployments to enterprise-scale installations. This page provides a high-level overview of the server architecture and its components.
+title: Plan the Speckle Next deployment
+sidebarTitle: Architecture
+description: Identify the services the Helm chart runs, the infrastructure you provide and the network paths needed to open a model.
+tag: Enterprise
 ---
 
-## Overview
+A successful sign-in proves that users can reach the web app. Opening a model also depends on storage and background processing. Plan for both paths before you [install the chart](/developers/server/deployment/kubernetes-with-helm).
 
-The Speckle server follows a microservices architecture pattern, with each component responsible for specific functionality while communicating through well-defined APIs. This design allows for:
+## What runs in Kubernetes
 
-- **Scalability**: Components can be scaled independently
-- **Reliability**: Failure in one component doesn't bring down the entire system
-- **Maintainability**: Each component can be updated and maintained separately
-- **Flexibility**: Components can be deployed on different infrastructure as needed
+The [Enterprise license key](/developers/server/deployment/enterprise-license#license-key) lets the API server start. The installation in this guide runs these components:
 
-## Core Services
+| Component        | What it does                                                                                                       |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------ |
+| Web app          | Serves the browser interface.                                                                                      |
+| API server       | Authenticates users, checks permissions, manages projects and schedules work.                                      |
+| Kubernetes Jobs  | Convert uploads, prepare viewer data and process files on demand. They need capacity beyond the long-running pods. |
+| Preview service  | Generates model thumbnails. The default CPU renderer doesn't require a GPU.                                        |
+| Database monitor | Collects PostgreSQL metrics for your monitoring system.                                                            |
 
-### API Server
+## What you provide
 
-The central component that handles all client requests and business logic.
+- A [Gateway and TLS certificate](/developers/server/configuration/ssl-certificates) for one HTTPS hostname. The Gateway routes web, API and WebSocket traffic.
+- [PostgreSQL, object storage and a Redis-compatible service](/developers/server/configuration/database-setup). PostgreSQL holds accounts, permissions and project records. Object storage holds model data and files. Redis or Valkey supports queues and caching.
+- Registry access for your deployment tools and the nodes that pull images. The server needs Kubernetes permissions to [run Jobs](/developers/server/deployment/jobs).
+- An [SMTP service](/developers/server/configuration/environment-variables#email) for invitations, verification and password resets.
 
-Responsibilities:
+## Check the data path
 
-- Authentication & Authorization
-- Project Management
-- Data Operations
-- User Management
-- Webhook Management
+1. A browser or connector contacts the API over HTTPS. The server checks access and issues time-limited URLs for the required storage operations.
+2. The client transfers data directly to or from object storage. A private bucket can serve these signed requests without allowing anonymous reads.
+3. For an upload, the server schedules processing. Jobs must be able to reach the server and the storage URLs they receive.
+4. The viewer fetches model data from storage. A client that can reach only the web app can sign in but still fail to load the model.
 
-### Frontend
-
-The web interface for managing Speckle projects and data.
-
-Responsibilities:
-
-- User Interface
-- Data Visualization
-- User Management
-- Project Administration
-
-### Supporting Services
-
-- **Preview Service**: Generates object previews headlessly
-- **Webhook Service**: Handles external webhook calls and integrations
-- **Conversion runner** (2026.9 and later): Converts uploaded files (IFC, RVT, NWD, DWG, DGN, SKP, 3DM, OBJ, STEP) as one Kubernetes Job per file on a dedicated node pool; the [Enterprise deployment guide](/developers/server/deployment/enterprise-license#file-imports-conversion-runner) covers enabling it. Earlier lines ship an IFC import service that handles IFC only
-- **Database monitor**: Generates statistics related to the stored data
-
-## Required Dependencies
-
-### Database (PostgreSQL)
-
-PostgreSQL serves as the primary database for all relational data including user accounts, projects, object metadata, and activity logs.
-
-### Object Storage (S3-compatible)
-
-Object storage handles the actual 3D data and file assets. We require an S3-compatible blob storage, such as AWS S3 or MinIO.
-
-### Cache Layer (Redis-compatible)
-
-The cache layer provides caching and session management capabilities, serving as the Redis-compatible open-source alternative.
-
-Cached Data:
-
-- User Sessions
-- Rate Limiting
-- Messages between supporting services and the API server
-
-### Email server (SMTP-compatible)
-
-This handles all transactional emails to users, including account email verification. We recommend using an externally provided email service which is SMTP compatible.
-
-<Note>
-  **For detailed implementation information**: Check the [GitHub
-  repository](https://github.com/specklesystems/speckle-server) for the latest architectural
-  decisions, configuration details, and technical specifications.
-</Note>
+Keep PostgreSQL and Redis off the public network. Allow access to the storage endpoint from the networks where your users work, including any VPN they use.

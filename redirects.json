@@ -812,6 +812,42 @@
     "destination": "/developers/building-integrations/publish"
   },
   {
+    "source": "/3d-viewer/discussions",
+    "destination": "/3d-viewer/issues"
+  },
+  {
+    "source": "/developers/server/deployment-options",
+    "destination": "/developers/server/self-hosted-vs-cloud-hosted-speckle"
+  },
+  {
+    "source": "/developers/server/development/setup",
+    "destination": "/developers/server/getting-started"
+  },
+  {
+    "source": "/developers/server/deployment/enterprise-license-automate",
+    "destination": "/developers/automate/faq"
+  },
+  {
+    "source": "/developers/server/deployment/enterprise-license-desktop-ui",
+    "destination": "/connectors/connector-configuration#set-the-desktop-ui-url"
+  },
+  {
+    "source": "/developers/server/deployment/enterprise-license-intelligence",
+    "destination": "/developers/server/deployment/enterprise-license#enable-intelligence"
+  },
+  {
+    "source": "/developers/server/upgrades/2026-7",
+    "destination": "/developers/server/upgrades/introduction"
+  },
+  {
+    "source": "/developers/server/upgrades/2026-8",
+    "destination": "/developers/server/upgrades/introduction"
+  },
+  {
+    "source": "/developers/server/upgrades/2026-9",
+    "destination": "/developers/server/upgrades/introduction"
+  },
+  {
     "source": "/next/developers/server/introduction",
     "destination": "/developers/server/introduction"
   },

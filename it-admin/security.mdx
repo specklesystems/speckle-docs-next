@@ -14,7 +14,7 @@ This page is for enterprise IT, security reviewers, BIM and VDC technology leads
 
 ## Hosted platform overview
 
-Speckle is hosted SaaS at `app.speckle.systems`, supported by an open-source core that organizations can also self-host. The hosted platform is multi-tenant and operated by Speckle. The self-hosted form gives organizations infrastructure-level control. See [Compare Open Source, Hosted, and Enterprise Speckle](/developers/server/self-hosted-vs-cloud-hosted-speckle).
+Speckle is hosted SaaS at `app.speckle.systems`. The hosted platform is multi-tenant and operated by Speckle. Organizations with an Enterprise license key can also run Speckle Next on their own infrastructure, which gives them infrastructure-level control. See [Self-hosted and Speckle Cloud compared](/developers/server/self-hosted-vs-cloud-hosted-speckle).
 
 Speckle is an object-based data platform, not a file repository. When Speckle ingests data — through connectors or cloud integrations — it stores it as structured, versioned objects within Speckle. Once data exists in Speckle, governance and permissions apply independently of the original source system.
 
@@ -163,18 +163,16 @@ Speckle Cloud workspaces start in Speckle's default region. Customers on the Ent
 
 Data residency controls where data is stored. Data sovereignty — which jurisdiction can compel access — depends on legal entity, hosting model, and applicable cross-border laws. Customers with strict sovereignty requirements typically use a self-hosted Enterprise deployment so the operating jurisdiction is theirs, not Speckle's.
 
-## Hosted SaaS and the self-hosted open source core
+## Speckle Cloud and self-hosted Speckle Next
 
-Speckle's core platform — projects, models, versions, GraphQL and REST APIs, and the 3D viewer — is open source. Speckle Cloud is the same core operated by Speckle, with managed services (ingestion, integrations, automation) on top.
-
-Two governance shapes follow from this:
+Speckle runs in two governance shapes:
 
 - **Speckle Cloud (Team or Enterprise)** — Speckle operates the platform. Governance controls and the SOC 2 attestation apply to the operated service.
-- **Self-hosted (open source or Enterprise license)** — The customer operates the platform. Infrastructure, jurisdiction, backups, monitoring, and patch cadence are the customer's responsibility.
+- **Self-hosted Speckle Next (Enterprise license)** — The customer operates the platform on a new install; it does not upgrade or migrate an existing Speckle server. Infrastructure, jurisdiction, backups, monitoring, and keeping up with frequent alpha channel updates are the customer's responsibility.
 
-For the responsibility split, see [Compare Open Source, Hosted, and Enterprise Speckle](/developers/server/self-hosted-vs-cloud-hosted-speckle) and [Hosting Your Own Speckle Server](/developers/server/introduction).
+For the responsibility split, see [Self-hosted and Speckle Cloud compared](/developers/server/self-hosted-vs-cloud-hosted-speckle) and [Hosting Your Own Speckle Server](/developers/server/introduction).
 
-Some managed capabilities — notably [Automate](/developers/automate/introduction) — run only on Speckle-operated infrastructure. Self-hosted deployments can integrate with external compute via webhooks rather than running these services in-cluster.
+Self-hosted Speckle Next does not include [Automate](/developers/automate/introduction). Self-hosted deployments can integrate with external compute through webhooks.
 
 ## Data replication for cloud integrations
 
@@ -228,7 +226,7 @@ A useful report includes:
 - Affected URLs, endpoints, or components.
 - Whether the report is intended for coordinated disclosure.
 
-The open-source core is published at [github.com/specklesystems](https://github.com/specklesystems). Issues for that codebase can also be raised in the relevant repository.
+Speckle's open-source components, such as connectors and SDKs, are published at [github.com/specklesystems](https://github.com/specklesystems). Issues for that code can also be raised in the relevant repository.
 
 ## Compliance posture
 
@@ -252,5 +250,5 @@ This page does not list certifications that Speckle does not hold. If your evalu
 - [Configuration](/workspaces/configuration) — workspace and project configuration surfaces.
 - [Data Residency](/workspaces/data-residency) — region selection and project-level residency.
 - [Hosting Your Own Speckle Server](/developers/server/introduction) — self-host overview.
-- [Compare Open Source, Hosted, and Enterprise Speckle](/developers/server/self-hosted-vs-cloud-hosted-speckle) — responsibility boundaries.
+- [Self-hosted and Speckle Cloud compared](/developers/server/self-hosted-vs-cloud-hosted-speckle) — responsibility boundaries.
 - [IT Setup Guide](/it-admin/setup) — network, allowlisting, and email deliverability.

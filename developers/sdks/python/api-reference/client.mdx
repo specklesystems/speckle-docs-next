@@ -177,9 +177,9 @@ The client provides access to various resource APIs through these properties. Ea
 Listing Projects: Workspace vs Non-Workspace Servers:
 The method for listing projects differs depending on your server deployment:
 
-- **Workspace-enabled servers** (e.g., app.speckle.systems): Use `client.workspace.get_projects(workspace_id)` to list projects within a workspace.
+- **Workspace-enabled servers** (app.speckle.systems and every self-hosted Speckle Next server): Use `client.workspace.get_projects(workspace_id)` to list projects within a workspace.
 
-- **Non-workspace servers** (self-hosted/open-source): Use `client.active_user.get_projects()` to list all projects you have access to. The workspace resource is not available.
+- **Non-workspace servers** (older servers, such as the open-source Speckle Server, a separate product): Use `client.active_user.get_projects()` to list all projects you have access to. The workspace resource is not available.
 
 For cross-server compatibility, check workspace support first:
 
@@ -329,9 +329,9 @@ client.workspace: WorkspaceResource
 
 <Note>
 Workspace Resource Availability:
-The `workspace` resource is available on the hosted Speckle server at **app.speckle.systems** and other workspace-enabled deployments.
+The `workspace` resource is available on the hosted Speckle server at **app.speckle.systems** and on every self-hosted Speckle Next server.
 
-**Self-hosted/open-source server deployments do not include workspace features** and this resource will not be available. Attempting to use workspace methods on non-workspace servers will raise an error.
+**Older servers without workspaces, such as the open-source Speckle Server (a separate product), do not have this resource.** Attempting to use workspace methods on non-workspace servers will raise an error.
 
 Check your server capabilities before using workspace operations, or wrap calls in try/except blocks for cross-server compatibility.
 
@@ -552,7 +552,8 @@ company.authenticate_with_token(company_token)
   </Accordion>
 
   <Accordion title="How do I check if a server has workspace features?">
-    Workspace features are only available on specific deployments. Check before using:
+    Speckle Next servers always have workspace features; older servers, such as the open-source
+    Speckle Server, may not. Check before using:
 
 ```python
 from specklepy.api.client import SpeckleClient
@@ -630,7 +631,7 @@ except Exception as e:
             print(f"Workspace {ws.name}: {projects.totalCount} projects")
 
     else:
-        # Non-workspace server (self-hosted/open-source)
+        # Non-workspace server (older, such as the open-source Speckle Server)
         # List all accessible projects
         projects = client.active_user.get_projects()
         print(f"Total projects: {projects.totalCount}")

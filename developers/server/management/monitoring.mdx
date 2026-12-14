@@ -1,55 +1,41 @@
 ---
-title: Monitoring
-description: Guide to monitoring Speckle server deployments. Learn how to check server health, view logs, monitor database status, track key metrics, and set up alerts for production environments.
+title: Monitor and troubleshoot Speckle Next
+sidebarTitle: Monitoring and troubleshooting
+description: Check a Helm rollout and identify problems with server startup, HTTPS, file processing and model loading.
+tag: Enterprise
 ---
 
-## Health Checks
+Start with the failed action. A ready API pod doesn't tell you whether another machine can upload a file or load a model. After each [alpha update](/developers/server/upgrades/introduction), check both the pods and the [user workflow](/developers/server/deployment/kubernetes-with-helm#verify-the-installation).
 
-Check server health:
+## Check the rollout
 
-```bash
-curl http://localhost:3000/health
-```
-
-## Logs
-
-View application logs:
+These commands use the release and namespace from the [Helm installation](/developers/server/deployment/kubernetes-with-helm).
 
 ```bash
-# Docker logs
-docker-compose logs speckle-server
-
-# Follow logs
-docker-compose logs -f speckle-server
+helm status speckle --namespace speckle
+kubectl -n speckle get deployments,pods
+kubectl -n speckle get events --sort-by=.metadata.creationTimestamp
+kubectl -n speckle logs deployment/speckle-server --since=15m
 ```
 
-## Database Monitoring
+Compare ready replicas with desired replicas. If a pod keeps restarting, use its name in `kubectl -n speckle logs POD_NAME --previous`. If it never starts, inspect `kubectl -n speckle describe pod POD_NAME` for scheduling, image or Secret errors.
 
-Check database status:
+## Troubleshoot by symptom
 
-```bash
-# Connect to database
-docker-compose exec postgres psql -U speckle -d speckle
+| Symptom                                   | First check                                                                                                                                                                                     |
+| ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ImagePullBackOff`                        | Verify access to the exact image and tag. Check the [pull Secret](/developers/server/getting-started#prepare-kubernetes) in the failing pod's namespace, including the Jobs namespace.          |
+| `CreateContainerConfigError`              | Read the missing Secret name or key in the pod events. Compare with [required keys](/developers/server/configuration/environment-variables#prepare-the-required-keys).                          |
+| Invalid license at startup                | Check the [license key](/developers/server/deployment/enterprise-license#license-key), its validity and the API deployment's Secret reference. Registry credentials can't replace the license.  |
+| Pod stays `Pending`                       | Check available CPU, memory, ephemeral storage, priority classes and node labels. For processing pods, check the [job pool](/developers/server/deployment/jobs).                                |
+| API fails readiness                       | Check the startup logs for database permissions, TLS or connectivity errors. Verify [data service access](/developers/server/configuration/database-setup#check-connectivity) from the cluster. |
+| HTTPS fails or sign-in loops              | Check the [Gateway routes and certificate](/developers/server/configuration/ssl-certificates), canonical hostname and session secret across replicas.                                           |
+| File uploads but processing stalls        | Check [Kubernetes Jobs](/developers/server/deployment/jobs) for scheduling, image access and callback errors.                                                                                   |
+| Model exists but the viewer is blank      | Inspect browser network errors for signed storage requests. Check the client endpoint, certificate and [bucket CORS](/developers/server/configuration/database-setup#prepare-a-private-bucket). |
+| Geometry loads but thumbnails are missing | Check `kubectl -n speckle logs deployment/speckle-preview-service --since=15m` and access to the preview queue.                                                                                 |
 
-# Check active connections
-SELECT count(*) FROM pg_stat_activity WHERE state = 'active';
-```
+## Set up alerts
 
-## Key Metrics
+Monitor the public HTTPS response from a user network, pod readiness and restarts, failed and waiting Jobs, database capacity and connections, cache memory, storage errors and certificate expiry. Alert on missed backups and on a deployment that stops receiving alpha updates.
 
-Monitor these key metrics:
-
-- Server response time
-- Database connection count
-- Disk usage
-- Memory usage
-- Error rates
-
-## Alerts
-
-Set up alerts for:
-
-- Server downtime
-- High error rates
-- Database connection issues
-- Disk space warnings
+For support, record when the failure started, the chart version, the last successful action and the affected workload. Remove tokens, connection strings, signed URLs and customer data before sharing logs.

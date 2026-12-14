@@ -15,17 +15,13 @@ authentication, retries, and the version formats for you.
 
 ## Which endpoints your server has
 
-Speckle runs as Speckle Cloud, as Speckle Enterprise Server, and as the [open-source Speckle
-Server](https://github.com/specklesystems/speckle-server). Not every endpoint exists on all three:
+For [self-hosted Speckle Next](/developers/server/introduction), use the [bundle endpoints](#bundle-endpoints) to read model data, including properties. Use your own server origin in place of `https://app.speckle.systems`.
 
-| Endpoints                                               | Speckle Cloud, Enterprise Server 2026.9+ | Open-source Speckle Server |
-| ------------------------------------------------------- | ---------------------------------------- | -------------------------- |
-| [Object endpoints](#object-endpoints) (`/objects/...`)  | Deprecated: object graphs only           | Current                    |
-| [Bundle endpoints](#bundle-endpoints) (`.../artifacts`) | Current                                  | Not available              |
-| [Properties export](#properties-export) (`.../eav/...`) | Current                                  | Not available              |
-
-The open-source server does not support 2026.9, so it has no bundle versions; see [Server
-introduction](/developers/server/introduction).
+| Endpoints                                               | Speckle Next Enterprise | `app.speckle.systems`          |
+| ------------------------------------------------------- | ----------------------- | ------------------------------ |
+| [Bundle endpoints](#bundle-endpoints) (`.../artifacts`) | Available               | Available                      |
+| [Object endpoints](#object-endpoints) (`/objects/...`)  | Not available           | Deprecated: object graphs only |
+| [Properties export](#properties-export) (`.../eav/...`) | Not available           | Available                      |
 
 ## Authentication
 
@@ -35,9 +31,7 @@ Send a personal access token as a bearer token:
 Authorization: Bearer YOUR_TOKEN
 ```
 
-Create one in your Speckle profile settings with the `streams:read` scope for the read endpoints.
-Reads on a public project need no token. For any other project, the token's user needs read access
-to it.
+Create a token in your Speckle profile settings with read access to the project and model you need. Reads on a public project need no token.
 
 ## Base URL
 
@@ -59,23 +53,20 @@ These are listed under **Object endpoints (legacy)** in the navigation, with a d
 - **[Get Object with Children](GET /objects/{projectId}/{objectId})**: download an object and all
   of its children recursively
 
-These endpoints serve object graphs. On Speckle Cloud and Speckle Enterprise Server 2026.9 and
-later they are deprecated, and every response carries `Deprecation` and `Warning` headers. A
+These endpoints serve object graphs on `app.speckle.systems`. They are deprecated, and every response carries `Deprecation` and `Warning` headers. A
 bundle version's `referencedObject` (`bundle.<projectId>.<modelId>.<versionId>`) sent to them
 returns **404** with `error: "BUNDLE_REFERENCE_NOT_FOUND"`. Treat that as "this version is a
 bundle", never as an empty model, and read it with the [bundle endpoints](#bundle-endpoints).
 
 <Info>
-  The object upload, batch download, and existence-check (`/api/diff`) endpoints are not listed
-  here: write with the [SDKs](../sdks) or the [GraphQL API](./graphql). On Speckle Cloud, publish
-  through [ingestions](/developers/migration/publish-through-ingestions). Speckle Cloud removes
-  `/api/diff` on 26 November 2026.
+  Speckle Next doesn't use object uploads, batch downloads or the `/api/diff` existence check.
+  [Publish through model
+  ingestions](/developers/migration/publish-through-ingestions#what-to-call-instead).
 </Info>
 
 ## Bundle endpoints
 
-A version is either a bundle or an object graph (published before 2026.9, or by an older
-connector). Read a bundle version from its files:
+Speckle Next stores each model version as a bundle. Read it from its files:
 
 - **[List a Version's Bundle Files](GET /api/v2/projects/{projectId}/models/{modelId}/versions/{versionId}/artifacts)**:
   Presigned URLs, valid for one hour, to every file of the version's bundle
@@ -84,13 +75,12 @@ connector). Read a bundle version from its files:
 
 Fetch the presigned URLs without the `Authorization` header. Match files by the end of their names,
 such as `.eav.eav.parquet`. How to read the properties from them is in [Get element data from a
-version](/developers/api/graphql#get-element-data-from-a-version). For Power Automate, Zapier, or
-n8n, which cannot read Parquet, see [Use model properties in low-code tools](/developers/api/guides/low-code-properties). The full bundle load sequence is
+version](/developers/api/graphql#get-element-data-from-a-version). On `app.speckle.systems`, you can also [use model properties in low-code tools](/developers/api/guides/low-code-properties). The full bundle load sequence is
 in [Load a bundle in your own code](/developers/building-integrations/load).
 
 ## Properties export
 
-The properties export returns a version's properties table, one row per property:
+On `app.speckle.systems`, the properties export returns a version's properties table, one row per property:
 
 - **[Export a Version's Properties](POST /api/v1/projects/{projectId}/models/{modelId}/versions/{versionId}/eav/query)**:
   As JSON, CSV, or Parquet (`{"format": "json"}`)

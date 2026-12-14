@@ -15,10 +15,8 @@ connectors/latest-versions              # direct-link release reference for supp
 developers/looking-for-developer-docs   # landing page for external links
 developers/packages/objectloader2       # linked from developer package docs
 developers/packages/objectsender        # linked from developer package docs
-developers/server/configuration/ssl-certificates  # linked from IT security page
 workflows/model-validation-workflow     # linked from workflow pages
 developers/automate/frequently-asked-questions  # linked from Automate docs
-developers/server/upgrades/*                    # hidden enterprise upgrade pageset, hand-sent to operators per release
 developers/viewer/forked-viewer                 # forked Viewer 2 apps moving to bundles, hand-sent to third-party developers
 # ---------------------------------------------------------------------------
 # GRANDFATHERED — present when this check was introduced, not yet triaged.
@@ -28,7 +26,6 @@ developers/viewer/forked-viewer                 # forked Viewer 2 apps moving to
 # adding to navigation, worth a redirect, or worth deleting. Work the list down
 # and remove entries from here as you go.
 # ---------------------------------------------------------------------------
-3d-viewer/discussions
 connectors/best-practices
 connectors/manual-installation/autocad-civil3d
 connectors/third-party/giraffe
@@ -37,9 +34,6 @@ connectors/third-party/paragon
 developers/automate/important-caveats
 developers/automate/known-issues
 developers/packages/viewer
-developers/server/configuration/database-setup
-developers/server/configuration/environment-variables
-developers/server/management/monitoring
 developers/viewer/explode-extension-api
 workspaces/project-settings
 # Scratch or placeholder pages — these look like leftovers and are the first

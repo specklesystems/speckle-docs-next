@@ -15,8 +15,9 @@ can open most settings pages. Only workspace admins can change workspace-level c
 appear only when the plan or your role includes them.
 
 <Note>
-  Workspaces are available on Speckle Cloud and on Speckle Enterprise Server. For self-hosted setup,
-  see [Enterprise license](/developers/server/deployment/enterprise-license#enable-workspaces).
+  On self-hosted Speckle Next, [workspaces are always
+  enabled](/it-admin/server/deployment/enterprise-license#workspaces). Every project belongs to a
+  workspace.
 </Note>
 
 <Frame>
@@ -77,21 +78,16 @@ you. A hidden item is gated by plan or permission, not missing from the product.
     Rules](/analytics/intelligence-rules).
   - **Skills**: reusable playbooks for Speckle Intelligence Chat. See [Intelligence skills](/analytics/intelligence-skills).
   - **Conversations**: the workspace-wide list of Chat conversations. Workspace admins only.
-- **Automate**
+- **Automate** (where available)
   - **Functions**: the Automate functions available to projects in this workspace, including
     **Regenerate token...**. See [Speckle Automate](/developers/automate/introduction).
 
 <Note>
-  On self-hosted servers, Admin Support Mode is available only on Speckle Enterprise Server. See
-  [Enterprise license — Admin Support
-  Mode](/developers/server/deployment/enterprise-license#optional-admin-support-mode).
+  On self-hosted Speckle Next, your server administrator can [enable admin support
+  mode](/it-admin/server/deployment/enterprise-license#optional-admin-support-mode).
 </Note>
 
-<Note>
-  On self-hosted servers, Speckle Automate is available only on Speckle Enterprise Server. See
-  [Enterprise license —
-  Automate](/developers/server/deployment/enterprise-license#optional-automate).
-</Note>
+<Note>Self-hosted Speckle Next servers do not include Speckle Automate.</Note>
 
 Use workspace settings when policies should be consistent across all projects in the workspace.
 For invites and team membership, open **Team** in the workspace sidebar. See [Invites and team

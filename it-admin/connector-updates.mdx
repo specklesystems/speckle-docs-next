@@ -70,11 +70,7 @@ Navisworks publishing to NWC and NWD upload (up to **5 GB** per file) or ACC syn
 
 ### As a self-hosted server admin
 
-<Note>
-  Self-hosted servers do not have to adopt the 2026.9 data model on a fixed date. If your connector
-  and server versions work together, pin both, and keep downstream users on that combination. See
-  [Self-hosted servers](/developers/migration/data-model-migration#self-hosted-servers).
-</Note>
+Roll out connectors for self-hosted Speckle Next the same way as for Speckle Cloud. Track [server alpha updates](/it-admin/server/upgrades/introduction) separately from your connector rollout. The connector upgrade window doesn't set a server version.
 
 ## Our recommendation
 
@@ -336,7 +332,7 @@ Configuration follows the same pattern: settings can be written to `HKEY_CURRENT
 ## Related documentation
 
 - [IT Setup Guide](/it-admin/setup) — firewall requirements, SSO, cloud integrations
-- [Connector Configuration](/connectors/connector-configuration) — registry values for update notifications, default server URL, self-hosted Desktop UI
+- [Connector Configuration](/connectors/connector-configuration) — registry values for update notifications, default server URL, Desktop UI URL
 - [Security](/it-admin/security) — architecture and governance controls
 - [Manual Connector Installation](/connectors/manual-installation/introduction)
 - [Legacy connectors](/migration/legacy-connectors)

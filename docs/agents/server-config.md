@@ -1,18 +1,11 @@
-# Where server configuration goes
+# Documenting Speckle Next self-hosting
 
-Read before documenting server configuration: env vars, feature flags, Helm values, docker-compose. User guides carry none of it (`AGENTS.md` → Content rules); this doc says where it goes instead.
+Verify behavior in `speckle-next` and configuration in its published alpha chart (`utils/helm/speckle-server` in source). Use the packaged chart for image references. Render the documented overrides together for installation and update before publishing changes.
 
-Speckle has two server source repos:
+Write for two starting points: a fresh Enterprise server with a required license key, or a running Next release following the alpha channel. Keep client and model format history separate from deployment instructions.
 
-- [speckle-server-internal](https://github.com/specklesystems/speckle-server-internal) — private; latest features for Speckle cloud and enterprise deployments.
-- [speckle-server](https://github.com/specklesystems/speckle-server) — public; features land here when ready for public release.
+Under `it-admin/server/`:
 
-Where config goes depends on which repo contains the feature:
-
-- **Public (in speckle-server):**
-  - `developers/server/getting-started` — env vars, feature flags, docker-compose config.
-  - `developers/server/deployment/kubernetes-with-helm` — Helm chart values.
-- **Enterprise-only (speckle-server-internal only):** `developers/server/deployment/enterprise-license` only.
-- **Both** (public feature with Enterprise additions):
-  - Document the base config in the open-source guides as above.
-  - The Enterprise guide also covers the feature's setup; when its Helm values are identical to `kubernetes-with-helm`, link there instead of duplicating.
+- `getting-started` owns registry access and alpha selection. Link to it from `upgrades/introduction` rather than duplicating version filters or pinning a build.
+- `configuration/` covers infrastructure and Secrets. `deployment/kubernetes-with-helm` owns the base install and `deployment/jobs` owns processing workloads.
+- `deployment/enterprise-license` covers the key and optional features. Link user-facing availability notes to the relevant heading instead of copying configuration.

@@ -25,10 +25,10 @@ Authorization: Bearer YOUR_TOKEN
 ```
 
 <Note>
-  On [app.speckle.systems](https://app.speckle.systems), this presigned-URL workflow is the default
-  — no feature flag is required. On self-hosted public Speckle Server releases, set
-  `FF_NEXT_GEN_FILE_IMPORTER_ENABLED=true` so the server queues jobs for `ifc-import-service`. Leave
-  `FF_LEGACY_FILE_IMPORTS_ENABLED` off unless you need the legacy REST path — see the FAQ below.
+  On [app.speckle.systems](https://app.speckle.systems) and on a self-hosted Speckle Next server,
+  this presigned-URL workflow is the upload path. On a self-hosted server, the server admin sets up
+  file conversions; see [File imports
+  setup](/it-admin/server/deployment/enterprise-license#file-imports).
 </Note>
 
 ## Overview
@@ -361,10 +361,6 @@ Upload the model file and its linked files in this order:
 }
 ```
 
-<Note>
-  Self-hosted servers on 2026.9 and earlier do not accept `linkedToFileType` or `linkedFiles`.
-</Note>
-
 ### Example: upload an ETABS model with its results
 
 This script uploads an `.edb` and the result files that share its name, then starts the
@@ -456,21 +452,20 @@ The script prints the ingestion ID. To follow the conversion, use it as in Step 
     others. See [Direct uploads](/connectors/direct-uploads/introduction) for the current list and
     the formats that changed in 2026.9.
 
-    Open-source self-hosted servers support IFC only.
+    On self-hosted Speckle Next, the available formats depend on your converter image and credentials.
 
     <Note>
-      Extended formats on self-hosted deployments require Speckle Enterprise Server and a
-      [license key](/developers/server/deployment/enterprise-license#license-key). See [File imports
-      setup](/developers/server/deployment/enterprise-license#file-imports-conversion-runner).
+      Self-hosting Speckle Next needs Speckle Next Enterprise and a [license
+      key](/it-admin/server/deployment/enterprise-license#license-key). See [File imports
+      setup](/it-admin/server/deployment/enterprise-license#file-imports).
     </Note>
 
   </Accordion>
 
-<Accordion title="Why are different formats supported in self-hosted vs cloud?">
-  Self-hosted open-source servers use open-source dependencies, which limits supported formats.
-  Formats such as RVT, NWC, NWD, DWG, DXF, and 3DM need proprietary libraries, so they are available
-  on [app.speckle.systems](https://app.speckle.systems) and on Speckle Enterprise Server — not in
-  the public open-source distribution.
+<Accordion title="Why is a format unavailable on our Speckle Next server?">
+  Some converters need additional credentials. For example, to import 3DM files, ask your server
+  administrator to [configure Rhino
+  conversion](/it-admin/server/deployment/jobs#rhino-conversion-for-3dm-and-obj).
 </Accordion>
 
   <Accordion title="Where did the StartFileImport mutation go?">
@@ -487,14 +482,12 @@ The script prints the ingestion ID. To follow the conversion, use it as in Step 
   </Accordion>
 
   <Accordion title="Should I ever use the old REST upload?">
-    For [app.speckle.systems](https://app.speckle.systems), no. The old REST upload is gone.
+    No. [app.speckle.systems](https://app.speckle.systems) and self-hosted Speckle Next servers have
+    no REST upload: use the presigned-URL workflow in this guide.
 
-    For self-hosted instances, the old REST upload is only relevant if:
-    - Your server runs with the `FF_LEGACY_FILE_IMPORTS_ENABLED` feature flag enabled (it is off by default), which proxies uploads through the server instead of sending them straight to blob storage
-    - Your blob storage is not reachable by clients, so presigned URLs cannot work
-
-    In these cases, you may need to use the legacy REST endpoints (`/api/file/...`).
-    However, we recommend leaving `FF_LEGACY_FILE_IMPORTS_ENABLED` off and making your S3-compatible storage reachable by clients, so the modern workflow described above works.
+    On a self-hosted server, presigned URLs work only when your users' browsers and scripts can
+    reach the server's blob storage. If uploads fail before ingestion starts, ask your server admin
+    to check that.
 
   </Accordion>
 

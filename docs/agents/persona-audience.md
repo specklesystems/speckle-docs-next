@@ -2,9 +2,9 @@
 
 The doc-type → reader table and the general voice rules are in `AGENTS.md`. This doc holds what goes into each doc type, the reader tiers inside developer and IT admin docs, and how to split a page across roles.
 
-- Developer docs: env vars, APIs, SDKs, connectors, server setup.
+- Developer docs: env vars, APIs, SDKs, connectors.
 - User guides: workspaces, connectors (publish/load), 3D viewer, sharing.
-- IT admin docs: deployment, admin support mode, workspace admin flows, enterprise features.
+- IT admin docs: deployment, self-hosting, server configuration, admin support mode, workspace admin flows, enterprise features.
 
 ## Developer Docs Audience Hierarchy
 
@@ -61,7 +61,7 @@ Within IT admin docs, the audience tiers are:
 1. **IT teams and workspace admins** — primary; enterprise customers who deploy or manage Speckle. "You" is this reader; say "your server admin" when addressing them about someone else's role.
 2. **Server admins** — last tier; smallest audience. Includes Speckle ops running enterprise deployments and, to a lesser extent, customers who run servers with an enterprise license.
 
-When a feature involves both workspace admins and server admins, lead with workspace admins. Server admin content is for this narrow audience; repeat contextual Notes (e.g. Enterprise Server only) under their section so they see it when they jump there.
+When a feature involves both workspace admins and server admins, lead with workspace admins. Repeat configuration prerequisites under the server admin section so readers see them when they jump there.
 
 ## Partition by Persona (Multi-Role Features)
 
@@ -69,7 +69,7 @@ When a feature involves both workspace admins and server admins, lead with works
 - Use "As a [role]" headings.
 - Lead with the gatekeeper role when the flow involves request-and-approve.
 - Put each role's actions under their section; do not mix both roles in one block.
-- Repeat Notes that apply to a persona under that persona's section (e.g. Enterprise Server only — repeat under "As a server admin").
+- Repeat Notes that apply to a persona under that persona's section.
 
 ## Intent-First Intro
 

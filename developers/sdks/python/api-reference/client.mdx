@@ -173,31 +173,7 @@ print(f"User ID: {client.account.userInfo.id}")
 
 The client provides access to various resource APIs through these properties. Each resource has its own detailed documentation page.
 
-<Note>
-Listing Projects: Workspace vs Non-Workspace Servers:
-The method for listing projects differs depending on your server deployment:
-
-- **Workspace-enabled servers** (e.g., app.speckle.systems): Use `client.workspace.get_projects(workspace_id)` to list projects within a workspace.
-
-- **Non-workspace servers** (self-hosted/open-source): Use `client.active_user.get_projects()` to list all projects you have access to. The workspace resource is not available.
-
-For cross-server compatibility, check workspace support first:
-
-```python
-info = client.server.get()
-if info.workspaces and info.workspaces.workspacesEnabled:
-    # Use workspace.get_projects()
-    workspaces = client.active_user.get_workspaces()
-    for ws in workspaces.items:
-        projects = client.workspace.get_projects(ws.id)
-else:
-    # Use active_user.get_projects()
-    projects = client.active_user.get_projects()
-```
-
-**Note:** In earlier versions of specklepy, projects were accessed via the `stream` resource with a `list()` method. This has been replaced by the resource-based approach described above.
-
-</Note>
+If you're replacing `stream.list()`, use `client.workspace.get_projects(workspace_id)` to list projects in a workspace or [`client.active_user.get_projects()`](/developers/sdks/python/api-reference/resources/active-user#get_projects) for the signed-in user's projects.
 
 ### project
 
@@ -327,26 +303,11 @@ See [ServerResource](/developers/sdks/python/api-reference/resources/server) for
 client.workspace: WorkspaceResource
 ```
 
-<Note>
-Workspace Resource Availability:
-The `workspace` resource is available on the hosted Speckle server at **app.speckle.systems** and other workspace-enabled deployments.
-
-**Self-hosted/open-source server deployments do not include workspace features** and this resource will not be available. Attempting to use workspace methods on non-workspace servers will raise an error.
-
-Check your server capabilities before using workspace operations, or wrap calls in try/except blocks for cross-server compatibility.
-
-</Note>
-
-Workspace operations (get workspace details, members, projects, settings).
-
-Example:
+Use `client.workspace` to get workspace details, members, projects and settings on any Speckle Next server.
 
 ```python
-try:
-    workspace = client.workspace.get("workspace_id")
-    print(f"Workspace: {workspace.name}")
-except Exception as e:
-    print("Workspace features not available on this server")
+workspace = client.workspace.get("workspace_id")
+print(f"Workspace: {workspace.name}")
 ```
 
 See [WorkspaceResource](/developers/sdks/python/api-reference/resources/workspace) for complete API documentation.
@@ -551,23 +512,11 @@ company.authenticate_with_token(company_token)
 
   </Accordion>
 
-  <Accordion title="How do I check if a server has workspace features?">
-    Workspace features are only available on specific deployments. Check before using:
-
-```python
-from specklepy.api.client import SpeckleClient
-
-client = SpeckleClient(host="https://app.speckle.systems")
-client.authenticate_with_token(token)
-
-try:
-    workspaces = client.active_user.get_workspaces()
-    print(f"Workspace features available")
-except Exception:
-    print("Server does not support workspace features")
-```
-
-  </Accordion>
+<Accordion title="How do I check if a server has workspace features?">
+  Speckle Next always has workspaces. If you don't know whether the connected server supports
+  workspaces, check the `workspacesEnabled` flag in the [server
+  information](/developers/sdks/python/api-reference/resources/server).
+</Accordion>
 
   <Accordion title="How do I handle different server versions?">
     Check the server version and adapt your code accordingly:
@@ -613,30 +562,15 @@ except Exception as e:
 
   </Accordion>
 
-  <Accordion title="How do I list projects on different server types?">
-    The method for listing projects depends on whether the server has workspace features:
+  <Accordion title="How do I list projects by workspace?">
+    Get the signed-in user's workspaces, then request projects for each workspace ID.
 
     ```python
-    # Check server capabilities first
-    info = client.server.get()
-    has_workspaces = info.workspaces and info.workspaces.workspacesEnabled
-
-    if has_workspaces:
-        # Workspace-enabled server (e.g., https://app.speckle.systems)
-        # List workspace projects
-        workspaces = client.active_user.get_workspaces()
-        for ws in workspaces.items:
-            projects = client.workspace.get_projects(ws.id)
-            print(f"Workspace {ws.name}: {projects.totalCount} projects")
-
-    else:
-        # Non-workspace server (self-hosted/open-source)
-        # List all accessible projects
-        projects = client.active_user.get_projects()
-        print(f"Total projects: {projects.totalCount}")
+    workspaces = client.active_user.get_workspaces()
+    for ws in workspaces.items:
+        projects = client.workspace.get_projects(ws.id)
+        print(f"Workspace {ws.name}: {projects.totalCount} projects")
     ```
-
-    **Note:** Earlier versions of specklepy used `stream.list()` - this has been replaced by the resource-based approach above.
 
   </Accordion>
 

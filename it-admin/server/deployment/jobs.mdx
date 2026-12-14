@@ -1,0 +1,388 @@
+---
+title: Set up the job system for file imports
+description: Prepare the Kubernetes node pool, permissions and converter image that Speckle Next uses to import files and prepare models for the viewer.
+sidebarTitle: Job system
+tag: Enterprise
+---
+
+<Note>
+  Self-hosted Speckle Next Enterprise requires a valid [license
+  key](/it-admin/server/deployment/enterprise-license#license-key).
+</Note>
+
+Without the job system, your server accepts no file uploads, and a publish that arrives without its viewer data never becomes a version. The server does this work in one-shot Kubernetes Jobs. It launches them in a namespace you create, on nodes you label, with the registry credentials you provide.
+
+This page covers everything the job system needs. It assumes the setup of the [Kubernetes install guide](/it-admin/server/deployment/kubernetes-with-helm): Helm release `speckle` in namespace `speckle`, the server ServiceAccount `speckle-server`, and the registry pull Secret `speckle-registry`. You put the job settings in their own `jobs.yaml`, next to your `values.yaml`, and pass both files to every `helm install` and `helm upgrade`.
+
+## What runs as a Job
+
+| Work                                                                                 | Job name starts with | Image                    |
+| ------------------------------------------------------------------------------------ | -------------------- | ------------------------ |
+| File imports: IFC, Revit, Navisworks, SketchUp, DWG, DGN, STEP and the other formats | `conversion-`        | Converter image          |
+| Viewer data for a publish that arrives without it                                    | `datgen-`            | Converter image          |
+| Workspace file processing: documents, spreadsheets and images                        | `fileproc-`          | The Speckle server image |
+
+Some other features, such as version comparisons, also run their Jobs on this pool.
+
+The server queues every Job and starts one only when a labeled node has room for its memory request. When the pool is full, Jobs wait in the queue and the web app shows the import as queued.
+
+## Before you install
+
+Complete these four tasks, in order, before you run `helm install`. Each one is a cluster object or a decision the chart does not make for you.
+
+### Provide a node pool
+
+Jobs run only on nodes labeled `purpose=speckle-jobs`. Hand this list to whoever provisions the nodes:
+
+- **Label.** Set the label on the node pool itself, not on running nodes, so nodes added by the autoscaler inherit it. On a small cluster you can label existing nodes instead.
+- **No blocking taints.** Jobs carry no tolerations. A `NoSchedule` or `NoExecute` taint keeps every Job in `Pending`. To keep other workloads off these nodes, use a `PreferNoSchedule` taint.
+- **Memory.** A Job never asks for more than `modelIngestion.conversion.maxMemoryMib`, 64 GiB in the example below, and that request must fit on one node. Speckle runs 16 vCPU / 128 GB nodes. On smaller nodes, lower the value below the node's allocatable memory.
+- **CPU.** Large Revit and Navisworks imports request 6 CPUs. Use nodes with at least 8 vCPUs.
+- **Disk.** Import Jobs declare no disk request. Give the nodes enough local disk to hold several of your largest source files at once.
+- **Network.** Job pods download sources and upload results through your server's public URL and your blob storage endpoint. Both must be reachable from the pool nodes.
+
+Check the nodes and their allocatable memory:
+
+```bash
+kubectl get nodes -l purpose=speckle-jobs \
+  -o custom-columns=NAME:.metadata.name,CPU:.status.allocatable.cpu,MEMORY:.status.allocatable.memory
+```
+
+You should see each pool node with its allocatable CPU and memory.
+
+<Tip>
+  An autoscaler is optional. When no node has room, the server leaves one Job pending so a cluster
+  autoscaler adds a node. Without one, Jobs wait in the queue until a running Job ends.
+</Tip>
+
+### Create the cluster-wide objects
+
+The chart creates only namespaced objects. Every Job pod names a PriorityClass, and Kubernetes refuses a pod whose class does not exist. The server reads nodes and pods across the cluster to see where a Job fits.
+
+<Warning>
+  This ClusterRole lets the server list pod specifications in every namespace, including literal
+  environment values. Use a dedicated cluster if other workloads must stay private. Restrict access
+  to Job pods and keep unrelated workloads out of the Jobs namespace.
+</Warning>
+
+Save the following as `job-system-cluster.yaml`:
+
+```yaml
+apiVersion: scheduling.k8s.io/v1
+kind: PriorityClass
+metadata:
+  name: job-check
+value: 110
+globalDefault: false
+preemptionPolicy: Never
+description: 'Speckle job system: check Jobs'
+---
+apiVersion: scheduling.k8s.io/v1
+kind: PriorityClass
+metadata:
+  name: job-conversion
+value: 100
+globalDefault: false
+preemptionPolicy: Never
+description: 'Speckle job system: imports, viewer data and file processing'
+---
+apiVersion: scheduling.k8s.io/v1
+kind: PriorityClass
+metadata:
+  name: job-workflow
+value: 90
+globalDefault: false
+preemptionPolicy: Never
+description: 'Speckle job system: workflow runs'
+---
+apiVersion: scheduling.k8s.io/v1
+kind: PriorityClass
+metadata:
+  name: job-placeholder
+value: -1
+globalDefault: false
+preemptionPolicy: Never
+description: 'Speckle job system: placeholder pods that hold spare capacity'
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: job-system-node-reader
+rules:
+  - apiGroups: ['']
+    resources: ['nodes']
+    verbs: ['get', 'list']
+  - apiGroups: ['']
+    resources: ['pods']
+    verbs: ['list']
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: job-system-node-reader-speckle
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: job-system-node-reader
+subjects:
+  - kind: ServiceAccount
+    name: speckle-server
+    namespace: speckle
+```
+
+Apply it:
+
+```bash
+kubectl apply -f job-system-cluster.yaml
+```
+
+You should see four PriorityClasses, one ClusterRole and one ClusterRoleBinding created. All four classes use `preemptionPolicy: Never`, so a waiting Job never evicts another pod.
+
+### Create the jobs namespace and its pull Secret
+
+Jobs run in their own namespace, `speckle-jobs`. The pull Secret in `speckle` does not reach pods there, so create a copy from the same registry credentials you used for the install:
+
+```bash
+kubectl create namespace speckle-jobs
+kubectl -n speckle-jobs create secret generic speckle-registry \
+  --type=kubernetes.io/dockerconfigjson \
+  --from-file=.dockerconfigjson="$HELM_REGISTRY_CONFIG"
+```
+
+The Secret must pull two images: the converter image and the Speckle server image, which file processing runs. When you rotate the registry token, update the Secret in both namespaces.
+
+<Note>
+  Keep `jobSystem.createNamespace` off. You created the namespace with `kubectl`, so a chart that
+  also tries to create it fails the install.
+</Note>
+
+### Choose the converter image tag
+
+Imports and viewer data run from the converter image `ghcr.io/specklesystems/speckle-converters`. The chart defaults to its `latest` tag, which changes under a running server. Always pin an exact tag.
+
+When installing or updating, select the newest converter alpha independently of the server version. Test the two together before promoting them. With the registry credentials from [cluster preparation](/it-admin/server/getting-started#download-the-newest-alpha), list the newest tag:
+
+```bash
+crane ls ghcr.io/specklesystems/speckle-converters \
+  | grep -E '^[0-9]{4}\.[0-9]{1,2}\.[0-9]+-alpha\.[0-9]+$' \
+  | sort -V | tail -n 1
+```
+
+You should see one tag, for example `2026.12.0-alpha.1920`. Ignore the `latest`, `sha-*` and branch tags.
+
+## Add jobs.yaml
+
+Save this file next to your `values.yaml`, with your converter tag in place of `<CONVERTER_TAG>`:
+
+```yaml
+featureFlags:
+  jobRunnerEnabled: true
+
+jobSystem:
+  namespace: speckle-jobs
+  nodePool: speckle-jobs
+  createNamespace: false
+  createResources: true
+  imagePullSecrets:
+    - name: speckle-registry
+
+modelIngestion:
+  conversion:
+    converterImage: ghcr.io/specklesystems/speckle-converters:<CONVERTER_TAG>
+    maxMemoryMib: 65536
+```
+
+Pass it after `values.yaml` in every install and upgrade: `-f values.yaml -f jobs.yaml`. Helm applies the files in that order, so keep these keys out of `values.yaml`. The file holds no secret values.
+
+| Value                                      | Default                       | What it does                                                                                                                                              |
+| ------------------------------------------ | ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `featureFlags.jobRunnerEnabled`            | `false`                       | Turns on the job system. Off, the server accepts no file uploads.                                                                                         |
+| `jobSystem.namespace`                      | `conversion`                  | Namespace the Jobs run in.                                                                                                                                |
+| `jobSystem.nodePool`                       | `conversion`                  | Value of the `purpose` node label that Jobs select.                                                                                                       |
+| `jobSystem.createNamespace`                | `false`                       | Whether the chart creates the jobs namespace.                                                                                                             |
+| `jobSystem.createResources`                | `false`                       | Creates the Job ServiceAccount `conversion-runner`, and a Role and RoleBinding that let the server ServiceAccount create, watch and delete Jobs and pods. |
+| `jobSystem.imagePullSecrets`               | `[]`                          | Pull Secrets in the jobs namespace, attached to the Job ServiceAccount.                                                                                   |
+| `modelIngestion.conversion.converterImage` | `…/speckle-converters:latest` | Converter image for imports and viewer data.                                                                                                              |
+| `modelIngestion.conversion.maxMemoryMib`   | `65536`                       | Largest memory request of an import Job. Keep it below one node's allocatable memory.                                                                     |
+
+<AccordionGroup>
+  <Accordion title="Can I use my own names for the namespace or the node label?">
+    Yes. Change `jobSystem.namespace` and `jobSystem.nodePool`, and use the same names when you
+    create the namespace, the pull Secret and the node label. The chart does not check that they
+    match.
+  </Accordion>
+</AccordionGroup>
+
+## Check the job system
+
+Run these checks after `helm install`.
+
+1. Ask a cluster administrator with impersonation permission to check the server's access. All three commands should print `yes`:
+
+   ```bash
+   kubectl auth can-i create jobs.batch -n speckle-jobs \
+     --as=system:serviceaccount:speckle:speckle-server
+   kubectl auth can-i list nodes \
+     --as=system:serviceaccount:speckle:speckle-server
+   kubectl auth can-i list pods --all-namespaces \
+     --as=system:serviceaccount:speckle:speckle-server
+   ```
+
+2. Confirm the server sees the pool. Once a minute, one server pod logs the pool's capacity:
+
+   ```bash
+   kubectl -n speckle logs -l app=speckle-server --tail=2000 | grep 'capacity is'
+   ```
+
+   You should see `capacityCondition` set to `healthy`.
+
+3. Import a file. Upload an IFC file to a model in the web app, and watch the jobs namespace:
+
+   ```bash
+   kubectl -n speckle-jobs get jobs --watch
+   ```
+
+   You should see a `conversion-…` Job whose pod runs and completes. A new version then appears on the model and opens in the viewer. The server deletes each finished Job shortly after it ends.
+
+## Optional settings
+
+Each setting below adds keys to `jobs.yaml`. Merge them into the blocks the file already has: a second `featureFlags:` or `modelIngestion:` key in the same file is invalid YAML.
+
+### Rhino conversion for 3dm and obj
+
+`3dm` and `obj` files convert through Rhino under McNeel's core-hour billing, with a token you supply. Generate a core-hour billing token in the [McNeel licenses portal](https://www.rhino3d.com/licenses) for your own Rhino account or team, so usage bills to your organization.
+
+Use a protected file with no trailing newline to create the Secret in the server namespace. Follow the [server Secret instructions](/it-admin/server/configuration/environment-variables#create-the-secret) to set `SECRET_DIR`.
+
+```bash
+kubectl -n speckle create secret generic rhino-token \
+  --from-file=rhino_token="${SECRET_DIR:?Set SECRET_DIR first}/rhino_token"
+```
+
+Then turn on the formats and name the Secret:
+
+```yaml
+featureFlags:
+  rhinoConversionEnabled: true
+
+modelIngestion:
+  conversion:
+    rhinoToken:
+      secretName: rhino-token
+      secretKey: rhino_token
+```
+
+Set both together. A token without the flag does not enable the formats. With the flag on and no token, `3dm` and `obj` imports fail with a configuration error.
+
+<Warning>
+  Anyone who can read Rhino Job pod specifications can read the billing token. Anyone who can upload
+  these formats can consume your organization's McNeel core-hours. Restrict both permissions and
+  monitor usage in your McNeel account.
+</Warning>
+
+### Report to the server inside the cluster
+
+By default, Job pods reach the server through its public URL. If the pool nodes cannot reach that URL, for example because your load balancer does not route traffic that starts inside the cluster, let Jobs use the server's in-cluster address instead:
+
+```yaml
+server:
+  additionalEnvVars:
+    - name: JOB_SYSTEM_USE_PRIVATE_SERVER_URL
+      value: 'true'
+```
+
+The in-cluster server address uses HTTP. Use it only on a trusted network. Jobs still reach blob storage at its public endpoint.
+
+<Note>
+  Helm replaces lists instead of merging them. If `values.yaml` already sets
+  `server.additionalEnvVars`, add this entry to that list instead, or the later file drops your
+  other variables.
+</Note>
+
+### Hold spare capacity
+
+Headroom keeps placeholder pods on the pool. A new Job takes a placeholder's place and starts at once, and the displaced placeholder makes your autoscaler add a node before the pool is full.
+
+```yaml
+jobSystem:
+  headroom:
+    count: 2
+    sizeGiB: 48
+```
+
+Each placeholder requests `sizeGiB` of memory on a pool node. It uses the `job-placeholder` PriorityClass from [Create the cluster-wide objects](#create-the-cluster-wide-objects). Its value, `-1`, must stay at or above your cluster autoscaler's expendable cutoff (`-10` by default), or a pending placeholder never triggers a scale-up.
+
+<Tip>
+  A placeholder stays `Pending` while the pool cannot grow. Helm's default wait passes, but tools
+  that wait for every replica to be ready, such as Argo CD health checks, report the release as in
+  progress.
+</Tip>
+
+### Adjust memory and time limits
+
+The defaults suit most deployments. Change them in `jobs.yaml` when your files or nodes need it.
+
+| Value                                          | Default | What it does                                                                              |
+| ---------------------------------------------- | ------- | ----------------------------------------------------------------------------------------- |
+| `modelIngestion.conversion.baseMemoryMib`      | `4096`  | Smallest memory request of an import Job; larger files get more.                          |
+| `modelIngestion.conversion.maxAttempts`        | `3`     | Retries per import after running out of memory, a node loss, or a start timeout.          |
+| `modelIngestion.conversion.deadlineSeconds`    | `7200`  | Longest run of one import attempt, doubled for very large files.                          |
+| `modelIngestion.conversion.startWindowSeconds` | `1800`  | How long an import may wait for a node and its image before it is retried.                |
+| `modelIngestion.datGeneration.maxMemoryMib`    | `16384` | Largest memory request of a viewer data Job. Keep it below one node's allocatable memory. |
+| `modelIngestion.datGeneration.deadlineSeconds` | `1800`  | Longest run of one viewer data attempt.                                                   |
+| `fileProcessing.maxLivePerWorkspace`           | `16`    | Files of one workspace processed at the same time.                                        |
+| `fileProcessing.maxLive`                       | `64`    | Files processed at the same time on the whole server.                                     |
+
+<Tip>
+  A Job that runs out of memory is retried with twice the memory, up to the maximum. Raising
+  `maxMemoryMib` helps very large files only when a node can hold the larger request.
+</Tip>
+
+## Keep the job system up to date
+
+Every time you update the chart, also update `converterImage` to the newest converter alpha tag, as in [Choose the converter image tag](#choose-the-converter-image-tag), and apply both in the same `helm upgrade`. Jobs that are already running finish with the image they started with.
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="The web app says Unsupported file type for every file I pick. Why?">
+    The job system is off. Check that `featureFlags.jobRunnerEnabled` is `true` in `jobs.yaml` and
+    that you passed `-f jobs.yaml` to your last `helm install` or `helm upgrade`.
+  </Accordion>
+  <Accordion title="Imports stay queued and the server logs a 403 error when it reads nodes. What is missing?">
+    The ClusterRoleBinding. Without it, the server cannot see where a Job fits and starts none.
+    Apply `job-system-cluster.yaml` from [Create the cluster-wide
+    objects](#create-the-cluster-wide-objects), and check that its subject names ServiceAccount
+    `speckle-server` in namespace `speckle`.
+  </Accordion>
+  <Accordion title="A Job exists, but it never gets a pod. Why?">
+    Its PriorityClass is missing, so the API server refuses the pod. Run `kubectl -n speckle-jobs
+    describe job <name>` and look for a `FailedCreate` event, then apply the PriorityClasses from
+    [Create the cluster-wide objects](#create-the-cluster-wide-objects).
+  </Accordion>
+  <Accordion title="Job pods stay Pending. Why?">
+    No node can take them. Run `kubectl -n speckle-jobs describe pod <name>` and read the
+    `FailedScheduling` event. Usually no Ready node carries the `purpose=speckle-jobs` label, the
+    nodes have a `NoSchedule` taint, or the memory request is larger than any node's allocatable
+    memory. In the last case, lower `modelIngestion.conversion.maxMemoryMib`.
+  </Accordion>
+  <Accordion title="A Job pod shows ImagePullBackOff. What is missing?">
+    The pull Secret in `speckle-jobs`, or credentials that cannot read the image. Create the Secret
+    as in [Create the jobs namespace and its pull
+    Secret](#create-the-jobs-namespace-and-its-pull-secret). It must pull both the converter image and
+    the Speckle server image.
+  </Accordion>
+  <Accordion title="IFC imports work, but 3dm and obj files are rejected. Why?">
+    Rhino conversion is off. Set `featureFlags.rhinoConversionEnabled` together with the token, as
+    in [Rhino conversion for 3dm and obj](#rhino-conversion-for-3dm-and-obj).
+  </Accordion>
+  <Accordion title="An import Job starts, then fails without reaching the server or storage. Why?">
+    The pool nodes cannot reach your server's public URL or your blob storage endpoint. Open that
+    egress from the pool, or let Jobs use the in-cluster server address as in [Report to the server
+    inside the cluster](#report-to-the-server-inside-the-cluster).
+  </Accordion>
+  <Accordion title="I set conversionRunner values and nothing changed. Why?">
+    This chart has no `conversionRunner` block and ignores those keys. Use the `jobSystem` and
+    `modelIngestion.conversion` keys on this page.
+  </Accordion>
+</AccordionGroup>

@@ -1,0 +1,65 @@
+---
+title: Back up and restore Speckle Next
+sidebarTitle: Backup and recovery
+description: Protect your database, model files and configuration together, then verify you can recover a working server.
+tag: Enterprise
+---
+
+A database backup alone won't restore a model. PostgreSQL holds the records that identify each version. Object storage holds the files and model data those records refer to. Plan to recover both to a consistent point.
+
+## Choose a recovery point
+
+Decide how much recent work you can afford to lose and how long recovery can take. Schedule backups accordingly and take a recovery point before [updating the server](/it-admin/server/upgrades/introduction).
+
+| Protect        | What to keep                                                                                                                                                                                                                 |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| PostgreSQL     | A restorable backup or point-in-time recovery for each database, including the main database.                                                                                                                                |
+| Object storage | Recoverable copies of the objects in each bucket or container, including versions needed to recover deleted or overwritten files.                                                                                            |
+| Configuration  | The Helm package, image versions and all values files for the running release. Include Gateway, DNS and job scheduling configuration.                                                                                        |
+| Secrets        | Secure, recoverable copies of the [license key](/it-admin/server/deployment/enterprise-license#license-key), session secret, encryption keys, credentials and certificates. Keep secrets separate from the deployment files. |
+
+## Take a consistent backup
+
+1. Pause scheduled updates. For a coordinated snapshot, block new writes, let uploads and processing Jobs finish and stop background writers before capturing the data.
+2. Use your providers' backup tools to capture the databases and object stores. Record the time, backup identifiers and exact chart version together. Cover every configured region.
+3. Confirm each backup completed, protect it from deletion with the live service's credentials and resume traffic. Check that queued work resumes.
+
+Account for pending work in Redis or Valkey in your recovery plan. Replaying a queue against a different database state can repeat operations. Don't use a cache snapshot as the backup of your projects.
+
+## Rehearse a restore
+
+<Warning>
+  Restore to isolated resources first. Keep the original data intact and prevent the recovery
+  environment from sending invitations, webhooks or sync requests to live systems.
+</Warning>
+
+<Steps>
+  <Step title="Isolate the recovery environment">
+    Use a separate cluster for the rehearsal. [Prepare its own Jobs namespace and
+    permissions](/it-admin/server/deployment/jobs#before-you-install) before starting the restored
+    server. Never share a Jobs namespace with the live release: the restored database can reference
+    the same Jobs. Block outbound traffic to live systems before startup. Allow only the services
+    needed for the rehearsal, and keep email and external integrations disabled.
+  </Step>
+  <Step title="Restore the data">
+    Restore PostgreSQL and object storage to separate destinations for the same recovery point.
+    Check that the restored database and files are accessible only to the recovery environment.
+  </Step>
+  <Step title="Reconnect the services">
+    Configure the recovery hostname, certificate, storage origins, cache and Secrets. Confirm that
+    the [license key](/it-admin/server/deployment/enterprise-license#license-key) covers the
+    recovery address, or obtain one that does. Check that no connection points at a live database,
+    bucket or queue.
+  </Step>
+  <Step title="Start the recorded build">
+    Use the recorded chart and image versions, the original encryption keys and the license key for
+    the recovery address. Confirm that the deployments become ready and sign in with an existing
+    administrator account.
+  </Step>
+  <Step title="Check the recovered models">
+    Open project versions from before the recovery point, including a recent one. Check geometry,
+    file downloads and permissions, then upload a test file and confirm it finishes processing.
+  </Step>
+</Steps>
+
+Record the recovery time and any missing work. During an incident, prevent writes to the original deployment before routing users to the recovered one. Confirm only one deployment is accepting writes before resuming integrations and alpha updates.

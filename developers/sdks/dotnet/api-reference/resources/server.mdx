@@ -4,7 +4,7 @@ description: 'client.Server — check what features your Speckle Server supports
 sidebarTitle: 'Server'
 ---
 
-Use **`client.Server`** before calling workspace APIs — especially on self-hosted servers where workspace support may be disabled.
+Speckle Next always has workspaces. When you don't know whether a server supports workspace APIs, check with **`client.Server.IsWorkspaceEnabled()`** before calling them.
 
 **Read next:** [Handling server capabilities](/developers/sdks/dotnet/guides/handling-server-capabilities)
 
@@ -29,7 +29,6 @@ if (await client.Server.IsWorkspaceEnabled())
 }
 else
 {
-    // Server without workspace features, e.g. a self-hosted instance
     var projects = await client.ActiveUser.GetProjects();
 }
 ```

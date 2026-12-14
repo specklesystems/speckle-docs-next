@@ -17,7 +17,7 @@ Speckle's documentation site, built with Mintlify. This file is the only always-
 - **Writing a page:** before drafting, follow the load list in the `docs-page-review` skill.
 - **Technical changelog:** weekly changelog checks, monthly changelog pages, release-note reconciliation, and merge/release docs audits use `technical-changelog`.
 - **Area docs are not auto-loaded.** When a path you read, plan or edit matches a row under [Area docs](#area-docs), load that doc first, however small the task.
-- **Product truth:** document what exists today. Verify stale UI labels, operators, plan gates or enums against `../speckle-server-internal` (FE3 = `packages/frontend-3`); multi-page parity audits use `docs-product-capability-sweep`.
+- **Product truth:** document what exists today. Verify Next UI labels, operators, plan gates and enums against `../speckle-next` (FE3 = `packages/frontend-3`); multi-page parity audits use `docs-product-capability-sweep`.
 
 ## Audience and voice
 
@@ -48,9 +48,9 @@ Speckle's documentation site, built with Mintlify. This file is the only always-
 
 - **One corpus:** docs describe the product as it works today; 2026.9 is a release, not a docs version. No version selector, parallel page tree or agent-only `<Visibility for="agents">` version routing: one topic, one page (GRO-1035). Rewrite UI and workflow pages; a page documenting data published before 2026.9 (object graph, Proxies, `Receive2`, `operations.receive`) gets a visible top `<Note>` scoping it and linking the 2026.9 page.
 - **Version naming:** this site documents Speckle Next; name it "Speckle Next" in reader-facing copy. No other internal codenames. Write `2026.9`, never `v2026.9` (same for `2026.8`), and only where the reader needs to know a change happened. Say "before 2026.9" / "2026.8 and earlier"; table columns `Before 2026.9` / `2026.9`. "Current" is not a version name; "Legacy" names the v2 → v3 migration.
-- **User pages stay user-facing:** feature flags, Helm values, env vars and docker-compose config never appear in user guides; state availability and link to the deployment guide.
-- **Enterprise-only features** (Workspaces, Admin Support Mode, Saved Views, Multi-regional Deployment, Automate, ACC Integration, extended Direct Uploads): the user-facing page carries its own `<Note>` (available only on Speckle Enterprise Server) linked to its setup in `developers/server/deployment/enterprise-license`; add role restrictions where they apply.
-- **Intelligence:** the assistant is available on hosted workspaces and can be deployed on Speckle Enterprise Server. On user pages, state that a self-hosted server administrator enables it and connects the organisation's AI provider, then link to `developers/server/deployment/enterprise-license#enable-intelligence`. Do not present it as Enterprise Server-only or sales-gated.
+- **User pages stay user-facing:** keep feature flags, Helm values and environment variables in the deployment guide. On user pages, state availability and link to setup.
+- **Self-hosted features** (Workspaces, Admin Support Mode, Saved Views, multiple regions, ACC integration, file imports): the user-facing page carries its own `<Note>` explaining what a Speckle Next Enterprise administrator needs to configure, linked to the relevant section of `it-admin/server/deployment/enterprise-license`. Include role restrictions where they apply. Workspaces are always on.
+- **Intelligence:** the assistant is available on hosted workspaces. For self-hosted Speckle Next, state that a server administrator enables it and configures the provider, then link to `it-admin/server/deployment/enterprise-license#enable-intelligence`.
 - **Plan labels:** frontmatter `tag` is for `Enterprise` and `Third-Party` only; Alpha/Beta go in a `<Badge>` atop the body. Keep billing light: no plan limits or prices, just "available on the **Enterprise** plan"; other plans contact sales@speckle.systems.
 
 ## Area docs
@@ -62,7 +62,7 @@ Speckle's documentation site, built with Mintlify. This file is the only always-
 | `docs/agents/sdk-python.md`         | ANY work under `developers/sdks/python/`                                                 |
 | `docs/agents/persona-audience.md`   | writing or restructuring developer or IT admin pages, or a page for a multi-role feature |
 | `docs/agents/versioned-snippets.md` | a page that compares code before and after a release                                     |
-| `docs/agents/server-config.md`      | documenting server configuration (env vars, feature flags, Helm, docker-compose)         |
+| `docs/agents/server-config.md`      | documenting self-hosting, releases, Helm values, Secrets or feature flags                 |
 
 ## Agent config (ADR-0008)
 

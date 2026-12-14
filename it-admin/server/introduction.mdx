@@ -1,0 +1,43 @@
+---
+title: Self-host Speckle Next
+sidebarTitle: Overview
+description: Run a new Speckle Next Enterprise server on Kubernetes and keep it up to date on the alpha channel.
+tag: Enterprise
+---
+
+Use this guide to set up a **new Speckle Next Enterprise server** on your own infrastructure. You need a valid [license key](/it-admin/server/deployment/enterprise-license#license-key) to run it and separate registry credentials to download the Helm chart and images.
+
+<Note>
+  Speckle Next has no stable server release yet. Install the newest alpha and keep updating as new
+  builds arrive. Alpha releases can change configuration and behavior frequently.
+</Note>
+
+## Start a new server
+
+Start with an empty database, a new bucket and a dedicated cache. You don't need an earlier release or a data migration. Never point a fresh install at another server's data.
+
+<Steps>
+  <Step title="Prepare your cluster">
+    [Check access and select an alpha](/it-admin/server/getting-started). You'll have a versioned
+    Helm package and a namespace for Speckle.
+  </Step>
+  <Step title="Connect your services">
+    [Prepare storage](/it-admin/server/configuration/database-setup), [set up
+    HTTPS](/it-admin/server/configuration/ssl-certificates) and [create the server
+    Secret](/it-admin/server/configuration/environment-variables) with your license key.
+  </Step>
+  <Step title="Set up file processing">
+    [Configure Kubernetes Jobs](/it-admin/server/deployment/jobs) so the server can convert uploads
+    and prepare models for the viewer.
+  </Step>
+  <Step title="Install and verify Speckle">
+    [Install with Helm](/it-admin/server/deployment/kubernetes-with-helm), register the first
+    administrator and open a test model before inviting your team.
+  </Step>
+</Steps>
+
+## Operate your server
+
+For an existing Speckle Next deployment, [update the same Helm release](/it-admin/server/upgrades/introduction). Keep your data and configuration in place. [Test recovery](/it-admin/server/deployment/backup-upgrade-restore) and [monitor the server](/it-admin/server/management/monitoring) between updates.
+
+Still deciding who should run the server? [Compare responsibilities](/it-admin/server/self-hosted-vs-cloud-hosted-speckle).

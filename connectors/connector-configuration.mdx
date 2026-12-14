@@ -5,14 +5,11 @@ noindex: true
 ---
 
 <Note>
-  This documentation is for Speckle Enterprise customers only.:
-
-Please note that these configuration are not yet supported in all connectors.<br/>
-Please contact your Speckle representative for more information.:
-
+  These settings are for Speckle Enterprise customers. Not every connector supports them yet.
+  Contact your Speckle representative for details.
 </Note>
 
-## Disable Update Notifications
+## Disable update notifications
 
 When an update is available, users will see a notification in the connector's UI, prompting them to update.
 
@@ -23,7 +20,7 @@ disabled by writing a registry key in either `HKEY_CURRENT_USER\Software\Speckle
 - Value type: `REG_SZ`
 - Value data: `True`
 
-### Self-hosting Speckle Server
+## Set the default server URL
 
 Configures the default Speckle server URL when authenticating a connector.
 This will default to our `https://app.speckle.systems` unless configured otherwise.
@@ -35,21 +32,21 @@ This configuration can be written to either `HKEY_CURRENT_USER\Software\Speckle\
 - Value type: `REG_SZ`
 - Value data: `https://speckle.myenterprise.example` (replace with the url of your speckle server deployment)
 
-### Self-hosting Desktop UI
+## Set the Desktop UI URL
 
-Connectors will load our official UI deployment `https://dui.speckle.systems` unless configured otherwise.
+Connectors load Desktop UI from `https://dui.speckle.systems` unless configured otherwise. Installing the Speckle Next Helm chart doesn't change the URL connectors use.
 
-For enterprise customers who are licenced to [self host Desktop UI](../developers/server/deployment/enterprise-license-desktop-ui),
-this configuration can be written to either `HKEY_CURRENT_USER\Software\Speckle\Connector Config\Global` or `HKEY_LOCAL_MACHINE\Software\Speckle\Connector Config\Global`, or as an environment variable.
+Set this value only when Speckle support gives your organization another Desktop UI URL. It can be
+written to either `HKEY_CURRENT_USER\Software\Speckle\Connector Config\Global` or `HKEY_LOCAL_MACHINE\Software\Speckle\Connector Config\Global`, or as an environment variable.
 
 - Value name: `SPECKLE_DUI_URL`
 - Value type: `REG_SZ`
-- Value data: `https://dui.myenterprise.example` (replace with url of your ui deployment)
+- Value data: the Desktop UI URL from Speckle support
 
-### Self-hosting OpenTelemetry Collector / ClickStack
+## Send connector telemetry to your own collector
 
 Connectors by default will send telemetry to Speckle's internal OpenTelemetry collector.
-For enterprise customers who are self hosting their server and Desktop UI, you may prefer for connector telemetry to go to your own collector.
+If you self-host Speckle Next, you may prefer for connector telemetry to go to your own collector.
 
 This configuration can be written to either `HKEY_CURRENT_USER\Software\Speckle\Connector Config\Global` or `HKEY_LOCAL_MACHINE\Software\Speckle\Connector Config\Global`, or as an environment variable.
 
@@ -67,7 +64,6 @@ Alternatively, you can set `SPECKLE_OTEL_EXPORTER_OTLP_LOGS_ENDPOINT` and `SPECK
 and `SPECKLE_OTEL_EXPORTER_OTLP_TRACES_HEADERS` and `SPECKLE_OTEL_EXPORTER_OTLP_LOGS_HEADERS` individually.
 `SPECKLE_OTEL_ENABLED` can be set to `false` to disable OTel entirely.
 
-Please note these configurations only affect logs/traces from
+These settings affect only logs and traces from
 .NET connectors ([speckle-sharp-connectors](https://github.com/specklesystems/speckle-sharp-connectors)).
-Independently, Desktop UI also produces OTel telemetry,
-your Desktop UI instance should be configured separately in order to send OTel telemetry to the same collector.
+Desktop UI sends its own telemetry, which these settings do not change.

@@ -1,0 +1,47 @@
+---
+title: Set up HTTPS for Speckle Next
+sidebarTitle: HTTPS and DNS
+description: Prepare a trusted TLS certificate and route browser, API and WebSocket traffic to your Kubernetes Gateway.
+tag: Enterprise
+---
+
+Choose one hostname for the web app, connectors and API. This guide uses `speckle.example.com`. Use your own name everywhere, including the [storage CORS rule](/it-admin/server/configuration/database-setup#prepare-a-private-bucket).
+
+## Prepare the Gateway
+
+Install a Gateway API controller that supports `gateway.networking.k8s.io/v1` Gateways and HTTPRoutes, WebSockets and route timeouts. Check that the controller has accepted its class:
+
+```bash
+kubectl get gatewayclass
+```
+
+Use the accepted class name in `gatewayAPI.gateway.gatewayClassName`. The [install example](/it-admin/server/deployment/kubernetes-with-helm#configure-your-deployment) uses `cilium` and lets the chart create the Gateway and routes. The chart doesn't install the controller.
+
+## Supply a certificate
+
+Get a certificate covering the hostname. Users, connectors and cluster workloads must trust its issuer. Store the certificate chain and matching private key in the `speckle` namespace. The example expects a TLS Secret called `server-tls`.
+
+```bash
+kubectl -n speckle create secret tls server-tls \
+  --cert=fullchain.pem --key=privkey.pem
+kubectl -n speckle get secret server-tls
+```
+
+The type should be `kubernetes.io/tls`. Arrange renewal and monitor expiry. The example sets `gatewayAPI.gateway.certManagerIssuer` to an empty string so the chart uses the certificate you manage.
+
+If you use cert-manager instead, enable its Gateway integration and set `gatewayAPI.gateway.certManagerIssuer` to your production `ClusterIssuer` name. Let cert-manager create and renew `server-tls` rather than creating it manually. Make sure the issuer's validation method works with your DNS and access restrictions.
+
+## Point DNS at the Gateway after installation
+
+Keep access restricted while you [install the chart](/it-admin/server/deployment/kubernetes-with-helm). Once the controller assigns an address, check the Gateway and routes:
+
+```bash
+kubectl -n speckle get gateway speckle-server
+kubectl -n speckle get httproute
+```
+
+Point the hostname to the Gateway address. Use an A or AAAA record for an IP address, or a CNAME for a load balancer hostname. Check the `Programmed` condition on the Gateway and the `Accepted` and `ResolvedRefs` conditions on the routes.
+
+Open the HTTPS address from an administrator's workstation. Resolve any certificate warning before signing in. Check the hostname, certificate chain and issuer trust rather than disabling TLS verification.
+
+Next, [create the server Secret](/it-admin/server/configuration/environment-variables).

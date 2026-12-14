@@ -1,0 +1,28 @@
+---
+title: Choose who operates Speckle Next
+sidebarTitle: Hosting responsibilities
+description: Compare the work your team takes on when you host Speckle Next Enterprise instead of using the service operated by Speckle.
+---
+
+Choose managed hosting if your team wants to manage workspaces and projects without maintaining a server. Self-host Speckle Next Enterprise when you need to run the application and its data services on infrastructure you control.
+
+<Note>
+  Self-hosting requires Speckle Next Enterprise and a valid [license
+  key](/it-admin/server/deployment/enterprise-license#license-key).
+</Note>
+
+## Decide what your team can operate
+
+| Responsibility       | Hosted by Speckle                                       | Self-hosted Enterprise                                                           |
+| -------------------- | ------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| Application releases | Speckle deploys updates.                                | You test and deploy new alpha builds. There is no stable server release yet.     |
+| Availability         | Speckle operates the service.                           | You provide Kubernetes capacity, network access, certificates and monitoring.    |
+| Data protection      | Speckle operates the storage and backup infrastructure. | You secure the database and object storage, take backups and test recovery.      |
+| Access               | You manage workspace members and project access.        | You also control server registration, authentication and administrator access.   |
+| Integrations         | You authorize the services your workspaces use.         | You also configure credentials, outbound connections and any required callbacks. |
+
+## Check your network requirements
+
+Self-hosting doesn't mean all traffic stays inside your network. Users need access to the server and the storage endpoint. Cluster nodes need access to the image registry. Email, identity providers, AI and file syncs can require connections to other services.
+
+Review the [deployment architecture](/it-admin/server/architecture) with your network and security teams, then [prepare the cluster](/it-admin/server/getting-started).

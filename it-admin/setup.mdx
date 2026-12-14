@@ -1,10 +1,10 @@
 ---
 title: 'IT setup guide'
-description: 'Complete setup resources for IT administrators deploying Speckle in enterprise environments'
+description: 'Set up connectors, integrations and network access for your organization, or find the guide to self-hosting Speckle Next.'
 noindex: true
 ---
 
-This guide consolidates all technical setup requirements for IT teams deploying Speckle in enterprise environments. Share this page with your IT department for approvals and configuration.
+Share this guide with your IT team to plan connector rollout, integrations and network access. To run Speckle Next on your own infrastructure, see [Self-host Speckle Next](/it-admin/server/introduction).
 
 <Note>
   This page is scoped to IT administrative tasks only. For end-user guides, see [Connector
@@ -26,8 +26,8 @@ closed, so upgrade. Models already published stay readable. For the summary for 
 see [Speckle's new data model](/workspaces/data-model-migration).
 
 <Note>
-  On a self-hosted server running a release before 2026.9, these dates and steps differ. See
-  [Self-hosted servers](/developers/migration/data-model-migration#self-hosted-servers).
+  These dates concern connector compatibility. For self-hosted Speckle Next, [start with the newest
+  alpha](/it-admin/server/getting-started) regardless of the connector rollout date.
 </Note>
 
 <CardGroup cols={2}>
@@ -70,8 +70,8 @@ When deploying connectors manually, you only need to update connector addons. DU
 Speckle connectors are updated frequently to stay compatible with the continuously updated Speckle server. Connectors are open source and can be inspected for security and compliance. If your organization requires approval for every software update, factor this frequent update cadence into your deployment process: consider a faster approval workflow or allowing automatic updates for patch releases.
 
 <Note>
-  The Speckle server is also open source with delayed releases, so you can inspect changes before
-  deployment if you run a self-hosted instance.
+  If you self-host Speckle Next, the server updates often too: self-hosted servers install from the
+  alpha channel. See [Upgrades](/it-admin/server/upgrades/introduction).
 </Note>
 
 ### Standard installation
@@ -173,9 +173,8 @@ If the workspace moves to a lower plan, the values you set stay in force, but yo
 them until the workspace is back on Enterprise or Unlimited.
 
 <Note>
-  On a self-hosted Speckle Enterprise Server, your server administrator turns on Intelligence and
-  connects it to your organisation's AI provider. See [Enable
-  Intelligence](/developers/server/deployment/enterprise-license#enable-intelligence).
+  On self-hosted Speckle Next, your server administrator [enables Intelligence and configures the AI
+  provider](/it-admin/server/deployment/enterprise-license#enable-intelligence).
 </Note>
 
 For the rest of workspace Settings, see [Configuration](/workspaces/configuration#workspace-settings).
@@ -192,15 +191,17 @@ Speckle requires outbound HTTPS connections to function. Allowlist the following
 Allow outbound HTTPS (port 443) connections to:
 
 <Tip>
-  For simplified firewall configuration, you can allowlist `*.speckle.systems` and `*.speckle.dev`
-  to cover all Speckle domains. This includes current and future subdomains.
+  If your firewall allows `*.speckle.systems` and `*.speckle.dev`, check whether it matches nested
+  subdomains. If it only matches one level, allow `next.docs.speckle.systems` separately for the
+  Speckle Next documentation.
 </Tip>
 
 | Domain                       | Purpose                                   | Required For                        |
 | ---------------------------- | ----------------------------------------- | ----------------------------------- |
 | `app.speckle.systems`        | Main API, web application, authentication | All functionality                   |
 | `dashboards.speckle.systems` | Intelligence dashboards                   | Analytics and dashboards (optional) |
-| `docs.speckle.systems`       | Documentation                             | Reference access (optional)         |
+| `docs.speckle.systems`       | Documentation for `app.speckle.systems`   | Reference access (optional)         |
+| `next.docs.speckle.systems`  | Speckle Next documentation                | Reference access (optional)         |
 | `dui.speckle.systems`        | Desktop UI updates and components         | Connector functionality             |
 | `releases.speckle.systems`   | Manual connector ZIP downloads            | Manual installation                 |
 | `releases.speckle.dev`       | Connector feed data                       | Connector update checks             |
@@ -242,11 +243,10 @@ File storage:
 
 ### Self-hosted servers
 
-If your organization uses a self-hosted Speckle server, replace `app.speckle.systems` with your server's domain in all URLs above. Ensure your server domain is allowlisted and accessible from user workstations.
+If your organization self-hosts Speckle Next, replace `app.speckle.systems` with your server's domain in all URLs above, and replace `*.digitaloceanspaces.com` with your object storage endpoint: connectors and browsers upload and download files from it directly. Ensure both are allowlisted and accessible from user workstations. Connectors still need the connector domains in the table above, such as `dui.speckle.systems`.
 
 <Info>
-  For self-hosted deployments, see the [Server Deployment Guide](/developers/server/getting-started)
-  for infrastructure requirements.
+  For infrastructure requirements, see [Prepare the cluster](/it-admin/server/getting-started).
 </Info>
 
 ### Port requirements
@@ -267,8 +267,9 @@ If your organization requires IP-based firewall rules, you can refer to [Cloudfl
 </Info>
 
 <Note>
-  For organizations with strict egress controls, consider deploying a self-hosted Speckle server to
-  keep all traffic within your network.
+  For organizations with strict egress controls, a self-hosted Speckle Next server keeps API and
+  model traffic on your own infrastructure. It requires an Enterprise license key, and connectors
+  still reach the connector domains listed above.
 </Note>
 
 ## Email deliverability: IP allowlisting
@@ -330,7 +331,7 @@ Depending on your environment, the IP ranges may need to be added to:
 - [Manual Connector Installation](/connectors/manual-installation/introduction)
 - [Connector Updates](/it-admin/connector-updates) (choosing a target version, host support, known conflicts)
 - [SSO Configuration](/workspaces/sso)
-- [Server Deployment Guide](/developers/server/getting-started) (for self-hosted deployments)
+- [Self-host Speckle Next](/it-admin/server/introduction)
 
 ## FAQ
 
@@ -377,8 +378,11 @@ Depending on your environment, the IP ranges may need to be added to:
 </Accordion>
 
   <Accordion title="Can we deploy connectors without internet access?">
-    No. Connectors require internet access to authenticate users and transfer
-    data. For air-gapped environments, deploy a self-hosted Speckle server
-    within your network.
+    No. Connectors require internet access to authenticate users, load
+    Desktop UI from `dui.speckle.systems`, and transfer data. A self-hosted
+    Speckle Next server keeps your model data on your own infrastructure. For
+    an isolated network, contact
+    [support@speckle.systems](mailto:support@speckle.systems) before you plan
+    the deployment.
   </Accordion>
 </AccordionGroup>

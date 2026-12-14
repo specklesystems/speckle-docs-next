@@ -7,9 +7,8 @@ noindex: true
 When a workspace issue requires support, your server admin may need to inspect or fix data. Admin support mode gives them controlled access while workspace admins stay in control. Server admins can read workspace data by default; write access requires an explicit support session approved by a workspace admin.
 
 <Note>
-  Admin support mode is available only on Speckle Enterprise Server and is visible only to server
-  administrators. For deployment and feature flag configuration, see the [Enterprise Licensed Server
-  guide](/developers/server/deployment/enterprise-license#optional-admin-support-mode).
+  On self-hosted Speckle Next, only server administrators can [configure admin support
+  mode](/it-admin/server/deployment/enterprise-license#optional-admin-support-mode).
 </Note>
 
 ## Read vs write access
@@ -22,10 +21,9 @@ When admin support mode is enabled, server admins have different levels of acces
 | **Write**    | Yes (approved by workspace admin) | Edit projects, modify data, and make changes within the workspace   |
 
 <Note>
-  For self-hosted deployments: when resources (projects and everything under them) are not tied to a
-  workspace, server admins have full read and write access without a support session. If you
-  self-host without an Enterprise license, there are no workspaces — server admins have full access
-  in that case.
+  On a self-hosted Speckle Next server, every project belongs to a workspace, so these access levels
+  apply to every project. While admin support mode is off, server admins get no support access to
+  workspace data.
 </Note>
 
 ## How support sessions work
@@ -78,9 +76,8 @@ Click the actions menu (**...**) on the session row in **Workspace Settings > Su
 ## As a server admin
 
 <Note>
-  Admin support mode is available only on Speckle Enterprise Server and is visible only to server
-  administrators. For deployment and feature flag configuration, see the [Enterprise Licensed Server
-  guide](/developers/server/deployment/enterprise-license#optional-admin-support-mode).
+  On self-hosted Speckle Next, only server administrators can [configure admin support
+  mode](/it-admin/server/deployment/enterprise-license#optional-admin-support-mode).
 </Note>
 
 ### Request support access

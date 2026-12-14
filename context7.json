@@ -1,7 +1,7 @@
 {
   "$schema": "https://context7.com/schema/context7.json",
   "projectTitle": "Speckle",
-  "description": "Open source platform that simplifies sharing models, feedback, and insights across all your CAD & BIM tools.",
+  "description": "Share models, feedback and insights across CAD and BIM tools with Speckle Next. Self-hosting requires a Speckle Next Enterprise license key.",
   "folders": [
     "quickstart",
     "workspaces",
@@ -9,6 +9,7 @@
     "connectors",
     "workflows",
     "developers",
+    "it-admin/server",
     "migration"
   ],
   "excludeFolders": ["images", "legacy/user", "static", "logo", "snippets"],

@@ -1,7 +1,7 @@
 ---
 title: 'Get preview images of models and versions'
 sidebarTitle: 'Overview'
-description: 'Fetch the preview image of a Speckle project, model, version, or object over HTTP, for thumbnails, link previews, and reports.'
+description: 'Fetch the preview image of a Speckle project, model or version over HTTP for thumbnails, link previews and reports.'
 ---
 
 Use the preview endpoints when your app, report, or link card needs a picture of a model: a
@@ -11,54 +11,45 @@ For an interactive 3D view, embed the [viewer](/developers/viewer/introduction) 
 
 ## Get a preview
 
-Request the preview of a project's latest version:
+Request the preview of the newest model version you can access in a project. On self-hosted Speckle Next, replace `app.speckle.systems` with your server hostname:
 
 ```bash
 curl -o preview.png https://app.speckle.systems/preview/PROJECT_ID
 ```
 
 You should get a PNG. Public projects need no token; for a private project, add
-`-H "Authorization: Bearer YOUR_TOKEN"` with a token that has the `streams:read` scope.
+`-H "Authorization: Bearer YOUR_TOKEN"` with a token that can read the project and version.
 
 | Preview of                        | Path                                        |
 | --------------------------------- | ------------------------------------------- |
 | A project's latest version        | `/preview/{projectId}`                      |
 | A model's latest version, by name | `/preview/{projectId}/branches/{modelName}` |
 | A specific version                | `/preview/{projectId}/commits/{versionId}`  |
-| A specific object                 | `/preview/{projectId}/objects/{objectId}`   |
+
+On `app.speckle.systems` you can also request `/preview/{projectId}/objects/{objectId}`. Speckle Next doesn't serve that route. Use the version ID instead.
 
 The paths keep the server's original words: `branches` for models and `commits` for versions.
 URL-encode the `/` in a nested model name.
 
 ## Other images of the same preview
 
-Add an angle segment to the end of any path, such as `/preview/{projectId}/spin`, and
-`?postprocess=og` for a 1200×627 Open Graph image with the project name over the preview. Which
-angles exist depends on the server:
+The default preview is a still image (`0`). Append `/spin` to get a WebM turntable video, for example `/preview/{projectId}/spin`. For a 1200×627 Open Graph image with the project name, add `?postprocess=og` to the still image URL.
 
-| Angle         | Speckle Cloud, Enterprise Server                     | Open-source Speckle Server        |
-| ------------- | ---------------------------------------------------- | --------------------------------- |
-| `0` (default) | The still image                                      | The first of 24 angles            |
-| `1` to `23`   | Not rendered                                         | The other angles around the model |
-| `spin`        | A WebM turntable video                               | Not available                     |
-| `all`         | A sprite of every angle, on previews without a video | A sprite of all 24 angles         |
+Older previews on `app.speckle.systems` may have a stitched sprite (`all`) instead of a video.
 
 A key the preview does not have returns a placeholder with `X-Preview-Error-Code: ANGLE_NOT_FOUND`.
 
 ## When there is no preview yet
 
-The endpoints always answer with an image. A project, model, or version without a preview gets a
-placeholder PNG, and the first request for an object without a preview queues its render. While a
+A project, model or version without a preview gets a placeholder PNG. While a
 render is queued, running, or failed, the response carries `X-Preview-Error: true` and an
 `X-Preview-Error-Code`, and it is not cached. Check that header rather than the status code if your
 app needs to know whether it got a real preview.
 
-Errors differ by server. Speckle Cloud and Speckle Enterprise Server answer with the error status
-(`401`, `403`, `404`) and a placeholder image. The open-source Speckle Server answers `200` with an
-error image, so check the image, not the status.
+For authorization and not-found errors, check the HTTP status (`401`, `403` or `404`). The response body can still be a placeholder image.
 
 ## Self-hosted servers
 
 Previews need the preview service running alongside the server, with Redis for its job queue. On
-Speckle Cloud it is already running. For a self-hosted deployment, see the [server
-documentation](/developers/server/introduction).
+Speckle Cloud it is already running. On a self-hosted Speckle Next server, the Helm chart deploys
+it with the server; see [Install with Helm](/it-admin/server/deployment/kubernetes-with-helm).

@@ -4,6 +4,11 @@ sidebarTitle: Validation Results
 description: Fetch saved Data Validation check results and KPIs using GraphQL and SpecklePy in a Jupyter notebook or Python script, with pandas DataFrames for reporting.
 ---
 
+<Note>
+  This guide uses the `projectInsights` queries on `app.speckle.systems`. Self-hosted Speckle Next
+  doesn't expose those queries. Enabling Intelligence won't add them.
+</Note>
+
 Use this guide when you need validation KPIs outside the Speckle web app—for example custom dashboards, CI gates, or scheduled reports.
 
 You will use [SpecklePy](/developers/sdks/python/introduction) to run GraphQL queries with `SpeckleClient` and [`execute_query`](/developers/sdks/python/api-reference/client#custom-graphql-queries), fetch saved **Data Validation checks**, read pass/fail summaries, and optionally flatten rule results into a pandas DataFrame. The Python examples are split into notebook cells so you can run them in Jupyter or save as a script. In GraphQL, checks are queried with `type: "model_validation"`.
@@ -30,13 +35,6 @@ This guide is GraphQL-only and read-only. For what checks and results mean in th
   standard project read access and `streams:read`; you do not need server admin permissions or write
   scopes to consume saved results.
 </Info>
-
-<Note>
-  On self-hosted Speckle Enterprise Server, Intelligence and Data Validation may require the
-  Intelligence feature flag. See [Enterprise deployment —
-  Intelligence](/developers/server/deployment/enterprise-license) for setup; this page does not
-  reproduce Helm configuration.
-</Note>
 
 ## Find your IDs
 
@@ -691,18 +689,17 @@ def wait_for_aggregate_result(
 
 ### Common errors
 
-| Error / symptom                                   | Likely cause                                  | What to do                                                                                   |
-| ------------------------------------------------- | --------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| `"Insights module is not enabled on this server"` | Intelligence feature disabled on self-hosted  | Enable per [Enterprise deployment](/developers/server/deployment/enterprise-license)         |
-| `401` / auth errors                               | Missing or invalid token                      | Call `authenticate_with_token` with a valid PAT                                              |
-| `403` / forbidden                                 | No project read or scoped token wrong project | Verify `streams:read` and project access                                                     |
-| Empty `modelResults` / `versionResults`           | Model not in check `modelIds` or no run yet   | Confirm `MODEL_ID` in check's `modelIds`; poll [Wait for new results](#wait-for-new-results) |
-| Empty `aggregateResults`                          | Check still processing or no models attached  | Poll [Wait for new results](#wait-for-new-results); confirm `modelIds`                       |
-| Empty `projectInsights`                           | Wrong `projectId` or no checks saved          | Run [Find your IDs](#find-your-ids) discovery query; confirm checks in UI                    |
-| GraphQL `errors` array                            | Malformed query or wrong variable types       | Match variables to `$projectId: String!` and other declared types                            |
-| Slow / timeout responses                          | Requesting `result` for many models at once   | Drop `result`; reduce `limit`; fetch one model at a time                                     |
-| HTTP `429` Too Many Requests                      | Rate limit (common when polling too fast)     | Poll ≥15s; slow down or use scheduled queries instead                                        |
-| Score differs from UI                             | Threshold overrides or per-rule severity      | Read `metadata.displayConfig`; use `resolve_thresholds(..., rule_name=...)`                  |
+| Error / symptom                         | Likely cause                                  | What to do                                                                                   |
+| --------------------------------------- | --------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| `401` / auth errors                     | Missing or invalid token                      | Call `authenticate_with_token` with a valid PAT                                              |
+| `403` / forbidden                       | No project read or scoped token wrong project | Verify `streams:read` and project access                                                     |
+| Empty `modelResults` / `versionResults` | Model not in check `modelIds` or no run yet   | Confirm `MODEL_ID` in check's `modelIds`; poll [Wait for new results](#wait-for-new-results) |
+| Empty `aggregateResults`                | Check still processing or no models attached  | Poll [Wait for new results](#wait-for-new-results); confirm `modelIds`                       |
+| Empty `projectInsights`                 | Wrong `projectId` or no checks saved          | Run [Find your IDs](#find-your-ids) discovery query; confirm checks in UI                    |
+| GraphQL `errors` array                  | Malformed query or wrong variable types       | Match variables to `$projectId: String!` and other declared types                            |
+| Slow / timeout responses                | Requesting `result` for many models at once   | Drop `result`; reduce `limit`; fetch one model at a time                                     |
+| HTTP `429` Too Many Requests            | Rate limit (common when polling too fast)     | Poll ≥15s; slow down or use scheduled queries instead                                        |
+| Score differs from UI                   | Threshold overrides or per-rule severity      | Read `metadata.displayConfig`; use `resolve_thresholds(..., rule_name=...)`                  |
 
 Scoped tokens must include the target `projectId`.
 

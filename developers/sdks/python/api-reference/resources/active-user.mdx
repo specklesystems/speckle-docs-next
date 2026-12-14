@@ -103,16 +103,8 @@ UserUpdateInput Fields:
 
 ### get_projects()
 
-Get all projects you have access to.
-
-<Note>
-When to use this method:
-- **Non-workspace servers** (self-hosted/open-source): Use this method to list all projects you have access to.
-- **Workspace-enabled servers** (e.g., app.speckle.systems): Use `client.workspace.get_projects(workspace_id)` to list projects in a workspace.
-
-**Note:** In earlier versions of specklepy, this functionality was provided by the `stream` resource with a `list()` method.
-
-</Note>
+List projects the signed-in user can access. To list projects in one workspace, use
+[`client.workspace.get_projects(workspace_id)`](/developers/sdks/python/api-reference/resources/workspace#get_projects).
 
 ```python lines icon="python"
 client.active_user.get_projects(
@@ -262,7 +254,7 @@ else:
 
 ### get_workspaces()
 
-Get workspaces you're a member of (workspace-enabled servers only).
+List the workspaces you belong to.
 
 ```python lines icon="python"
 client.active_user.get_workspaces(
@@ -309,14 +301,9 @@ for workspace in workspaces.items:
 
 See [Workspace](/developers/sdks/python/api-reference/resources/workspace#workspace) for property details.
 
-<Warning>
-  This method only works on workspace-enabled servers (e.g., app.speckle.systems). On other servers,
-  it will raise an error.
-</Warning>
-
 ### get_active_workspace()
 
-Get your currently active workspace (workspace-enabled servers only).
+Get your currently active workspace.
 
 ```python lines icon="python"
 client.active_user.get_active_workspace() -> Optional[LimitedWorkspace]
@@ -342,8 +329,6 @@ if active_workspace:
 else:
     print("No active workspace")
 ```
-
-<Warning>This method only works on workspace-enabled servers (e.g., app.speckle.systems).</Warning>
 
 ## Types
 

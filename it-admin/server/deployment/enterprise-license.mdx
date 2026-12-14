@@ -1,0 +1,95 @@
+---
+title: Configure your Enterprise license and features
+sidebarTitle: License and features
+description: Supply the required Speckle Next license key, rotate it safely and configure optional Enterprise features on your server.
+tag: Enterprise
+---
+
+## License key
+
+Every self-hosted Speckle Next server requires a valid Enterprise license key to run. Give your Speckle representative the server's full HTTPS origin, for example `https://speckle.example.com`, when requesting the key. It isn't a personal access token or a password for the image registry.
+
+The server checks its configured origin against the addresses allowed by the key. Before changing the hostname or setting up a test or recovery environment, confirm that the key covers the new address. If it doesn't, get a key for that address before starting the server.
+
+Store the key in the `license_token` entry of the [`server-vars` Secret](/it-admin/server/configuration/environment-variables#prepare-the-required-keys) in the application namespace. The Helm chart passes it to the API server at startup. If the key is missing or invalid, the server won't start successfully.
+
+### Renew the key
+
+1. Get the replacement key from Speckle before the current one expires.
+2. Replace only `license_token` through your secret manager. Keep the database, session and storage credentials intact. Wait for the Kubernetes Secret to update.
+3. Restart the API deployment to read the new value and wait for it to become ready.
+
+```bash
+kubectl -n speckle rollout restart deployment/speckle-server
+kubectl -n speckle rollout status deployment/speckle-server
+```
+
+Sign in and open a project. If the rollout fails, [check the API logs](/it-admin/server/management/monitoring#check-the-rollout). Don't send the key in a support request.
+
+## Workspaces
+
+Workspaces are already on. Every project belongs to a workspace. After the [first administrator signs in](/it-admin/server/deployment/kubernetes-with-helm#secure-the-first-account), create a workspace and configure membership before inviting your team.
+
+For the options below, merge settings into your Helm overrides, then [apply the update](/it-admin/server/upgrades/introduction#apply-the-update). A server setting doesn't grant a user access to a workspace or an external data source.
+
+## File imports
+
+Configure [Kubernetes Jobs](/it-admin/server/deployment/jobs) before accepting uploads. Jobs handle file conversion, viewer data generation and file processing. You don't need a separate conversion service. Some formats need additional credentials, including [Rhino conversion for 3dm and obj](/it-admin/server/deployment/jobs#rhino-conversion-for-3dm-and-obj).
+
+## (Optional) Admin support mode
+
+By default, being a server administrator doesn't grant support access to every workspace. Set `featureFlags.adminSupportModeEnabled: true` only after reviewing [who can access customer data and when](/it-admin/support-mode).
+
+## (Optional) Saved views
+
+[Saved views](/3d-viewer/saved-views) are on by default. If they aren't available on your server, check whether your overrides disable `featureFlags.savedViewsEnabled` and whether the user has permission to save a view in the project.
+
+## Enable Intelligence
+
+Before enabling Speckle Intelligence Chat, review which project and file data your organization permits sending to external model providers. If your OpenRouter key enforces zero data retention, set `ai.provider.openrouter.modelHosts` to `any`.
+
+1. Create a Secret called `speckle-ai` in the application namespace. Store the provider key in `openrouter_api_key`. Generate independent random values for `ai_runtime_internal_secret` and `ai_billing_internal_secret`. The billing secret authenticates usage reports from the web app. Without it, a workspace member can submit incorrect usage and exhaust the workspace allowance.
+2. Choose an OpenRouter reasoning model that supports tools and a fast model for extraction. Replace the model IDs in this example with IDs approved for your account.
+3. Apply the settings and verify that an authorized workspace member can send a test message using non-sensitive data.
+
+```yaml
+featureFlags:
+  aiChatModuleEnabled: true
+ai:
+  billing:
+    internalSecret:
+      secretName: speckle-ai
+      secretKey: ai_billing_internal_secret
+  runtime:
+    internalSecret:
+      secretName: speckle-ai
+      secretKey: ai_runtime_internal_secret
+  provider:
+    kind: openrouter
+    openrouter:
+      apiKey:
+        secretName: speckle-ai
+        secretKey: openrouter_api_key
+  models:
+    openrouter:
+      reasoning: YOUR_REASONING_MODEL_ID
+      fast: YOUR_FAST_MODEL_ID
+```
+
+Chat uses the OpenRouter settings directly. `ai.provider.kind` selects the provider for extraction, not a fallback for Chat. Check the extraction models in your selected chart before processing documents. Enabling Chat doesn't provision a workflow sandbox.
+
+### Databricks tools in the assistant
+
+To connect Databricks, set `featureFlags.databricksIntegrationEnabled: true` and configure encryption for stored credentials. The application reads `keys.json` from the `encryption-keys` Secret. Supply a JSON array of libsodium `crypto_box` key pairs with `publicKey` and `privateKey` encoded in padded Base64. Put the active pair first. Retain every pair needed to decrypt existing credentials, including in your [backups](/it-admin/server/deployment/backup-upgrade-restore).
+
+An authorized user still needs to connect the data source and grant access. Enabling Chat alone doesn't give the assistant access to Databricks.
+
+## (Optional) ACC integration
+
+To sync Autodesk Construction Cloud files, prepare [file processing](/it-admin/server/deployment/jobs) and register the application with Autodesk. Use the same HTTPS origin as the server. For `speckle.example.com`, register `https://speckle.example.com/api/v1/acc/auth/callback` for sign-in.
+
+Configure webhook signing in every Autodesk region in use. Store `clientSecret` and the signing secret `webhookSecret` in the `acc-integration` Secret. Set `accIntegration.clientId` to the registered ID, `accIntegration.webhookSignatureRequired: true` and `featureFlags.accIntegrationEnabled: true`. Only then allow Autodesk to reach `https://speckle.example.com/api/v1/acc/webhook/callback` and [authorize the integration](/it-admin/integrations/acc) for the workspace.
+
+## (Optional) Additional data regions
+
+A single-region installation doesn't need regional configuration. For multiple regions, plan a database, object store, network access and recovery procedure for each region. Set `featureFlags.workspacesMultiRegionEnabled: true` only after configuring the `multi-region-config` Secret. Its `multi-region-config.json` entry describes the main connection, the `regions` map and the optional `defaultProjectRegionKey` for new projects. Keep connection credentials out of Helm values.

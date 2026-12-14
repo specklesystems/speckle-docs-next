@@ -123,12 +123,10 @@ Catch only the narrow exception that represents "this server doesn't know this c
     let genuinely unexpected exceptions propagate — see
     [Exceptions](/developers/sdks/dotnet/api-reference/exceptions).
   </Accordion>
-  <Accordion title="Assuming workspaces are always enabled">
-    Many self-hosted and community servers run without the workspaces module. Code that only
-    exercises `client.Workspace` and workspace-scoped `client.ActiveUser` methods will throw
-    `SpeckleGraphQLWorkspaceNotEnabledException` (wrapped in `AggregateException`) on those servers.
-    Check `client.Server.IsWorkspaceEnabled()` and use `client.ActiveUser.GetProjects()` when the
-    server has no workspace module.
+  <Accordion title="Treating a missing workspace module as a permissions error">
+    `SpeckleGraphQLWorkspaceNotEnabledException` means the server lacks workspace support. Changing
+    the user's role won't help. See the [server capability
+    check](/developers/sdks/dotnet/api-reference/resources/server#usage).
   </Accordion>
   <Accordion title="Catching AggregateException without inspecting InnerExceptions">
     An unqualified `catch (AggregateException)` around a capability check treats old-server

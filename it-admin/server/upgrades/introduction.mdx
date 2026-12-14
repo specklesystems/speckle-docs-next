@@ -1,0 +1,60 @@
+---
+title: Keep Speckle Next on the alpha channel
+sidebarTitle: Update on alpha
+description: Find new alpha builds, test the chart with your configuration and update a running Speckle Next Enterprise server in place.
+tag: Enterprise
+---
+
+Speckle Next has no stable server release yet. Track the **alpha channel** for fixes and new features. Check for new builds frequently and roll them out as soon as your checks pass. A Helm installation stays on its selected version until you update it.
+
+<Warning>
+  Use this procedure only for a running Speckle Next release. If you followed a link for an earlier
+  Speckle Server release, stop here. Don't apply the Next chart to that installation or its data.
+  Start with a [fresh Next installation](/it-admin/server/getting-started) and separate data
+  services.
+</Warning>
+
+## Select the next build
+
+Record the deployed chart version and Helm revision:
+
+```bash
+helm list --namespace speckle
+helm history speckle --namespace speckle
+```
+
+[Download the newest alpha](/it-admin/server/getting-started#download-the-newest-alpha) into your working directory. This sets `VERSION` and `CHART` and saves the chart defaults. If that build is already deployed, you're up to date.
+
+For automation, use the same alpha selection rule to discover new builds in a test environment. Pin production to the exact version that passed your checks. If a controller manages the release, promote the tested version through that controller instead of running Helm against the same release independently.
+
+## Check the changes
+
+1. Compare the downloaded defaults with the previous build. Review changed settings, image access, new Secret keys, permissions and resource requests. Carry forward your overrides, not a copy of the old defaults.
+2. [Select the newest converter alpha](/it-admin/server/deployment/jobs#choose-the-converter-image-tag) and pin it in `jobs.yaml`. Test this pair of versions together. If you mirror images, make sure every required image is available before updating.
+3. Test the selected package in an isolated environment with its own data services. [Verify sign-in, upload and viewing](/it-admin/server/deployment/kubernetes-with-helm#verify-the-installation). For production, also have an existing model ready to reopen after the update.
+4. [Take a recoverable backup](/it-admin/server/deployment/backup-upgrade-restore). Retain the previous chart, image references, values files and access to the matching Secrets. Choose a maintenance window if the change may interrupt active work.
+
+## Apply the update
+
+Use the original release name and namespace. Pass your complete set of overrides, including `jobs.yaml` and any extra files used at installation. Keep your database, bucket, cache and [Enterprise license key](/it-admin/server/deployment/enterprise-license#license-key) in place.
+
+```bash
+helm upgrade speckle "${CHART:?Select an alpha package first}" \
+  --namespace speckle -f values.yaml -f jobs.yaml \
+  --wait --timeout 15m
+helm list --namespace speckle
+kubectl -n speckle get deployments,pods
+```
+
+Confirm the selected chart is deployed and all replicas are ready. Reopen an existing model, then upload and view a new version. Record the working chart version and configuration before promoting the build to another environment.
+
+## If the rollout fails
+
+Pause further updates and [check rollout events and logs](/it-admin/server/management/monitoring). If a setting or Secret is missing, correct it and reapply the same build. If the build itself fails, contact Speckle support with the previous and attempted chart versions and redacted errors.
+
+<Warning>
+  The server can change its database schema at startup. A Helm rollback doesn't restore the database
+  or stored files. Confirm compatibility before running an earlier build against the same data.
+</Warning>
+
+If you need to recover data, use your [tested restore procedure](/it-admin/server/deployment/backup-upgrade-restore#rehearse-a-restore).

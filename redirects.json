@@ -812,8 +812,96 @@
     "destination": "/developers/building-integrations/publish"
   },
   {
+    "source": "/3d-viewer/discussions",
+    "destination": "/3d-viewer/issues"
+  },
+  {
+    "source": "/developers/server/introduction",
+    "destination": "/it-admin/server/introduction"
+  },
+  {
+    "source": "/developers/server/self-hosted-vs-cloud-hosted-speckle",
+    "destination": "/it-admin/server/self-hosted-vs-cloud-hosted-speckle"
+  },
+  {
+    "source": "/developers/server/architecture",
+    "destination": "/it-admin/server/architecture"
+  },
+  {
+    "source": "/developers/server/getting-started",
+    "destination": "/it-admin/server/getting-started"
+  },
+  {
+    "source": "/developers/server/configuration/database-setup",
+    "destination": "/it-admin/server/configuration/database-setup"
+  },
+  {
+    "source": "/developers/server/configuration/ssl-certificates",
+    "destination": "/it-admin/server/configuration/ssl-certificates"
+  },
+  {
+    "source": "/developers/server/configuration/environment-variables",
+    "destination": "/it-admin/server/configuration/environment-variables"
+  },
+  {
+    "source": "/developers/server/deployment/jobs",
+    "destination": "/it-admin/server/deployment/jobs"
+  },
+  {
+    "source": "/developers/server/deployment/kubernetes-with-helm",
+    "destination": "/it-admin/server/deployment/kubernetes-with-helm"
+  },
+  {
+    "source": "/developers/server/deployment/enterprise-license",
+    "destination": "/it-admin/server/deployment/enterprise-license"
+  },
+  {
+    "source": "/developers/server/upgrades/introduction",
+    "destination": "/it-admin/server/upgrades/introduction"
+  },
+  {
+    "source": "/developers/server/deployment/backup-upgrade-restore",
+    "destination": "/it-admin/server/deployment/backup-upgrade-restore"
+  },
+  {
+    "source": "/developers/server/management/monitoring",
+    "destination": "/it-admin/server/management/monitoring"
+  },
+  {
+    "source": "/developers/server/deployment-options",
+    "destination": "/it-admin/server/self-hosted-vs-cloud-hosted-speckle"
+  },
+  {
+    "source": "/developers/server/development/setup",
+    "destination": "/it-admin/server/introduction"
+  },
+  {
+    "source": "/developers/server/deployment/enterprise-license-automate",
+    "destination": "/developers/automate/faq"
+  },
+  {
+    "source": "/developers/server/deployment/enterprise-license-desktop-ui",
+    "destination": "/connectors/connector-configuration#set-the-desktop-ui-url"
+  },
+  {
+    "source": "/developers/server/deployment/enterprise-license-intelligence",
+    "destination": "/it-admin/server/deployment/enterprise-license#enable-intelligence"
+  },
+  {
+    "source": "/developers/server/upgrades/2026-7",
+    "destination": "/it-admin/server/upgrades/introduction"
+  },
+  {
+    "source": "/developers/server/upgrades/2026-8",
+    "destination": "/it-admin/server/upgrades/introduction"
+  },
+  {
+    "source": "/developers/server/upgrades/2026-9",
+    "destination": "/it-admin/server/upgrades/introduction"
+  },
+  {
     "source": "/next/developers/server/introduction",
-    "destination": "/developers/server/introduction"
+    "destination": "/it-admin/server/introduction"
   },
   {
     "source": "/next/developers/viewer/introduction",

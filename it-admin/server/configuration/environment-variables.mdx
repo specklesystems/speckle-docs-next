@@ -1,0 +1,74 @@
+---
+title: Configure server credentials and email
+sidebarTitle: Secrets and email
+description: Provide the Speckle Next license key, service credentials and session secret without storing their values in Helm configuration.
+tag: Enterprise
+---
+
+Create the application Secret **before** you install the chart. The example uses the chart's default Secret name, `server-vars`, in the `speckle` namespace. This is separate from the [registry Secret](/it-admin/server/getting-started#prepare-kubernetes).
+
+## Prepare the required keys
+
+Use your secret manager to supply the following entries. Keep the same session secret across replicas and updates. Never store secret values in `values.yaml`, source control or command history.
+
+| Key in `server-vars` | Value                                                                                                                               |
+| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `license_token`      | Your [Speckle Next Enterprise license key](/it-admin/server/deployment/enterprise-license#license-key), required to run the server. |
+| `session_secret`     | A unique, cryptographically random session secret. Generate it once, for example with `openssl rand -hex 32`, and save it securely. |
+| `postgres_url`       | The full PostgreSQL connection URI for the new database.                                                                            |
+| `redis_url`          | The connection URI for your Valkey or Redis instance.                                                                               |
+| `s3_secret_key`      | The secret access key for [object storage](/it-admin/server/configuration/database-setup#prepare-a-private-bucket).                 |
+
+## Create the Secret
+
+If your secret manager creates Kubernetes Secrets directly, configure the entries above and skip the creation command. Otherwise, mount each value as a separate file named after its key in a protected directory outside your repository. Use raw values with no trailing newline. Set `SECRET_DIR` to the directory path.
+
+```bash
+kubectl -n speckle create secret generic server-vars \
+  --from-file=license_token="${SECRET_DIR:?Set SECRET_DIR first}/license_token" \
+  --from-file=session_secret="$SECRET_DIR/session_secret" \
+  --from-file=postgres_url="$SECRET_DIR/postgres_url" \
+  --from-file=redis_url="$SECRET_DIR/redis_url" \
+  --from-file=s3_secret_key="$SECRET_DIR/s3_secret_key"
+```
+
+Verify the key names and sizes without printing the values:
+
+```bash
+kubectl -n speckle describe secret server-vars
+```
+
+All five entries must be present and nonempty. Restrict read access to Secrets and remove any temporary copies of the files once your secret manager has retained them.
+
+## Email
+
+To send invitations, password resets and verification messages, configure an SMTP account. Add `email_password` to `server-vars` before enabling email. If you use the command above, include `--from-file=email_password="$SECRET_DIR/email_password"` when creating the Secret.
+
+Merge this example into `values.yaml` for an SMTP server using STARTTLS on port 587. Replace the host, addresses and username with your provider's values.
+
+```yaml
+server:
+  email:
+    enabled: true
+    host: smtp.example.com
+    port: '587'
+    username: speckle@example.com
+    from: speckle@example.com
+    secure: false
+    requireTLS: true
+    workspaceDomainRequestInbox: admins@example.com
+```
+
+With STARTTLS, use `secure: false` and `requireTLS: true` to require the upgrade to TLS. For implicit TLS, use your provider's port and set **both** `secure: true` and `requireTLS: false`. The server won't start if both settings are true.
+
+Send a test invitation and confirm delivery before requiring verified email. If email is unavailable during setup, leave `server.email.enabled` off and don't require verification.
+
+### Workspace domain requests
+
+Set `server.email.workspaceDomainRequestInbox` to copy [domain requests](/workspaces/domain-protection#request-a-domain-you-cannot-verify) to another inbox. Leave it unset to use the server's admin contact. If neither is configured, only server admins receive the notifications.
+
+## Apply credential changes
+
+After rotating a credential, update its Secret and restart the deployments that consume it as an environment variable. For example, [renew a license key](/it-admin/server/deployment/enterprise-license#license-key) by restarting the API server. For changes to Helm values, [update the release](/it-admin/server/upgrades/introduction#apply-the-update).
+
+Next, [configure file processing](/it-admin/server/deployment/jobs).

@@ -191,15 +191,17 @@ Speckle requires outbound HTTPS connections to function. Allowlist the following
 Allow outbound HTTPS (port 443) connections to:
 
 <Tip>
-  For simplified firewall configuration, you can allowlist `*.speckle.systems` and `*.speckle.dev`
-  to cover all Speckle domains. This includes current and future subdomains.
+  If your firewall allows `*.speckle.systems` and `*.speckle.dev`, check whether it matches nested
+  subdomains. If it only matches one level, allow `next.docs.speckle.systems` separately for the
+  Speckle Next documentation.
 </Tip>
 
 | Domain                       | Purpose                                   | Required For                        |
 | ---------------------------- | ----------------------------------------- | ----------------------------------- |
 | `app.speckle.systems`        | Main API, web application, authentication | All functionality                   |
 | `dashboards.speckle.systems` | Intelligence dashboards                   | Analytics and dashboards (optional) |
-| `docs.speckle.systems`       | Documentation                             | Reference access (optional)         |
+| `docs.speckle.systems`       | Documentation for `app.speckle.systems`   | Reference access (optional)         |
+| `next.docs.speckle.systems`  | Speckle Next documentation                | Reference access (optional)         |
 | `dui.speckle.systems`        | Desktop UI updates and components         | Connector functionality             |
 | `releases.speckle.systems`   | Manual connector ZIP downloads            | Manual installation                 |
 | `releases.speckle.dev`       | Connector feed data                       | Connector update checks             |

@@ -26,6 +26,13 @@ If your scripts read individual objects through `/objects` or export properties 
 
 You still use Kubernetes, Helm, PostgreSQL, Redis or Valkey, and private object storage. Browsers and connectors still need [direct access to the storage endpoint](/it-admin/server/architecture#check-the-data-path). You also need a valid Enterprise [license key](/it-admin/server/deployment/enterprise-license#license-key) covering the new HTTPS address.
 
+<Frame caption="The API checks access and issues signed URLs. The green arrows show file transfers that bypass the Gateway.">
+  <img
+    src="/images/it-admin/server/architecture.svg"
+    alt="Browsers and connectors reach the web app and API through the HTTPS Gateway and transfer files directly to private object storage. The API uses PostgreSQL and Redis or Valkey and starts Kubernetes Jobs that also access storage."
+  />
+</Frame>
+
 **A separate namespace doesn't isolate the two servers.** The [job system's cluster-wide permissions](/it-admin/server/deployment/jobs#create-the-cluster-wide-objects) let the server read pod specifications in every namespace, including literal environment values. Before applying the example, check that your Kubernetes context points to the new cluster. The example grants access to the `speckle-server` ServiceAccount in the `speckle` namespace.
 
 | Speckle Enterprise Server                                                                          | Speckle Next                                                                                                                                                                                                                                                                                      |

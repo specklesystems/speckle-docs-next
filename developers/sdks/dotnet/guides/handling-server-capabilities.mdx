@@ -123,13 +123,11 @@ Catch only the narrow exception that represents "this server doesn't know this c
     let genuinely unexpected exceptions propagate — see
     [Exceptions](/developers/sdks/dotnet/api-reference/exceptions).
   </Accordion>
-  <Accordion title="Assuming workspaces are always enabled">
-    Every Speckle Next server, hosted or self-hosted, has workspaces, but older servers, such as the
-    open-source Speckle Server (a separate product), may run without them. Code that only exercises
-    `client.Workspace` and workspace-scoped `client.ActiveUser` methods will throw
-    `SpeckleGraphQLWorkspaceNotEnabledException` (wrapped in `AggregateException`) on those servers.
-    Check `client.Server.IsWorkspaceEnabled()` and use `client.ActiveUser.GetProjects()` when the
-    server has no workspace module.
+  <Accordion title="Assuming every server supports the same workspace APIs">
+    Speckle Next always has workspaces. If your application connects to other servers too, check
+    `client.Server.IsWorkspaceEnabled()` first. When it returns `false`, list projects with
+    `client.ActiveUser.GetProjects()`. Calling workspace methods instead raises
+    `SpeckleGraphQLWorkspaceNotEnabledException` wrapped in `AggregateException`.
   </Accordion>
   <Accordion title="Catching AggregateException without inspecting InnerExceptions">
     An unqualified `catch (AggregateException)` around a capability check treats old-server

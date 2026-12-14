@@ -75,11 +75,6 @@ Speckle may convert a version published by an older connector to the 2026.9 form
 
 Self-hosted Speckle Next uses bundles from the first publish. Use a connector or SDK that supports bundles. The 2026.9 data format isn't a server release to install. [Start a new Enterprise server](/developers/server/introduction) and [track the newest alpha](/developers/server/upgrades/introduction).
 
-<Note>
-  If your tool also targets the separate open-source Speckle Server that only reads object graphs,
-  use 2026.8 or earlier connectors for that server. This constraint doesn't apply to Speckle Next.
-</Note>
-
 ## Migration guidance
 
 Your published data is not on a deprecation clock: versions published before 2026.9 stay readable. Older clients are different. Speckle does not guarantee that connectors from 2026.8 or earlier, or SDK builds from before 2026.9, keep working against current servers, and they cannot load versions published by 2026.9 connectors. Update them. Speckle may convert an older-connector publish to the 2026.9 format on the server; treat that as best effort, not a guarantee. ACC sync and file uploads use the new format. Update downstream tools that still expect the old format.

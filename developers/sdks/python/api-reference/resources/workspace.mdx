@@ -3,19 +3,9 @@ title: 'WorkspaceResource'
 description: 'API reference for workspace operations in SpecklePy'
 ---
 
-<Warning>
-Workspace Servers Only:
-The `WorkspaceResource` is available on workspace-enabled Speckle servers: the hosted server at **app.speckle.systems** and every self-hosted Speckle Next server.
-
-**Older servers without workspaces, such as the open-source Speckle Server (a separate product), do not have it.** Attempting to use workspace methods on non-workspace servers will raise an error.
-
-</Warning>
-
 ## Overview
 
-The `WorkspaceResource` provides methods for managing Speckle workspaces. Access it via `client.workspace` after authenticating your `SpeckleClient`.
-
-Workspaces are organizational units that group projects and team members together on workspace-enabled servers.
+Workspaces group projects and team members on every Speckle Next server. After authenticating your `SpeckleClient`, use `client.workspace` to access `WorkspaceResource`.
 
 ```python
 from specklepy.api.client import SpeckleClient
@@ -273,34 +263,6 @@ Fields:
 ## FAQ
 
 <AccordionGroup>
-  <Accordion title="Which servers support workspaces?">
-    Workspace features are available on:
-    - **app.speckle.systems** (hosted Speckle server)
-    - Every self-hosted Speckle Next server
-
-    Workspace features are **NOT** available on:
-    - The open-source Speckle Server, a separate product
-    - Older self-hosted servers that run without workspaces
-
-    Check before using by wrapping calls in try/except blocks.
-
-  </Accordion>
-
-  <Accordion title="How do I check if workspace features are available?">
-    Attempt to get workspaces and handle the error:
-
-    ```python
-    try:
-        workspaces = client.active_user.get_workspaces()
-        print("Workspace features available")
-        # Proceed with workspace operations
-    except Exception as e:
-        print("Workspace features not available")
-        # Fall back to non-workspace operations
-    ```
-
-  </Accordion>
-
   <Accordion title="How do I get my workspace ID?">
     Use the `active_user` resource to list your workspaces:
 

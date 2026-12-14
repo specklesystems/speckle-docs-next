@@ -1,10 +1,10 @@
 ---
 title: 'IT setup guide'
-description: 'Complete setup resources for IT administrators deploying Speckle in enterprise environments'
+description: 'Set up connectors, integrations and network access for your organization, or find the guide to self-hosting Speckle Next.'
 noindex: true
 ---
 
-This guide covers connector rollout, integrations and network access for IT teams. To run Speckle Next on your own infrastructure, see [Self-host Speckle Next](/it-admin/server/introduction).
+Share this guide with your IT team to plan connector rollout, integrations and network access. To run Speckle Next on your own infrastructure, see [Self-host Speckle Next](/it-admin/server/introduction).
 
 <Note>
   This page is scoped to IT administrative tasks only. For end-user guides, see [Connector
@@ -244,8 +244,7 @@ File storage:
 If your organization self-hosts Speckle Next, replace `app.speckle.systems` with your server's domain in all URLs above, and replace `*.digitaloceanspaces.com` with your object storage endpoint: connectors and browsers upload and download files from it directly. Ensure both are allowlisted and accessible from user workstations. Connectors still need the connector domains in the table above, such as `dui.speckle.systems`.
 
 <Info>
-  For self-hosted deployments, see the [Server Deployment Guide](/it-admin/server/getting-started)
-  for infrastructure requirements.
+  For infrastructure requirements, see [Prepare the cluster](/it-admin/server/getting-started).
 </Info>
 
 ### Port requirements

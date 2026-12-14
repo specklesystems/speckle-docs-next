@@ -32,6 +32,7 @@
       "group": "Self-host Speckle Next",
       "pages": [
         "it-admin/server/introduction",
+        "it-admin/server/what-changes-in-next",
         "it-admin/server/self-hosted-vs-cloud-hosted-speckle",
         "it-admin/server/architecture",
         {

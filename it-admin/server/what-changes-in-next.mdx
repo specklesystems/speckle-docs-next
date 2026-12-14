@@ -1,0 +1,43 @@
+---
+title: What changes when you self-host Speckle Next
+sidebarTitle: What changes in Speckle Next
+description: Compare Speckle Enterprise Server with a fresh Speckle Next deployment, from project navigation and publishing to Helm settings and Kubernetes Jobs.
+tag: Enterprise
+---
+
+If you already operate Speckle Enterprise Server, **install Speckle Next alongside it, not over it**. Use a separate hostname, Helm release and namespace, with an empty database, cache and storage bucket. The installation doesn't copy accounts, projects or version history.
+
+The tables compare the self-hosted editions of the products at `app.speckle.systems` and `next.speckle.systems`. The first column describes Speckle Enterprise Server with Helm chart `2026.9.4`. If you run an earlier release, you can still start a separate Speckle Next installation.
+
+## What your team will notice
+
+| Speckle Enterprise Server                                                                                  | Speckle Next                                                                                                                                                               |
+| ---------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Users open **Models** in a project to browse their models.                                                 | Open **Data** to browse models, files and drawings together. Uploading a folder keeps its structure. You can find a drawing by sheet number.                               |
+| Workspaces are on by default, but an administrator can turn them off.                                      | Every project belongs to a workspace. Create one and set up membership before inviting the team.                                                                           |
+| With compatibility workers enabled, the server can accept publishes in the data format used before 2026.9. | Speckle Next doesn't accept that format. It expects a bundle, a set of files for one model version. Test a publish from each connector and custom integration you rely on. |
+| You can run Speckle Automate as a separately licensed service.                                             | Speckle Next doesn't include Automate. To run your own code when a version arrives, send project webhooks to a service you operate.                                        |
+
+If your scripts read individual objects through `/objects` or export properties through the `/eav/` endpoints, changing the server URL isn't enough. On Speckle Next, use the [bundle endpoints](/developers/api/rest#bundle-endpoints) ending in `/artifacts` to get download links for the version's files. Read the properties from those files.
+
+## What changes in the cluster
+
+You still use Kubernetes, Helm, PostgreSQL, Redis or Valkey, and private object storage. Browsers and connectors still need [direct access to the storage endpoint](/it-admin/server/architecture#check-the-data-path). You also need a valid Enterprise [license key](/it-admin/server/deployment/enterprise-license#license-key) covering the new HTTPS address.
+
+| Speckle Enterprise Server                                                                             | Speckle Next                                                                                                                                                                                                                                                                                      |
+| ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| You choose a numbered Enterprise release and follow its upgrade instructions.                         | Use the separate chart under `ghcr.io/specklesystems/speckle-next/`. There is no stable release yet. [Select the newest alpha](/it-admin/server/getting-started#download-the-newest-alpha), test it and deploy that exact build. [Repeat for new alphas](/it-admin/server/upgrades/introduction). |
+| The conversion runner uses `conversionRunner` settings for Kubernetes Jobs.                           | Speckle Next ignores `conversionRunner`. Configure the pool and namespace under `jobSystem` and the converter image under `modelIngestion.conversion`.                                                                                                                                            |
+| You may monitor a `speckle-objects` deployment and workers that convert publishes from before 2026.9. | Speckle Next has neither. Monitor the [API rollout and Jobs](/it-admin/server/management/monitoring) instead. Jobs handle imports, prepare viewer data and process workspace files.                                                                                                               |
+
+[Set up the job system](/it-admin/server/deployment/jobs) and set `featureFlags.jobRunnerEnabled: true`. It's off by default. Without it the server rejects file uploads. Have your cluster administrator review the [permissions to list nodes and pods across namespaces](/it-admin/server/deployment/jobs#create-the-cluster-wide-objects) before installation.
+
+## Try a project before inviting your team
+
+Start with the [cluster prerequisites](/it-admin/server/getting-started) and the Speckle Next chart defaults rather than copying your existing values file. After you [secure the first account](/it-admin/server/deployment/kubernetes-with-helm#secure-the-first-account), create a test project in a workspace.
+
+1. Connect a desktop connector to your new server URL. Publish a model and open it in the viewer.
+2. Upload an IFC file from the same workstation. Wait for conversion to finish, then open the result in the viewer.
+3. If you've [enabled Speckle Intelligence and configured a provider](/it-admin/server/deployment/enterprise-license#enable-intelligence), add a non-sensitive PDF to the project. Ask the assistant a question about it and check the pages it cites.
+
+If publishing works but the upload stays queued, [check the job pool](/it-admin/server/deployment/jobs#check-the-job-system). A successful connector publish alone doesn't tell you whether the cluster has capacity to convert a file.

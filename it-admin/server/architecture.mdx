@@ -19,6 +19,8 @@ The [Enterprise license key](/it-admin/server/deployment/enterprise-license#lice
 | Preview service  | Generates model thumbnails. The default CPU renderer doesn't require a GPU.                                        |
 | Database monitor | Collects PostgreSQL metrics for your monitoring system.                                                            |
 
+[Speckle MCP](/it-admin/server/deployment/enterprise-license#speckle-mcp) runs separately from the web app. AI clients reach it over HTTPS at `/mcp`. It handles OAuth sign-in, calls the Speckle API on the user's behalf and stores encrypted credentials in Redis. The current alpha can't sign users in to a self-hosted server, so leave MCP off. You don't need a second hostname or certificate.
+
 ## What you provide
 
 - A [Gateway and TLS certificate](/it-admin/server/configuration/ssl-certificates) for one HTTPS hostname. The Gateway routes web, API and WebSocket traffic.

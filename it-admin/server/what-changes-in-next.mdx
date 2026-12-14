@@ -26,12 +26,14 @@ If your scripts read individual objects through `/objects` or export properties 
 
 You still use Kubernetes, Helm, PostgreSQL, Redis or Valkey, and private object storage. Browsers and connectors still need [direct access to the storage endpoint](/it-admin/server/architecture#check-the-data-path). You also need a valid Enterprise [license key](/it-admin/server/deployment/enterprise-license#license-key) covering the new HTTPS address.
 
-<Frame caption="Speckle Next runs without a separate speckle-objects deployment. Green arrows show direct file transfers. Brown arrows show how the API accesses storage, the database and the cache.">
+<Frame caption="Green arrows show direct file transfers. Brown arrows show API access to storage, the database and the cache. The separate MCP path doesn't reach your server.">
   <img
     src="/images/it-admin/server/architecture.svg"
-    alt="Browsers and connectors reach the web app and API through the HTTPS Gateway. They transfer files directly to private storage using signed URLs. The API uses PostgreSQL, Redis or Valkey, and object storage. It starts Kubernetes Jobs that access storage and, by default, call the API through the server's public URL."
+    alt="Browsers and connectors reach the web app and API through the HTTPS Gateway and transfer files directly to private storage. The API uses PostgreSQL, Redis or Valkey, and object storage. It starts Jobs that access storage and call the API through the public URL by default. AI clients use Speckle MCP with Speckle-hosted Next, not the self-hosted server."
   />
 </Frame>
+
+The Next chart includes [Speckle MCP](/it-admin/server/deployment/enterprise-license#speckle-mcp) for external AI clients. Leave it off for a self-hosted server. You can still [configure Speckle Intelligence Chat](/it-admin/server/deployment/enterprise-license#enable-intelligence) in the web app.
 
 **A separate namespace doesn't isolate the two servers.** The [job system's cluster-wide permissions](/it-admin/server/deployment/jobs#create-the-cluster-wide-objects) let the server read pod specifications in every namespace, including literal environment values. Before applying the example, check that your Kubernetes context points to the new cluster. The example grants access to the `speckle-server` ServiceAccount in the `speckle` namespace.
 

@@ -84,6 +84,16 @@ To connect Databricks, set `featureFlags.databricksIntegrationEnabled: true` and
 
 An authorized user still needs to connect the data source and grant access. Enabling Chat alone doesn't give the assistant access to Databricks.
 
+## Speckle MCP
+
+**Keep `mcpViewer.enabled` set to `false`**, the chart default. Speckle MCP lets an external AI client use the Model Context Protocol (MCP) to list projects, open models and query data with the user's permissions. Enabling Speckle Intelligence Chat doesn't enable MCP.
+
+The current alpha chart can deploy `mcp-viewer`, but the service accepts only Speckle-hosted Next servers for OAuth sign-in. Speckle also sets the viewer's asset hostname when building the image. Changing `mcpViewer.domain` changes where clients reach MCP, not which servers it accepts or where the viewer loads its assets.
+
+Don't point `mcpViewer.speckleOrigin` at a hosted server as a workaround. Users would sign in to that server and see projects there, not on your installation.
+
+When you [render the chart](/it-admin/server/deployment/kubernetes-with-helm#install-the-release), check that there's no `mcp-viewer` Deployment or HTTPRoute. If either appears, remove the override that enables MCP and render again. You don't need MCP credentials for the web app, connectors or Chat.
+
 ## (Optional) ACC integration
 
 To sync Autodesk Construction Cloud files, prepare [file processing](/it-admin/server/deployment/jobs) and register the application with Autodesk. Use the same HTTPS origin as the server. For `speckle.example.com`, register `https://speckle.example.com/api/v1/acc/auth/callback` for sign-in.

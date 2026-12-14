@@ -19,9 +19,11 @@ The [Enterprise license key](/it-admin/server/deployment/enterprise-license#lice
 | Preview service  | Generates model thumbnails. The default CPU renderer doesn't require a GPU.                                        |
 | Database monitor | Collects PostgreSQL metrics for your monitoring system.                                                            |
 
+[Speckle MCP](/it-admin/server/deployment/enterprise-license#speckle-mcp) is optional. It lets external AI clients work with projects on your server. It runs in a separate pod and needs its own HTTPS hostname on the same Gateway. Use a separate Redis or Valkey instance for MCP sign-ins so they don't compete with queued work.
+
 ## What you provide
 
-- A [Gateway and TLS certificate](/it-admin/server/configuration/ssl-certificates) for one HTTPS hostname. The Gateway routes web, API and WebSocket traffic.
+- A [Gateway and TLS certificate](/it-admin/server/configuration/ssl-certificates) for the web app, API and WebSocket traffic. Add a second hostname and certificate only if you enable MCP.
 - [PostgreSQL, object storage and a Redis-compatible service](/it-admin/server/configuration/database-setup). PostgreSQL holds accounts, permissions and project records. Object storage holds model data and files. Redis or Valkey supports queues and caching.
 - Registry access for your deployment tools and the nodes that pull images. The server needs Kubernetes permissions to [run Jobs](/it-admin/server/deployment/jobs).
 - An [SMTP service](/it-admin/server/configuration/environment-variables#email) for invitations, verification and password resets.

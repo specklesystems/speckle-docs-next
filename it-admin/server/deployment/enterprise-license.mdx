@@ -84,6 +84,83 @@ To connect Databricks, set `featureFlags.databricksIntegrationEnabled: true` and
 
 An authorized user still needs to connect the data source and grant access. Enabling Chat alone doesn't give the assistant access to Databricks.
 
+## Speckle MCP
+
+Enable Speckle MCP if your team wants to open models, query data or work with issues from an external AI client using the Model Context Protocol (MCP). Each person signs in to your server and grants access with their own permissions. The client can receive project data and request changes. Check your organization's data sharing rules before connecting it. MCP is off by default and doesn't require Speckle Intelligence Chat or an OpenRouter key.
+
+**Check your chart first.** In the [downloaded alpha defaults](/it-admin/server/getting-started#download-the-newest-alpha), look for `selfHosted` under `mcpViewer`. If it's missing, leave MCP disabled. Earlier images reject self-hosted sign-in and use a fixed hostname for viewer assets. [Update the server](/it-admin/server/upgrades/introduction) to an alpha that includes this setting and use its matching MCP image.
+
+### Prepare a second HTTPS hostname
+
+After you [secure the first account](/it-admin/server/deployment/kubernetes-with-helm#secure-the-first-account), point a second DNS name, for example `mcp.example.com`, at the [same Gateway](/it-admin/server/configuration/ssl-certificates). Provide a TLS Secret named `mcp-viewer-tls` in the `speckle` namespace for this hostname. If the Gateway uses cert-manager, let it issue this certificate too.
+
+Cloud clients such as ChatGPT and Claude must reach the MCP hostname from outside your network. Users' browsers must reach both hostnames for sign-in. If the Gateway is private, verify that you can allow access to the MCP hostname without exposing your private server. Otherwise, leave MCP off.
+
+Forward all paths on the MCP hostname, including OAuth discovery and callbacks. Allow streaming and WebSockets. Use your Gateway controller's rate limiting policy or an upstream proxy to limit requests to `/oauth/*`, especially `/oauth/authorize`.
+
+The MCP pod must reach your server at its public HTTPS hostname, not a Kubernetes Service name. Check DNS and routing from inside the cluster. The MCP image must trust the certificates for the server and signed storage URLs. The chart doesn't mount a private CA in this pod. Don't disable certificate verification.
+
+With the default OAuth client, allow outbound HTTPS from the MCP pod to `https://chatgpt.com/oauth/client.json`. MCP checks ChatGPT's public client settings at every startup. If that request fails, the pod won't start, including after an upgrade.
+
+### Isolate MCP sign-in data
+
+Use a separate private Redis or Valkey instance for MCP. Sign-in requests create temporary records even before a user connects. A separate instance keeps a surge of requests from filling the server's queue storage.
+
+Enable persistence to keep account links across restarts. Set the eviction policy to `noeviction` and alert on memory use. If the instance fills up, new sign-ins fail. If it loses its data, everyone must reconnect.
+
+Store the connection URI in the `redis_url` key of a Secret named `mcp-redis` in `speckle`. Allow access from the MCP pod, not from clients. For TLS, use `rediss://` with a certificate the MCP image trusts. The server's `redis.caCertificate.data` setting doesn't install a private CA in the MCP pod.
+
+### Register the application on your server
+
+1. On `speckle.example.com`, open **Developer** in your account settings. Under **Applications**, select **New application**. Enter a name and description your users will recognize.
+2. Set **Redirect URL** to `https://mcp.example.com/oauth/callback/speckle`, replacing the hostname. This is the callback on MCP, not the AI client's callback.
+3. For the default tools, grant `user.profile.read`, `workspace.core.read`, `project.core.read`, `project.externalDataSource.read`, `project.core.write`, `project.version.write` and `project.issue.write`. Write includes read for the same feature.
+4. Create the application. Copy the application ID and choose **Reveal secret** from its menu. Use your secret manager to create a Kubernetes Secret named `mcp-viewer` in `speckle` with `mcp_speckle_app_id`, `mcp_speckle_app_secret` and `mcp_auth_encryption_key`. Generate a separate random encryption key of at least 32 characters and keep it across upgrades. Don't give these values to the AI client.
+
+MCP stores the link between each AI client sign-in and the user's Speckle account in Redis. Losing the encryption key breaks those links. Saving any edit to the application, including a change to its permissions, signs out everyone who uses it.
+
+To let the client read workspace rules and skills, grant `workspace.aiRule.read` and `workspace.aiSkill.read` before setting `mcpViewer.workspaceSkillsEnabled: true`. Leave this option off if you don't need it.
+
+### Enable the MCP service
+
+Add this top-level section to `values.yaml`. Replace `domain` inside `mcpViewer` with the MCP hostname. Keep the top-level `domain` set to your Speckle server. Set `storageOrigins` to the exact HTTPS origins of your signed storage URLs, separated by commas, without paths or credentials.
+
+```yaml
+mcpViewer:
+  enabled: true
+  selfHosted: true
+  domain: mcp.example.com
+  storageOrigins: https://s3.us-east-1.amazonaws.com
+  redis:
+    secretName: mcp-redis
+    secretKey: redis_url
+```
+
+`selfHosted` pins sign-in and API requests to your server. Leave `speckleOrigin` and `widgetOrigin` unset. The chart serves viewer assets on the MCP hostname. Keep one MCP replica. An update replaces that pod, so active viewers may need to reopen their models.
+
+Enable MCP on an already running, compatible release, separately from a server upgrade. [Render the chart](/it-admin/server/deployment/kubernetes-with-helm#install-the-release) and check for the `mcp-viewer` Deployment, Service, HTTPRoute and a second HTTPS listener. [Update your existing Helm release](/it-admin/server/upgrades/introduction#apply-the-update) with both values files. Don't run a second install. If MCP doesn't become ready, the Helm update can fail even if the server is healthy.
+
+### Connect and verify
+
+```bash
+kubectl -n speckle rollout status deployment/mcp-viewer
+kubectl -n speckle get httproute mcp-viewer
+curl -fsS https://mcp.example.com/readyz
+curl -fsS https://mcp.example.com/.well-known/oauth-protected-resource/mcp
+```
+
+Expect readiness to return HTTP 200 and the discovery document's `resource` to match `https://mcp.example.com/mcp`. These checks don't test sign-in or model access.
+
+The chart defaults register ChatGPT as the OAuth client. Add `https://mcp.example.com/mcp` as a custom app and sign in. For Claude, also set `mcpViewer.oauth.claudeClientId` to a public ID you choose, apply the update and enter the same ID in the connector without a secret.
+
+Check that consent opens on **your Speckle server**. Use a test account to list projects, open a private test model and select an object. Check that the account can't open another private project it doesn't belong to. If a check fails, [troubleshoot the deployment](/it-admin/server/management/monitoring#troubleshoot-by-symptom) before sharing the endpoint.
+
+### Turn off MCP
+
+Set `mcpViewer.enabled: false` and apply the update. That removes the service and its route, not the application registration, Secrets or stored connections.
+
+To retire the integration for everyone, open **Developer** in your account settings. Under **Applications**, open the MCP application's menu and choose **Remove application…**. This revokes all users' grants. **Revoke access…** only disconnects your own account. Remove the dedicated Secrets and Redis data according to your retention policy.
+
 ## (Optional) ACC integration
 
 To sync Autodesk Construction Cloud files, prepare [file processing](/it-admin/server/deployment/jobs) and register the application with Autodesk. Use the same HTTPS origin as the server. For `speckle.example.com`, register `https://speckle.example.com/api/v1/acc/auth/callback` for sign-in.

@@ -96,6 +96,8 @@ After you [secure the first account](/it-admin/server/deployment/kubernetes-with
 
 The AI client and the user's browser must be able to reach the MCP hostname over HTTPS. Forward all paths, including OAuth discovery and callbacks, and allow streaming and WebSockets. The MCP pod must reach your server's HTTPS address, Redis and the storage URLs the server signs. Don't expose Redis to clients.
 
+With the default OAuth client, allow outbound HTTPS from the MCP pod to `https://chatgpt.com/oauth/client.json`. MCP checks ChatGPT's public client settings at startup. If your network blocks that request, the pod won't start.
+
 ### Register the application on your server
 
 1. On `speckle.example.com`, open **Developer** in your account settings. Under **Applications**, select **New application**. Enter a name and description your users will recognize.

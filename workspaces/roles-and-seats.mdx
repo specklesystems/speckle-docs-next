@@ -15,12 +15,12 @@ This guide explains Speckle's project roles and workspace roles. The table below
 - **Workspace role** controls broad workspace access.
 - **Project role** controls actions inside a project.
 - Workspace admins manage workspace roles in **Team**.
-- Project owners manage project roles in **Collaborators**.
+- Project owners manage project roles in that project's settings, then **Team**.
 
 <Note>
-  In the web app, project roles are shown as **Owner**, **Contributor**, and **Reviewer**. Older
-  docs and APIs may still reference legacy names (`Project owner`, `Can edit`, `Can view`) and seat
-  types.
+  Project roles in the app are **Owner**, **Editor**, and **Viewer**. Older docs call Editor
+  **Contributor** and Viewer **Reviewer**. **Collaborators** is now project settings, then **Team**.
+  Workspace people are under **Members & access**. Speckle Next does not use seats.
 </Note>
 
 <table>
@@ -100,14 +100,14 @@ tabs.
     functions within the workspace.
   </Tab>
   <Tab title="Member">
-    - Can access all projects in the workspace with the `Reviewer` project role, unless the project
-    is set to `Private`. - Can create and own projects. - Cannot invite new users to the workspace,
-    but can add existing workspace users as project collaborators. - Can access and use Speckle
-    Automate to create private functions (Enterprise plan only).
+    - Can access all projects in the workspace with the `Viewer` project role, unless the project is
+    set to `Private`. - Can create and own projects. - Cannot invite new users to the workspace, but
+    can add existing workspace users as project collaborators. - Can access and use Speckle Automate
+    to create private functions (Enterprise plan only).
   </Tab>
   <Tab title="Guest">
     - Role meant for external collaborators who only need access to select projects in the
-    workspace. - Can hold the `Contributor` project role. - Can never create new projects in the
+    workspace. - Can hold the `Editor` project role. - Can never create new projects in the
     workspace. - Can never hold the `Owner` project role. - Can join a workspace without adhering to
     any domain policies or authorizing through SSO. - Cannot access or create private Speckle
     Automate functions.
@@ -116,16 +116,11 @@ tabs.
 
 ## Project roles
 
-<Frame>
-  <img
-    src="/images/workspaces/roles-and-seats/collaborators-role-dropdown.png"
-    alt="Project collaborator row with the role dropdown open showing Owner, Contributor and Reviewer"
-  />
-</Frame>
+{/* IMAGE_PLACEHOLDER: Project settings → Team — role menu showing Owner, Editor, and Viewer. */}
 
-Project roles determine what actions a user can perform within a specific
-project. `Admins` and `Owners` can manage roles from the Collaborators tab on
-the project page.
+Project roles determine what a person can do in one project. Workspace admins and project owners
+change those roles in project settings, then **Team**. Workspace people stay under **Members &
+access**.
 
 <Tabs>
   <Tab title="Owner">
@@ -133,41 +128,25 @@ the project page.
     roles, and all project settings. - The project creator is automatically the first `Owner`. -
     Workspace admins are `Owner` on all projects in a workspace, including private projects.
   </Tab>
-  <Tab title="Contributor">
+  <Tab title="Editor">
     - Full contribution access within the project, including creating models and versions. - Can
     load and publish models from connected authoring tools.
   </Tab>
-  <Tab title="Reviewer">
+  <Tab title="Viewer">
     - Can review models in the web viewer, comment, and collaborate on feedback. - Cannot publish or
     load models through connectors.
   </Tab>
 </Tabs>
 
-## Access defaults
-
-Project access defaults control permissions, not billing. Plans are based on the
-total number of users in a workspace.
-
-If your workspace still shows legacy `seat` wording in some settings or APIs,
-use this mapping:
-
-<Tabs>
-  <Tab title="Editor seat (legacy)">
-    - Equivalent to `Contributor` project permissions for Members and Guests.
-  </Tab>
-  <Tab title="Viewer seat (legacy)" id="viewer-seat">
-    - Equivalent to `Reviewer` project permissions for Members and Guests.
-  </Tab>
-</Tabs>
-
-## If a user cannot do an action
+## If a person cannot do an action
 
 Use this checklist:
 
-- Cannot publish or load -> check if project role is **Contributor** or **Owner**.
-- Cannot invite users to workspace -> check if workspace role is **Admin**.
-- Cannot open a private project -> check project collaborator access in **Collaborators**.
-- User has access to workspace but not project -> add the user in that project's **Collaborators** tab.
+- Cannot publish or load: check the project role is **Editor** or **Owner**.
+- Cannot invite people to the workspace: check the workspace role is **Admin**.
+- Cannot open a private project: open that project's settings, then **Team**. That is this
+  project's people. The sidebar **Team** and **Members & access** are the workspace people.
+- Has a workspace role but not this project: add them in that project's settings, then **Team**.
 
 ## FAQ
 

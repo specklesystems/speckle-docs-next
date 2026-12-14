@@ -30,36 +30,34 @@ This page consolidates:
 Speckle governance capabilities vary by plan. Use these summaries to choose a
 fit before implementation detail.
 
-### Explore
+### Sandbox
 
-- Best for evaluation and lightweight proof-of-concept use
-- Basic workspace controls
-- Not intended for enterprise identity/compliance requirements
+- Workspace discoverability
+- No SSO, domain protection, or data residency
 
-### Team
+### Unlimited and Enterprise
 
-- Best for active project delivery with broader collaboration
-- Higher operational limits
-- Suitable when governance requirements are moderate and contractual controls
-  are not required
+Both plans include:
 
-### Enterprise
+- Domain protection, single sign-on, and data residency
+- Exclusive workspace membership
+- Sync from Autodesk Forma Data Management (ACC), Bentley ProjectWise, and Trimble Connect
+- Project archival
+- AI workspace controls: limit AI enablement to workspace admins and disable public links to AI
+  conversations. See [Enterprise controls for AI](/it-admin/setup#enterprise-controls-for-ai)
 
-- Best for regulated and scaled production environments
-- Advanced governance controls such as SSO, SCIM, and data residency
-- AI workspace controls (Enterprise and Unlimited): limit AI enablement to workspace admins and
-  disable public links to AI conversations. See [Enterprise controls for
-  AI](/it-admin/setup#enterprise-controls-for-ai)
-- Deployment and commercial options that support stronger assurance workflows
+SCIM is turned on per workspace. It is not part of a plan name. See
+[User provisioning (SCIM)](/workspaces/scim).
 
-For plan details and limits, see [Billing](/workspaces/billing).
+A workspace admin does not change the plan in Workspace settings. A server administrator uses
+**Update plan**. See [Plans](/workspaces/billing).
 
 ## Identity and access governance
 
 Manage identity and authorization at workspace level first, then refine at
 project level where needed.
 
-- Authorize by role with [Roles and seats](/workspaces/roles-and-seats)
+- Authorize by role with [Roles and permissions](/workspaces/roles-and-seats)
 - Control onboarding and offboarding with [Inviting](/workspaces/inviting)
 - Reduce account-claim risk with [Domain protection](/workspaces/domain-protection)
 - Centralize authentication via [SSO](/workspaces/sso)
@@ -110,14 +108,14 @@ the security and procurement review process. Request access via
 
 - Primary focus: project throughput with controlled team access
 - Typical controls: role governance, invitation policy, periodic token review
-- Typical plans: Team or Enterprise
+- Typical plans: Unlimited or Enterprise
 
 ### Pattern 2: Client-facing collaboration workspace
 
 - Primary focus: frequent external sharing and presentation
 - Typical controls: mandatory link expiry, password-protected external links,
   strict token revocation cadence
-- Typical plans: Team or Enterprise
+- Typical plans: Unlimited or Enterprise
 
 ### Pattern 3: Regulated enterprise workspace
 
@@ -156,12 +154,13 @@ Use this checklist when setting up a new governed workspace:
     capabilities such as enterprise identity features depend on your plan.
 
   </Accordion>
-  <Accordion title="How should we choose between Team and Enterprise for governance?">
-    Choose Team when you need collaborative delivery controls but do not require
-    enterprise identity or compliance-heavy operating constraints.
+  <Accordion title="How should we choose between Sandbox, Unlimited, and Enterprise?">
+    Choose Sandbox when discoverability is enough and you do not need SSO, domain protection, or
+    data residency.
 
-    Choose Enterprise when you need controls such as SSO, SCIM, stronger data
-    governance options, and formal security or procurement assurance workflows.
+    Choose Unlimited or Enterprise when you need those controls. A server administrator sets the
+    plan. On hosted Speckle Next, contact
+    [sales@speckle.systems](mailto:sales@speckle.systems).
 
   </Accordion>
   <Accordion title="Are plan limits and governance controls the same thing?">
@@ -176,7 +175,7 @@ Use this checklist when setting up a new governed workspace:
 
 ### Forma Data Management (ACC) integration governance
 
-Forma Data Management (ACC) integration is available on the **Enterprise** plan.
+Forma Data Management (ACC) integration is available on the **Unlimited** and **Enterprise** plans.
 
 <AccordionGroup>
   <Accordion title="Does Forma Data Management / ACC data get copied into Speckle SaaS?">
@@ -229,7 +228,7 @@ Forma Data Management (ACC) integration is available on the **Enterprise** plan.
 
   </Accordion>
   <Accordion title="Can we enforce data residency or regional storage (for example Australia)?">
-    Yes, on Enterprise plans.
+    Yes, on the Unlimited and Enterprise plans.
 
     Workspace-level region controls are available, and additional regional or
     project-level options can be discussed for stricter residency needs. See
@@ -256,7 +255,7 @@ Forma Data Management (ACC) integration is available on the **Enterprise** plan.
     Private or Workspace if they should not be publicly visible.
 
     Anonymous access can be controlled through share tokens. In Project
-    settings -> Tokens, limit token use, set expiry and optional passwords, and
+    settings, then **Links**, limit link use, set expiry and optional passwords, and
     revoke tokens when they are no longer needed.
 
     Regular project links still follow project visibility and role permissions.
@@ -269,8 +268,8 @@ Forma Data Management (ACC) integration is available on the **Enterprise** plan.
     Access to shared data is governed by project visibility, collaborator roles,
     and share token controls.
 
-    Administrators can review and manage issued tokens in Project settings ->
-    Tokens, including revocation when access is no longer needed.
+    Administrators can review and manage issued links in project settings, then
+    **Links**, including revocation when access is no longer needed.
 
     Audit and evidence requirements remain plan and contract scoped. For formal
     compliance reviews, define required evidence up front and confirm delivery

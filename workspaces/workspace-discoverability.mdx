@@ -8,7 +8,8 @@ description: 'Make it easy for your coworkers to join'
 Workspace discoverability helps people in your organization find and join the correct workspace.
 It reduces duplicate workspace creation and lowers manual onboarding effort.
 
-Users can open this flow from the top-left workspace menu under **Join existing workspaces**.
+People open this from the workspace menu under **Join existing…**. Discoverability is included on
+**Sandbox**, **Unlimited**, and **Enterprise**.
 
 <Frame>
   <img
@@ -40,8 +41,8 @@ Do not rely on it when you need strict prevention of extra workspace creation.
 
 <Info>
   Workspace discoverability doesn't prevent your coworkers from creating other workspaces. It only
-  encourages joining the same one. Completely preventing other workspaces from being created is an
-  Enterprise feature.
+  encourages joining the same one. Stopping people from creating other workspaces is exclusive
+  membership, on the **Unlimited** and **Enterprise** plans.
 </Info>
 
 ### Make a workspace discoverable
@@ -64,7 +65,11 @@ Configure this in **Settings -> Security**, under **Discoverable workspace**.
     
     If you signed up using a company domain, that domain is usually already verified and can be linked in one click. Public email providers (for example Gmail or Outlook) are not treated as organization domains for this flow.
 
-    To connect additional domains to your workspace, first verify more emails in your [email settings](https://app.speckle.systems/settings/user/emails) (avatar menu -> User settings -> Emails). Any emails you verify there will show up as available domains you can connect to your workspace.
+    To connect additional domains, verify more emails in **User settings**, then **Emails**. On
+    hosted Speckle Next that page is
+    [next.speckle.systems/settings/user/emails](https://next.speckle.systems/settings/user/emails).
+    On a self-hosted server, use that server's address. Verified emails show up as domains you can
+    connect.
 
   </Step>
   <Step title="Enable workspace discoverability">
@@ -87,8 +92,8 @@ Use approval mode when membership control matters more than onboarding speed.
 Use immediate joining only when your domain population is tightly controlled and billing risk is acceptable.
 
 <Warning>
-  Joining without admin approval should be used with caution. Suitable for **Enterprise** and
-  **Academia** plans else you would be at risk of an uncontrolled escalation of your billing.
+  Immediate joining lets anyone with a verified domain join without an admin. Use it only when that
+  domain is tightly controlled.
 </Warning>
 
 ## If users cannot find or join your workspace
@@ -108,8 +113,8 @@ Check these items in order:
     First confirm this is what you want. Some organizations intentionally keep
     separate workspaces by region or business unit (for example, ACME EU and
     ACME US).
-    If you need strict prevention, Enterprise plans support exclusivity controls
-    based on verified email domains.
+    If you need strict prevention, the **Unlimited** and **Enterprise** plans support exclusive
+    membership based on verified email domains.
   </Accordion>
   <Accordion title="Does discoverability force people into our workspace?">
     No. Discoverability prompts matching users to join. It does not force

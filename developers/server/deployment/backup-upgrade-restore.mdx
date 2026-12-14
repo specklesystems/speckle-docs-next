@@ -34,6 +34,12 @@ Account for pending work in Redis or Valkey in your recovery plan. Replaying a q
 </Warning>
 
 <Steps>
+  <Step title="Isolate the recovery environment">
+    Use a separate cluster for the rehearsal. [Prepare its own Jobs namespace and
+    permissions](/developers/server/deployment/jobs#before-you-install) before starting the restored
+    server. Never share a Jobs namespace with the live release: the restored database can reference
+    the same Jobs.
+  </Step>
   <Step title="Restore the data">
     Restore PostgreSQL and object storage to separate destinations for the same recovery point.
     Check that the restored database and files are accessible only to the recovery environment.

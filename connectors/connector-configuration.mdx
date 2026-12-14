@@ -34,9 +34,7 @@ This configuration can be written to either `HKEY_CURRENT_USER\Software\Speckle\
 
 ## Set the Desktop UI URL
 
-Connectors load Desktop UI from `https://dui.speckle.systems` unless configured otherwise. A
-self-hosted Speckle Next server does not include Desktop UI, so connectors signed in to it still
-load the interface from that address.
+Connectors load Desktop UI from `https://dui.speckle.systems` unless configured otherwise. Installing the Speckle Next Helm chart doesn't change the URL connectors use.
 
 Set this value only when Speckle support gives your organization another Desktop UI URL. It can be
 written to either `HKEY_CURRENT_USER\Software\Speckle\Connector Config\Global` or `HKEY_LOCAL_MACHINE\Software\Speckle\Connector Config\Global`, or as an environment variable.

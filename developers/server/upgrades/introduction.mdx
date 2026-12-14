@@ -7,7 +7,12 @@ tag: Enterprise
 
 Speckle Next has no stable server release yet. Track the **alpha channel** for fixes and new features. Check for new builds frequently and roll them out as soon as your checks pass. A Helm installation stays on its selected version until you update it.
 
-This procedure is for an existing Speckle Next server. For a [fresh installation](/developers/server/getting-started), go straight to the newest alpha.
+<Warning>
+  Use this procedure only for a running Speckle Next release. If you followed a link for an earlier
+  Speckle Server release, stop here. Don't apply the Next chart to that installation or its data.
+  Start with a [fresh Next installation](/developers/server/getting-started) and separate data
+  services.
+</Warning>
 
 ## Select the next build
 
@@ -20,20 +25,12 @@ helm history speckle --namespace speckle
 
 [Download the newest alpha](/developers/server/getting-started#download-the-newest-alpha) into your working directory. This sets `VERSION` and `CHART` and saves the chart defaults. If that build is already deployed, you're up to date.
 
-For automation, watch the **Next** OCI repository, `oci://ghcr.io/specklesystems/speckle-next/speckle-server-chart`. Filter to alpha tags **before** comparing versions. A prerelease range alone can select a branch build. For example, in a Flux `OCIRepository`, set `spec.ref` as follows:
-
-```yaml
-ref:
-  semver: '>=1.0.0-alpha'
-  semverFilter: '^[0-9]+\.[0-9]+\.[0-9]+-alpha\.[0-9]+$'
-```
-
-Use the selected version for the entire rollout. If a controller manages your release, promote the tested build through that controller rather than running Helm against the same release independently.
+For automation, use the same alpha selection rule to discover new builds in a test environment. Pin production to the exact version that passed your checks. If a controller manages the release, promote the tested version through that controller instead of running Helm against the same release independently.
 
 ## Check the changes
 
 1. Compare the downloaded defaults with the previous build. Review changed settings, image access, new Secret keys, permissions and resource requests. Carry forward your overrides, not a copy of the old defaults.
-2. Check the [file processing configuration](/developers/server/deployment/jobs), including the converter image. Its release is separate from the server chart. If you mirror images, make sure every required image is available before updating.
+2. [Select the newest converter alpha](/developers/server/deployment/jobs#choose-the-converter-image-tag) and pin it in `jobs.yaml`. Test this pair of versions together. If you mirror images, make sure every required image is available before updating.
 3. Test the selected package in an isolated environment with its own data services. [Verify sign-in, upload and viewing](/developers/server/deployment/kubernetes-with-helm#verify-the-installation). For production, also have an existing model ready to reopen after the update.
 4. [Take a recoverable backup](/developers/server/deployment/backup-upgrade-restore). Retain the previous chart, image references, values files and access to the matching Secrets. Choose a maintenance window if the change may interrupt active work.
 

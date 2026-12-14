@@ -73,8 +73,7 @@ requirements.
 - Keep data in required regions with [Data residency](/workspaces/data-residency)
 - Review enterprise network and operational setup in [IT Setup
   Guide](/it-admin/setup)
-- Choose cloud or self-hosted operating model using [Cloud vs self-hosted
-  Speckle](/developers/server/self-hosted-vs-cloud-hosted-speckle)
+- Compare [hosting responsibilities](/developers/server/self-hosted-vs-cloud-hosted-speckle)
 
 ## Secure sharing governance model
 
@@ -146,10 +145,7 @@ Use this checklist when setting up a new governed workspace:
   <Accordion title="Can we run Speckle on our own infrastructure?">
     Yes, with an Enterprise license key.
 
-    Speckle Next runs on Speckle Cloud or as a self-hosted Enterprise
-    deployment. Connectors and SDKs are open source. The open-source Speckle
-    Server is a separate product that these docs do not cover. See [Cloud vs
-    self-hosted Speckle](/developers/server/self-hosted-vs-cloud-hosted-speckle).
+    Start with a [new Speckle Next Enterprise installation](/developers/server/introduction). The open-source Speckle Server is a separate product. See [hosting responsibilities](/developers/server/self-hosted-vs-cloud-hosted-speckle).
 
   </Accordion>
   <Accordion title="What is the governance difference between Speckle Cloud and a self-hosted deployment?">
@@ -159,13 +155,6 @@ Use this checklist when setting up a new governed workspace:
 
     On Speckle Cloud, Speckle operates the platform, and governance
     capabilities such as enterprise identity features depend on your plan.
-
-  </Accordion>
-  <Accordion title="Can we move an existing self-hosted Speckle server to Speckle Next?">
-    No. Self-hosted Speckle Next is a new install. It does not upgrade or
-    migrate an existing server, open source or Enterprise. Keep an existing
-    server on matching connector versions; see [Self-hosted
-    servers](/developers/migration/data-model-migration#self-hosted-servers).
 
   </Accordion>
   <Accordion title="How should we choose between Team and Enterprise for governance?">
@@ -237,8 +226,7 @@ Forma Data Management (ACC) integration is available on the **Enterprise** plan.
     Speckle Cloud provides managed hosting with plan-based governance controls.
     If you need stricter boundary control over infrastructure and operations, use
     Enterprise self-hosted deployment and define those controls in your own
-    environment. See [Cloud vs self-hosted
-    Speckle](/developers/server/self-hosted-vs-cloud-hosted-speckle).
+    environment. See [hosting responsibilities](/developers/server/self-hosted-vs-cloud-hosted-speckle).
 
   </Accordion>
   <Accordion title="Can we enforce data residency or regional storage (for example Australia)?">

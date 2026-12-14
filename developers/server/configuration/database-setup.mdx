@@ -31,7 +31,7 @@ Create an empty S3-compatible bucket. Give the server an access key with permiss
 
 - Set `s3.endpoint` to the storage service URL, including `https://`, without the bucket name.
 - If that address is private to the cluster, also set `s3.publicEndpoint` to the HTTPS endpoint accessible from users' browsers, connectors and processing Jobs. Keep anonymous bucket access off.
-- Allow cross-origin requests from your exact Speckle origin, including `https://`. Expose `ETag` so the browser can confirm uploaded parts.
+- Allow cross-origin requests from your exact Speckle origin, including `https://`. Expose `ETag` so the browser can confirm uploaded parts and `x-amz-meta-uncompressed-length` so the viewer can check how much space a download needs.
 
 For example, this S3 CORS rule allows clients at `https://speckle.example.com` to publish and read files. Replace the origin before applying it using your storage provider's tools.
 
@@ -41,14 +41,30 @@ For example, this S3 CORS rule allows clients at `https://speckle.example.com` t
     "AllowedOrigins": ["https://speckle.example.com"],
     "AllowedMethods": ["GET", "HEAD", "PUT", "POST"],
     "AllowedHeaders": ["*"],
-    "ExposeHeaders": ["ETag", "Content-Encoding", "Content-Length", "Content-Range"]
+    "ExposeHeaders": [
+      "ETag",
+      "Content-Encoding",
+      "Content-Length",
+      "Content-Range",
+      "Content-Type",
+      "Accept-Ranges",
+      "Last-Modified",
+      "x-amz-meta-uncompressed-length",
+      "X-Estimated-Content-Length"
+    ]
   }
 ]
 ```
 
 ### Use Azure Blob Storage instead
 
-Use a dedicated storage account and container. Set `s3.protocol` to `azure`, `s3.endpoint` to the account's Blob service URL, `s3.bucket` to the container name and `s3.access_key` to the storage account name. Store the account key as `s3_secret_key`. The server sets CORS on the Blob service at startup, so it needs permission to change service properties. This affects the whole storage account.
+Use a dedicated storage account and container. Set `s3.protocol` to `azure`, `s3.endpoint` to the account's Blob service URL, `s3.bucket` to the container name and `s3.access_key` to the storage account name. Store the account key as `s3_secret_key`.
+
+<Warning>
+  At startup the server replaces the account's Blob service CORS rules to allow requests from any
+  origin. It needs permission to change service properties. Keep anonymous access off and don't
+  share the account with other applications.
+</Warning>
 
 ## Check connectivity
 

@@ -59,7 +59,7 @@ server:
     workspaceDomainRequestInbox: admins@example.com
 ```
 
-`secure: false` starts the connection without implicit TLS. `requireTLS: true` requires the upgrade to TLS. For implicit TLS, use your provider's port and `secure: true`.
+With STARTTLS, use `secure: false` and `requireTLS: true` to require the upgrade to TLS. For implicit TLS, use your provider's port and set **both** `secure: true` and `requireTLS: false`. The server won't start if both settings are true.
 
 Send a test invitation and confirm delivery before requiring verified email. If email is unavailable during setup, leave `server.email.enabled` off and don't require verification.
 

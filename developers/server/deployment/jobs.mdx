@@ -57,7 +57,15 @@ You should see each pool node with its allocatable CPU and memory.
 
 ### Create the cluster-wide objects
 
-The chart creates only namespaced objects. Every Job pod names one of four PriorityClasses, and the API server refuses a pod whose class does not exist. The server also reads nodes and pods across the cluster to see where a Job fits. Save the following as `job-system-cluster.yaml`:
+The chart creates only namespaced objects. Every Job pod names a PriorityClass, and Kubernetes refuses a pod whose class does not exist. The server reads nodes and pods across the cluster to see where a Job fits.
+
+<Warning>
+  This ClusterRole lets the server list pod specifications in every namespace, including literal
+  environment values. Use a dedicated cluster if other workloads must stay private. Restrict access
+  to Job pods and keep unrelated workloads out of the Jobs namespace.
+</Warning>
+
+Save the following as `job-system-cluster.yaml`:
 
 ```yaml
 apiVersion: scheduling.k8s.io/v1
@@ -143,16 +151,16 @@ kubectl -n speckle-jobs create secret generic speckle-registry \
 
 The Secret must pull two images: the converter image and the Speckle server image, which file processing runs. When you rotate the registry token, update the Secret in both namespaces.
 
-<Warning>
+<Note>
   Keep `jobSystem.createNamespace` off. You created the namespace with `kubectl`, so a chart that
   also tries to create it fails the install.
-</Warning>
+</Note>
 
 ### Choose the converter image tag
 
 Imports and viewer data run from the converter image `ghcr.io/specklesystems/speckle-converters`. The chart defaults to its `latest` tag, which changes under a running server. Always pin an exact tag.
 
-The converter and the server both ship from their main branches as alpha tags such as `2026.12.0-alpha.1920`. Speckle runs the newest converter alpha with the newest server alpha. Take the newest converter alpha tag when you install, and again every time you update the chart. With the registry login from the install guide, list it with `crane`, or any registry client that lists tags:
+When installing or updating, select the newest converter alpha independently of the server version. Test the two together before promoting them. With the registry credentials from [cluster preparation](/developers/server/getting-started#download-the-newest-alpha), list the newest tag:
 
 ```bash
 crane ls ghcr.io/specklesystems/speckle-converters \
@@ -209,12 +217,14 @@ Pass it after `values.yaml` in every install and upgrade: `-f values.yaml -f job
 
 Run these checks after `helm install`.
 
-1. Confirm the server's permissions. Both commands should print `yes`:
+1. Ask a cluster administrator with impersonation permission to check the server's access. All three commands should print `yes`:
 
    ```bash
    kubectl auth can-i create jobs.batch -n speckle-jobs \
      --as=system:serviceaccount:speckle:speckle-server
    kubectl auth can-i list nodes \
+     --as=system:serviceaccount:speckle:speckle-server
+   kubectl auth can-i list pods --all-namespaces \
      --as=system:serviceaccount:speckle:speckle-server
    ```
 
@@ -229,7 +239,7 @@ Run these checks after `helm install`.
 3. Import a file. Upload an IFC file to a model in the web app, and watch the jobs namespace:
 
    ```bash
-   kubectl -n speckle-jobs get jobs,pods -w
+   kubectl -n speckle-jobs get jobs --watch
    ```
 
    You should see a `conversion-…` Job whose pod runs and completes. A new version then appears on the model and opens in the viewer. The server deletes each finished Job shortly after it ends.
@@ -242,12 +252,11 @@ Each setting below adds keys to `jobs.yaml`. Merge them into the blocks the file
 
 `3dm` and `obj` files convert through Rhino under McNeel's core-hour billing, with a token you supply. Generate a core-hour billing token in the [McNeel licenses portal](https://www.rhino3d.com/licenses) for your own Rhino account or team, so usage bills to your organization.
 
-Store the token in a Secret in the server namespace, `speckle`. The server reads it from there and hands it to each Rhino Job:
+Use a protected file with no trailing newline to create the Secret in the server namespace. Follow the [server Secret instructions](/developers/server/configuration/environment-variables#create-the-secret) to set `SECRET_DIR`.
 
 ```bash
-read -rs RHINO_TOKEN
-kubectl -n speckle create secret generic rhino-token --from-literal=rhino_token="$RHINO_TOKEN"
-unset RHINO_TOKEN
+kubectl -n speckle create secret generic rhino-token \
+  --from-file=rhino_token="${SECRET_DIR:?Set SECRET_DIR first}/rhino_token"
 ```
 
 Then turn on the formats and name the Secret:
@@ -265,10 +274,11 @@ modelIngestion:
 
 Set both together. A token without the flag does not enable the formats. With the flag on and no token, `3dm` and `obj` imports fail with a configuration error.
 
-<Note>
-  The token reaches each Rhino Job as a plain environment variable. Anyone who can read pods in
-  `speckle-jobs` can read it.
-</Note>
+<Warning>
+  Anyone who can read Rhino Job pod specifications can read the billing token. Anyone who can upload
+  these formats can consume your organization's McNeel core-hours. Restrict both permissions and
+  monitor usage in your McNeel account.
+</Warning>
 
 ### Report to the server inside the cluster
 
@@ -281,13 +291,13 @@ server:
       value: 'true'
 ```
 
-Jobs still reach blob storage at its public endpoint.
+The in-cluster server address uses HTTP. Use it only on a trusted network. Jobs still reach blob storage at its public endpoint.
 
-<Warning>
+<Note>
   Helm replaces lists instead of merging them. If `values.yaml` already sets
   `server.additionalEnvVars`, add this entry to that list instead, or the later file drops your
   other variables.
-</Warning>
+</Note>
 
 ### Hold spare capacity
 

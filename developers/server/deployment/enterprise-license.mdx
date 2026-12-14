@@ -24,13 +24,13 @@ kubectl -n speckle rollout status deployment/speckle-server
 
 Sign in and open a project. If the rollout fails, [check the API logs](/developers/server/management/monitoring#check-the-rollout). Don't send the key in a support request.
 
-## Enable workspaces
+## Workspaces
 
 Workspaces are already on. Every project belongs to a workspace. After the [first administrator signs in](/developers/server/deployment/kubernetes-with-helm#secure-the-first-account), create a workspace and configure membership before inviting your team.
 
 For the options below, merge settings into your Helm overrides, then [apply the update](/developers/server/upgrades/introduction#apply-the-update). A server setting doesn't grant a user access to a workspace or an external data source.
 
-## File imports (conversion runner)
+## File imports
 
 Configure [Kubernetes Jobs](/developers/server/deployment/jobs) before accepting uploads. Jobs handle file conversion, viewer data generation and file processing. You don't need a separate conversion service. Some formats need additional credentials, including [Rhino conversion for 3dm and obj](/developers/server/deployment/jobs#rhino-conversion-for-3dm-and-obj).
 
@@ -44,9 +44,9 @@ By default, being a server administrator doesn't grant support access to every w
 
 ## Enable Intelligence
 
-To offer Speckle Intelligence Chat, configure OpenRouter access and the shared runtime secret. Review which project and file data your organization permits sending to external model providers before enabling it.
+Before enabling Speckle Intelligence Chat, review which project and file data your organization permits sending to external model providers. If your OpenRouter key enforces zero data retention, set `ai.provider.openrouter.modelHosts` to `any`.
 
-1. In the application namespace, create a Secret called `speckle-ai` with `openrouter_api_key` and `ai_runtime_internal_secret`. Use a separate, long random value for the runtime secret. Don't reuse your session secret or API key.
+1. Create a Secret called `speckle-ai` in the application namespace. Store the provider key in `openrouter_api_key`. Generate independent random values for `ai_runtime_internal_secret` and `ai_billing_internal_secret`. The billing secret authenticates usage reports from the web app. Without it, a workspace member can submit incorrect usage and exhaust the workspace allowance.
 2. Choose an OpenRouter reasoning model that supports tools and a fast model for extraction. Replace the model IDs in this example with IDs approved for your account.
 3. Apply the settings and verify that an authorized workspace member can send a test message using non-sensitive data.
 
@@ -54,6 +54,10 @@ To offer Speckle Intelligence Chat, configure OpenRouter access and the shared r
 featureFlags:
   aiChatModuleEnabled: true
 ai:
+  billing:
+    internalSecret:
+      secretName: speckle-ai
+      secretKey: ai_billing_internal_secret
   runtime:
     internalSecret:
       secretName: speckle-ai
@@ -80,9 +84,9 @@ An authorized user still needs to connect the data source and grant access. Enab
 
 ## (Optional) ACC integration
 
-To sync Autodesk Construction Cloud files, prepare [file processing](/developers/server/deployment/jobs) and register the application with Autodesk. Use the same HTTPS origin as the server. For `speckle.example.com`, register `https://speckle.example.com/api/v1/acc/auth/callback` for sign-in and allow Autodesk to reach `https://speckle.example.com/api/v1/acc/webhook/callback`.
+To sync Autodesk Construction Cloud files, prepare [file processing](/developers/server/deployment/jobs) and register the application with Autodesk. Use the same HTTPS origin as the server. For `speckle.example.com`, register `https://speckle.example.com/api/v1/acc/auth/callback` for sign-in.
 
-Set `featureFlags.accIntegrationEnabled: true` and `accIntegration.clientId` to the registered client ID. Store `clientSecret` and the webhook signing secret `webhookSecret` in the `acc-integration` Secret. After configuring signing in every Autodesk region in use, set `accIntegration.webhookSignatureRequired: true` to reject unsigned requests. Then [authorize the integration](/it-admin/integrations/acc) for the workspace.
+Configure webhook signing in every Autodesk region in use. Store `clientSecret` and the signing secret `webhookSecret` in the `acc-integration` Secret. Set `accIntegration.clientId` to the registered ID, `accIntegration.webhookSignatureRequired: true` and `featureFlags.accIntegrationEnabled: true`. Only then allow Autodesk to reach `https://speckle.example.com/api/v1/acc/webhook/callback` and [authorize the integration](/it-admin/integrations/acc) for the workspace.
 
 ## (Optional) Additional data regions
 

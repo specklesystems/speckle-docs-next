@@ -12,13 +12,13 @@ Use a new Kubernetes namespace and dedicated data services for each server. This
 Ask your Speckle representative for:
 
 - A valid Speckle Next Enterprise [license key](/developers/server/deployment/enterprise-license#license-key). The server checks it at startup.
-- Read access to the private Next chart, application images and converter image. Confirm which converter image to use with your alpha build. Registry access doesn't license the server.
+- Read access to the private Next chart, application images and [converter image](/developers/server/deployment/jobs#choose-the-converter-image-tag). Registry access doesn't license the server.
 
 Use a workstation with Bash, `kubectl`, Helm with OCI support, [crane](https://github.com/google/go-containerregistry/tree/main/cmd/crane) and GNU `sort`. Keep the shell open and run the examples from the same working directory.
 
 ## Download the newest alpha
 
-Speckle Next has no stable server release yet. The alpha channel consists of versioned charts ending in `-alpha.` and a run number. Choose the highest matching version, not a branch build or a floating image tag.
+Speckle Next has no stable server release yet. The alpha channel consists of versioned charts ending in `-alpha.` and a run number. Select the highest matching version and use that exact package throughout the rollout.
 
 Use a private directory outside your repository for registry authentication. Set `DOCKER_CONFIG` to that directory. Have your secret manager supply a Docker `config.json` there with **only** read credentials for `ghcr.io` under `auths`. A workstation credential helper alone won't work for the Kubernetes pull Secret.
 
@@ -45,9 +45,9 @@ Check that `version` and `appVersion` match the selected alpha. Keep the package
 Use a cluster with a Gateway API controller, a working `GatewayClass` and enough capacity for the [application and its Jobs](/developers/server/architecture). You need permission to create namespaces and set up cluster-wide scheduling and access rules. Coordinate these with your cluster administrator.
 
 <Warning>
-  Restrict access to the new hostname to the person setting up the server. The first registered
-  account becomes a server administrator. Keep the restriction in place until that account is
-  secured.
+  The first registered account becomes a server administrator. Before installing, restrict inbound
+  access at the firewall or load balancer to the administrator's workstation. Keep public access off
+  until the administrator has signed in and secured the account.
 </Warning>
 
 Confirm the target cluster and node architecture before creating resources. The converter image runs on `linux/amd64`. If your cluster uses Arm nodes, provide a separate pool of x86-64 Linux nodes for [file processing](/developers/server/deployment/jobs#provide-a-node-pool).

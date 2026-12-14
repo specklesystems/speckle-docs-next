@@ -75,13 +75,16 @@ Speckle may convert a version published by an older connector to the 2026.9 form
 
 Self-hosted Speckle Next uses bundles from the first publish. Use a connector or SDK that supports bundles. The 2026.9 data format isn't a server release to install. [Start a new Enterprise server](/developers/server/introduction) and [track the newest alpha](/developers/server/upgrades/introduction).
 
-If your tool also targets a separate server that only reads the older object graph, keep compatible clients for that server. This constraint doesn't apply to Speckle Next.
+<Note>
+  If your tool also targets the separate open-source Speckle Server that only reads object graphs,
+  use 2026.8 or earlier connectors for that server. This constraint doesn't apply to Speckle Next.
+</Note>
 
 ## Migration guidance
 
 Your published data is not on a deprecation clock: versions published before 2026.9 stay readable. Older clients are different. Speckle does not guarantee that connectors from 2026.8 or earlier, or SDK builds from before 2026.9, keep working against current servers, and they cannot load versions published by 2026.9 connectors. Update them. Speckle may convert an older-connector publish to the 2026.9 format on the server; treat that as best effort, not a guarantee. ACC sync and file uploads use the new format. Update downstream tools that still expect the old format.
 
-If you maintain internal tooling that reads Speckle data more directly than the standard SDK/API surface — something that assumes the shape of the old object model rather than going through supported accessors — update it to read bundles; see [Load a bundle in your own code](/developers/building-integrations/load). If the tool reads from a server on a release before 2026.9, keep its connectors on **2026.8**, the last release before the new model, while you update the tool. See [Self-hosted servers](#self-hosted-servers).
+If your tools read the object graph directly rather than using SDK or API accessors, update them to [load a bundle](/developers/building-integrations/load).
 
 ## What you should do
 
@@ -103,11 +106,6 @@ If you maintain internal tooling that reads Speckle data more directly than the 
     `Speckle.Automate.Sdk` 2026.9.0-beta.4 or later, and code that filters on `speckle_type`
     changes. Scripts and functions follow the [.NET](/developers/sdks/dotnet/migrate-to-2026-9) or
     [Python](/developers/sdks/python/migrate-to-2026-9) migration page.
-  </Step>
-  <Step title="Pin clients for an older server, if applicable">
-    If you work against a server on a release before 2026.9, pin your current connector-and-server
-    combination, and keep any of your own downstream users on it. See [Self-hosted
-    servers](#self-hosted-servers) above.
   </Step>
 </Steps>
 

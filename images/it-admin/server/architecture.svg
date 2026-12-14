@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 700" width="720" height="700" role="img" aria-labelledby="title desc">
-  <title id="title">Self-hosted Speckle Next and the separate Speckle MCP service</title>
-  <desc id="desc">Browsers and connectors reach the web app and API through the HTTPS Gateway. They transfer files directly to private storage using signed URLs. The API uses PostgreSQL, Redis or Valkey, and object storage. It starts Kubernetes Jobs that access storage and, by default, call the API through the server's public URL. AI clients connect to Speckle MCP on its own HTTPS hostname. MCP signs users in to Speckle Next hosted by Speckle, not this installation.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 810" width="720" height="810" role="img" aria-labelledby="title desc">
+  <title id="title">Self-hosted Speckle Next with optional Speckle MCP</title>
+  <desc id="desc">Browsers and connectors reach the web app and API through the HTTPS Gateway. They transfer files directly to private storage using signed URLs. The API uses PostgreSQL, Redis or Valkey, and object storage. It starts Kubernetes Jobs that access storage and, by default, call the API through the server's public URL. AI clients can reach Speckle MCP on a second Gateway hostname. MCP uses this server's API, Redis and signed storage URLs.</desc>
   <defs>
     <marker id="request" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0 6 3 0 6Z" fill="#52667f"/></marker>
     <marker id="storage" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto-start-reverse"><path d="M0 0 6 3 0 6Z" fill="#4d7c0f"/></marker>
@@ -19,7 +19,7 @@
     .transfer { stroke: #4d7c0f; marker-end: url(#storage); }
     .data { stroke: #92400e; marker-end: url(#data); }
   </style>
-  <rect width="720" height="700" fill="white"/>
+  <rect width="720" height="810" fill="white"/>
   <rect x="8" y="126" width="448" height="333" rx="10" stroke="#b4c6de" fill="#f4f8fd"/>
   <text x="88" y="154" class="label">Kubernetes</text>
   <g fill="none" stroke-width="2.5" stroke-linejoin="round">
@@ -63,20 +63,33 @@
   <use href="#blob" x="585" y="253"/>
   <text x="603" y="312">Object storage</text>
   <text x="603" y="334" class="label transfer-label">Private bucket</text>
-  <rect x="8" y="568" width="704" height="124" rx="10" stroke="#bab1dc" fill="#f7f5fc"/>
-  <text x="360" y="598" style="fill:#514085">Separate from your installation: Speckle's hosted service</text>
-  <g fill="none" stroke-width="2.5">
-    <path d="M176 645H223" class="route"/>
-    <path d="M411 645H458" class="route"/>
+  <rect x="8" y="568" width="704" height="234" rx="10" stroke="#bab1dc" fill="#f7f5fc"/>
+  <text x="360" y="598" style="fill:#514085">Optional: connect AI clients to your server</text>
+  <g fill="none" stroke-width="2.5" stroke-linejoin="round">
+    <path d="M176 645H215" class="route"/>
+    <path d="M431 645H470" class="route"/>
+    <path d="M540 676V695H126V721" class="route"/>
+    <path d="M582 676V708H360V721" class="data"/>
+    <path d="M624 676V721" class="transfer"/>
   </g>
   <g class="card">
     <rect x="26" y="614" width="150" height="62" rx="7"/>
-    <rect x="225" y="614" width="186" height="62" rx="7"/>
-    <rect x="460" y="614" width="234" height="62" rx="7"/>
+    <rect x="217" y="614" width="214" height="62" rx="7"/>
+    <rect x="472" y="614" width="222" height="62" rx="7"/>
+    <rect x="26" y="723" width="200" height="62" rx="7"/>
+    <rect x="260" y="723" width="200" height="62" rx="7"/>
+    <rect x="494" y="723" width="200" height="62" rx="7" stroke="#9ab976" fill="#f7fbed"/>
   </g>
   <text x="101" y="651">AI client</text>
-  <text x="318" y="640">Speckle MCP</text>
-  <text x="318" y="662" class="label">Own HTTPS host</text>
-  <text x="577" y="640">Speckle Next</text>
-  <text x="577" y="662" class="label">OAuth and API</text>
+  <text x="324" y="640">HTTPS Gateway</text>
+  <text x="324" y="662" class="label">mcp.example.com</text>
+  <use href="#pod" x="488" y="627"/>
+  <text x="603" y="640">Speckle MCP</text>
+  <text x="603" y="662" class="label">/mcp and OAuth</text>
+  <text x="126" y="749">Speckle API</text>
+  <text x="126" y="771" class="label">Server HTTPS URL</text>
+  <text x="360" y="749">Redis or Valkey</text>
+  <text x="360" y="771" class="label">Account links</text>
+  <text x="594" y="749">Object storage</text>
+  <text x="594" y="771" class="label transfer-label">Signed URLs</text>
 </svg>

@@ -86,13 +86,53 @@ An authorized user still needs to connect the data source and grant access. Enab
 
 ## Speckle MCP
 
-Speckle MCP lets an external AI client use the Model Context Protocol (MCP) to list projects, open models and query data with the user's permissions. **It can only sign users in to Speckle Next servers that Speckle hosts.** On your own server, leave `mcpViewer.enabled` at its default of `false`. Enabling Speckle Intelligence Chat doesn't enable MCP.
+Enable Speckle MCP if your team wants to open models, query data or work with issues from an external AI client using the Model Context Protocol (MCP). Each person signs in to your server and grants access with their own permissions. The client can receive project data and request changes. Check your organization's data sharing rules before connecting it. MCP is off by default and doesn't require Speckle Intelligence Chat or an OpenRouter key.
 
-The chart can deploy `mcp-viewer` with its own HTTPS hostname (`mcpViewer.domain`) and Gateway listener. AI clients connect to `/mcp` on that hostname. The service handles OAuth sign-in, calls the Speckle API on the user's behalf and stores encrypted credentials in Redis.
+**Check your chart first.** In the [downloaded alpha defaults](/it-admin/server/getting-started#download-the-newest-alpha), look for `selfHosted` under `mcpViewer`. If it's missing, leave MCP disabled. Earlier images reject self-hosted sign-in and use a fixed hostname for viewer assets. [Update the server](/it-admin/server/upgrades/introduction) to an alpha that includes this setting and use its matching MCP image.
 
-Changing the MCP hostname doesn't change which servers the service accepts or where the viewer loads its assets. Speckle sets the asset hostname when building the image. Don't point `mcpViewer.speckleOrigin` at a hosted server as a workaround. Users would sign in to that server and see projects there, not on your installation.
+### Prepare a second HTTPS hostname
 
-When you [render the chart](/it-admin/server/deployment/kubernetes-with-helm#install-the-release), check that there's no `mcp-viewer` Deployment or HTTPRoute. If either appears, remove the override that enables MCP and render again. You don't need MCP credentials for the web app, connectors or Chat.
+After you [secure the first account](/it-admin/server/deployment/kubernetes-with-helm#secure-the-first-account), point a second DNS name, for example `mcp.example.com`, at the [same Gateway](/it-admin/server/configuration/ssl-certificates). Provide a TLS Secret named `mcp-viewer-tls` in the `speckle` namespace for this hostname. If the Gateway uses cert-manager, let it issue this certificate too.
+
+The AI client and the user's browser must be able to reach the MCP hostname over HTTPS. Forward all paths, including OAuth discovery and callbacks, and allow streaming and WebSockets. The MCP pod must reach your server's HTTPS address, Redis and the storage URLs the server signs. Don't expose Redis to clients.
+
+### Register the application on your server
+
+1. On `speckle.example.com`, open **Developer** in your account settings. Under **Applications**, select **New application**. Enter a name and description your users will recognize.
+2. Set **Redirect URL** to `https://mcp.example.com/oauth/callback/speckle`, replacing the hostname. This is the callback on MCP, not the AI client's callback.
+3. For the default tools, grant `user.profile.read`, `workspace.core.read`, `project.core.read`, `project.externalDataSource.read`, `project.core.write`, `project.version.write` and `project.issue.write`. Write includes read for the same feature. Leave workspace rules and skills off unless you also grant `workspace.aiRule.read` and `workspace.aiSkill.read`.
+4. Create the application. Copy the application ID and choose **Reveal secret** from its menu. Use your secret manager to create a Kubernetes Secret named `mcp-viewer` in `speckle` with `mcp_speckle_app_id`, `mcp_speckle_app_secret` and `mcp_auth_encryption_key`. Generate a separate random encryption key of at least 32 characters and keep it across upgrades. Don't give these values to the AI client.
+
+### Enable the MCP service
+
+Add this top-level section to `values.yaml`. Replace `domain` inside `mcpViewer` with the MCP hostname. Keep the top-level `domain` set to your Speckle server. Set `storageOrigins` to the exact HTTPS origins of your signed storage URLs, separated by commas, without paths or credentials.
+
+```yaml
+mcpViewer:
+  enabled: true
+  selfHosted: true
+  domain: mcp.example.com
+  storageOrigins: https://s3.us-east-1.amazonaws.com
+```
+
+`selfHosted` pins sign-in and API requests to your server. Leave `speckleOrigin` and `widgetOrigin` unset. The chart serves viewer assets on the MCP hostname and uses the server's Redis connection. Keep one MCP replica. An update replaces that pod, so active viewers may need to reopen their models.
+
+[Render the chart](/it-admin/server/deployment/kubernetes-with-helm#install-the-release) and check for the `mcp-viewer` Deployment, Service, HTTPRoute and a second HTTPS listener. [Update your existing Helm release](/it-admin/server/upgrades/introduction#apply-the-update) with both values files. Don't run a second install.
+
+### Connect and verify
+
+```bash
+kubectl -n speckle rollout status deployment/mcp-viewer
+kubectl -n speckle get httproute mcp-viewer
+curl -fsS https://mcp.example.com/readyz
+curl -fsS https://mcp.example.com/.well-known/oauth-protected-resource/mcp
+```
+
+Expect readiness to return HTTP 200 and the discovery document's `resource` to match `https://mcp.example.com/mcp`. These checks don't test sign-in or model access.
+
+The chart defaults register ChatGPT as the OAuth client. Add `https://mcp.example.com/mcp` as a custom app and sign in. For Claude, also set `mcpViewer.oauth.claudeClientId` to a public ID you choose, apply the update and enter the same ID in the connector without a secret.
+
+Check that consent opens on **your Speckle server**. Use a test account to list projects, open a private test model and select an object. Check that the account can't open another private project it doesn't belong to. If a check fails, [troubleshoot the deployment](/it-admin/server/management/monitoring#troubleshoot-by-symptom) before sharing the endpoint.
 
 ## (Optional) ACC integration
 

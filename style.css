@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap');
+
 #footer div:first-child > div:first-child > div:first-child {
   display: none;
 }
@@ -42,6 +44,7 @@ div:has(> .frame) + div:has(> .frame) {
   --sp-text-muted: #9fa3b0;
   --sp-link: #1852ee;
   --sp-button: #326bf6;
+  --sp-surface-2: #ffffff; /* cards, callouts, code frames */
   --sp-header-height: 44px;
   --sidebar-width: 15.5rem; /* Next sidebar, not Mintlify's 18rem */
 }
@@ -58,6 +61,7 @@ div:has(> .frame) + div:has(> .frame) {
   --sp-text-muted: #525766;
   --sp-link: #4e82f7;
   --sp-button: #326bf6;
+  --sp-surface-2: #13151a;
 }
 
 body {
@@ -280,4 +284,34 @@ article a:not([class*='bg-primary']) {
   box-shadow:
     inset 0 0 0 1px var(--sp-border),
     0 0 0 3px rgb(78 130 247 / 0.2) !important;
+}
+
+pre,
+code,
+kbd,
+samp {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+h1 {
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+/* Cards, callouts and code frames sit on surface-2. Tables have no frame
+   in this theme, so they are left alone. Mintlify paints the code fill
+   from the Shiki theme with a more specific rule, so the dark override
+   has to name html.dark. */
+.callout,
+.card,
+.code-block {
+  background-color: var(--sp-surface-2) !important;
+  border-color: var(--sp-border) !important;
+  border-radius: 10px !important;
+}
+
+.code-block .code-block-background,
+html.dark .code-block .code-block-background {
+  background-color: var(--sp-surface-2) !important;
+  border-radius: 10px !important;
 }

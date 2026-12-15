@@ -1,18 +1,18 @@
 ---
 title: Ask questions about your models with Speckle Intelligence
 sidebarTitle: Speckle Intelligence
-description: Ask project-scale questions from Chat, ask about the model from the 3D viewer sparkle, and reuse organisation playbooks as skills.
+description: Ask project-scale questions from Ask about this project… on Overview, ask about the loaded model from Ask about this model…, and reuse organisation playbooks as skills.
 ---
 
 Speckle Intelligence is the assistant in the Speckle web app. You ask in plain language. It reads
 the models you have published and replies with answers, charts, and — in the 3D viewer — changes to
 what you are looking at.
 
-Use **Chat** in the project sidebar for project-scale questions. It is part of the default project
-navigation, so it is available from most screens in a project: the project, models, a model page,
-versions, issues, and similar. Use the sparkle in the main 3D viewer when you are looking at models
-and want to ask about those loaded models. Reuse organisation playbooks — colour legends, cost and
-carbon methods, formulas, house style — as [skills](/analytics/intelligence-skills).
+On the project **Overview**, select **Ask about this project…** at the bottom of the project
+sidebar for project-scale questions: the project as a whole, not only one open model. In the main
+3D viewer, select **Ask about this model…** in that same place for the models loaded there. Reuse
+organisation playbooks — colour legends, cost and carbon methods, formulas, house style — as
+[skills](/analytics/intelligence-skills).
 
 Dashboards are documented on [Intelligence Dashboards](/analytics/intelligence-dashboards); this
 page does not cover them.
@@ -59,17 +59,17 @@ This page does not cover how Speckle handles AI providers or data security.
 
 Speckle Intelligence has two entry points. They are not the same job.
 
-{/* IMAGE_PLACEHOLDER: Project sidebar — Browse and Chat at the top; Intelligence still opens dashboards. */}
+{/* IMAGE_PLACEHOLDER: Project Overview — Ask about this project… at the bottom of the project sidebar. */}
 
-- **Chat** is in the default project navigation, next to **Browse** at the top of the project
-  sidebar. Use it from the project, models, a model page, versions, issues, or another project
-  screen for project-scale questions: the project as a whole, not only the model you have open.
-- The sparkle at the top right of the main 3D viewer is for questions about the models loaded in
-  that viewer.
+- On the project **Overview**, **Ask about this project…** is at the bottom of the project sidebar.
+  Use it for project-scale questions: the project as a whole, not only the model you have open.
+- In the main 3D viewer, **Ask about this model…** is in that same place. Use it for the models
+  loaded in that viewer.
 
-{/* IMAGE_PLACEHOLDER: Main 3D viewer — sparkle control at the top right. */}
+{/* IMAGE_PLACEHOLDER: Main 3D viewer — Ask about this model… at the bottom of the project sidebar. */}
 
-The **Intelligence** item in the project or workspace sidebar opens dashboards, not Chat.
+The **Intelligence** item in the project or workspace sidebar opens dashboards, not **Ask about this
+project…** or **Ask about this model…**.
 
 ### Ask about the project
 
@@ -81,27 +81,27 @@ The **Intelligence** item in the project or workspace sidebar opens dashboards, 
 </Frame>
 
 <Steps>
-  <Step title="Open a project screen">
-    Open any screen in the project you want to ask about. You should see **Browse** and **Chat** at
-    the top of the project sidebar when Chat is available for the workspace.
+  <Step title="Open the project Overview">
+    Open the project and select **Overview**. You should see **Ask about this project…** at the
+    bottom of the project sidebar.
   </Step>
-  <Step title="Choose Chat">
-    Select **Chat**. The page title is **Chat**. The empty state reads **Ask about** your project
-    name, with the prompt to ask in plain language.
+  <Step title="Select Ask about this project">
+    Select **Ask about this project…**. You should see the heading **Give an agent a job on** the
+    project name, and the composer placeholder **Ask, or describe a job…**.
   </Step>
   <Step title="Ask a project-scale question">
     Type a question about the project, or pick a suggested starter if one is shown. You can attach a
     published model from the composer when the question needs a specific version.
   </Step>
   <Step title="Read the reply">
-    Wait for the reply. You should see a conversation in the Chat history, titled from your
-    question, and an answer that uses that project's data.
+    Wait for the reply. You should see the conversation under **Agents**, titled from your question,
+    and an answer that uses that project's data.
   </Step>
 </Steps>
 
 ### Ask about the model in the viewer
 
-<Frame caption="1 Open Chat with your model">
+<Frame caption="1 Ask about this model">
   <img
     src="/images/analytics/intelligence/viewer-chat-empty-state.png"
     alt="Chat with your model panel in the 3D viewer: the heading, the composer reading Ask about this model, and suggested questions"
@@ -110,33 +110,36 @@ The **Intelligence** item in the project or workspace sidebar opens dashboards, 
 
 <Steps>
   <Step title="Open a model in the viewer">
-    Open the model in the main 3D viewer. You should see the sparkle control at the top right of the
-    viewer window when Chat is available.
+    Open the model in the main 3D viewer. You should see **Ask about this model…** at the bottom of
+    the project sidebar.
   </Step>
-  <Step title="Select the sparkle">
-    Select the sparkle. Chat opens beside the model. The empty state reads **Chat with your model**.
-    The description is **Ask about the models loaded in the viewer, or attach their data to query
-    it.** The composer placeholder is **Ask about this model…**
+  <Step title="Select Ask about this model">
+    Select **Ask about this model…**. You should see the heading **Give an agent a job on** the
+    project name, and the composer placeholder **Ask, or describe a job…**.
   </Step>
   <Step title="Ask about this model">
-    Type a question about the models in front of you, or pick a suggested starter. The reply can
-    change what you see in the viewer as well as answering in the conversation.
+    Type a question about the models loaded in the viewer, or pick a suggested starter. The reply
+    can change what you see in the viewer. You should see the conversation under **Agents**.
   </Step>
 </Steps>
 
-To point Chat at particular objects, right-click them in the viewer and choose **Add to chat**. See
+To point the conversation at particular objects, right-click them in the viewer and choose **Add to
+chat**. See
 [Interface and navigation](/3d-viewer/interface-nav#right-click-the-canvas).
 
 {/* IMAGE_PLACEHOLDER: Enable AI for this workspace dialog, or workspace Settings AI features toggle. */}
 
 <Note>
-  If **Chat** or the viewer sparkle is missing, your workspace may not include Speckle Intelligence,
-  a workspace admin may have turned **AI features** off in workspace settings, or you may need to
-  choose **Enable AI for this workspace** when the **Enable AI** dialog appears. If you see
-  **Contact your workspace admin** instead, your workspace lets only admins enable AI, so ask a
-  workspace admin to enable it. For the admin settings, see [Turn AI features off for the
-  workspace](/it-admin/setup#turn-ai-features-off-for-the-workspace) and [Enterprise controls for
-  AI](/it-admin/setup#enterprise-controls-for-ai).
+  On a narrow window, **Ask about this project…** and **Ask about this model…** are not shown. Widen
+  the window until the button you need shows at the bottom of the project sidebar.
+</Note>
+
+<Note>
+  If the sidebar is open on a wide window and you do not see **Ask about this project…**, **Ask
+  about this model…**, or **Agents**, your workspace may not include Speckle Intelligence, or a
+  workspace admin may have turned **AI features** off. You may need to choose **Enable AI for this
+  workspace** when the **Enable AI** dialog appears. If you see **Contact your workspace admin**
+  instead, ask a workspace admin to enable it.
 </Note>
 
 ## What you can ask
@@ -146,9 +149,9 @@ language, Speckle Intelligence usually keeps replying in that language for the c
 a [skill](/analytics/intelligence-skills) or an [AI Rule](/analytics/intelligence-rules) when the
 language or dialect must stay fixed even if someone asks in another language.
 
-In **Chat**, ask at project scale: the project as a whole, not only one open model. Chat can
-build a **Report** from a conversation. The viewer sparkle does not create a saved Report. It
-answers beside the model with charts and changes to the view. After you save a report, edit
+From **Ask about this project…**, ask at project scale: the project as a whole, not only one open
+model. That conversation can build a **Report**. **Ask about this model…** does not create a saved
+Report. It answers beside the model with charts and changes to the view. After you save a report, edit
 sources, tabs, version comparison, and share links on [Create and share Intelligence
 Reports](/analytics/reports).
 
@@ -175,7 +178,8 @@ You can go further than a first overview. Try asks like:
 - Compare the two most recent versions and summarise what was added, removed, or changed
 - What sits on this level, and what contains those objects?
 - What connects to this system?
-- Give me a report of quantities by category and level (use **Chat**, not the viewer sparkle)
+- Give me a report of quantities by category and level (use **Ask about this project…**, not
+  **Ask about this model…**)
 - How do the models loaded in this viewer relate to each other?
 - What is the history of the object I have selected?
 - Make this a validation rule: the ratio must be at most 20 (after colouring the model by a
@@ -204,7 +208,8 @@ A **skill** is a reusable playbook you invoke with `/skill-name`. Use one for mo
 a generic AI chat tool — tone of voice, meeting notes, non-AEC analysis. Tuned to how your company
 works, a skill also spends fewer AI tokens reinventing that wheel on every turn. Create skills in
 workspace **Settings**, then **Skills** — including **Draft with AI** when you want Speckle
-Intelligence to write the first draft. Arm them in Chat or in the viewer sparkle.
+Intelligence to write the first draft. Arm them from **Ask about this project…** or **Ask about
+this model…**.
 
 See [Reuse organisation playbooks with Intelligence skills](/analytics/intelligence-skills) for
 how to create and share a skill, and a catalogue of playbooks teams put in them.
@@ -213,25 +218,25 @@ how to create and share a skill, and a catalogue of playbooks teams put in them.
 
 An **AI Rule** is a standing instruction workspace admins set for every conversation. It applies
 without a slash command — currency, language, disclosure, or any must-follow constraint. Members
-can read the rules; only admins change them. In Chat, **Workspace rules** shows which enabled
-rules apply.
+can read the rules; only admins change them. In the conversation, **Workspace rules** shows which
+enabled rules apply.
 
 See [Set standing AI Rules for the workspace](/analytics/intelligence-rules).
 
 ## FAQ
 
 <AccordionGroup>
-  <Accordion title="When should I use Chat instead of the viewer sparkle?">
-    Use **Chat** in the project sidebar for project-scale questions, including building a saved
-    **Report**. It stays in that navigation on most project screens. Use the sparkle when a model is
-    open in the 3D viewer and you want to ask about the models loaded there. The sparkle does not
+  <Accordion title="When should I use Ask about this project… instead of Ask about this model…?">
+    Use **Ask about this project…** on the project **Overview** for project-scale questions,
+    including building a saved **Report**. Use **Ask about this model…** when a model is open in the
+    3D viewer and you want to ask about the models loaded there. **Ask about this model…** does not
     create a saved Report. After you save one, see [Create and share Intelligence
     Reports](/analytics/reports).
   </Accordion>
   <Accordion title="Why does Intelligence in the sidebar open dashboards?">
     **Intelligence** in the workspace and project sidebars opens dashboards. Speckle Intelligence
-    Chat is a separate surface: **Chat** next to **Browse** in the project sidebar for project-scale
-    questions, or the sparkle at the top right of the main 3D viewer for the model in front of you.
+    asks are separate: **Ask about this project…** on **Overview** for project-scale questions, and
+    **Ask about this model…** at the bottom of the project sidebar for the model in front of you.
     Dashboards are documented on [Intelligence Dashboards](/analytics/intelligence-dashboards).
   </Accordion>
   <Accordion title="Does Intelligence upload my Revit or Rhino model to an AI?">
@@ -247,8 +252,9 @@ See [Set standing AI Rules for the workspace](/analytics/intelligence-rules).
     version. See [Speckle's new data model](/workspaces/data-model-migration).
   </Accordion>
   <Accordion title="How do I start a new conversation?">
-    Use **New chat** in the Chat history. That starts an empty conversation so the next question is
-    not mixed with an earlier thread.
+    Select **New agent**, the plus beside **Agents**. That starts an empty conversation, headed
+    **Give an agent a job on** the project name, so the next question is not mixed with an earlier
+    one.
   </Accordion>
   <Accordion title="Does opening a report spend AI credit?">
     No. Viewing a saved report, or changing its interactive inputs, does not spend AI credit. Chat
@@ -272,9 +278,9 @@ See [Set standing AI Rules for the workspace](/analytics/intelligence-rules).
     language for one conversation, ask in that language — Speckle Intelligence usually keeps it.
   </Accordion>
   <Accordion title="How do I turn Speckle Intelligence off for my workspace?">
-    A workspace admin turns **AI features** off in workspace **Settings**, then **General**. Chat
-    and the viewer sparkle then disappear for everyone in the workspace until an admin turns the
-    switch back on. See [Turn AI features off for the
+    A workspace admin turns **AI features** off in workspace **Settings**, then **General**. **Ask
+    about this project…**, **Ask about this model…**, and **Agents** then disappear for everyone in
+    the workspace until an admin turns the switch back on. See [Turn AI features off for the
     workspace](/it-admin/setup#turn-ai-features-off-for-the-workspace).
   </Accordion>
 </AccordionGroup>

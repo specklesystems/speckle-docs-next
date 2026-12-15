@@ -5,8 +5,9 @@ description: Workspace-admin governance for Speckle Intelligence — standing in
 ---
 
 An **AI Rule** is a standing instruction Speckle Intelligence follows in **every** conversation
-in the workspace. You do not type a slash command. Enabled rules shape Chat and the viewer
-sparkle on each turn until an admin disables or deletes them.
+in the workspace. You do not type a slash command. Enabled rules shape every conversation you open
+from **Ask about this project…** or **Ask about this model…** on each turn until an admin disables
+or deletes them.
 
 Use rules for organisation governance: currency, language, safety, disclosure, or any constraint
 that must apply even when nobody arms a skill. For opt-in playbooks people invoke with
@@ -33,8 +34,8 @@ in that language. Speckle Intelligence usually keeps replying in the same langua
 Use a rule when the language must stay fixed even if someone asks in another language.
 
 Rules are workspace governance. Only **workspace admins** create, edit, enable, disable, or
-delete them. Every member can open **AI → Rules** and read the instructions. In Chat, a
-**Workspace rules** control shows which enabled rules apply to the conversation.
+delete them. Every member can open **AI → Rules** and read the instructions. In the conversation, a
+**Workspace rules** control shows which enabled rules apply.
 
 ## Create a rule
 
@@ -49,7 +50,7 @@ As a workspace admin:
   </Step>
   <Step title="Name the rule">
     Select **New rule**. Set **Name** to a short label such as `Currency` or `Turkish reports`.
-    Members see this name in Chat under **Workspace rules**.
+    Members see this name in the conversation, under **Workspace rules**.
   </Step>
   <Step title="Write instructions and create">
     In **Instructions**, write what Intelligence must do on every turn — for example **Always report
@@ -71,11 +72,11 @@ that rule on the next turn. Past replies stay as they were.
 A workspace can hold up to 25 rules. Enabled rules share a combined instructions budget, so keep
 standing text short. Prefer a focused skill for long playbooks.
 
-## What members see in Chat
+## See which rules apply
 
 {/* IMAGE_PLACEHOLDER: Chat composer — Workspace rules shield control; popover listing enabled rule names and Manage. */}
 
-When at least one rule is enabled, Chat shows a **Workspace rules** control. Open it to see the
+When at least one rule is enabled, the conversation shows a **Workspace rules** control. Open it to see the
 enabled rule names and the note that they are set by workspace admins and applied to every
 conversation. Admins also see **Manage**, which opens **AI → Rules**.
 
@@ -104,7 +105,7 @@ must-follow line.
 - Standing constraint on every conversation — use an **AI Rule**.
 - Opt-in playbook with `/skill-name` — use a **skill**.
 - Match the language of this conversation — ask in that language (no rule required).
-- One-off question — use Chat with no skill armed.
+- One-off question — ask from **New agent** with no skill armed.
 
 Create rules in [workspace Settings](/workspaces/configuration) under **AI Rules**. Create
 skills under **Skills**.
@@ -114,12 +115,12 @@ skills under **Skills**.
 <AccordionGroup>
   <Accordion title="Who can create AI Rules?">
     Only workspace admins. Members and guests can read the rules list and see **Workspace rules** in
-    Chat. They cannot create, edit, enable, disable, or delete rules.
+    the conversation. They cannot create, edit, enable, disable, or delete rules.
   </Accordion>
   <Accordion title="Can a rule turn Speckle Intelligence off?">
-    No. Rules constrain answers; they do not stop conversations. To make Chat and the viewer sparkle
-    unavailable to the whole workspace, a workspace admin turns **AI features** off in **Settings**,
-    then **General**. See [Turn AI features off for the
+    No. Rules constrain answers; they do not stop conversations. To hide **Ask about this
+    project…**, **Ask about this model…**, and **Agents** for the whole workspace, a workspace admin
+    turns **AI features** off in **Settings**, then **General**. See [Turn AI features off for the
     workspace](/it-admin/setup#turn-ai-features-off-for-the-workspace).
   </Accordion>
   <Accordion title="Do rules apply when I use a skill?">
@@ -127,9 +128,9 @@ skills under **Skills**.
     rules.
   </Accordion>
   <Accordion title="Do rules change a report I already saved?">
-    No. Opening a saved report does not re-run Intelligence. Rules apply when Chat creates or edits
-    content. Ask Chat to revise an existing report if you need it rewritten under a new rule. See
-    [Create and share Intelligence Reports](/analytics/reports).
+    No. Opening a saved report does not re-run Intelligence. Rules apply when a conversation creates
+    or edits content. Ask in that conversation to revise an existing report if you need it rewritten
+    under a new rule. See [Create and share Intelligence Reports](/analytics/reports).
   </Accordion>
   <Accordion title="What happens if I disable a rule?">
     The AI stops following it on the next conversation turn. The rule stays on the list with a
@@ -140,7 +141,7 @@ skills under **Skills**.
     limit. Shorten or disable other rules, or move long playbooks into a skill.
   </Accordion>
   <Accordion title="Should Turkish reports be a rule or a skill?">
-    Use a **rule** when every Report (and every Chat turn you care about) must be in Turkish without
+    Use a **rule** when every Report (and every reply you care about) must be in Turkish without
     anyone arming a slash command. Use a **skill** when people opt in with `/turkish-reports` for
     some asks only. If you only need Turkish for one conversation, ask in Turkish — Speckle
     Intelligence usually keeps that language. See [Reuse organisation playbooks with Intelligence

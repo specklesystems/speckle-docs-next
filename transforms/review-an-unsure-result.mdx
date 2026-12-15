@@ -1,0 +1,62 @@
+---
+title: Review each group marked Needs review on a transform
+sidebarTitle: Needs review
+description: Accept or skip a group marked Needs review, then write the answers you kept.
+---
+
+<Badge>Beta</Badge>
+
+A group the transform will not write is marked **Needs review**. **Confidence** is the percentage on that row. Under 50% that percentage is shown as an error. Accept the value, or skip the group, then write the answers you kept.
+
+Make the transform first on [Make a transform](/transforms/make-a-transform).
+
+<Note>
+  The assistant is available on hosted workspaces. On self-hosted Speckle Next, a server
+  administrator enables the assistant and configures the provider. See [Enable
+  Intelligence](/it-admin/server/deployment/enterprise-license#enable-intelligence).
+</Note>
+
+{/* IMAGE_PLACEHOLDER: Transform page — Groups set to Needs review, a group row with State, Confidence, and Objects, and Accept & next on the open group. */}
+
+## Review the groups
+
+<Steps>
+  <Step title="Open the waiting groups">
+    In the sidebar, select **Transforms** and find the transform under its model. Select **Review**
+    and the number of groups. You should see **Groups** set to **Needs review**.
+  </Step>
+  <Step title="Open one group">
+    Select the group row. You should see **State** as **Needs review**, a **Confidence** percentage,
+    and how many objects the group covers. The model shows that group.
+  </Step>
+  <Step title="Accept the value">
+    Select **Accept & next** to keep the proposed value. You should see **Accepted, not saved yet**,
+    and the next group that needs review.
+  </Step>
+</Steps>
+
+To write a different value, choose it from the list on the group before **Accept & next**. The list is the values declared for that property.
+
+<Tip>Select **Skip** to leave the group unwritten. You should see **Skipped, not saved yet**.</Tip>
+
+<Tip>Select **Undo** to take back a choice that is not saved yet.</Tip>
+
+## Write the answers
+
+The bar over the groups names the action for what you have answered.
+
+- **Save**, with a count of answers, stores those choices while some groups still need review.
+- **Write**, with a count of groups, shows when every group that needs review is answered. It writes them.
+- **Apply what's answered** writes the groups you have answered now. Its tooltip says: "Write the answered groups now; the next run holds the rest again."
+- **Accept sure ones** accepts every waiting group at or above one of the listed percentages. Each line is a count at that percentage or more.
+
+When the run writes, it says how many objects were updated. Open **Run history** and select **Open version**. You should see the properties on that version. **This model, in place** updates the version the run read. It does not add a version.
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="What if a group says No answer?">
+    The row says **No answer**, and **Accept & next** is not on that group. It reads: "The decision
+    model gave no usable answer for this group. The next run asks again."
+  </Accordion>
+</AccordionGroup>

@@ -1,0 +1,48 @@
+---
+title: Start a report from the picker on project Overview
+sidebarTitle: Make a report
+description: Pick Report on the project Overview, describe it, and the editor opens beside that chat.
+---
+
+**Reports** in the project sidebar is where a report lives. A report keeps a page of results, and it can run again when a watched input changes.
+
+Schedules and releases are not in Speckle Next yet.
+
+<Note>
+  The assistant is available on hosted workspaces. On self-hosted Speckle Next, a server
+  administrator enables the assistant and configures the provider. See [Enable
+  Intelligence](/it-admin/server/deployment/enterprise-license#enable-intelligence).
+</Note>
+
+{/* IMAGE_PLACEHOLDER: Project Overview ask box, open — Ask, Report, Check, and Transform visible, with Report selected. */}
+
+<Steps>
+  <Step title="Open the picker">
+    On the project Overview, select the box that reads **Ask about models, versions, checks or
+    issues…**. You should see **Ask**, **Report**, **Check**, and **Transform**.
+  </Step>
+  <Step title="Choose Report in the picker">
+    Select **Report**. Beside it, you should see **Nothing runs until you turn it on.** The box asks
+    you to describe what should happen, and when.
+  </Step>
+  <Step title="Describe the report">
+    Write what the report should do, then send it. You should see the chat for this report, and the
+    report editor beside that chat.
+  </Step>
+</Steps>
+
+## Turn the switch on
+
+The switch is on the report page. Point at it. It reads **On: runs on its own** when the switch is on, and **Off: runs only by hand** when the switch is off. The first **Save version** turns the switch on. **Off** stops watched inputs from starting the report. **On**, with nothing watched, leaves **Runs when** as **Manual**.
+
+## Hold the inputs still
+
+A watched input can start the report again. In the editor, select **Blocks**, the code icon, then select the input.
+
+On a **Models** input, **Watch** sits with **Scope**. Its help reads **Re-run on new versions**. Turn **Watch** off on each model that should not start the report. To hold one version, set **Scope** to **A pinned version**, and turn **Watch** off.
+
+On a **Report output** input, **Watch** is shown while **Reads** is **Its latest succeeded run**. Its help reads **Re-run when it finishes**. Set **Reads** to **A pinned run** to hold one run. That choice has no **Watch** switch.
+
+On **Reports**, **Runs when** reads **Manual** only when no input is watched. One input left on **Watch** can still start the report. Select **Run** on the report page when you want a result.
+
+To arrange the page, see [Arrange the cards](/reports/read-and-arrange-a-report). To see where a number comes from, see [See why a number](/reports/see-why-a-number). To put the report in the sidebar, see [Pin a report](/reports/pin-a-report).

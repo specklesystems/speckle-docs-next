@@ -1,0 +1,64 @@
+---
+title: Compare two versions and keep the pair with its report
+sidebarTitle: Compare two versions
+description: Ask for any two versions of a model, and keep that pair with its change report.
+---
+
+Each version is already compared with the one before it. **Compare** keeps any other pair, with its change report, so you can open that pair again.
+
+## Compare the two versions
+
+{/* IMAGE_PLACEHOLDER: Model page, Versions — two versions selected, Compare enabled, then the Comparisons list with a row such as v8 against v5. */}
+
+<Steps>
+  <Step title="Open the model">
+    Open the model. You should see its versions, under the column **Version**.
+  </Step>
+  <Step title="Pick two versions">
+    Hold ⌘ and click a second version. **Compare** is enabled. The hint reads **Compare the two
+    versions picked**.
+  </Step>
+  <Step title="Press Compare">
+    Press **Compare**. The header switches to **Comparisons** and the number of saved pairs. The row
+    names the newer version against the older one, such as **v8 against v5**. You should see
+    **Comparing…**, then the change report beside the list.
+  </Step>
+</Steps>
+
+<Note>
+  **Compare** is at the top of the model page when you can publish to the project. If it is not
+  there, open the reports that are already written. See [Read a change](/audit/read-a-change).
+</Note>
+
+<Note>
+  Before two versions are picked, **Compare** is disabled. Its hint reads **Pick two versions (⌘
+  click)**.
+</Note>
+
+<Note>
+  Two versions next to each other stay on the newer version's row. The notice is **These two
+  versions are next to each other**, and **The newer one's row shows what changed between them**.
+</Note>
+
+The pair stays on **Comparisons**. The header shows **Comparisons** and how many pairs are saved. Click the row to open the report again. On [Audit](/audit/review-project-changes) the same pair is marked **Comparison**.
+
+Open that report, then press the button that starts with **Open** and ends with **in 3D**, as on [Read a change](/audit/read-a-change).
+
+<Warning>
+  **Delete comparison** removes the pair and its report for everyone. Comparing the two versions
+  again writes a new one.
+</Warning>
+
+<Note>Only whoever asked for the comparison, or a project owner, deletes it.</Note>
+
+<Note>
+  **Compared. No report was written for this pair** means the versions were compared and the counts
+  stay on the row. The model may be left out. See [Choose what matters](/audit/choose-what-matters).
+</Note>
+
+<AccordionGroup>
+  <Accordion title="What if the row says Not compared">
+    The reason is **Made with a different tool than the version before.**, **One of the two versions
+    has no data to compare.**, or **These two versions can't be compared.**
+  </Accordion>
+</AccordionGroup>

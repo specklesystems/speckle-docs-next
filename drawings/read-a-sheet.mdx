@@ -1,0 +1,191 @@
+---
+title: Read a drawing beside the model
+sidebarTitle: Read a drawing
+description: Find a sheet of the open model by number or title, read what it draws, measure it, and show a pick in 3D.
+---
+
+A sheet of the open model opens on its own page. You can see what each tag and each head names,
+measure a length at the scale of that part of the sheet, list what the sheet draws, and show a pick
+in 3D beside it.
+
+<Note>
+  Sheets and views are extracted from a published Revit model. They are not uploaded on their own.
+</Note>
+
+## Find the sheet
+
+{/* IMAGE_PLACEHOLDER: Data, Drawings — Search data, and a row named with a sheet number and a title. */}
+
+<Steps>
+  <Step title="Open Drawings in Data">
+    In the project sidebar, open **Data**, then **Drawings**. The list is the project's sheets and
+    views.
+  </Step>
+  <Step title="Search by number or title">
+    Type the sheet number or the title in **Search data...**. The row is named with that number and
+    title.
+  </Step>
+  <Step title="Open the sheet">
+    Double-click the row. The sheet opens. The title bar shows its number and title, and a kind such
+    as **Sheet**, **Plan**, **Section**, **Elevation**, **3D view**, or **View**.
+  </Step>
+</Steps>
+
+<Tip>
+  A click opens the file beside the list. **Open drawing** on that panel opens the same sheet.
+</Tip>
+
+<Tip>
+  On the model file, the **Drawings** card lists its sheets. Select one, then **Open drawing**.
+</Tip>
+
+{/* IMAGE_PLACEHOLDER: Model viewer, Drawings tab — Search drawings, a sheet row, and View 2D overlay. */}
+
+On the open model, select the **Drawings** tab. **Search drawings** matches the sheet number and
+the title. **View 2D overlay** lays that sheet on the model. **Close overlay** takes it off. The
+overlay does not open the sheet page. Reading, measuring, and the element list are on the page you
+opened from **Data**.
+
+Once a sheet is open, **Drawings** on that page lists the set. **Search drawings** matches a number
+or a title. A view name finds the sheet that view is drawn on, and the view name sits beside that
+sheet.
+
+## Ask for a sheet
+
+<Note>
+  The assistant is available on hosted workspaces. On self-hosted Speckle Next, a server
+  administrator enables the assistant and configures the provider. See [Enable
+  Intelligence](/it-admin/server/deployment/enterprise-license#enable-intelligence).
+</Note>
+
+{/* IMAGE_PLACEHOLDER: Overview — Ask about this project, and a reply that links a sheet. */}
+
+<Steps>
+  <Step title="Ask by number or title">
+    On **Overview**, ask for the sheet by its number or title in **Ask about this project…**. The
+    reply links that sheet and does not show the PDF. Open the link to read the sheet.
+  </Step>
+</Steps>
+
+## Read the tags and heads
+
+{/* IMAGE_PLACEHOLDER: Drawing page toolbar — Show references and tags on, with a name beside a tag and a head. */}
+
+<Note>**Show references and tags** is on the toolbar when the sheet has tags or heads.</Note>
+
+<Steps>
+  <Step title="Show tag and head names">
+    Select **Show references and tags**. A name appears beside each tag and each head. A tag names
+    the element. A head names the drawing it opens.
+  </Step>
+</Steps>
+
+## Measure a length
+
+{/* IMAGE_PLACEHOLDER: Drawing page — Measure on, the hint Click two points to measure, and a length on the sheet. */}
+
+<Note>
+  **Measure** is on the toolbar when the sheet has a scale. The tooltip says **Measure (Esc to
+  exit)**.
+</Note>
+
+<Steps>
+  <Step title="Measure between two points">
+    Select **Measure**. The sheet says **Click two points to measure**, then **Click the second
+    point**. The length sits on the line, in feet and inches and in metres, at the scale of that
+    part of the sheet.
+  </Step>
+</Steps>
+
+<Note>**No scale here** means that point is not on a scaled view.</Note>
+
+<Note>**Reading the scale** means the scale is still loading.</Note>
+
+## List what the sheet draws
+
+{/* IMAGE_PLACEHOLDER: Elements dock under the sheet — the Elements tab and a category tab such as Rooms, Doors, or Walls. */}
+
+<Note>A sheet marked **View only** has no **Elements** list, and nothing on it can be picked.</Note>
+
+<Note>
+  A category tab appears only for a category the sheet draws, such as **Rooms**, **Doors**, or
+  **Walls**. With no category tab, the list is **Elements** only.
+</Note>
+
+<Steps>
+  <Step title="Open the Elements list">
+    Open **Elements** under the sheet. The table lists the elements the sheet draws.
+  </Step>
+  <Step title="Open a category">
+    Select a category tab beside **Elements**. You should see that category listed as a schedule.
+  </Step>
+</Steps>
+
+## Follow a head
+
+{/* IMAGE_PLACEHOLDER: Sheet title bar — Back to the previous sheet, after a head has opened another drawing. */}
+
+<Steps>
+  <Step title="Open the head">
+    Select a head on the sheet. The drawing it opens replaces this one, framed on that view.
+  </Step>
+  <Step title="Return to the previous sheet">
+    Select **Back to** and the name of the sheet you left. That sheet returns.
+  </Step>
+</Steps>
+
+<Note>
+  When the head cannot open a drawing in this set, the message is the head text followed by **points
+  at a drawing this set doesn't include**.
+</Note>
+
+## See what points at this sheet
+
+{/* IMAGE_PLACEHOLDER: Drawings card — Referenced from above Sheets. Selection — Shown on open under the picked element. */}
+
+**Referenced from**, in **Drawings**, lists the sheets whose heads point here. The head text sits
+beside each name. Select a row to open that sheet.
+
+Pick an element on the sheet. **Selection** shows its properties. Open **Shown on** to list the
+drawings in this set that draw that element. Select one to open it.
+
+<Note>
+  A type tag names a type, not one element. **Selection** then shows the nearest element of that
+  type.
+</Note>
+
+<Note>
+  **Selection** can say **This drawing set doesn't list where elements are shown.** **Shown on** is
+  then absent.
+</Note>
+
+## Show a pick in 3D
+
+{/* IMAGE_PLACEHOLDER: Drawing page — 3D card beside the sheet with the pick on its own, and Show in 3D in Selection. */}
+
+<Steps>
+  <Step title="Pick an element">
+    Select an element on the sheet. **Selection** names it and shows its properties.
+  </Step>
+  <Step title="Show it in 3D">
+    Select **Show in 3D**. A **3D** card opens beside the sheet and shows that pick on its own, and
+    later picks follow. Close the **3D** card when you are done.
+  </Step>
+</Steps>
+
+<Note>
+  **Open in 3D**, in the title bar, opens the model this drawing was made from in the viewer. **Show
+  in 3D** keeps the sheet open and shows the pick beside it.
+</Note>
+
+<Tip>
+  Shift-click picks several elements. **Selection** shows the last one. The **3D** card shows every
+  pick.
+</Tip>
+
+<AccordionGroup>
+  <Accordion title="What if the sheet is not ready?">
+    The page says **The drawing is still processing**. Wait, then open the sheet again. Until then
+    there is nothing to pick or measure.
+  </Accordion>
+</AccordionGroup>

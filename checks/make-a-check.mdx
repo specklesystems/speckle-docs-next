@@ -1,0 +1,85 @@
+---
+title: Start a check that runs on new versions of its models
+sidebarTitle: Make a check
+description: Choose Check in the picker, try the rules on one model, then publish the models the check runs on.
+---
+
+<Badge>Beta</Badge>
+
+**Checks** in the sidebar lists the checks on this project. A published check runs again when any model you confirm under **Runs on** gets a new version. The run uses the latest version of each of those models that still has one, and only while the check is on.
+
+Clash triage and Programme validation are not in Speckle Next yet.
+
+<Note>
+  The assistant is available on hosted workspaces. On self-hosted Speckle Next, a server
+  administrator enables the assistant and configures the provider. See [Enable
+  Intelligence](/it-admin/server/deployment/enterprise-license#enable-intelligence).
+</Note>
+
+## Start the check
+
+{/* IMAGE_PLACEHOLDER: Project chat picker — Ask, Report, Check, and Transform, with Check selected, and the editor open beside that chat. */}
+
+<Steps>
+  <Step title="Choose Check">
+    On the project chat, choose **Check**. The other choices are **Ask**, **Report**, and
+    **Transform**. The chat asks you to describe a check the models must pass.
+  </Step>
+  <Step title="Describe the rules">
+    Write the rules in your own words and send them. The chat shows **Set up the check**, and the
+    editor opens beside it. The chat is about this check.
+  </Step>
+</Steps>
+
+<Tip>
+  On **Checks**, **New** starts a check in the editor. The chat beside it is titled **Edit this
+  check**. An empty list says **New check**.
+</Tip>
+
+## Try the rules on a model
+
+{/* IMAGE_PLACEHOLDER: Check chat beside the editor — the card Pick a model to try the rules on, and a model loaded with pass and fail on the rules. */}
+
+<Steps>
+  <Step title="Pick a model to try">
+    Choose a model under **Pick a model to try the rules on**. The model loads beside the chat, and
+    each rule shows what passes and fails. You confirm which models the check runs on when you
+    publish.
+  </Step>
+</Steps>
+
+<Note>**Pick a model to try the rules on** stays until a model is chosen.</Note>
+
+<Note>
+  The chat may also ask **Which models should it run on**. Those models preview beside the chat.
+  They fill **Runs on**, and you can change them before you publish.
+</Note>
+
+## Publish the check
+
+{/* IMAGE_PLACEHOLDER: Publish the check dialog — Name, Runs on with models chosen, and Publish. */}
+
+<Steps>
+  <Step title="Confirm Runs on">
+    Select **Publish**. In **Publish the check**, enter **Name**, choose the models under **Runs
+    on**, and select **Publish**. The check shows **Published**. The help under **Runs on** says it
+    runs again whenever one of these models gets a new version.
+  </Step>
+</Steps>
+
+Publishing the first time turns the check on. A new version of any model under **Runs on** runs the check again, on the latest version of each of those models that still has one. A model with no version is left out. A deleted model is not checked. Select **Run** to run it now.
+
+In the editor header, open the **…** menu named **More for this check**, then select **Open the check**. On that page, point at the switch. It reads **On: new versions of its models run it**. Turn it off and it reads **Off: new versions are not checked**.
+
+<Note>A check runs on at most 100 models.</Note>
+
+Read what failed on [Read check results](/checks/read-check-results).
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="What if a chosen model has no version">
+    In the editor, a model with no version says **This model has no versions yet.** Pick a model
+    that has a version to try the rules.
+  </Accordion>
+</AccordionGroup>

@@ -1,0 +1,59 @@
+---
+title: Read one version change report and see it coloured in 3D
+sidebarTitle: Read a change
+description: Open one version's change report from the model and see the changes coloured in 3D.
+---
+
+A new version is compared with the one before it. Open that change report from the model, then open the changes coloured in 3D. Start on the model.
+
+## Open the report beside the model
+
+{/* IMAGE_PLACEHOLDER: Model page, Versions list — one version row selected, and the change report beside it with the pair, the headline, Needs attention, and Open v8 in 3D. */}
+
+<Steps>
+  <Step title="Open the model">
+    Open the model. You should see its versions, under the column **Version**.
+  </Step>
+  <Step title="Click the version">
+    Click a version with a headline under **Summary**. The change report opens beside the list. You
+    should see the model name, the pair, such as **v8 against v7**, and the headline.
+  </Step>
+  <Step title="Open the newer version in 3D">
+    In the side header, press the button that starts with **Open** and ends with **in 3D**. The
+    middle is the newer version. For the pair **v8 against v7**, that button is **Open v8 in 3D**.
+    The viewer opens that version with the changes coloured.
+  </Step>
+</Steps>
+
+You should see **Showing changes since v7**, and a filter named **Changes since v7**. The legend is **Added**, **Removed**, and **Modified**. The filter card says **The older version is loaded beside this one to show what was removed.**
+
+A report that calls for a look shows **Needs attention**. The **Changes** column shows how many objects were added, removed, and modified.
+
+Click the version again to close the report beside the model.
+
+**Open report** in that same header opens this report on its own page. A double-click on a version that has a report does the same. That page is under **Audit**, and the same **Open** button is on the page. [Audit in the sidebar](/audit/review-project-changes) lists every model's reports.
+
+<Note>
+  A row still being written shows **Writing the report** under **Summary**. The report beside the
+  list says **An agent is writing the report.**
+</Note>
+
+<Note>
+  A row that failed shows **Couldn't write the report** under **Summary**. The report says
+  **Couldn't write the report.**
+</Note>
+
+<Note>
+  A click on a version with no change report shows that version beside the list, including
+  **Health** when the version has it. See [Model health](/audit/check-model-health).
+</Note>
+
+To compare two versions that are not next to each other, see [Compare two versions](/audit/compare-two-versions).
+
+## When no report is written
+
+<AccordionGroup>
+  <Accordion title="What if the row says Only linked models changed">
+    The model itself did not change. Linked models did. That row has no change report.
+  </Accordion>
+</AccordionGroup>

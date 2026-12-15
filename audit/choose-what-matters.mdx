@@ -1,0 +1,75 @@
+---
+title: Choose what change reports should treat as important
+sidebarTitle: What matters
+description: Say what change reports should treat as important, and which models to leave out.
+---
+
+Change reports follow what you tell them matters. Say it for the whole project, add a line for one model, and leave out models that should not get a report.
+
+## Set what the project treats as important
+
+{/* IMAGE_PLACEHOLDER: Configure analysis — the Change reports switch, For every model in the project, and Save settings. */}
+
+<Steps>
+  <Step title="Open Configure analysis">
+    On **Audit**, press **Configure analysis**. The dialog title is **Configure analysis**. It says
+    what the agent reads before it reports on any model's changes.
+  </Step>
+  <Step title="Write the guidance">
+    In **For every model in the project**, write what should need attention and what to ignore. The
+    field shows how many of 1,000 words you have used.
+  </Step>
+  <Step title="Save settings">
+    Press **Save settings**. You should see **Report settings saved**.
+  </Step>
+</Steps>
+
+<Tip>
+  One line is enough, for example: ignore furniture and annotation, and a moved column always needs
+  attention.
+</Tip>
+
+<Note>
+  **Change reports** is on the project dialog only. Off, new versions are not compared, reported on
+  or alerted about. **Compare** still works.
+</Note>
+
+<Note>
+  **Save settings** stays disabled when nothing changed. The reason reads **Nothing changed**.
+</Note>
+
+<Note>
+  **Save settings** stays disabled past 1,000 words. The reason reads **Keep each guidance under
+  1,000 words**.
+</Note>
+
+<Note>
+  **Save settings** also stays disabled when you cannot change this project's reports. The reason
+  can read **You can't change this project's reports**.
+</Note>
+
+## Leave a model out
+
+{/* IMAGE_PLACEHOLDER: Report settings on a model — Report on this model switched off, For this model, and Save settings. */}
+
+<Steps>
+  <Step title="Open the model settings">
+    Open the model and press **Configure analysis**. The dialog title is **Report settings**. It
+    says what the agent reads before it reports on this model's changes.
+  </Step>
+  <Step title="Turn the model off">Turn off **Report on this model**. The switch is off.</Step>
+  <Step title="Save the model settings">
+    Press **Save settings**. You should see **Report settings saved**.
+  </Step>
+</Steps>
+
+The switch description reads **Off, its versions are still compared, with no report or alert.**
+
+**For this model** sits on this same dialog. Its line reads **Read after the project's guidance.** Write in it while **Report on this model** is on.
+
+On **Audit**, **Configure analysis** lists those models under **Models left out** once any are stored. The line under that label reads **Their versions are still compared, with no report or alert.** Press **Include** to bring one back, then **Save settings**. A model you cannot open is named **A model you cannot open**.
+
+<Note>
+  **Alerts** on the same dialog says who hears about a report that needs attention. **Edit** opens
+  that alert. You do not need it to save the guidance or to leave a model out.
+</Note>

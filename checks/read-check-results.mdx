@@ -1,0 +1,64 @@
+---
+title: Read what each model and each rule failed in a check
+sidebarTitle: Read results
+description: Select a check to see each model against each rule, then select a failing object in the 3D.
+---
+
+<Badge>Beta</Badge>
+
+A check result shows each model against each rule, so you can see what failed before you look at the object. Select an object row and the **3D** on that model selects it and zooms to it.
+
+Start the check on [Make a check](/checks/make-a-check).
+
+## Read the result
+
+{/* IMAGE_PLACEHOLDER: Check page results — Model column with name and pass rate, one column per rule. */}
+
+<Steps>
+  <Step title="Select the check">
+    In **Checks** in the sidebar, select the check. The check shows **Failing**, **To review**,
+    **Passing**, or **Not run yet**. The table has one row per model under **Model**, the model name
+    and its pass rate, and one column per rule.
+  </Step>
+  <Step title="Select a model">
+    Select the model row. You see that model's rules, a **3D** of the version the check judged, and
+    the objects.
+  </Step>
+</Steps>
+
+<Note>A draft says **Not published yet**. It has no result until you publish it.</Note>
+
+<Note>
+  **No result yet** means the check has not finished a run. The page says **Run the check, or wait
+  for a new version of one of its models.**
+</Note>
+
+<Tip>Select **Run** on the check to run it now.</Tip>
+
+## Show a failing object
+
+{/* IMAGE_PLACEHOLDER: One model in a check — rules on the left, the 3D tab, and the object table with Verdicts set to Failing and one row selected. */}
+
+<Steps>
+  <Step title="Read one rule">
+    Select the rule. The **3D** marks what that rule judged, failing objects in red, passing objects
+    in green, and warnings and reviews in amber, and the object list shows only that rule. Select
+    the rule again to show every rule.
+  </Step>
+  <Step title="Select the object">
+    The object list starts on **To fix** under **Verdicts**, which lists failures, warnings, and
+    reviews. Set **Verdicts** to **Failing** to list only failures, then select the row. The **3D**
+    selects that object and zooms to it.
+  </Step>
+</Steps>
+
+The object table columns are **Object**, **Verdict**, **Rule**, and **Message**. **Verdict** reads **Fail**, **Pass**, **Warning**, or **Review**.
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="What happens if a model was deleted">
+    The model row stays on the result and says **This model was deleted. Edit the check to remove
+    it.** That row does not open. The run no longer includes it.
+  </Accordion>
+</AccordionGroup>

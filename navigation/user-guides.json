@@ -144,10 +144,12 @@
     },
     {
       "group": "Drawings",
+      "tag": "Next only",
       "pages": ["drawings/read-a-sheet"]
     },
     {
       "group": "Audit",
+      "tag": "Next only",
       "pages": [
         "audit/read-a-change",
         "audit/compare-two-versions",
@@ -158,6 +160,7 @@
     },
     {
       "group": "Reports",
+      "tag": "Next only",
       "pages": [
         "reports/make-a-report",
         "reports/read-and-arrange-a-report",
@@ -167,18 +170,22 @@
     },
     {
       "group": "Checks",
+      "tag": "Next only",
       "pages": ["checks/make-a-check", "checks/read-check-results"]
     },
     {
       "group": "Transforms",
+      "tag": "Next only",
       "pages": ["transforms/make-a-transform", "transforms/review-an-unsure-result"]
     },
     {
       "group": "Alerts",
+      "tag": "Next only",
       "pages": ["alerts/hear-when-a-run-needs-you"]
     },
     {
       "group": "Agents",
+      "tag": "Next only",
       "pages": ["project-agents/ask-and-keep-the-result"]
     },
     {

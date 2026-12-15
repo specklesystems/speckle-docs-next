@@ -1,6 +1,6 @@
 # Workflow focus
 
-User guides on this site follow the person's workflow. speckle-docs-NEW organises the app.speckle.systems guides by product surface: workspace, viewer, publishing, analytics, connectors. That outline stays in that repo.
+User guides on this site follow the person's path. speckle-docs-NEW organises the app.speckle.systems guides by product surface: workspace, viewer, publishing, analytics, connectors. That outline stays in that repo.
 
 Voice, page elements, and content rules stay in `AGENTS.md`. Persona tiers stay in `docs/agents/persona-audience.md`. "You" on a user guide is the user.
 
@@ -39,7 +39,15 @@ Naming those artefacts here does not move their guides. There is no Chat group, 
 - Reader nouns: Report, Check, Transform, Audit, Agents. Say Report where the product says report.
 - Checks and Transforms are Beta. The page opens with `<Badge>Beta</Badge>`.
 - Clash triage and programme validation are one status sentence on the check page until the product has them. Schedules and releases are one status sentence on the report page until the product has them. The page for each comes when it exists.
-- One topic, one page. Use this order when deciding which guide comes next. A migration of an existing surface page stays on that page. A new Speckle Next workflow takes its place in the order above.
+- One topic, one page. Use this order when deciding which guide comes next. A migration of an existing surface page stays on that page. A new Speckle Next guide takes its place in the order above.
+
+## The product feature and the situation guides
+
+Workflows is the Speckle Next product feature: work that runs on the data. Its guides are step 5, in this order: Reports, then Transforms, then Checks, then Agents. Say Report, Check, and Transform. Those are the controls in the product.
+
+The pages in `workflows/` show how to use Speckle in a situation. They come from the app.speckle.systems docs. In the nav their group is **For a situation**. That group is outside steps 1–5. The folder stays `workflows/` so existing links keep working.
+
+A situation guide opens on that split. The first lines say workflow on that page means the situation, then point to Make a report, Make a check, and Make a transform. A guide that first warns about versions published before 2026.9 keeps that warning, then the same split.
 
 ## What stays shared
 

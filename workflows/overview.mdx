@@ -1,50 +1,20 @@
 ---
-title: 'Combine capabilities into outcomes'
+title: 'Use Speckle for one situation'
 sidebarTitle: 'Overview'
-description: 'End-to-end workflows that combine Speckle capabilities for design review, validation, transformation, extraction, and reconstruction.'
+description: 'Follow a design review, a quantity takeoff, or another situation. A report, a check, or a transform that runs has its own guide.'
 ---
 
-These guides show how Speckle capabilities fit together to produce real outcomes. Capabilities describe what Speckle can do; the pages in this section show how to combine them in practice.
+This page lists ways to use Speckle for a situation. A report starts at [Make a report](/reports/make-a-report), a check at [Make a check](/checks/make-a-check), and a transform at [Make a transform](/transforms/make-a-transform).
 
 <Note>
-  The consolidated docs describe 2026.9 by default, but each workflow lists its own data and SDK
-  requirements; some retained examples explicitly use versions published before 2026.9. When
-  updating an existing workflow, start with [What's new](/whats-new/users) and the linked migration
-  guidance.
+  [Revit room data extraction](/workflows/revit-room-data-extraction-specklepy) and [SpecklePy
+  analytics](/workflows/specklepy-model-data-analytics) use versions published before 2026.9. For
+  what changed in 2026.9, see [What's new](/whats-new/users).
 </Note>
 
-<Note>
-  The [Speckle website](https://speckle.systems) also uses **Workflows** for high-level solution
-  areas—for example [project dashboards and progress
-  tracking](https://speckle.systems/project-dashboards-and-progress-tracking), [present and review
-  models](https://speckle.systems/present-and-review-models), and [exchange design
-  data](https://speckle.systems/exchange-design-data). **Here**, each page is a detailed, repeatable
-  workflow you can follow in the product.
-</Note>
+## Start from the situation
 
-## Common foundation
-
-All workflows in this section assume a shared baseline for how data is stored and evolved:
-
-<Note>
-  Data lives in [Projects](/workspaces/projects), [Models](/workspaces/models), and
-  [Versions](/workspaces/versions). Versions are immutable and form a complete history. Work
-  proceeds by reading data, transforming it as needed, and publishing new versions.
-</Note>
-
-## What is a workflow?
-
-A workflow in this section is not a single feature or connector. It is a repeatable pattern that combines multiple capabilities to achieve a specific outcome in a defined context.
-
-Each workflow answers:
-
-- **What outcome** does this achieve?
-- **What capabilities** are composed?
-- **In what context** is this used?
-
-## Workflow guides
-
-Start from the **outcome** you want, not only the tool you use. Each guide below follows a **pattern** (observation, evaluation, transformation, extraction, or reconstruction): the first sentence describes the pattern; the rest is what that guide walks through. These are composable—you might chain evaluation into reconstruction, or transformation before extraction.
+Pick the situation. The first line of a card says what kind of work it is.
 
 <CardGroup cols={2}>
   <Card title="Design review" icon="messages-square" href="/workflows/design-review-workflow">
@@ -128,6 +98,3 @@ models.
     work.
   </Card>
 </CardGroup>
-
-For what changed in 2026.9 across the 3D viewer, Intelligence, and connectors, see [What's
-new](/whats-new/users).

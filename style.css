@@ -22,7 +22,7 @@ div:has(> .frame) + div:has(> .frame) {
    The page ground is docs.json background.color (surface-0). This file
    must not paint a second page background. The sidebar sits on that
    frame, with one hairline running up through the header, and a single
-   56px header row.
+   header row.
 
    Mintlify offers no setting for the outer layout, so the layout rules
    reach it through #sidebar, #navbar and the documented data-layout-item
@@ -42,7 +42,8 @@ div:has(> .frame) + div:has(> .frame) {
   --sp-text-muted: #9fa3b0;
   --sp-link: #1852ee;
   --sp-button: #326bf6;
-  --sp-header-height: 56px;
+  --sp-header-height: 44px;
+  --sidebar-width: 15.5rem; /* Next sidebar, not Mintlify's 18rem */
 }
 
 :root.dark {
@@ -117,7 +118,7 @@ article a:not([class*='bg-primary']) {
     padding-inline: 48px;
   }
 
-  /* Header: full width, 56px, one bottom hairline. Where there is a
+  /* Header: full width, one bottom hairline. Where there is a
      sidebar, its surface and edge run up through the header. */
   #navbar [class*='max-w-8xl'] {
     max-width: none !important;
@@ -134,8 +135,8 @@ article a:not([class*='bg-primary']) {
     ) !important;
   }
 
-  /* Logo row: logo on the sidebar's text line (32px), then search as an
-     icon, links and the primary button at 32px */
+  /* Logo row: logo on the sidebar's text line, then search as an
+     icon, then the links and the primary button */
   #navbar div:has(> div > div > a > img.nav-logo) {
     height: var(--sp-header-height) !important;
     padding-left: 32px !important;
@@ -152,14 +153,14 @@ article a:not([class*='bg-primary']) {
   #navbar div:has(> div > div > a > img.nav-logo) > div > div:nth-child(2) {
     flex: 0 0 auto !important;
     margin-left: auto;
-    width: 32px;
+    width: 28px;
   }
   #navbar div:has(> div > div > a > img.nav-logo) > div > div:nth-child(3) {
     flex: 0 0 auto !important;
     margin-left: 16px;
   }
-  /* Primary button at 32px: size the link itself, so the label stays
-     centred on the pill (sizing only the pill left the label 2px low) */
+  /* Size the link itself, so the label stays centred on the pill
+     (sizing only the pill left the label low) */
   #navbar
     div:has(> div > div > a > img.nav-logo)
     > div
@@ -171,17 +172,19 @@ article a:not([class*='bg-primary']) {
     > div:nth-child(3)
     a:has(> [class*='bg-primary'])
     [class*='bg-primary'] {
-    height: 32px !important;
+    height: 30px !important;
     padding-top: 0 !important;
     padding-bottom: 0 !important;
+    font-size: 13px !important;
+    line-height: 30px !important;
     background-color: var(--sp-button) !important;
     color: #fff !important;
     border-radius: 6px;
   }
   /* Search as a borderless icon button with a muted glyph. */
   #search-bar-entry {
-    width: 32px !important;
-    height: 32px !important;
+    width: 28px !important;
+    height: 28px !important;
     padding: 0 !important;
     justify-content: center !important;
     border: 0 !important;
@@ -212,7 +215,7 @@ article a:not([class*='bg-primary']) {
 }
 
 /* Wide enough for the widest tab set (Developers) beside the search icon:
-   tabs move up into the logo row, giving one 56px header */
+   tabs move up into the logo row, giving one header row */
 @media (min-width: 1440px) {
   :root,
   body,

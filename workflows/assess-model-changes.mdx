@@ -1,11 +1,11 @@
 ---
 title: Assess model changes with Speckle Intelligence
 sidebarTitle: Compare versions with Intelligence
-description: A worked example — ask Chat what changed between two versions, read the summary, then filter and colour the model by how significant each change is.
+description: A worked example — from Ask about this model…, ask what changed between two versions, read the summary, then filter and colour the model by how significant each change is.
 ---
 
 Speckle Intelligence can detect what changed between two versions, explain it in plain language,
-and — because Chat can also drive the viewer — colour the model by how significant each change is.
+and — because that conversation can also drive the viewer — colour the model by how significant each change is.
 There is no separate diff view: you ask. This page walks through one real conversation end to end,
 from the first question to a scene coloured by change severity, so you know what to expect and can
 reuse the pattern on your own models.
@@ -29,13 +29,14 @@ reuse the pattern on your own models.
 
 <Steps>
   <Step title="Ask what changed">
-    In Chat or the viewer sparkle, ask a plain question — no version pickers, no diff button:
+    Select **Ask about this model…** at the bottom of the project sidebar, and ask a plain question
+    — no version pickers, no diff button:
 
     > What is the most significant change between the last two versions of the model?
 
     Intelligence lists the model's version history, attaches the previous version alongside the
     one you have open, and runs a diff between them. You do not see those as separate steps; they
-    happen as part of answering the question.
+    happen as part of answering the question. You should see the conversation under **Agents**.
 
   </Step>
   <Step title="Read the summary">
@@ -51,7 +52,7 @@ reuse the pattern on your own models.
     > secondary effect of the structural resizing rather than an independent edit.
 
     Intelligence reads this from the live model — the same [connected, queryable
-    data](/analytics/intelligence#how-it-works) Chat uses for any other question — not from a
+    data](/analytics/intelligence#how-it-works) Intelligence uses for any other question — not from a
     static export or a change log someone maintained by hand.
 
   </Step>
@@ -112,8 +113,9 @@ becomes something you or a teammate can reopen without re-asking Intelligence.
     with a 2026.9 connector. See [Speckle's new data model](/workspaces/data-model-migration).
   </Accordion>
   <Accordion title="Can I run this exact walkthrough on my own model?">
-    Yes — the questions on this page are plain language, not a script. Ask them in Chat or the
-    viewer sparkle on any project with at least two versions in the 2026.9 data format.
+    Yes — the questions on this page are plain language, not a script. Ask them from **Ask about
+    this model…** at the bottom of the project sidebar, on any project with at least two versions in
+    the 2026.9 data format. You should see the conversation under **Agents**.
   </Accordion>
   <Accordion title="Where did the View changes diff view go?">
     The dedicated version-diff view was removed from the 3D viewer. Asking Intelligence, as on this

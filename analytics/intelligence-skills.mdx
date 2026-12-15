@@ -1,7 +1,7 @@
 ---
 title: Reuse organisation playbooks with Intelligence skills
 sidebarTitle: Skills
-description: Save reusable instructions for Speckle Intelligence Chat, share them across the workspace, and invoke them with /skill-name.
+description: Save reusable instructions for Speckle Intelligence, share them across the workspace, and invoke them with /skill-name.
 ---
 
 A **skill** is a reusable playbook for Speckle Intelligence. You write the instructions once —
@@ -44,9 +44,9 @@ language without a skill or a rule.
 
 {/* IMAGE_PLACEHOLDER: Workspace Settings → Skills — heading Skills, New skill, Workspace-badge list of organisation playbooks. */}
 
-Workspace **members** can create skills. Guests can invoke a **Workspace** skill in Chat. They
-cannot author one, and they usually do not see **Settings → Skills** — they arm skills from the
-Chat **/** menu instead. Workspace admins can edit or delete any skill in the workspace, including
+Workspace **members** can create skills. Guests can invoke a **Workspace** skill in a conversation
+under **Agents**. They cannot author one, and they usually do not see **Settings → Skills** — they
+arm skills from **New agent** instead. Workspace admins can edit or delete any skill in the workspace, including
 someone else's **Private** skill.
 
 You can author a skill three ways. Use Speckle Intelligence when you want a strong first draft;
@@ -84,17 +84,17 @@ you always review the form before anything is saved.
 
 {/* IMAGE_PLACEHOLDER: Chat header — Save as skill control on an active conversation. */}
 
-In **Chat**, when a conversation already behaves the way you want, select **Save as skill**.
-Speckle drafts a skill from that thread and opens the create form. Tighten the instructions, set
-visibility, pin knowledge if needed, then save. Use this when you discovered the method in Chat
-and want the organisation to reuse it.
+In a conversation under **Agents**, when it already behaves the way you want, select **Save as
+skill**. Speckle drafts a skill from that thread and opens the create form. Tighten the
+instructions, set visibility, pin knowledge if needed, then save. Use this when you discovered the
+method in that conversation and want the organisation to reuse it.
 
 ### Write the form yourself
 
 {/* IMAGE_PLACEHOLDER: Skill create or edit form — Name slug with Used in chat as /name, Description, Instructions, Visibility, Conversation starters, Knowledge, Create skill or Save changes. */}
 
-You can fill the form without a draft. Set **Name** to a slug such as `embodied-carbon` (Chat
-uses `/embodied-carbon`), write **Instructions** in the organisation's method and lingo, choose
+You can fill the form without a draft. Set **Name** to a slug such as `embodied-carbon` (the
+conversation uses `/embodied-carbon`), write **Instructions** in the organisation's method and lingo, choose
 **Visibility**, then **Create skill**.
 
 ### What you can attach
@@ -105,19 +105,18 @@ EPD library, a carbon factor sheet, a classification map — without you attachi
 
 A skill can pin up to 20 knowledge sources. Instructions can be up to 8,000 characters.
 
-## Use a skill in Chat
+## Use a skill
 
 {/* IMAGE_PLACEHOLDER: Chat composer — Use a skill control showing /, menu of /skill-name rows, Manage skills or Create a skill. */}
 
-Skills work in project **Chat** and in the 3D viewer sparkle. Arming a skill applies its
+Open the conversation with **New agent**, the plus beside **Agents**. Arming a skill applies its
 instructions to the **next message** you send. The armed chip clears after that send. It does not
 rewrite earlier replies, and it does not stay on for the rest of the thread unless you arm it
 again.
 
 <Steps>
-  <Step title="Open Chat or the viewer sparkle">
-    Open **Chat** in the project sidebar, or select the sparkle in the main 3D viewer. You should
-    see the composer.
+  <Step title="Select New agent">
+    Under **Agents** in the project sidebar, select **New agent**. You should see the composer.
   </Step>
   <Step title="Choose the skill">
     Select the **/** control (**Use a skill**), or type `/` and the skill name. Pick `/skill-name`.
@@ -134,8 +133,9 @@ again.
 
 <Tip>
   If the organisation needs the same playbook on every project, set the skill to **Workspace**
-  visibility and tell people the slash name. Chat does not run workspace skills automatically. The
-  **/** menu also links to **Manage skills** or **Create a skill** when you can author skills.
+  visibility and tell people the slash name. Speckle Intelligence does not run workspace skills
+  automatically. The **/** menu also links to **Manage skills** or **Create a skill** when you can
+  author skills.
 </Tip>
 
 ## What custom skills are for
@@ -246,7 +246,7 @@ rule, or voice, put it in a skill.
 
 - Structure every commercial reply as executive summary, exclusions, then tables — the same
   skeleton the director reads on Friday.
-- Build a saved **Report** from Chat that already uses the firm's rate card and carbon method,
+- Build a saved **Report** from a conversation under **Agents** that already uses the firm's rate card and carbon method,
   then share that report rather than the raw thread. See [Create and share Intelligence
   Reports](/analytics/reports).
 - Lead a client workshop view sequence: site, envelope, typical floor, services, then risks.
@@ -310,11 +310,11 @@ week, on the next project, in the same words and the same voice.
 - Opt-in playbook people invoke with `/skill-name` — use a **skill**.
 - Standing constraint on every conversation — use an [AI Rule](/analytics/intelligence-rules).
 - Match the language of this conversation — ask in that language (no skill required).
-- One-off question — use Chat with no skill armed.
+- One-off question — ask from **New agent** with no skill armed.
 
 Skills do not replace [workspace Settings](/workspaces/configuration). Create and share skills
 from **Settings**, then **Skills**. Create standing rules under **AI Rules**. Invoke skills from
-Chat; rules apply on every turn.
+**New agent**; rules apply on every turn.
 
 ## FAQ
 
@@ -324,7 +324,7 @@ Chat; rules apply on every turn.
     must apply to every conversation in the workspace, use [AI
     Rules](/analytics/intelligence-rules).
   </Accordion>
-  <Accordion title="Does Chat follow the language I type in?">
+  <Accordion title="Does a reply follow the language I type in?">
     Yes, usually. If you ask in a given language, Speckle Intelligence keeps replying in that
     language for the conversation. Use a skill or an AI Rule when the language or dialect must stay
     fixed even if someone asks in another language.
@@ -334,15 +334,16 @@ Chat; rules apply on every turn.
     want the organisation to use must be **Workspace** visibility.
   </Accordion>
   <Accordion title="Can guests use skills?">
-    Guests can invoke a **Workspace** skill in Chat with `/skill-name`. They cannot create, edit, or
-    delete skills, and they usually do not see **Settings → Skills**. Workspace members can create
-    skills. Admins can edit or delete any skill in the workspace.
+    Guests can invoke a **Workspace** skill from **New agent** with `/skill-name`. They cannot
+    create, edit, or delete skills, and they usually do not see **Settings → Skills**. Workspace
+    members can create skills. Admins can edit or delete any skill in the workspace.
   </Accordion>
   <Accordion title="Why is Skills missing from Settings?">
     **Skills** in the Settings sidebar appears when you can create skills (workspace member, Chat on
     the plan, and [**AI features** on](/it-admin/setup#turn-ai-features-off-for-the-workspace) in
-    workspace settings). Guests still arm shared skills from Chat. If Chat itself is missing, see
-    [Ask questions about your models with Speckle Intelligence](/analytics/intelligence).
+    workspace settings). Guests still arm shared skills from **New agent**. If **New agent** is
+    missing, see [Ask questions about your models with Speckle
+    Intelligence](/analytics/intelligence).
   </Accordion>
   <Accordion title="What happens if I delete a skill that chats already used?">
     Those conversations continue without it. The history stays. Later messages no longer receive
@@ -360,8 +361,8 @@ Chat; rules apply on every turn.
     Intelligence Reports](/analytics/reports).
   </Accordion>
   <Accordion title="Can Speckle Intelligence write the skill for me?">
-    Yes. On **New skill**, use **Draft with AI** and describe the playbook. Or in Chat, use **Save
-    as skill** after a conversation that already works. You always review and edit before **Create
-    skill** saves anything.
+    Yes. On **New skill**, use **Draft with AI** and describe the playbook. Or in a conversation
+    under **Agents**, use **Save as skill** after it already works. You always review and edit
+    before **Create skill** saves anything.
   </Accordion>
 </AccordionGroup>

@@ -11,12 +11,12 @@
   },
   "servers": [
     {
-      "url": "https://next.speckle.systems",
-      "description": "Speckle Next"
-    },
-    {
       "url": "https://app.speckle.systems",
       "description": "Speckle Cloud"
+    },
+    {
+      "url": "https://next.speckle.systems",
+      "description": "Speckle Next"
     },
     {
       "url": "https://YOUR_SERVER_URL",
@@ -52,7 +52,7 @@
           },
           {}
         ],
-        "description": "Get the preview of the newest model version you can access in the project. Public projects need no token. Otherwise, your token must allow access to the project and the version. An unavailable preview returns a placeholder PNG. Until a preview exists, the placeholder carries `X-Preview-Error: true` and is not cached. Append `/{angle}` to choose the preview format. Add `?postprocess=og` to the still image URL for a 1200×627 Open Graph image.",
+        "description": "Get the preview of the newest model version you can access in the project. Public projects need no token. Otherwise, your token must allow access to the project and the version. If that version has no preview, the placeholder PNG carries `X-Preview-Error: true`. If there is no accessible version, the placeholder has no preview error headers. Neither placeholder is cached. Append `/{angle}` to choose the preview format. Add `?postprocess=og` to the still image URL for a 1200×627 Open Graph image.",
         "parameters": [
           {
             "name": "streamId",
@@ -81,7 +81,7 @@
             "description": "The preview: a PNG, or a WebM video for the `spin` key. A placeholder PNG when there is no preview yet.",
             "headers": {
               "X-Preview-Error": {
-                "description": "`true` when the body is a placeholder.",
+                "description": "When present, `true` indicates a placeholder image.",
                 "schema": {
                   "type": "string"
                 }
@@ -157,7 +157,7 @@
           },
           {}
         ],
-        "description": "Get the preview of the newest model version you can access in the project. Public projects need no token. Otherwise, your token must allow access to the project and the version. An unavailable preview returns a placeholder PNG. Until a preview exists, the placeholder carries `X-Preview-Error: true` and is not cached.",
+        "description": "Get the preview of the newest model version you can access in the project. Public projects need no token. Otherwise, your token must allow access to the project and the version. If that version has no preview, the placeholder PNG carries `X-Preview-Error: true`. If there is no accessible version, the placeholder has no preview error headers. Neither placeholder is cached.",
         "parameters": [
           {
             "name": "streamId",
@@ -195,7 +195,7 @@
             "description": "The preview: a PNG, or a WebM video for the `spin` key. A placeholder PNG when there is no preview yet.",
             "headers": {
               "X-Preview-Error": {
-                "description": "`true` when the body is a placeholder.",
+                "description": "When present, `true` indicates a placeholder image.",
                 "schema": {
                   "type": "string"
                 }
@@ -271,7 +271,7 @@
           },
           {}
         ],
-        "description": "Get the latest preview for the named model. Public projects need no token. Otherwise, your token must allow access to the project and the version. An unavailable preview returns a placeholder PNG. Until a preview exists, the placeholder carries `X-Preview-Error: true` and is not cached. Append `/{angle}` to choose the preview format. Add `?postprocess=og` to the still image URL for a 1200×627 Open Graph image.",
+        "description": "Get the preview of the latest version of the named model. Public projects need no token. Otherwise, your token must allow access to the project and the version. If that version has no preview, the placeholder PNG carries `X-Preview-Error: true`. An empty model returns the placeholder without preview error headers. Neither placeholder is cached. Append `/{angle}` to choose the preview format. Add `?postprocess=og` to the still image URL for a 1200×627 Open Graph image.",
         "parameters": [
           {
             "name": "streamId",
@@ -309,7 +309,7 @@
             "description": "The preview: a PNG, or a WebM video for the `spin` key. A placeholder PNG when there is no preview yet.",
             "headers": {
               "X-Preview-Error": {
-                "description": "`true` when the body is a placeholder.",
+                "description": "When present, `true` indicates a placeholder image.",
                 "schema": {
                   "type": "string"
                 }
@@ -385,7 +385,7 @@
           },
           {}
         ],
-        "description": "Get the latest preview for the named model. Public projects need no token. Otherwise, your token must allow access to the project and the version. An unavailable preview returns a placeholder PNG. Until a preview exists, the placeholder carries `X-Preview-Error: true` and is not cached.",
+        "description": "Get the preview of the latest version of the named model. Public projects need no token. Otherwise, your token must allow access to the project and the version. If that version has no preview, the placeholder PNG carries `X-Preview-Error: true`. An empty model returns the placeholder without preview error headers. Neither placeholder is cached.",
         "parameters": [
           {
             "name": "streamId",
@@ -432,7 +432,7 @@
             "description": "The preview: a PNG, or a WebM video for the `spin` key. A placeholder PNG when there is no preview yet.",
             "headers": {
               "X-Preview-Error": {
-                "description": "`true` when the body is a placeholder.",
+                "description": "When present, `true` indicates a placeholder image.",
                 "schema": {
                   "type": "string"
                 }
@@ -508,7 +508,7 @@
           },
           {}
         ],
-        "description": "Get the preview of a specific version. Public projects need no token. Otherwise, your token must allow access to the project and the version. An unavailable preview returns a placeholder PNG. Until a preview exists, the placeholder carries `X-Preview-Error: true` and is not cached. Append `/{angle}` to choose the preview format. Add `?postprocess=og` to the still image URL for a 1200×627 Open Graph image.",
+        "description": "Get the preview of a specific version. Public projects need no token. Otherwise, your token must allow access to the project and the version. An existing version without a preview returns an uncached placeholder PNG with `X-Preview-Error: true`. An unknown version ID can return the placeholder without preview error headers. Append `/{angle}` to choose the preview format. Add `?postprocess=og` to the still image URL for a 1200×627 Open Graph image.",
         "parameters": [
           {
             "name": "streamId",
@@ -546,7 +546,7 @@
             "description": "The preview: a PNG, or a WebM video for the `spin` key. A placeholder PNG when there is no preview yet.",
             "headers": {
               "X-Preview-Error": {
-                "description": "`true` when the body is a placeholder.",
+                "description": "When present, `true` indicates a placeholder image.",
                 "schema": {
                   "type": "string"
                 }
@@ -622,7 +622,7 @@
           },
           {}
         ],
-        "description": "Get the preview of a specific version. Public projects need no token. Otherwise, your token must allow access to the project and the version. An unavailable preview returns a placeholder PNG. Until a preview exists, the placeholder carries `X-Preview-Error: true` and is not cached.",
+        "description": "Get the preview of a specific version. Public projects need no token. Otherwise, your token must allow access to the project and the version. An existing version without a preview returns an uncached placeholder PNG with `X-Preview-Error: true`. An unknown version ID can return the placeholder without preview error headers.",
         "parameters": [
           {
             "name": "streamId",
@@ -669,7 +669,7 @@
             "description": "The preview: a PNG, or a WebM video for the `spin` key. A placeholder PNG when there is no preview yet.",
             "headers": {
               "X-Preview-Error": {
-                "description": "`true` when the body is a placeholder.",
+                "description": "When present, `true` indicates a placeholder image.",
                 "schema": {
                   "type": "string"
                 }
@@ -751,7 +751,7 @@
           },
           {}
         ],
-        "description": "Available on `app.speckle.systems`, not on Speckle Next. For Speckle Next, request a preview by version ID instead. Public projects need no token. Otherwise, your token must allow access to the project and the version. An unavailable preview returns a placeholder PNG. Until a preview exists, the placeholder carries `X-Preview-Error: true` and is not cached. Append `/{angle}` to choose the preview format. Add `?postprocess=og` to the still image URL for a 1200×627 Open Graph image.",
+        "description": "Available on `app.speckle.systems`, not on Speckle Next. For Speckle Next, request a preview by version ID instead. Public projects need no token. Otherwise, your token must allow access to the project and the version. An unavailable preview returns a placeholder PNG. Append `/{angle}` to choose the preview format. Add `?postprocess=og` to the still image URL for a 1200×627 Open Graph image.",
         "parameters": [
           {
             "name": "streamId",
@@ -789,7 +789,7 @@
             "description": "The preview: a PNG, or a WebM video for the `spin` key. A placeholder PNG when there is no preview yet.",
             "headers": {
               "X-Preview-Error": {
-                "description": "`true` when the body is a placeholder.",
+                "description": "When present, `true` indicates a placeholder image.",
                 "schema": {
                   "type": "string"
                 }
@@ -871,7 +871,7 @@
           },
           {}
         ],
-        "description": "Available on `app.speckle.systems`, not on Speckle Next. For Speckle Next, request a preview by version ID instead. Public projects need no token. Otherwise, your token must allow access to the project and the version. An unavailable preview returns a placeholder PNG. Until a preview exists, the placeholder carries `X-Preview-Error: true` and is not cached.",
+        "description": "Available on `app.speckle.systems`, not on Speckle Next. For Speckle Next, request a preview by version ID instead. Public projects need no token. Otherwise, your token must allow access to the project and the version. An unavailable preview returns a placeholder PNG.",
         "parameters": [
           {
             "name": "streamId",
@@ -918,7 +918,7 @@
             "description": "The preview: a PNG, or a WebM video for the `spin` key. A placeholder PNG when there is no preview yet.",
             "headers": {
               "X-Preview-Error": {
-                "description": "`true` when the body is a placeholder.",
+                "description": "When present, `true` indicates a placeholder image.",
                 "schema": {
                   "type": "string"
                 }

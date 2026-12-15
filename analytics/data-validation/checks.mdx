@@ -16,9 +16,8 @@ new check.
 Use this page for **Validation Check** authoring and execution.
 
 <Info>
-  Checks are executable validation definitions tied to tracked models. They run against versions in
-  the data format introduced in 2026.9; see [Data
-  Validation](/analytics/data-validation/overview#versions-you-can-run-against).
+  Checks are executable validation definitions tied to tracked models. See [Data
+  Validation](/analytics/data-validation/overview).
 </Info>
 
 <Note>
@@ -124,17 +123,7 @@ objects only, so no starting filter is needed. Narrow with category, type, or pa
 `WHERE` when you need a tighter rule. **Add condition** adds a scope filter above the check; it does
 not turn the existing check into a filter.
 
-An unsaved draft from before 2026.9 that still carries the earlier default filter loses it when
-you reopen the draft. Saved checks keep it; see the warning below.
-
 <Warning>One terminal `CHECK` per rule—extra assertions belong in extra rules.</Warning>
-
-<Warning>
-  A check saved before your project used the 2026.9 data format can return no objects: preview shows
-  empty counts and an empty object table. The stored rule still uses the earlier object filter,
-  which the editor does not show, so you cannot clear it in place. Create a new check, run preview,
-  then save.
-</Warning>
 
 {/* IMAGE_PLACEHOLDER: Check editor — empty global scope, rule sentences, preview counts. */}
 
@@ -220,8 +209,8 @@ under `properties.Parameters.Type Parameters.Dimensions.Width`. Common shapes:
 - `properties.Parameters.Type Parameters.Dimensions.Width`
 
 <Note>
-  Paths such as `parameters.Width.value` and `baseline.length` come from the data format used before
-  2026.9 and may not exist on your version. Use the path picker for the paths your model has.
+  Paths such as `parameters.Width.value` and `baseline.length` may not exist on your version. Use
+  the path picker for the paths your model has.
 </Note>
 
 ### Match a property wherever it sits
@@ -430,11 +419,6 @@ Run preview before save so you catch false positives before history is recorded.
   <Accordion title="Where did Project standards go?">
     Project standards are being retired, and **Checks** does not list them. Author and save checks
     instead. See [Project standards](/analytics/data-validation/standards).
-  </Accordion>
-  <Accordion title="Why does my existing check show 0 objects?">
-    The check was saved before your project moved to the 2026.9 data format, and its stored rule
-    still uses the earlier object filter. Saved checks cannot change rules in place. Create a new
-    check, run preview, then save. See [Default scope](#default-scope).
   </Accordion>
   <Accordion title="Should I still filter on DataObject to widen scope?">
     No. The object set is already the user-facing elements, so an empty global scope is the correct

@@ -7,13 +7,7 @@
   "groups": [
     {
       "group": "Quick Reference",
-      "pages": [
-        "quickstart/welcome",
-        "workspaces/data-model-migration",
-        "quickstart/quickstart",
-        "quickstart/faq",
-        "whats-new/users"
-      ]
+      "pages": ["quickstart/welcome", "quickstart/quickstart", "quickstart/faq"]
     },
     {
       "group": "Your Speckle Workspace",

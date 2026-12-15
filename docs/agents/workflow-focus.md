@@ -43,11 +43,13 @@ Naming those artefacts here does not move their guides. There is no Chat group, 
 
 ## The product feature and the situation guides
 
-Workflows is the Speckle Next product feature: work that runs on the data. Its guides are step 5, in this order: Reports, then Transforms, then Checks, then Agents. Say Report, Check, and Transform. Those are the controls in the product.
+Workflows is the Speckle Next product feature: work that runs on the data. Its guides are step 5, in this order: Reports, then Transforms, then Checks, then Agents. Say Report, Check, and Transform. Those are the controls in the product. The product sidebar lists those groups as peers. Do not add a parent named Workflows.
 
-The pages in `workflows/` show how to use Speckle in a situation. They come from the app.speckle.systems docs. In the nav their group is **For a situation**. That group is outside steps 1–5. The folder stays `workflows/` so existing links keep working.
+The pages in `situations/` show how to use Speckle in a situation. They come from the app.speckle.systems docs. In the nav their group is **Situations**. That group is outside steps 1–5. Old `/workflows/` addresses redirect to these pages.
 
-A situation guide opens on that split. The first lines say workflow on that page means the situation, then point to Make a report, Make a check, and Make a transform. A guide that first warns about versions published before 2026.9 keeps that warning, then the same split.
+A situation guide opens on the job, then says the steps below are how, and points to Make a report, Make a check, and Make a transform as the guides for a step that starts one. A guide that first warns about versions published before 2026.9 keeps that warning, then the same opening. Make a report, Make a check, and Make a transform point back to Situations.
+
+`3d-viewer/choose-a-review-path` is a chooser of viewer pages. It is not a situation and it is not in the Situations group.
 
 ## What stays shared
 

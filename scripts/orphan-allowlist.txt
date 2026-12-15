@@ -9,13 +9,12 @@
 # ---------------------------------------------------------------------------
 # Reachable by redirect or in-page link — unlisted on purpose
 # ---------------------------------------------------------------------------
-workflows/review-workflows              # redirect target for /3d-viewer/review-workflows
+3d-viewer/choose-a-review-path              # chooser for viewer pages already in the sidebar; linked from those pages
 connectors/connector-configuration      # deep-linked from connector pages
 connectors/latest-versions              # direct-link release reference for support and connector users
 developers/looking-for-developer-docs   # landing page for external links
 developers/packages/objectloader2       # linked from developer package docs
 developers/packages/objectsender        # linked from developer package docs
-workflows/model-validation-workflow     # linked from workflow pages
 developers/automate/frequently-asked-questions  # linked from Automate docs
 developers/viewer/forked-viewer                 # forked Viewer 2 apps moving to bundles, hand-sent to third-party developers
 # ---------------------------------------------------------------------------

@@ -4,25 +4,25 @@ sidebarTitle: 'Overview'
 description: 'Follow a design review, a quantity takeoff, or another situation. A report, a check, or a transform that runs has its own guide.'
 ---
 
-This page lists ways to use Speckle for a situation. A report starts at [Make a report](/reports/make-a-report), a check at [Make a check](/checks/make-a-check), and a transform at [Make a transform](/transforms/make-a-transform).
+Pick a situation below.
 
 ## Start from the situation
 
 Pick the situation. The first line of a card says what kind of work it is.
 
 <CardGroup cols={2}>
-  <Card title="Design review" icon="messages-square" href="/workflows/design-review-workflow">
+  <Card title="Design review" icon="messages-square" href="/situations/design-review">
     **Observation** — Understand and review model data without modifying it. Saved views,
     federation, markups, and issues for structured design reviews.
   </Card>
-  <Card title="Model validation" icon="shield-check" href="/workflows/model-validation-workflow">
+  <Card title="Model validation" icon="shield-check" href="/situations/model-validation">
     **Evaluation** — Assess model data against rules or criteria to produce signal. Try a rule with
     Property checker, then save it as a Data Validation check.
   </Card>
   <Card
     title="Grasshopper componentised pipeline"
     icon="workflow"
-    href="/workflows/grasshopper-componentised-workflow"
+    href="/situations/componentised-grasshopper-pipeline"
   >
     **Transformation** — Modify, restructure, or derive new data from existing models. Split large
     definitions into modules that hand off data through Speckle models.
@@ -30,7 +30,7 @@ Pick the situation. The first line of a card says what kind of work it is.
   <Card
     title="Revit room data extraction"
     icon="table"
-    href="/workflows/revit-room-data-extraction-specklepy"
+    href="/situations/revit-room-data-extraction-specklepy"
   >
     **Extraction** — Use model data outside Speckle for reporting, analytics, or integration. Pull
     room data from Revit with SpecklePy for Pandas, Power BI, or other systems.
@@ -38,7 +38,7 @@ Pick the situation. The first line of a card says what kind of work it is.
   <Card
     title="SpecklePy model analytics"
     icon="database"
-    href="/workflows/specklepy-model-data-analytics"
+    href="/situations/specklepy-model-data-analytics"
   >
     **Extraction** — Load model datasets into local DuckDB with SpecklePy and run repeatable
     analytics queries.
@@ -50,7 +50,7 @@ Pick the situation. The first line of a card says what kind of work it is.
   <Card
     title="Grasshopper design explorer"
     icon="sliders"
-    href="/workflows/grasshopper-design-explorer"
+    href="/situations/grasshopper-design-explorer"
   >
     **Evaluation** — Compare parametric design alternatives from Grasshopper across 3D geometry and
     numeric performance metrics in an interactive dashboard.
@@ -58,12 +58,14 @@ Pick the situation. The first line of a card says what kind of work it is.
   <Card
     title="Validate incoming models automatically"
     icon="list-check"
-    href="/workflows/validate-incoming-models-automatically"
+    href="/situations/validate-incoming-models-automatically"
   >
     **Evaluation** — Author a Validation Check once and set it to run on every new version, so each
     submission is checked against your standard without anyone starting it.
   </Card>
 </CardGroup>
+
+A report, a check, or a transform that runs on its own is under [Reports](/reports/make-a-report), [Checks](/checks/make-a-check), and [Transforms](/transforms/make-a-transform).
 
 ## Worked examples with Speckle Intelligence
 
@@ -72,21 +74,21 @@ Intelligence](/analytics/intelligence) end to end, so you can reuse the pattern 
 models.
 
 <CardGroup cols={2}>
-  <Card title="Assess model changes" icon="code-compare" href="/workflows/assess-model-changes">
+  <Card title="Assess model changes" icon="code-compare" href="/situations/assess-model-changes">
     Ask Chat what changed between two versions, then filter and colour the model by how significant
     each change is.
   </Card>
   <Card
     title="Take off quantities and cost"
     icon="calculator"
-    href="/workflows/take-off-quantities"
+    href="/situations/take-off-quantities"
   >
     Ask Chat for a quantity takeoff priced against your own pinned rate card.
   </Card>
   <Card
     title="Benchmark against your portfolio"
     icon="chart-bar"
-    href="/workflows/benchmark-against-your-portfolio"
+    href="/situations/benchmark-against-your-portfolio"
   >
     Pin a benchmark library as Knowledge so Chat can compare the open project against your past
     work.

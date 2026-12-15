@@ -701,11 +701,11 @@
   },
   {
     "source": "/next/it-admin/introduction",
-    "destination": "/it-admin/setup#2026-9-dates-and-actions"
+    "destination": "/it-admin/setup"
   },
   {
     "source": "/next/it-admin/connector-updates",
-    "destination": "/it-admin/connector-updates#upgrade-window-for-2026-9"
+    "destination": "/it-admin/connector-updates"
   },
   {
     "source": "/next/it-admin/roles-and-permissions",
@@ -713,7 +713,7 @@
   },
   {
     "source": "/next/connectors/overview",
-    "destination": "/connectors/overview#update-connectors-for-2026-9"
+    "destination": "/connectors/overview"
   },
   {
     "source": "/next/connectors/file-uploads",

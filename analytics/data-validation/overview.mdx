@@ -10,12 +10,6 @@ This page covers Data Validation concepts, core objects, setup flow, and project
 points. It does not cover dashboard widget validation paths; for widget-based validation, see
 [Validation Widgets in Dashboards](/analytics/dashboards/validation-widgets).
 
-<Warning>
-  A check saved before your project moved to the 2026.9 data format can return no objects, because
-  its stored rule still uses the earlier object filter. Create a new check, run preview, then save.
-  See [Default scope](/analytics/data-validation/checks#default-scope).
-</Warning>
-
 ## Why teams adopt it
 
 Use it when validation rules must stay stable across iterations or across people—for
@@ -77,12 +71,6 @@ To fetch check results and KPIs programmatically (GraphQL and Python), see
 
 In the project sidebar, open **Checks**. A saved check's name and description stay editable; its
 rules and scope stay frozen. See [Checks](/analytics/data-validation/checks).
-
-## Versions you can run against
-
-Data Validation preview and saved-check runs need a version in the data format introduced in
-2026.9. If preview does not load, publish a new version after the project has moved to the new
-format.
 
 ## Progressive implementation sequence
 

@@ -27,46 +27,6 @@ Connectors integrate directly with design tools like Revit, Rhino, Blender, and 
 
 <Note>Need a connector we don't have? [Request it on our forum](https://speckle.community/)</Note>
 
-## Update connectors for 2026.9
-
-From 2026.9, connectors publish in a new data format. Your day-to-day work stays the same: you still
-publish and load through your connectors, and view and share in the web app. Models you already
-published stay readable, and publish, load, and view are faster in the new format.
-
-This is the 2026.9 data model change. The upgrade window closed on **10 November 2026**, so update
-your connector now. New publishes from an updated connector use the 2026.9 format. If you manage
-connectors for an organization, see [Upgrade window for
-2026.9](/it-admin/connector-updates#upgrade-window-for-2026-9).
-
-<Warning>
-  A connector from 2026.8 or earlier cannot load a version published by a 2026.9 or newer connector.
-  Update together with the people you share models with.
-</Warning>
-
-<Note>
-  Update is the path. If an automation still reads the pre-2026.9 format, update that tool first so
-  the publisher can move. Until then, a 2026.8 connector publish stays in the earlier format and
-  older connectors can load it. See [What if someone cannot update their connector
-  yet?](#what-if-someone-cannot-update-their-connector-yet).
-</Note>
-
-Some tools change more than the data format:
-
-- [Revit](/connectors/revit/revit#model-placement): published geometry stays in Revit's internal
-  coordinates, and consumers pick the datum.
-- [Grasshopper](/connectors/grasshopper/grasshopper#upgrade-to-2026-9): new Load, Publish, and
-  Explore nodes. Switch existing scripts to the new nodes.
-- [Power BI](/connectors/power-bi/power-bi#upgrade-from-2026-8): load models with Get Tables and a new
-  3D visual. Rebuild reports that use `GetByUrl`.
-- [Navisworks](/connectors/navisworks): there is no 2026.9 connector. **2026.8** is the last one.
-  Upload larger NWC and NWD files instead.
-- [Vectorworks](#why-can-i-no-longer-load-a-model-into-vectorworks): the Vectorworks connector cannot
-  load the 2026.9 data format yet. A 2026.8 publish can still be loaded, as with any other connector
-  from 2026.8 or earlier.
-
-A 2026.8 Navisworks publish uses the data format from before 2026.9. Speckle may convert it on the
-server, but that is not guaranteed.
-
 ## Cloud integrations
 
 Cloud integrations connect Speckle directly to another data service. ProjectWise can connect through Bentley Cloud or a supported on-premises WSG server.

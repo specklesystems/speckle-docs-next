@@ -1,6 +1,6 @@
 ---
 title: 'Keep connectors current across your estate'
-description: 'How to keep connectors current across a managed estate, the 2026.9 upgrade window, the minimum update cadence we recommend, and what an estate loses by falling behind.'
+description: 'How to keep connectors current across a managed estate, the minimum update cadence we recommend, and what an estate loses by falling behind.'
 sidebarTitle: Connector updates
 ---
 
@@ -14,64 +14,9 @@ The hosted Speckle platform is continuously deployed — the server updates most
 
 Your data stays compatible: versions published with an older connector still load with current connectors and the current server. Connectors are different. Speckle tests the current connectors against the current server and does not guarantee that older connectors keep working. The further your estate sits from the current release, the more likely a platform change needs a newer connector.
 
-<Warning>
-  The 2026.9 upgrade window closed on **10 November 2026**. Finish updating connectors across the
-  estate now. Speckle does not guarantee older connectors after that date. See [Upgrade window for
-  2026.9](#upgrade-window-for-2026-9).
-</Warning>
-
 For installation mechanics, see the [IT Setup Guide](/it-admin/setup) and [Manual Connector Installation](/connectors/manual-installation/introduction).
 
-## Upgrade window for 2026.9
-
-2026.9 moves new publishes to a new data model. The upgrade window opened on **1 September 2026**
-and closed on **10 November 2026**; it was planned to close on 1 November. If your estate is not
-fully updated, finish now: connectors from 2026.8 or earlier are no longer guaranteed. Workspace
-members follow [Update connectors for 2026.9](/connectors/overview#update-connectors-for-2026-9).
-
-The standing guidance on this page still applies: stay on the current release, and treat quarterly
-as the minimum cadence. The window is a dated exception for 2026.9, not a replacement for that
-process.
-
-<Warning>
-  A connector from 2026.8 or earlier cannot load a version published by a 2026.9 or newer connector.
-  Roll forward together so teams that share models do not sit on mixed versions.
-</Warning>
-
-### As an IT administrator
-
-<Steps>
-  <Step title="Inventory connector versions">
-    Record which connector versions run across the estate. You should end with a single target
-    version before the pilot starts.
-  </Step>
-  <Step title="Pilot with a small group">
-    Deploy to a small group covering your main host applications. Publish and load a representative
-    model, including a large or federated one.
-  </Step>
-  <Step title="Roll forward together">
-    Deploy the validated version to every team. You should see one connector generation across the
-    estate.
-  </Step>
-  <Step title="Finish the rollout">
-    Complete the rollout and record the baseline, so the next update starts from a known position.
-  </Step>
-</Steps>
-
-Use the deployment routes in [Move to a new baseline](#move-to-a-new-baseline): `.exe` for
-single-user installs, and ZIP for managed all-user installs.
-
-<Warning>
-  The Navisworks desktop connector is not in this window. **2026.8** is the last Navisworks
-  connector, and there is no 2026.9 package to roll out.
-</Warning>
-
-The 2026.8 Navisworks connector is deprecated and not guaranteed with current servers. Move
-Navisworks publishing to NWC and NWD upload (up to **5 GB** per file) or ACC sync (no fixed limit; talk to us before syncing files around 5 GB regularly). See [Navisworks](/connectors/navisworks).
-
-### As a self-hosted server admin
-
-Roll out connectors for self-hosted Speckle Next the same way as for Speckle Cloud. Track [server alpha updates](/it-admin/server/upgrades/introduction) separately from your connector rollout. The connector upgrade window doesn't set a server version.
+Roll out connectors for self-hosted Speckle Next the same way as for Speckle Cloud. Track [server alpha updates](/it-admin/server/upgrades/introduction) separately from the connector rollout.
 
 ## Our recommendation
 
@@ -124,7 +69,6 @@ These are the releases that changed something structural. They are cumulative �
 | **Model write-back**            | 3.17    | The [Parameter Updater](/beta/parameter-updater) round trip — review and edit model data in Speckle, then apply it back to the model via Issues.                                                                       |
 | **Managed deployment baseline** | 3.20    | Central configuration of connector settings, the current publish pipeline, consistent object properties across host applications, and the .NET 10 runtime. Analytics and validation workflows degrade below this rung. |
 | **Autodesk 2027 line**          | 3.22    | Support for Revit, AutoCAD and Navisworks 2027, and write-back extended across more host applications.                                                                                                                 |
-| **2026.9 data model**           | 2026.9  | New publishes use the 2026.9 data model. Connectors from 2026.8 or earlier cannot load these versions. See [Upgrade window for 2026.9](#upgrade-window-for-2026-9).                                                    |
 | **Current release**             | 2026.x  | Continued host application support, accumulated fixes, and the most recent capability. **The supported position.**                                                                                                     |
 
 <Tip>
@@ -158,7 +102,7 @@ If your organization is already planning add-in validation for the Revit .NET 10
 Two situations set your baseline for you.
 
 - **Legacy (v2) connectors.** Moving off these is a migration to a different data model, not a version update. Check your workflow inventory first — some connectors are legacy-only. See [Legacy connectors](/migration/legacy-connectors).
-- **Revit 2022.** Support for that host ended with the 2027 connectors, so those users cannot move past 3.21 or load versions published by 2026.9 connectors. The Revit upgrade is the blocking dependency, not the connector.
+- **Revit 2022.** Support for that host ended with the 2027 connectors, so those users cannot move past 3.21 or load versions published by a current connector. The Revit upgrade is the blocking dependency, not the connector.
 
 ## Host application support
 
@@ -248,12 +192,6 @@ Configuration follows the same pattern: settings can be written to `HKEY_CURRENT
 ## FAQ
 
 <AccordionGroup>
-  <Accordion title="Can we keep connectors from 2026.8 or earlier after 10 November 2026?">
-    No, not with any guarantee. Speckle does not promise that older connectors keep working after
-    the window closed, and they cannot load versions published by 2026.9 connectors. Upgrade now;
-    see [Upgrade window for 2026.9](#upgrade-window-for-2026-9). Models already published stay
-    readable.
-  </Accordion>
   <Accordion title="Do we have to update every release?">
     Ideally yes — approve them as a standing item and let them flow. If that is not possible,
     consolidate into a quarterly update rather than assessing each release individually.

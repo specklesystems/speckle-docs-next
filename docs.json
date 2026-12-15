@@ -54,8 +54,8 @@
   "markdown": {
     "instructions": [
       "For self-hosted Speckle Next Enterprise, start fresh on Kubernetes with Helm and a valid license key. Track the newest alpha and update frequently. There is no stable server release yet. Apply the update procedure only to running Next releases, never as a migration from a different server product.",
-      "Content scoped to versions published before 2026.9 (the object graph and root object, Proxies, Receive2, operations.receive, object.children) applies only to model versions in that earlier data format. For versions published in 2026.9, answer from the Object model pages and the SDK migration guides.",
-      "Answer a question about what changed in 2026.9 from the page for that task. Members update connectors on Update connectors for 2026.9. IT dates are on the setup guide and the connector upgrade window. The data shape is on the Object model pages. Legacy (v2) connectors are retired; send questions about them to the community help forum.",
+      "Speckle Next uses one data model. Answer questions about how model data is stored from the Object model pages. Pages that describe an object graph, Proxies, Receive2, operations.receive, or object.children describe an earlier format.",
+      "Legacy (v2) connectors are retired; send questions about them to the community help forum.",
       "Match guidance to the customer's deployment, model data format, connector, plan and permissions. Model and SDK migration guides are not installation instructions for Speckle Next. If an unknown version or data format changes the answer, ask one focused question; do not infer the deployment version from the date alone."
     ]
   },

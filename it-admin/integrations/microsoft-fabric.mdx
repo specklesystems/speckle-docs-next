@@ -11,8 +11,10 @@ import { BetaAccessLink } from '/snippets/components/BetaAccess.jsx'
 This guide is for IT administrators who need to prepare Microsoft Fabric and connect a Warehouse or Lakehouse in Speckle before users can register tables and query them in AI chat and data tools.
 
 <Note>
-  The Microsoft Fabric integration is in **Beta** and is enabled per workspace. If you don't see
-  Microsoft Fabric under your project's **Integrations**, <BetaAccessLink />.
+  The Microsoft Fabric integration is in **Beta** and is enabled per workspace. Select **Settings**
+  (on the left edge, or in the bottom bar on a narrow window), then **Workspace settings**.
+  **Microsoft Fabric** is under **Integrations**. If **Microsoft Fabric** is not listed,
+  <BetaAccessLink />.
 </Note>
 
 If your organisation has not prepared Microsoft Fabric for Speckle yet, the steps below need three roles, which can be one person or several:
@@ -76,11 +78,12 @@ The SQL connection string belongs to the Fabric workspace. Every Warehouse and L
 You need to be a workspace admin in Speckle.
 
 <Steps>
-  <Step title="Open the Microsoft Fabric integration">
-    In Speckle, open your project's **Integrations \> Microsoft Fabric** and select **Connect to Microsoft Fabric**.
-
-    The connection form opens.
-
+  <Step title="Open Microsoft Fabric">
+    Select **Settings**. On a wide window it is on the left edge. On a narrow window it is in the
+    bottom bar. Then select **Workspace settings**, **Integrations**, and **Microsoft Fabric**. The
+    page title is **Microsoft Fabric**. With no connection yet, select **Connect Fabric**. To add
+    another, select **Add connection**. **Manage** on a row changes that connection. The connection
+    form opens.
   </Step>
   <Step title="Enter your connection details">
     Fill in:

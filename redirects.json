@@ -673,7 +673,7 @@
   },
   {
     "source": "/migration/data-model-migration",
-    "destination": "/developers/migration/data-model-migration"
+    "destination": "/developers/object-model/overview"
   },
   {
     "source": "/workflows/specklepy-packfiles-analytics",
@@ -689,7 +689,7 @@
   },
   {
     "source": "/next/whats-new",
-    "destination": "/whats-new/users"
+    "destination": "/connectors/overview#update-connectors-for-2026-9"
   },
   {
     "source": "/next/welcome",
@@ -713,11 +713,31 @@
   },
   {
     "source": "/it-admin/compatibility-mode",
-    "destination": "/workspaces/data-model-migration"
+    "destination": "/it-admin/connector-updates#upgrade-window-for-2026-9"
   },
   {
     "source": "/next/it-admin/compatibility-mode",
-    "destination": "/workspaces/data-model-migration"
+    "destination": "/it-admin/connector-updates#upgrade-window-for-2026-9"
+  },
+  {
+    "source": "/whats-new/users",
+    "destination": "/connectors/overview#update-connectors-for-2026-9"
+  },
+  {
+    "source": "/whats-new/developers",
+    "destination": "/developers/object-model/overview"
+  },
+  {
+    "source": "/whats-new/it-admins",
+    "destination": "/it-admin/setup#2026-9-dates-and-actions"
+  },
+  {
+    "source": "/workspaces/data-model-migration",
+    "destination": "/connectors/overview#update-connectors-for-2026-9"
+  },
+  {
+    "source": "/developers/migration/data-model-migration",
+    "destination": "/developers/object-model/overview"
   },
   {
     "source": "/next/it-admin/connector-updates",

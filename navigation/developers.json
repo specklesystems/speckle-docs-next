@@ -10,7 +10,7 @@
       "groups": [
         {
           "group": "Overview",
-          "pages": ["developers/introduction", "whats-new/developers"]
+          "pages": ["developers/introduction"]
         },
         {
           "group": "Getting Started",
@@ -52,7 +52,6 @@
           "group": "Migration notices",
           "hidden": true,
           "pages": [
-            "developers/migration/data-model-migration",
             "developers/migration/publish-through-ingestions"
           ]
         }

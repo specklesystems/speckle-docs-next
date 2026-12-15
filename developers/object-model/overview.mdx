@@ -12,12 +12,9 @@ Versions published before 2026.9 use a different shape. As the [Data
 Schema](/developers/data-schema/overview) describes, that object graph is a directed tree of
 Collections and DataObjects, with [Proxies](/developers/data-schema/proxy-schema) at the Root
 Collection for shared resources. Both shapes can exist in one project, so check which one a version
-uses before you read it.
-
-This page is the conceptual model. Dates, Automate SDK bumps, and who must act
-are on [Data model migration for developers](/developers/migration/data-model-migration). For a
-summary of everything that changed for developers in 2026.9, see [What's new for
-developers](/whats-new/developers).
+uses before you read it. To change a script, see [Migrate a Speckle.Sdk script to
+2026.9](/developers/sdks/dotnet/migrate-to-2026-9) or [Migrate a specklepy script to
+2026.9](/developers/sdks/python/migrate-to-2026-9).
 
 There is no Proxy type anywhere in bundle data: not renamed, not kept around as a compatibility
 shim. No `RenderMaterial`, `Level`, `Group`, `Definition`, `InstanceProxy`, or
@@ -32,8 +29,7 @@ relational layer, and a value that several objects share is one row each in the 
 
 <Note>
   Versions published before 2026.9 stay readable. To read bundle data, a script needs a 2026.9 SDK
-  build; this page matters most if it walks the nested object graph or unpacks Proxies itself. See
-  [Data model migration for developers](/developers/migration/data-model-migration).
+  build; this page matters most if it walks the nested object graph or unpacks Proxies itself.
 </Note>
 
 ## What is different
@@ -72,8 +68,8 @@ instead of walking a reconstructed graph.
 </Tip>
 
 This page does not document a query API or SQL surface. Use supported SDK accessors for the data you
-already read. If a tool assumes the object-graph shape and breaks, follow [Migration
-guidance](/developers/migration/data-model-migration#migration-guidance).
+already read. If a tool assumes the object-graph shape and breaks, follow [What a script should
+assume](#what-a-script-should-assume).
 
 ## Relational layer
 
@@ -141,8 +137,8 @@ format](/developers/building-integrations/bundles).
 
 <Warning>
   Tooling that reads Speckle data more directly than the standard SDK or API surface breaks on
-  bundle data until you update it. See [Migration
-  guidance](/developers/migration/data-model-migration#migration-guidance).
+  bundle data until you update it. See [What a script should
+  assume](#what-a-script-should-assume).
 </Warning>
 
 ## Related documentation
@@ -150,8 +146,7 @@ format](/developers/building-integrations/bundles).
 Connector-specific dumps and a SQL or local query API are not documented here. Use the [Data
 Schema](/developers/data-schema/overview) for the object graph of versions published before 2026.9,
 the [.NET](/developers/sdks/dotnet/migrate-to-2026-9) and
-[Python](/developers/sdks/python/migrate-to-2026-9) migration pages for code, and the [developer
-migration page](/developers/migration/data-model-migration) for who is affected.
+[Python](/developers/sdks/python/migrate-to-2026-9) migration pages for code.
 
 ## FAQ
 
@@ -165,8 +160,7 @@ migration page](/developers/migration/data-model-migration) for who is affected.
   <Accordion title="Do I need to change a script that only uses the standard SDK receive path?">
     Yes, at least its SDK dependency. An SDK build from before 2026.9 gets a 404 on a version
     published by a 2026.9 connector. Move to a 2026.9 build, and to `receive3` / `Receive3` for the
-    full bundle shape; Automate functions need only the SDK bump. See [Who's
-    affected](/developers/migration/data-model-migration#who-is-affected).
+    full bundle shape; Automate functions need only the SDK bump.
   </Accordion>
   <Accordion title="What happens if my script walks Collection.elements and unpacks Proxies?">
     That reconstruction is the object graph of versions published before 2026.9. On bundle data,

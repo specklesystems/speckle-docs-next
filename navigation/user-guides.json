@@ -9,10 +9,8 @@
       "group": "Quick Reference",
       "pages": [
         "quickstart/welcome",
-        "workspaces/data-model-migration",
         "quickstart/quickstart",
-        "quickstart/faq",
-        "whats-new/users"
+        "quickstart/faq"
       ]
     },
     {

@@ -11,8 +11,9 @@ import { BetaAccessLink } from '/snippets/components/BetaAccess.jsx'
 This guide is for IT administrators who need to prepare Snowflake and connect a warehouse in Speckle before users can register tables and query them in AI chat and data tools.
 
 <Note>
-  The Snowflake integration is in **Beta** and is enabled per workspace. If you don't see Snowflake
-  under your project's **Integrations**, <BetaAccessLink />.
+  The Snowflake integration is in **Beta** and is enabled per workspace. Select **Settings** (on
+  the left edge, or in the bottom bar on a narrow window), then **Workspace settings**.
+  **Snowflake** is under **Integrations**. If **Snowflake** is not listed, <BetaAccessLink />.
 </Note>
 
 If your organisation has not prepared Snowflake for Speckle yet, an IT administrator (or anyone with Snowflake admin access) must complete the steps below.
@@ -148,8 +149,12 @@ Paste that prompt into CoCo, then copy the returned values into Speckle.
 ## Connect the warehouse in Speckle
 
 <Steps>
-  <Step title="Open the Snowflake integration">
-    In Speckle, open your project's **Integrations \> Snowflake** and select **Connect to Snowflake**.
+  <Step title="Open Snowflake">
+    Select **Settings**. On a wide window it is on the left edge. On a narrow window it is in the
+    bottom bar. Then select **Workspace settings**, **Integrations**, and **Snowflake**. The page
+    title is **Snowflake**. With no connection yet, select **Connect Snowflake**. To add another,
+    select **Add connection**. **Manage** on a row changes that connection. The connection form
+    opens.
   </Step>
   <Step title="Enter your warehouse details">
     Fill in:

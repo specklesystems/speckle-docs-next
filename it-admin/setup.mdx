@@ -95,7 +95,7 @@ Before enabling any integration, read [Cloud Integrations: Access and Governance
 
 ### Autodesk Forma Data Management (ACC)
 
-Setup is user-led after the integration is enabled. **IT Administrators** enable the Speckle integration on the **ACC Hub** (Autodesk Forma Data Management admin). Once enabled, users connect from a project's **Integrations** → **ACC** page and follow the [Forma Data Management integration guide](/connectors/cloud-integrations/acc) for project syncing.
+Setup is user-led after the integration is enabled. **IT Administrators** enable the Speckle integration on the **ACC Hub** (Autodesk Forma Data Management admin). Once enabled, users open a project, then **Data**, the **File** menu, **Connect a source**, and **Forma**. **Forma** is the Autodesk source. They follow the [Forma Data Management integration guide](/connectors/cloud-integrations/acc) for project syncing.
 
 [Enable Autodesk Forma Data Management integration](/it-admin/integrations/acc)
 
@@ -106,7 +106,7 @@ Speckle supports two ProjectWise connections:
 - **Cloud** uses Bentley IMS. Add the Speckle service account to each Bentley project users need to sync.
 - **On-Prem** connects directly to WSG v2.9. Enable Native Authentication and make the WSG endpoint reachable from the Speckle backend.
 
-Users complete the connection from their Speckle project after IT prepares the selected environment.
+Users open a project, then **Data**, the **File** menu, **Connect a source**, and **ProjectWise**. In the cloud, select **Connect ProjectWise**. For an on-premises server, skip **Connect ProjectWise** and follow the [Bentley ProjectWise guide](/connectors/cloud-integrations/projectwise).
 
 [Configure Bentley ProjectWise integration](/it-admin/integrations/projectwise)
 
@@ -117,19 +117,23 @@ Users complete the connection from their Speckle project after IT prepares the s
 
 ### Trimble Connect
 
-Trimble Connect has no hub-level enablement step. A workspace admin connects a dedicated Trimble
-**service account** from a project's **Integrations** → **Trimble Connect** page, and invites that
-account to every Trimble Connect project users need to sync.
+Trimble Connect has no hub-level enablement step. A workspace admin opens a project, then
+**Data**, the **File** menu, **Connect a source**, and **Trimble Connect**. In that page's header,
+select **Connect service account** and sign in with a dedicated Trimble account. The header shows
+**Background sync:** and that account's email. That names the account Speckle will use. Sync still
+waits until you invite the account, in Trimble Connect, to every project you plan to sync. A
+workspace member then opens the same path and selects **Connect Trimble Connect** to sign in with
+their own Trimble ID and pick files.
 
 [Sync models from Trimble Connect](/connectors/cloud-integrations/trimble-connect)
 
 ### SharePoint
 
-A Microsoft admin approves Speckle's app once for your Microsoft 365 organization. Until then,
-nobody in the organization can sign in to SharePoint from Speckle. After the approval, members
-connect from a project's **Integrations** → **SharePoint** page.
-
-[Approve Speckle for SharePoint](/it-admin/integrations/sharepoint)
+A **Privileged Role Administrator** or **Global Administrator** approves Speckle once on
+Microsoft's approval screen and selects **Accept**. The steps are [Approve Speckle for
+SharePoint](/it-admin/integrations/sharepoint). Until then, nobody in the organization can sign in
+to SharePoint from Speckle. Once members can sign in, they open a project, then **Data**, the
+**File** menu, **Connect a source**, and **SharePoint**.
 
 ## Single sign-on (SSO)
 

@@ -230,18 +230,19 @@
       ]
     },
     {
-      "group": "For a situation",
+      "group": "Situations",
       "pages": [
-        "workflows/overview",
-        "workflows/assess-model-changes",
-        "workflows/take-off-quantities",
-        "workflows/benchmark-against-your-portfolio",
-        "workflows/validate-incoming-models-automatically",
-        "workflows/design-review-workflow",
-        "workflows/grasshopper-componentised-workflow",
-        "workflows/grasshopper-design-explorer",
-        "workflows/revit-room-data-extraction-specklepy",
-        "workflows/specklepy-model-data-analytics"
+        "situations/overview",
+        "situations/assess-model-changes",
+        "situations/take-off-quantities",
+        "situations/benchmark-against-your-portfolio",
+        "situations/validate-incoming-models-automatically",
+        "situations/model-validation",
+        "situations/design-review",
+        "situations/componentised-grasshopper-pipeline",
+        "situations/grasshopper-design-explorer",
+        "situations/revit-room-data-extraction-specklepy",
+        "situations/specklepy-model-data-analytics"
       ]
     }
   ]

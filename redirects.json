@@ -21,7 +21,7 @@
   },
   {
     "source": "/3d-viewer/review-workflows",
-    "destination": "/workflows/review-workflows"
+    "destination": "/3d-viewer/choose-a-review-path"
   },
   {
     "source": "/analytics/dashboards/layout-and-sharing",
@@ -677,7 +677,7 @@
   },
   {
     "source": "/workflows/specklepy-packfiles-analytics",
-    "destination": "/workflows/specklepy-model-data-analytics"
+    "destination": "/situations/specklepy-model-data-analytics"
   },
   {
     "source": "/next/developers/sdks/python/introduction",
@@ -953,23 +953,23 @@
   },
   {
     "source": "/next/workflows/overview",
-    "destination": "/workflows/overview"
+    "destination": "/situations/overview"
   },
   {
     "source": "/next/workflows/assess-model-changes-with-intelligence",
-    "destination": "/workflows/assess-model-changes"
+    "destination": "/situations/assess-model-changes"
   },
   {
     "source": "/next/workflows/benchmark-against-your-portfolio-with-intelligence",
-    "destination": "/workflows/benchmark-against-your-portfolio"
+    "destination": "/situations/benchmark-against-your-portfolio"
   },
   {
     "source": "/next/workflows/take-off-quantities-with-intelligence",
-    "destination": "/workflows/take-off-quantities"
+    "destination": "/situations/take-off-quantities"
   },
   {
     "source": "/next/workflows/validate-incoming-models-automatically",
-    "destination": "/workflows/validate-incoming-models-automatically"
+    "destination": "/situations/validate-incoming-models-automatically"
   },
   {
     "source": "/next/developers/sdks/dotnet/breaking-changes",
@@ -1010,5 +1010,57 @@
   {
     "source": "/technical-changelog",
     "destination": "/technical-changelog/2026-12"
+  },
+  {
+    "source": "/workflows",
+    "destination": "/situations/overview"
+  },
+  {
+    "source": "/workflows/overview",
+    "destination": "/situations/overview"
+  },
+  {
+    "source": "/workflows/assess-model-changes",
+    "destination": "/situations/assess-model-changes"
+  },
+  {
+    "source": "/workflows/take-off-quantities",
+    "destination": "/situations/take-off-quantities"
+  },
+  {
+    "source": "/workflows/benchmark-against-your-portfolio",
+    "destination": "/situations/benchmark-against-your-portfolio"
+  },
+  {
+    "source": "/workflows/validate-incoming-models-automatically",
+    "destination": "/situations/validate-incoming-models-automatically"
+  },
+  {
+    "source": "/workflows/design-review-workflow",
+    "destination": "/situations/design-review"
+  },
+  {
+    "source": "/workflows/grasshopper-componentised-workflow",
+    "destination": "/situations/componentised-grasshopper-pipeline"
+  },
+  {
+    "source": "/workflows/grasshopper-design-explorer",
+    "destination": "/situations/grasshopper-design-explorer"
+  },
+  {
+    "source": "/workflows/revit-room-data-extraction-specklepy",
+    "destination": "/situations/revit-room-data-extraction-specklepy"
+  },
+  {
+    "source": "/workflows/specklepy-model-data-analytics",
+    "destination": "/situations/specklepy-model-data-analytics"
+  },
+  {
+    "source": "/workflows/model-validation-workflow",
+    "destination": "/situations/model-validation"
+  },
+  {
+    "source": "/workflows/review-workflows",
+    "destination": "/3d-viewer/choose-a-review-path"
   }
 ]

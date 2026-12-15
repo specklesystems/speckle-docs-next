@@ -1,19 +1,19 @@
 ---
 title: 'Analyse model data with SpecklePy and DuckDB'
 sidebarTitle: 'SpecklePy analytics'
-description: 'Use SpecklePy to prepare queryable model datasets for analytics workflows.'
+description: 'Use SpecklePy to prepare queryable model datasets for analytics.'
 ---
 
 <Note>
-  This workflow downloads the packfile datasets (`.duckdb` and `.eav.duckdb`, with `proxies` tables)
-  of versions published before 2026.9. Versions published with a 2026.9 connector are stored as
+  This page downloads the packfile datasets (`.duckdb` and `.eav.duckdb`, with `proxies` tables) of
+  versions published before 2026.9. Versions published with a 2026.9 connector are stored as
   bundles; for new work, see [Load a bundle in your own
   code](/developers/building-integrations/load).
 </Note>
 
-Workflow on this page means this situation. A report starts at [Make a report](/reports/make-a-report), a check at [Make a check](/checks/make-a-check), and a transform at [Make a transform](/transforms/make-a-transform).
+This page shows how to use SpecklePy with Speckle Server model datasets for analytics use cases.
 
-This workflow shows how to use SpecklePy with Speckle Server model datasets for analytics use cases.
+The steps on this page are how you do this. A step that starts a report uses [Make a report](/reports/make-a-report), a step that starts a check uses [Make a check](/checks/make-a-check), and a step that starts a transform uses [Make a transform](/transforms/make-a-transform).
 
 <Info>
   This notebook currently targets Revit-oriented analytics paths (for example `category`
@@ -28,7 +28,7 @@ You will:
 3. Download both artifacts from server endpoints.
 4. Query them locally with DuckDB.
 
-## Why this workflow
+## Why do this
 
 For analytics, this path is usually faster and more repeatable than traversing the full object graph:
 

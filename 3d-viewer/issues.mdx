@@ -89,7 +89,7 @@ Track progress with three statuses:
 
 ### Assignee
 
-Reviewers and higher roles can create issues, reply, and be assigned to issues. For a private
+The **Viewer** role and above can create issues, reply, and be assigned to issues. For a private
 project, an assignee must already have access to that project; ordinary workspace membership alone
 is not enough. Assigned users receive an email notification.
 
@@ -129,7 +129,7 @@ are shared across all projects in the workspace.
 ### Replies
 
 Write a reply at the bottom of an issue, in the **Issues** panel or on the issue page. Press
-Cmd/Ctrl+Enter to send. Replies appear in order below the description. Anyone with the **Reviewer**
+Cmd/Ctrl+Enter to send. Replies appear in order below the description. Anyone with the **Viewer**
 project role or higher can reply.
 
 ### Attachments
@@ -195,13 +195,19 @@ page**, **Copy link**, and **Delete…**.
 
 ### Issues page in the project
 
-<Frame>
-  <img src="/images/3d-viewer/issues-tab.png" alt="Issues tab" />
-</Frame>
+{/* IMAGE_PLACEHOLDER: Project issues page — issues across the project, New, and filters for status, priority, assignee, labels, model, and overdue. */}
 
-Open **Issues** in the project sidebar to see issues across all models in the project. Filter the
-list by status, priority, assignee, labels, model, or overdue. Select an issue to see its fields,
-preview, and replies, or select **Open in viewer** to go to the stored view.
+To create an issue, open the model first. On **Data**, select the model, then **Open in 3D**. In
+the viewer, open **Issues** (Shift+I) and select **New issue**.
+
+The project issues page lists issues across the models in the project. **Issues** is not a sidebar
+row. A default project home does not show a control that opens this page.
+
+When the project home includes the **Open issues** stat, that stat opens the project issues page.
+On that page, **New** creates an issue. Filter by status, priority, assignee, labels, model, or
+overdue. **Open in viewer** returns to the stored view. A default home does not include the stat.
+From an issue in the viewer, **Open issue page** opens that issue. It does not open the project
+issues list.
 
 <AccordionGroup>
   <Accordion title="What's the difference between the Issues panel and the Issues page?">
@@ -299,7 +305,7 @@ You receive email notifications when:
 Issue permissions depend on your project role and whether you created or are assigned to a specific
 issue.
 
-|                                               | Reviewer               | Contributor            | Owner | Signed-in users on a public project |
+|                                               | Viewer                 | Editor                 | Owner | Signed-in users on a public project |
 | --------------------------------------------- | ---------------------- | ---------------------- | ----- | ----------------------------------- |
 | **View issues**                               | Yes                    | Yes                    | Yes   | Yes                                 |
 | **Create issues and reply**                   | Yes                    | Yes                    | Yes   | No                                  |
@@ -319,7 +325,7 @@ issue.
 
 Check these conditions:
 
-- Cannot create an issue or reply -> confirm you are signed in and have the **Reviewer** project role
+- Cannot create an issue or reply -> confirm you are signed in and have the **Viewer** project role
   or higher.
 - Cannot change a field -> only the issue's creator, its assignee, or a project owner can.
 - Cannot set priority, assignee, due date, or labels -> the project must belong to a workspace.
@@ -343,5 +349,5 @@ Check these conditions:
 
 ## Availability
 
-Issues are available on every Speckle plan, including Free, on Speckle Cloud and on self-hosted
-servers. Priority, assignee, due date, and labels need the project to belong to a workspace.
+Issues are available on every Speckle plan, on Speckle Cloud and on self-hosted servers. Priority,
+assignee, due date, and labels need the project to belong to a workspace.

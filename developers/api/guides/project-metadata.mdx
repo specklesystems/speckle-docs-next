@@ -45,7 +45,7 @@ Authorization: Bearer YOUR_TOKEN
 
 <Info>
   End-user setup: [Project metadata](/workspaces/configuration/project-metadata) (template builder)
-  and [Metadata on Projects](/workspaces/projects#metadata) (**Home** card, drift, layout).
+  and [Values on project home](/workspaces/configuration/project-metadata#values-on-project-home).
 </Info>
 
 ## Before you start: IDs and permission checks
@@ -496,7 +496,7 @@ Variables example:
   <Accordion title="What is drift and does the server enforce it?">
     The web app flags drift (missing required values, type mismatches, constraint violations) for **project owners and workspace admins** on project **Home**. Project members see read-only values without drift warnings. The server does not block writes based on `required` or drift.
 
-    Integrations may replicate drift checks client-side or ignore them. Orphaned keys (removed from the template) are not writable until the key exists in the schema again. See [Metadata on Projects](/workspaces/projects#metadata).
+    Integrations may replicate drift checks client-side or ignore them. Orphaned keys (removed from the template) are not writable until the key exists in the schema again. See [Values on project home](/workspaces/configuration/project-metadata#values-on-project-home).
 
   </Accordion>
 
@@ -517,4 +517,4 @@ Variables example:
 
 - [GraphQL API reference](/developers/api/graphql) — Apollo Studio and general API usage
 - [Project metadata (user guide)](/workspaces/configuration/project-metadata) — workspace template and field types
-- [Metadata on Projects](/workspaces/projects#metadata) — **Home** card, layout, drift, and edit workflows
+- [Values on project home](/workspaces/configuration/project-metadata#values-on-project-home) — where owners see and edit values

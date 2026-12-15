@@ -11,8 +11,9 @@ Sketches are stored on a [saved view](/3d-viewer/saved-views): saving the view k
 and opening that view restores it in place.
 
 <Note>
-  Sketch uses the same permission as saving views: the **Contributor** project role or higher.
-  Without it, **Sketch** is disabled and its tooltip reads **You don't have write access**.
+  Sketch uses the same permission as saving views: the **Editor** project role or the **Owner**
+  role. Without it, **Sketch** is disabled. The tooltip says: Your role on this project doesn't give
+  you permission to save views. You need the Editor or Owner role.
 </Note>
 
 <Note>
@@ -36,8 +37,8 @@ and opening that view restores it in place.
     geometry when you orbit.
   </Step>
   <Step title="Save the view">
-    Select **Save view** on the toolbar, or in **Views**, and name it. The sketch is stored on that
-    view.
+    Select **Save view** in the **Views** panel header, or the bookmark on the toolbar. The
+    bookmark's tooltip is **Save view**. Name the view. The sketch is stored on that view.
   </Step>
 </Steps>
 
@@ -72,7 +73,7 @@ PNG includes sketches and measurements.
 <AccordionGroup>
   <Accordion title="Why is Sketch disabled?">
     Sketch is stored on saved views, so it needs the same permission as **Save view**. Ask a project
-    owner for the **Contributor** role, or describe the change in an issue instead.
+    owner for the **Editor** role, or describe the change in an issue instead.
   </Accordion>
   <Accordion title="Do sketches change the model or its geometry?">
     No. Sketches are stored on the saved view. They never modify model geometry or properties.

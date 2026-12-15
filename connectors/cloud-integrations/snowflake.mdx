@@ -9,8 +9,9 @@ description: 'Register read-only Snowflake tables and views as data sources in S
 <Note>
   The Snowflake integration is in **Beta** and is enabled per workspace. Before you can register
   tables or views, an IT administrator must prepare Snowflake and connect the warehouse in Speckle.
-  If your project's **Integrations** does not show Snowflake, ask your IT administrator to follow
-  [Enable Snowflake integration](/it-admin/integrations/snowflake).
+  If **Connect a source**, in the **File** menu on the **Data** page, does not list **Snowflake**,
+  ask your IT administrator to follow [Enable Snowflake
+  integration](/it-admin/integrations/snowflake).
 </Note>
 
 ## Setup
@@ -19,7 +20,10 @@ These steps assume an IT administrator has already connected a Snowflake warehou
 
 <Steps>
   <Step title="Browse to your table or view">
-    In Speckle, open your project's **Integrations \> Snowflake**, expand **database \> schema**, and find the table or view you want. Only databases, schemas, tables, and views your IT administrator has granted access to will appear. Select a table or view to preview its rows.
+    In the project sidebar, select **Data**. On that page, open the **File** menu in the menu bar,
+    then **Connect a source**, then **Snowflake**, expand **database > schema**, and find the table
+    or view you want. Only databases, schemas, tables, and views your IT administrator has granted
+    access to will appear. Select a table or view to preview its rows.
 
     <Frame>
       <img src="/images/connectors/data-warehouses/snowflake_preview_table.png" alt="Browsing and previewing a Snowflake table or view" />

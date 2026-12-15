@@ -29,15 +29,17 @@ import CoordinationWorkflowRevit from '/snippets/connectors/coordination-workflo
 
 These steps assume the Speckle integration has already been enabled on your organisation's ACC Hub for Forma Data Management. If it hasn't, your IT administrator must complete [Enable Autodesk Forma Data Management integration](/it-admin/integrations/acc) first.
 
-{/* IMAGE_PLACEHOLDER: Project sidebar Integrations → ACC page — Connect to ACC before sign-in; then hub and project selectors, folder tree, selected files panel with Create sync. */}
+{/* IMAGE_PLACEHOLDER: Data page menu bar — File, then Connect a source, then Forma. First time, the page title is Sync models from Autodesk ACC and the button is Connect Autodesk ACC. */}
 
 <Steps>
-  <Step title="Open ACC in your project">
-    Open the project in Speckle, then select **Integrations** → **ACC** in the project sidebar. You
-    should see **Connect to ACC** the first time.
+  <Step title="Open Forma">
+    In the project sidebar, select **Data**. On that page, open the **File** menu in the menu bar,
+    then **Connect a source**, then **Forma**. The **Forma** row under **Data** only filters the
+    list and does not open this page. The first time, the page title is **Sync models from Autodesk
+    ACC**.
   </Step>
   <Step title="Sign in to Autodesk">
-    Select **Connect to ACC**, sign in to your Autodesk account, and select **Allow** in the
+    Select **Connect Autodesk ACC**, sign in to your Autodesk account, and select **Allow** in the
     authorization dialog. You should see your hubs and projects in the selectors at the top.
   </Step>
   <Step title="Pick files to sync">
@@ -195,7 +197,8 @@ model](/connectors/direct-uploads/introduction#upload-an-aveva-review-model).
   converts with the files that remain.
 
 To change the pick of an existing sync, expand its settings in the **Syncs** panel. On the model
-page, you can remove picked files but not add them; open **Integrations** → **ACC** to add files.
+page, you can remove picked files but not add them. To add files, select **Data**, then open the
+**File** menu in the menu bar, **Connect a source**, and **Forma**.
 
 <AccordionGroup>
   <Accordion title="Is the connection read-only?">

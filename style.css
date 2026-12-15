@@ -339,11 +339,8 @@ html.dark .code-block .code-block-background {
   border-radius: 10px !important;
 }
 
-/* A callout is a flat Next card. The header is the 42px card row: muted
-   icon, semibold label, surface-card. The body is the pane. Light fills
-   both white, because a half step cannot show there. The outline is the
-   hairline, drawn inside the edge. Mintlify's link colour is !important
-   inside @layer utilities, so the text rules sit in that layer. */
+/* Light fills the header and the body both white: a half step cannot
+   show on white. The link colour is !important inside @layer utilities. */
 .callout {
   display: flex !important;
   flex-direction: column !important;
@@ -421,7 +418,7 @@ html.dark .code-block .code-block-background {
 }
 
 /* The close control's words have to be in the first paint. The page script
-   runs after it, so the label lives here. The padding is the room that label takes. */
+   runs after it, so the label lives here. */
 [data-layout-item='banner'] {
   padding-right: 11rem !important;
 }

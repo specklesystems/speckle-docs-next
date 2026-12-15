@@ -1,0 +1,127 @@
+---
+title: Ask about what is open and keep what the answer made
+sidebarTitle: Ask and keep
+description: Ask about the model, report, check, or transform that is open, keep what the answer made, and open that chat again under Agents.
+---
+
+The answer stays in its chat. [Open that chat again](#find-the-chat-again) under **Agents**.
+
+[On an open model](#ask-about-the-open-model), the chat takes the sidebar's place until you select **Back**. The tooltip is **Back to menu**. A filter the answer leaves is in **Filters**.
+
+[On an open report, check, or transform](#ask-about-an-open-report-check-or-transform), ask in the chat already beside it.
+
+[From New agent](#start-a-new-agent), **Ask** stays in this chat. **Report**, **Check**, and **Transform** open that editor beside this chat when the answer starts it.
+
+<Note>
+  The assistant is available on hosted workspaces. On self-hosted Speckle Next, a server
+  administrator enables the assistant and configures the provider. See [Enable
+  Intelligence](/it-admin/server/deployment/enterprise-license#enable-intelligence).
+</Note>
+
+## Ask about the open model
+
+When a model is open, the question is about that model. This chat has no **Ask**, **Report**, **Check**, or **Transform** picker.
+
+{/* IMAGE_PLACEHOLDER: Model sidebar — Ask about this model… at the foot of the menu, before the chat replaces the menu. */}
+
+<Steps>
+  <Step title="Open the model">Open the model you want to ask about.</Step>
+  <Step title="Open the chat">
+    At the foot of the sidebar, select **Ask about this model…**. The chat takes the sidebar's
+    place.
+  </Step>
+  <Step title="Ask the question">
+    Write the question and send it. You should see the answer in the chat.
+  </Step>
+  <Step title="Bring the menu back">
+    Select **Back**. The tooltip is **Back to menu**. The menu returns, and the chat stays under
+    **Agents**.
+  </Step>
+</Steps>
+
+When the answer leaves a filter on this model, open **Filters** to see it. How filters work is in [Filter, browse, and measure your model](/3d-viewer/exploration).
+
+## Ask about an open report, check, or transform
+
+When a report, check, or transform is open, its chat is already beside the menu. Ask there. This chat has no picker.
+
+{/* IMAGE_PLACEHOLDER: Editor — chat column beside the menu, heading Edit this report, Edit this check, or Edit this transform. */}
+
+<Steps>
+  <Step title="Open the editor">Open the report, check, or transform.</Step>
+  <Step title="Read the heading">
+    The chat beside the menu is headed **Edit this report**, **Edit this check**, or **Edit this
+    transform**.
+  </Step>
+  <Step title="Ask in that chat">
+    Write the question and send it. You should see the answer in that chat.
+  </Step>
+</Steps>
+
+<Warning>
+  Leave a new check that still has no rules, while its chat has no message, and the check is gone,
+  with no confirmation.
+</Warning>
+
+<Warning>
+  Leave a new transform that still has no model, while its chat has no message, and the transform is
+  gone, with no confirmation.
+</Warning>
+
+<Note>A report remains when you leave its page.</Note>
+
+<Note>A chat that already has a message remains under **Agents**.</Note>
+
+## Start a new agent
+
+**Ask** keeps the question in this chat. **Report**, **Check**, and **Transform** open that editor beside this chat when the answer starts it. The line beside **Check** reads **Write the rules in your own words.** The line beside **Transform** reads **Fill in or clean up model data.** On the Agents page, select **New** to open this same page. The picker sits under the box that reads **Ask, or describe a job…**, and only before the first message.
+
+{/* IMAGE_PLACEHOLDER: New agent — picker under the message box with Ask, Report, Check, and Transform, before the first message. */}
+
+<Steps>
+  <Step title="Start a new agent">
+    Next to **Agents**, select **New agent**. You should see **Ask**, **Report**, **Check**, and
+    **Transform** under the message box.
+  </Step>
+  <Step title="Choose the kind">Select **Ask**, **Report**, **Check**, or **Transform**.</Step>
+  <Step title="Send the first message">
+    Write what you want and send it. The picker is gone. The message box shows **Ask**, **Report**,
+    **Check**, or **Transform**.
+  </Step>
+</Steps>
+
+When the answer starts a report, a check, or a transform, that editor opens beside this chat. To start another kind, select **New agent** again.
+
+Keep working in the editor: [Make a report](/reports/make-a-report), [Make a check](/checks/make-a-check), or [Make a transform](/transforms/make-a-transform).
+
+## Find the chat again
+
+**Agents** in the sidebar lists this project's chats. Pinned chats are under **Pinned**. The rest are under **Today**, **Yesterday**, or the date.
+
+An archived chat is off that list. On the Agents page, select **Archived**. The list is **Archived agents**. In the sidebar, **Show archived** shows those chats, and **Hide archived** puts them away. **Unarchive**, on the Agents page menu, puts a chat back under **Today** or its date. **Pin to top** and **Unpin** are on that same menu.
+
+A chat you started with **Ask** takes the sidebar's place. Select **Back**. The tooltip is **Back to menu**. The menu returns, and the chat stays under **Agents**. A **Report**, **Check**, or **Transform** opens in its editor, with this chat beside the menu.
+
+{/* IMAGE_PLACEHOLDER: Agents page — Pinned, then Today or a date, and the row menu with Pin to top, Archive, and Delete…. */}
+
+<Steps>
+  <Step title="Open the chat">
+    Select **Agents**, then select the chat. You should see that chat.
+  </Step>
+  <Step title="Pin or archive a chat">
+    On the Agents page, open the chat's menu. **Pin to top** moves it under **Pinned**, and
+    **Unpin** puts it back under **Today** or its date. **Archive** takes it off this list, and
+    **Unarchive** puts it back.
+  </Step>
+  <Step title="Show archived chats">
+    On **Agents** in the sidebar, open the menu and select **Show archived**. **Hide archived** puts
+    them away. On the Agents page, select **Archived**. The list is **Archived agents**.
+  </Step>
+</Steps>
+
+While a report, check, or transform is open, the sidebar lists its chats first, under **This report**, **This check**, or **This transform**.
+
+<Warning>
+  **Delete…** removes a finished chat, including the chat of a report that remained. Confirm
+  **Delete agent**. The chat and its messages are deleted for good.
+</Warning>

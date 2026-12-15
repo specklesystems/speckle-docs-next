@@ -1,0 +1,63 @@
+---
+title: Start a transform that fills properties on the model
+sidebarTitle: Make a transform
+description: Start a transform from the picker, preview each group, and read the properties written on the version the run read.
+---
+
+<Badge>Beta</Badge>
+
+Transforms in the sidebar is where you fill in or clean up properties on a model. You preview each group of alike objects, publish, and then read the properties on the version the run updated.
+
+<Note>
+  The assistant is available on hosted workspaces. On self-hosted Speckle Next, a server
+  administrator enables the assistant and configures the provider. See [Enable
+  Intelligence](/it-admin/server/deployment/enterprise-license#enable-intelligence).
+</Note>
+
+<Note>
+  If the project has no models yet, the chat says **This project has no models yet**. Select **Add
+  one** before you describe a transform.
+</Note>
+
+{/* IMAGE_PLACEHOLDER: New agent chat — Transform selected under What this agent is for, with the transform editor beside the chat and Preview visible. */}
+
+## Start the transform
+
+<Steps>
+  <Step title="Choose Transform">
+    In the sidebar, under **Agents**, select **New agent**. Select **Transform** in the picker
+    labeled **What this agent is for**. You should see the message box read **Describe the
+    properties to fill in or clean up…**.
+  </Step>
+  <Step title="Describe the properties">
+    Describe the properties to fill in or clean up, then send. The chat stays about this transform,
+    and you should see its editor open beside the chat. On the editor page the chat column is titled
+    **Edit this transform**.
+  </Step>
+  <Step title="Preview each group">
+    **Input properties** name the values that must match, so objects with the same values are one
+    group, decided once. Select **Preview**. You should see each group of alike objects and the
+    values proposed for it, and nothing is written.
+  </Step>
+  <Step title="Publish the transform">
+    Select **Publish**. The dialog title is **Publish the transform**. Enter **Name**, read
+    **Application policy**, then select **Publish**. You should see **Published** in the header, and
+    a notice that starts **Published version**.
+  </Step>
+</Steps>
+
+A new transform uses **Review everything**: a person accepts, edits, or skips every new group before it is written. Nothing is written at publish. **Apply when sure** writes a group the transform is sure about, and leaves the rest as **Needs review**. **Sure at least** is the percentage for that policy. **Always apply** writes every answer as the run finishes.
+
+In the editor header, open the **…** menu named **More for this transform**, then select **Open the transform**. Open **Run history**. While the run is still working, the status reads **Deciding**. When **Review everything** leaves groups for a person, the status reads **Needs review**.
+
+## See the properties on the version
+
+A run marked **Needs review** has not written those groups yet. Review them on [Review each group marked Needs review](/transforms/review-an-unsure-result).
+
+When a run writes, it says how many objects were updated. Open **Run history** in the header and select **Open version** on that run. You should see the properties on that version.
+
+**Writes to** stays **This model, in place** unless you change it. That updates the version the run read. It does not add a version.
+
+The first publish turns the transform on. After that, the switch stays as you left it. **On: new versions of its model run it.** **Off: new versions are left as they are.**
+
+{/* IMAGE_PLACEHOLDER: Transform run history — a run that says how many objects were updated, with Open version. */}

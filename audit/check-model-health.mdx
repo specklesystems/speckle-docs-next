@@ -1,0 +1,85 @@
+---
+title: Read Revit model health on Audit and in the viewer
+sidebarTitle: Model health
+description: Read Revit warnings, in-place families, links, and file size on Audit and in the viewer.
+---
+
+On **Audit**, switch the header from **Changes** to **Health**. **Health** lists each Revit model's warnings, in-place families, links, and file size. The viewer **Health** panel opens those warnings on the elements.
+
+## Read Health on Audit
+
+{/* IMAGE_PLACEHOLDER: Audit on Health — the line Revit models only, and columns Need attention, Trend, All warnings, In-place, CAD imp, CAD link, RVT link, and Size. */}
+
+<Steps>
+  <Step title="Switch to Health">
+    Open **Audit** in the sidebar. In the header, press **Health**. You should see **Revit models
+    only**, with the most warnings first.
+  </Step>
+  <Step title="Read the row">
+    Read **Need attention**, **Trend**, **All warnings**, **In-place**, **CAD imp**, **CAD link**,
+    **RVT link**, and **Size**. The same table also shows **Worksets**, **Views**, and **Sheets**.
+  </Step>
+  <Step title="Open the warnings">
+    Press the count under **Need attention**. **Revit warnings** opens on **Needs attention**.
+  </Step>
+</Steps>
+
+The count under **All warnings** opens the same panel on **All warnings**. The first column is **Model**, with the version beside the name.
+
+**In-place** is in-place families. **CAD imp** is CAD imports, **CAD link** is CAD links, and **RVT link** is Revit links. **Size** is file size. **Trend** is the warning count across versions. A search replaces **Revit models only** with **Search results**.
+
+<Note>
+  With nothing reported yet, the list says **No model health yet**. The line under it reads
+  **Publish a Revit model and its warnings, links and families show up here on their own.**
+</Note>
+
+<Note>**No models match** means the search **Search models…** missed.</Note>
+
+## Read one version against the one before
+
+The Audit table is the newest version of each model. Version against version is on the model.
+
+{/* IMAGE_PLACEHOLDER: Model page side panel — Model health card with Warnings needing attention, All warnings, In-place families, Linked files, and File size. */}
+
+Open the model and leave no version selected. You should see the card **Model health**. The rows this version reports include **Warnings needing attention**, **All warnings**, **In-place families**, **Linked files**, and **File size**. **Warnings needing attention**, **All warnings**, and **In-place families** include the change **since** the earlier version, such as **since v13**. **File size** shows this version's size. Its hint names the size in the earlier version, such as in **v13**. **All models** on the card returns to **Health** on Audit. **Warnings by kind** lists the groups.
+
+A Revit model with links shows **Linked files**. A Navisworks model shows **Source models** instead.
+
+<Note>
+  Click a version to read that version. If the change report opens in the panel, click the version
+  again to close it. The card is then titled **Health**, and the line reads **Health compared with
+  v7** when the version before it has health.
+</Note>
+
+On that card the figures are **Need attention**, **Warnings**, **In-place families**, **CAD imports**, **CAD links**, **Revit links**, and **File size**. A change shows the earlier number, then the later one. **New since v7** and **Resolved since v7** list warnings. **Linked files** names an added or removed **Revit link**, **CAD link**, or **CAD import**.
+
+**Views** and **Sheets** are columns on the Audit table. **Worksets** is there too, and on **Model health** when the model is workshared. None of the three is on this comparison.
+
+## Open warnings in the viewer
+
+{/* IMAGE_PLACEHOLDER: Viewer Health panel — the counts that need attention and the warning total, Hide off-axis on, warning groups, and Linked files with RVT, CAD link, and CAD import. */}
+
+<Steps>
+  <Step title="Press Open in viewer">
+    In **Revit warnings**, press **Open in viewer**. The viewer opens with those elements isolated,
+    and the **Health** panel is open.
+  </Step>
+  <Step title="Read Health">
+    You should see how many **need attention** and how many warnings. **Hide off-axis** starts on.
+    **Linked files** lists each file as **RVT**, **CAD link**, or **CAD import**.
+  </Step>
+</Steps>
+
+You can also open the model in 3D and select the **Health** tab, next to **Models**, **Filters**, **Views**, **Issues**, and **Drawings**. If those tabs are hidden, press **Panels**.
+
+Turn **Hide off-axis** off to show **Off-axis geometry**. The other groups are **Overlapping elements**, **Duplicates**, **Rooms and spaces**, **Stairs and railings**, **Inserts and joins**, **MEP systems**, **Geometry**, and **Other**. **Isolate** on a group hides everything else. **Zoom to warning** on one warning moves the view to it. A struck-through element is marked **not in the 3D model**. A link is marked **Included**, **Not included**, or **Converting**.
+
+<AccordionGroup>
+  <Accordion title="What if Health says No Revit warnings">
+    The panel says **No Revit warnings**. They show here for Revit files converted with model
+    health.
+  </Accordion>
+  <Accordion title="What if Health could not read the warnings">
+    The panel says **Couldn't read this model's warnings**. The read failed.
+  </Accordion>
+</AccordionGroup>

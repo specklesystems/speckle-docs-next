@@ -143,6 +143,45 @@
       ]
     },
     {
+      "group": "Drawings",
+      "pages": ["drawings/read-a-sheet"]
+    },
+    {
+      "group": "Audit",
+      "pages": [
+        "audit/read-a-change",
+        "audit/compare-two-versions",
+        "audit/review-project-changes",
+        "audit/check-model-health",
+        "audit/choose-what-matters"
+      ]
+    },
+    {
+      "group": "Reports",
+      "pages": [
+        "reports/make-a-report",
+        "reports/read-and-arrange-a-report",
+        "reports/see-why-a-number",
+        "reports/pin-a-report"
+      ]
+    },
+    {
+      "group": "Checks",
+      "pages": ["checks/make-a-check", "checks/read-check-results"]
+    },
+    {
+      "group": "Transforms",
+      "pages": ["transforms/make-a-transform", "transforms/review-an-unsure-result"]
+    },
+    {
+      "group": "Alerts",
+      "pages": ["alerts/hear-when-a-run-needs-you"]
+    },
+    {
+      "group": "Agents",
+      "pages": ["project-agents/ask-and-keep-the-result"]
+    },
+    {
       "group": "Analytics & Intelligence",
       "pages": [
         {

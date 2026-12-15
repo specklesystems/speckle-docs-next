@@ -1,0 +1,110 @@
+---
+title: Hear when a report, a check, or a transform needs you
+sidebarTitle: Alerts
+description: Add an alert so a report, a check, or a transform messages you when a run needs you.
+---
+
+An alert messages the people you name when a run matches a rule. You then see it in three places only: **Needs you** on **Overview**, the Alerts page, and **Notifications**.
+
+Make the [report](/reports/make-a-report), [check](/checks/make-a-check), or [transform](/transforms/make-a-transform) first.
+
+## Add an alert on a report
+
+Open the report and select **Edit**. The chat beside the editor is titled **Edit this report**. The chat shows a card, and the alert is saved only after you confirm it.
+
+<Note>
+  The assistant is available on hosted workspaces. On self-hosted Speckle Next, a server
+  administrator enables the assistant and configures the provider. See [Enable
+  Intelligence](/it-admin/server/deployment/enterprise-license#enable-intelligence).
+</Note>
+
+{/* IMAGE_PLACEHOLDER: Report editor chat titled Edit this report — alert card with Name, Sends when, Notifies, Severity, Change, and Create alert. */}
+
+<Steps>
+  <Step title="Name who is notified">
+    Tell the chat when a run should message you, then type @ and choose **Channels** or **People**.
+    **People** starts with **Me**. You should see those names on the card, on the **Notifies** line.
+  </Step>
+  <Step title="Confirm the alert">
+    The chat shows **Asked you to confirm**, then the card. Read **Name**, **Sends when**,
+    **Notifies**, and **Severity**, then press **Create alert**. **Create alert** and **Change**
+    leave the card, and the alert is saved on that press.
+  </Step>
+</Steps>
+
+<Tip>
+  Press **Change**, or follow **Or tell the agent what to change**, when the card is not the alert
+  you want.
+</Tip>
+
+<Note>
+  Until the report has a finished run, the card says **The message shows once the report has a
+  finished run.**
+</Note>
+
+The editor also has **Alerts**. On that list, **New alert** opens a form. **Create alert** on the form saves without the chat card. You should see a confirmation that starts with **Created**, then the list titled **Alerts**.
+
+The chat menu and **Add who to notify** list **Groups** when you can use the workspace's groups. **Add a channel** shows when the workspace has no channel and you may add one.
+
+## Add an alert on a check or a transform
+
+The check editor is titled **Edit this check**. The transform editor is titled **Edit this transform**. That chat does not save an alert. Add it from the page.
+
+{/* IMAGE_PLACEHOLDER: Check or transform page — Alerts, then New alert with Name, Send to, Add who to notify, Severity, and Rule. */}
+
+<Steps>
+  <Step title="Open the alerts list">
+    On the check or the transform, select **Alerts**. You should see a list titled **Alerts**.
+  </Step>
+  <Step title="Name who is notified">
+    Select **New alert**. Under **Send to**, select **Add who to notify**, then **Channels** or
+    **People**. **People** lists **Me** first, and you should see those names under **Send to**.
+  </Step>
+  <Step title="Create the alert">
+    Set **Name**, **Severity**, and **Rule**, then press **Create alert**. You should see a
+    confirmation that starts with **Created**, then the list titled **Alerts**.
+  </Step>
+</Steps>
+
+<Note>
+  The help under **Rule** reads **Checked after every run of the report that succeeds.** That
+  sentence says report on a check and on a transform as well.
+</Note>
+
+**Add who to notify** lists **Groups** when you can use the workspace's groups. **Add a channel** shows when the workspace has no channel and you may add one.
+
+## Compare with the previous run
+
+A rule can compare a number with **its previous value**. In **Message**, add that output's **Previous run**, or **Change since previous run**. The chip for the change reads **Change**.
+
+On a report, ask the chat for that comparison. The card's **Sends when** line is what will be saved.
+
+## Choose a severity
+
+**Severity** is **Info**, **Warning**, or **Error**.
+
+**Info** means **Something to note.** **Warning** means **Worth a look.** **Error** means **Needs action now.**
+
+The card and the form both show the word you pick.
+
+## See what needs you
+
+{/* IMAGE_PLACEHOLDER: Project Overview — Needs you with Warning and Error alerts, and the folded count of alerts for your info. */}
+
+{/* IMAGE_PLACEHOLDER: Notifications bell — an alert row — and the Alerts page it opens, titled Alerts, with Needs you. The sidebar has no Alerts row. */}
+
+On **Overview**, **Warning** and **Error** show under **Needs you**. **Info** is folded there. The fold reads the count, then **for your info**. Open it to read those alerts.
+
+**Info**, **Warning**, and **Error** all show under **Needs you** on the Alerts page, and in **Notifications**.
+
+**Alerts** is not in the sidebar. Open **Notifications** and select the row. The title says the alert triggered in the project, and the row opens the Alerts page. On the message, **View alert** and **Manage alerts** open that page too.
+
+The Alerts page lists every alert under **Checks**, **Transforms**, **Reports**, and **Off**. **Off** reads **Not checking runs**.
+
+When nothing needs you, **Overview** says **All clear** and **Nothing needs you in this project right now.** The Alerts page says **Nothing needs you**.
+
+A failed run is marked **Failed**. When an alert cannot read that failed run, the Alerts page shows **Can't check**.
+
+<Note>
+  On a report, a skipped run shows **Skipped** and why it did not run. The mark is not a pass.
+</Note>

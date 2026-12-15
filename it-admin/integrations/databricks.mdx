@@ -11,8 +11,9 @@ import { BetaAccessLink } from '/snippets/components/BetaAccess.jsx'
 This guide is for IT administrators who need to prepare Databricks and connect a SQL warehouse in Speckle before users can register tables and query them in AI chat and data tools.
 
 <Note>
-  The Databricks integration is in **Beta** and is enabled per workspace. If you don't see
-  Databricks under your project's **Integrations**, <BetaAccessLink />.
+  The Databricks integration is in **Beta** and is enabled per workspace. Select **Settings** (on
+  the left edge, or in the bottom bar on a narrow window), then **Workspace settings**.
+  **Databricks** is under **Integrations**. If **Databricks** is not listed, <BetaAccessLink />.
 </Note>
 
 If your organisation has not prepared Databricks for Speckle yet, an IT administrator (or anyone with Databricks admin access) must complete the steps below.
@@ -83,11 +84,12 @@ GRANT SELECT      ON TABLE   `speckle`.`cost`.`walls`        TO `9918081b-778e-4
 ## Connect the warehouse in Speckle
 
 <Steps>
-  <Step title="Open the Databricks integration">
-    In Speckle, open your project's **Integrations \> Databricks** and select **Connect to Databricks**.
-
-    The connection form opens.
-
+  <Step title="Open Databricks">
+    Select **Settings**. On a wide window it is on the left edge. On a narrow window it is in the
+    bottom bar. Then select **Workspace settings**, **Integrations**, and **Databricks**. The page
+    title is **Databricks**. With no connection yet, select **Connect Databricks**. To add another,
+    select **Add connection**. **Manage** on a row changes that connection. The connection form
+    opens.
   </Step>
   <Step title="Enter your warehouse details">
     Fill in:

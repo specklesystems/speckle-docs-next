@@ -43,7 +43,7 @@ div:has(> .frame) + div:has(> .frame) {
   --sp-link: #1852ee;
   --sp-button: #326bf6;
   --sp-header-height: 44px;
-  --sidebar-width: 15.5rem; /* 248px, the Next sidebar */
+  --sidebar-width: 15.5rem; /* Next sidebar, not Mintlify's 18rem */
 }
 
 :root.dark {

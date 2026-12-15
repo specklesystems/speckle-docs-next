@@ -44,9 +44,7 @@ The [end-to-end flow](#end-to-end-flow) is the single setup path from authoring 
 You need at least one published model version in the project.
 
 <Steps>
-  <Step title="Open Run check">
-    In the project sidebar, open **Data Validation**, then **Run check**.
-  </Step>
+  <Step title="Open Checks">In the project sidebar, open **Checks**.</Step>
   <Step title="Author or import rules">
     Use `WHERE` / `CHECK`, or select **Import IDS**, **Import COBie**, or **Import Speckle**.
   </Step>
@@ -77,11 +75,8 @@ To fetch check results and KPIs programmatically (GraphQL and Python), see
 
 ## Navigate from project sidebar
 
-In the project sidebar:
-
-- **Data Validation**
-- **Run check** — draft / preview without persisting yet
-- **Checks** — saved checks (name and description editable; rules and scope frozen—see Checks)
+In the project sidebar, open **Checks**. A saved check's name and description stay editable; its
+rules and scope stay frozen. See [Checks](/analytics/data-validation/checks).
 
 ## Versions you can run against
 
@@ -138,9 +133,9 @@ time](/analytics/data-validation/checks#operate-checks-over-time), [Drill into a
 
 <AccordionGroup>
   <Accordion title="Where did Project standards go?">
-    Project standards are being retired, and the Data Validation sidebar shows **Run check** and
-    **Checks** only. Author and save checks instead; IDS and COBie imports now start a check. See
-    [Project standards](/analytics/data-validation/standards).
+    Project standards are being retired, and the project sidebar shows **Checks**. Author and save
+    checks instead; IDS and COBie imports now start a check. See [Project
+    standards](/analytics/data-validation/standards).
   </Accordion>
   <Accordion title="Do checks run automatically?">
     Checks can run in manual mode or auto-run on new model versions, depending on check trigger

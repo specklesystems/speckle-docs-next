@@ -42,36 +42,42 @@ You can use `/` in names to group related models, for example `Building A/Floor 
 Prefer naming conventions that help new team members predict where data should live.
 If your team cannot agree where to publish, your naming structure is too ambiguous.
 
-## Work with versions
+## Open a model
 
-Clicking a model opens that model's home page.
-Use this page to review model-level activity and publish new versions before opening specific version details.
+In **Data**, a click selects the model and previews it beside the page. Double-click the row, or
+open **...** and choose **Open**, to open the model page. Use **Open** when the preview does not
+appear.
 
-## Model home page
+## Model page
 
-<Frame>
-  <img
-    src="/images/workspaces/models/model-home.png"
-    alt="Model home: preview of the latest version, model name with Versions, Latest update, Latest author and Source app cards, and the drag-and-drop area listing supported file types"
-  />
-</Frame>
+{/* IMAGE_PLACEHOLDER: Model page — newest-version picture with Open in 3D, version timeline, Drop a file to add a version (or This model is synced), and Model health for the newest version when that version has health data. */}
 
-The model home page surfaces model-level signals you need to coordinate work:
+The model page is where you review that model and publish another version. The picture and
+**Model health** stay on the newest version while you read older rows on the timeline.
 
-- A current snapshot preview of the latest version.
-- A drag-and-drop upload area to publish a new version directly.
-- Version history for that model.
-- Upload history for recent imports and publish events.
-- Issues linked to that model.
-- Data Validation KPIs for that model.
+Across the top, the counts are **Objects**, **Versions**, **Last version**, and **Contributors** when each
+is known. **Open issues** appears when the model has open or in-review issues. **Last upload**
+appears only when the newest upload failed, and it reads **Failed** plus when it failed.
 
-Some sections are dynamic and appear only when that content exists (for example, Issues or Data Validation results).
-For current validation guidance, see [Validate your data in Speckle](/analytics/data-validation/overview) and [Viewing Results](/analytics/data-validation/viewing-results).
+The version timeline sits beside the other cards. On a phone it follows them.
+
+The picture opens the viewer. The control on it reads **Open in 3D**.
+
+A model that takes a file shows **Drop a file to add a version**, or **choose a file**. A synced model
+shows **This model is synced** and takes no uploads.
+
+Checks that run on the model are listed on the page. With none, the card says **No checks on this
+model yet** and offers **Checks**. A row opens that model's results. See [Validate your data in
+Speckle](/analytics/data-validation/overview).
+
+**Model health** is shown when the newest version has health data. See [Open the model
+page](/workspaces/versions#open-the-model-page). Issues for the model, and its file syncs, are on
+the page as well.
 
 ## Next step
 
 Read [Versions](/workspaces/versions) for history and version workflows after first publish. To
-download a model as USDZ from **Models**, see [Download a USDZ](/workspaces/versions#download-a-usdz).
+download a model as USDZ from **Data**, see [Download a USDZ](/workspaces/versions#download-a-usdz).
 
 ## FAQ
 

@@ -57,6 +57,7 @@ Speckle's documentation site, built with Mintlify. This file is the only always-
 
 | Doc                                 | Load first for                                                                           |
 | ----------------------------------- | ---------------------------------------------------------------------------------------- |
+| `docs/agents/workflow-focus.md`     | writing, restructuring, or planning a user guide on this site                            |
 | `docs/agents/connectors.md`         | ANY work under `connectors/`, or updating connector release/version data                 |
 | `docs/agents/sdk-dotnet.md`         | ANY work under `developers/sdks/dotnet/`                                                 |
 | `docs/agents/sdk-python.md`         | ANY work under `developers/sdks/python/`                                                 |

@@ -4,7 +4,7 @@
   "name": "Speckle Docs",
   "banner": {
     "content": "These docs are a work in progress for Speckle Next, and some pages still describe Speckle on app.speckle.systems. For app.speckle.systems, see [docs.speckle.systems](https://docs.speckle.systems). To try Speckle Next, apply for the [Early Access Program](https://speckle.systems/earlyaccess/).",
-    "dismissible": false,
+    "dismissible": true,
     "type": "warning"
   },
   "colors": {

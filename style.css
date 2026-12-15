@@ -18,12 +18,11 @@ div:has(> .frame) + div:has(> .frame) {
 }
 
 /* ------------------------------------------------------------------------
-   Speckle theme: match the web app (frontend-3) and speckle.community.
-   Same tokens as the forum theme (speckle-community-theme): page, sidebar
-   and card surfaces, zinc lines, a full-height sidebar flush to the left
-   with one hairline running up through the header, and a single 56px
-   header row. The primary and page background colours are set in docs.json
-   (Mintlify paints the page from it); everything else is here.
+   Speckle theme: match Speckle Next (frontend-3 tokens).
+   The page ground is docs.json background.color (surface-0). This file
+   must not paint a second page background. The sidebar sits on that
+   frame, with one hairline running up through the header, and a single
+   56px header row.
 
    Mintlify offers no setting for the outer layout, so the layout rules
    reach it through #sidebar, #navbar and the documented data-layout-item
@@ -32,22 +31,41 @@ div:has(> .frame) + div:has(> .frame) {
    ------------------------------------------------------------------------ */
 
 :root {
-  --sp-surface-0: #fafafa; /* page */
-  --sp-surface-1: #fcfcfc; /* sidebar */
-  --sp-border: #e4e4e7;
-  --sp-bg-elevated: #f4f4f5;
-  --sp-text-highlighted: #18181b;
-  --sp-text-muted: #71717b;
+  --sp-surface-0: #f2f3f6; /* frame: page, sidebar, header */
+  --sp-surface-1: #f2f3f6; /* sidebar sits on the frame */
+  --sp-border: rgb(16 24 56 / 0.09);
+  --sp-bg-elevated: #e6e8ee; /* hover */
+  --sp-bg-accented: #e2e4ea; /* current sidebar row */
+  --sp-text-highlighted: #1f2230;
+  --sp-text: #5c6272;
+  --sp-text-sidebar: #3f4453;
+  --sp-text-muted: #9fa3b0;
+  --sp-link: #1852ee;
+  --sp-button: #326bf6;
   --sp-header-height: 56px;
 }
 
 :root.dark {
-  --sp-surface-0: #09090b;
-  --sp-surface-1: #111113;
-  --sp-border: #27272a;
-  --sp-bg-elevated: #27272a;
-  --sp-text-highlighted: #ffffff;
-  --sp-text-muted: #9f9fa9;
+  --sp-surface-0: #08090c;
+  --sp-surface-1: #08090c;
+  --sp-border: rgb(190 205 255 / 0.09);
+  --sp-bg-elevated: #1b1d24;
+  --sp-bg-accented: #1b1d24;
+  --sp-text-highlighted: #eef0f5;
+  --sp-text: #8a90a0;
+  --sp-text-sidebar: #b8bcc9;
+  --sp-text-muted: #525766;
+  --sp-link: #4e82f7;
+  --sp-button: #326bf6;
+}
+
+body {
+  color: var(--sp-text);
+}
+
+#content-area a:not([class*='bg-primary']),
+article a:not([class*='bg-primary']) {
+  color: var(--sp-link);
 }
 
 /* Sidebar: its own surface; the top fade starts from it, not white */
@@ -58,10 +76,12 @@ div:has(> .frame) + div:has(> .frame) {
   background: transparent !important;
 }
 
-/* Current page: neutral pill, as on the forum */
+/* Current page: accented fill plus a hairline. Elevated on the frame is too faint. */
 #sidebar li[data-active] > a {
-  background: var(--sp-bg-elevated) !important;
+  background: var(--sp-bg-accented) !important;
   color: var(--sp-text-highlighted) !important;
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1px var(--sp-border);
 }
 
 /* Docked sidebar (Mintlify docks it from 1024px) */
@@ -81,6 +101,7 @@ div:has(> .frame) + div:has(> .frame) {
   #sidebar {
     background: var(--sp-surface-1);
     border-right: 1px solid var(--sp-border);
+    color: var(--sp-text-sidebar);
   }
   #sidebar > div {
     left: 16px !important;
@@ -140,13 +161,22 @@ div:has(> .frame) + div:has(> .frame) {
     div:has(> div > div > a > img.nav-logo)
     > div
     > div:nth-child(3)
-    a:has(> [class*='bg-primary']) {
+    a:has(> [class*='bg-primary']),
+  #navbar
+    div:has(> div > div > a > img.nav-logo)
+    > div
+    > div:nth-child(3)
+    a:has(> [class*='bg-primary'])
+    [class*='bg-primary'] {
     height: 32px !important;
     padding-top: 0 !important;
     padding-bottom: 0 !important;
+    background-color: var(--sp-button) !important;
+    color: #fff !important;
+    border-radius: 6px;
   }
-  /* Search as a borderless 32px icon button with a 16px muted glyph, like
-     the forum's header icons and the docs' own theme toggle */
+  /* Search as a borderless 32px icon button with a 16px muted glyph.
+     The size stays 32px until the header-density stage. */
   #search-bar-entry {
     width: 32px !important;
     height: 32px !important;
@@ -206,4 +236,25 @@ div:has(> .frame) + div:has(> .frame) {
   #content-side-layout {
     top: calc(var(--sp-header-height) + 48px) !important;
   }
+}
+
+::selection {
+  background: rgb(50 107 246 / 0.12);
+}
+
+:root.dark ::selection {
+  background: rgb(91 133 255 / 0.15);
+}
+
+#navbar a:focus-visible,
+#sidebar a:focus-visible,
+#search-bar-entry:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgb(50 107 246 / 0.18);
+}
+
+:root.dark #navbar a:focus-visible,
+:root.dark #sidebar a:focus-visible,
+:root.dark #search-bar-entry:focus-visible {
+  box-shadow: 0 0 0 3px rgb(78 130 247 / 0.2);
 }

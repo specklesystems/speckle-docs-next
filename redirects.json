@@ -672,10 +672,6 @@
     "destination": "/developers/sdks/python/introduction"
   },
   {
-    "source": "/migration/data-model-migration",
-    "destination": "/developers/migration/data-model-migration"
-  },
-  {
     "source": "/workflows/specklepy-packfiles-analytics",
     "destination": "/workflows/specklepy-model-data-analytics"
   },
@@ -686,10 +682,6 @@
   {
     "source": "/workspaces/new-plans-faq",
     "destination": "/workspaces/billing"
-  },
-  {
-    "source": "/next/whats-new",
-    "destination": "/whats-new/users"
   },
   {
     "source": "/next/welcome",
@@ -709,19 +701,11 @@
   },
   {
     "source": "/next/it-admin/introduction",
-    "destination": "/it-admin/setup#2026-9-dates-and-actions"
-  },
-  {
-    "source": "/it-admin/compatibility-mode",
-    "destination": "/workspaces/data-model-migration"
-  },
-  {
-    "source": "/next/it-admin/compatibility-mode",
-    "destination": "/workspaces/data-model-migration"
+    "destination": "/it-admin/setup"
   },
   {
     "source": "/next/it-admin/connector-updates",
-    "destination": "/it-admin/connector-updates#upgrade-window-for-2026-9"
+    "destination": "/it-admin/connector-updates"
   },
   {
     "source": "/next/it-admin/roles-and-permissions",
@@ -729,7 +713,7 @@
   },
   {
     "source": "/next/connectors/overview",
-    "destination": "/connectors/overview#update-connectors-for-2026-9"
+    "destination": "/connectors/overview"
   },
   {
     "source": "/next/connectors/file-uploads",

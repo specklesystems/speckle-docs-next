@@ -6,12 +6,11 @@ description: 'Update a C# script from Receive2 and Base-tree traversal to Receiv
 
 Versions published before 2026.9 stay readable. New and updated scripts use the 2026.9 Speckle.Sdk and `Receive3`: versions published by a 2026.9 connector need that build, and their full data shape only comes through `Receive3`. Speckle does not guarantee that older Speckle.Sdk builds, or `Receive2`, keep working against current servers. This page shows each change side by side so you can judge how much of your script moves.
 
-The old path is **PAT → bootstrap → `Receive2` → `Flatten`**. The 2026.9 path is **PAT → bootstrap → `Receive3`**, which returns a disposable `Model` with columnar properties and typed relations. For the data model itself, see [Object model](/developers/object-model/overview). For dates and who must act, see [Data model migration for developers](/developers/migration/data-model-migration).
+The old path is **PAT → bootstrap → `Receive2` → `Flatten`**. The 2026.9 path is **PAT → bootstrap → `Receive3`**, which returns a disposable `Model` with columnar properties and typed relations. For the data model itself, see [Object model](/developers/object-model/overview).
 
 <Warning>
   An older Speckle.Sdk gets a 404 when it loads a version published by a 2026.9 connector. Update
-  the package before you change any code. See [Who's
-  affected](/developers/migration/data-model-migration#who-is-affected).
+  the package before you change any code.
 </Warning>
 
 ## What changes for a script

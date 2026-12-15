@@ -132,13 +132,35 @@ On a Revit model, **Model health** sits above the version list and summarizes th
 
 <Steps>
   <Step title="Open the model in the viewer">Open the model in the **viewer**.</Step>
-  <Step title="Use the version row menu">
-    In the models / versions panel for that model, expand the version list and use the **...** menu
-    on a version for the same actions.
+  <Step title="Change the version">
+    At the top of the 3D, the version button shows a version number, such as v3, with **Latest**,
+    or a version number, a count, and **behind**, such as 2 behind. The count is how many versions
+    it is behind the newest. The tooltip is **Change version**. Select that button, then select a
+    row to show that version. The same button then shows the version in the viewer. The newest row
+    is marked **Latest**. While an older version is showing, the menu says **Pinned to** that
+    version and **Show latest** returns to the newest. **History in panel**, in that menu, opens
+    that model's versions in the panel beside the viewer, and the version on show stays.
+  </Step>
+  <Step title="Change one model among several">
+    In **Models**, open **...** on the model you want to change and select **Change version…**.
+    That switches the version on show. The version button is not on screen while more than one
+    model is on show. Select **Panels** when you do not see **Models**. **Panels** is the menu of
+    viewer panels, not the panel beside the viewer. **History in panel** is not in this dialog. It
+    is on the version button when one model is on show, and it leaves the version unchanged.
+
+    The dialog title is **Change version —** followed by the model's name. If the name is a
+    different model, select **Cancel** and open **Change version…** on the model you want. The row
+    marked **current** is already on show and does not respond. **latest** marks the newest row
+    that is not current. No row is marked **latest** when the version on show is the newest.
+    Select another row to put that version on show. The dialog closes, that model shows the chosen
+    version, and the other models stay on show.
+
   </Step>
 </Steps>
 
-{/* IMAGE_PLACEHOLDER: Viewer → models panel — one model expanded to its version list, … menu button visible on a version row; crop to the panel. */}
+{/* IMAGE_PLACEHOLDER: Viewer, top of the 3D, one model on show — version button with a version number and Latest, or a version number, a count, and behind; menu open on version rows, the Latest badge, Show latest, and History in panel. */}
+
+{/* IMAGE_PLACEHOLDER: Viewer Models panel — model … menu open on Change version…, and the Change version dialog with current and latest marked. */}
 
 ### Latest version
 

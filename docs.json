@@ -23,6 +23,22 @@
     "body": { "family": "Inter", "weight": 400 }
   },
   "appearance": { "default": "system" },
+  "styling": {
+    "eyebrows": "section",
+    "codeblocks": {
+      "theme": {
+        "light": "github-light",
+        "dark": "github-dark"
+      }
+    }
+  },
+  "thumbnails": {
+    "preset": "headline",
+    "surface": "neutral",
+    "fonts": {
+      "family": "Inter"
+    }
+  },
   "favicon": "/favicon-docs.svg",
   "icons": {
     "library": "fontawesome"

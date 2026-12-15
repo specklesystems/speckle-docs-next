@@ -23,7 +23,7 @@ The server initializes the schema at startup. There is no separate database setu
 
 Use a dedicated, non-clustered Valkey or Redis instance. Allow access from Speckle pods, not from user workstations. Save the connection URI as `redis_url`. For TLS, use `rediss://` and provide `redis.caCertificate.data` if the certificate uses a private CA.
 
-The default installation shares this service with the preview queue. Monitor memory and choose a policy that doesn't evict queued work under pressure.
+The server keeps queued background work in this service. Monitor memory and choose a policy that doesn't evict queued work under pressure.
 
 ## Prepare a private bucket
 

@@ -1,7 +1,7 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "Speckle Preview Service API",
+    "title": "Speckle Preview API",
     "description": "Get preview images and videos for projects, models and versions. Speckle Next uses `streamId` for the project ID, `branchName` for the model name and `commitId` for the version ID. Object ID previews are specific to `app.speckle.systems`.",
     "version": "1.0.0",
     "contact": {
@@ -10,6 +10,10 @@
     }
   },
   "servers": [
+    {
+      "url": "https://next.speckle.systems",
+      "description": "Speckle Next"
+    },
     {
       "url": "https://app.speckle.systems",
       "description": "Speckle Cloud"
@@ -48,7 +52,7 @@
           },
           {}
         ],
-        "description": "Get the preview of the newest model version you can access in the project. Public projects need no token. Otherwise, your token must allow access to the project and the version. An unavailable preview returns a placeholder PNG. While the render is queued, running or failed, the placeholder carries `X-Preview-Error: true` and is not cached. Append `/{angle}` to choose the preview format. Add `?postprocess=og` to the still image URL for a 1200×627 Open Graph image.",
+        "description": "Get the preview of the newest model version you can access in the project. Public projects need no token. Otherwise, your token must allow access to the project and the version. An unavailable preview returns a placeholder PNG. Until a preview exists, the placeholder carries `X-Preview-Error: true` and is not cached. Append `/{angle}` to choose the preview format. Add `?postprocess=og` to the still image URL for a 1200×627 Open Graph image.",
         "parameters": [
           {
             "name": "streamId",
@@ -83,7 +87,7 @@
                 }
               },
               "X-Preview-Error-Code": {
-                "description": "`PREVIEW_NOT_FOUND` (no finished render yet) or `ANGLE_NOT_FOUND` (the preview has no such key).",
+                "description": "`PREVIEW_NOT_FOUND` (no preview yet) or `ANGLE_NOT_FOUND` (the preview has no such key).",
                 "schema": {
                   "type": "string"
                 }
@@ -153,7 +157,7 @@
           },
           {}
         ],
-        "description": "Get the preview of the newest model version you can access in the project. Public projects need no token. Otherwise, your token must allow access to the project and the version. An unavailable preview returns a placeholder PNG. While the render is queued, running or failed, the placeholder carries `X-Preview-Error: true` and is not cached.",
+        "description": "Get the preview of the newest model version you can access in the project. Public projects need no token. Otherwise, your token must allow access to the project and the version. An unavailable preview returns a placeholder PNG. Until a preview exists, the placeholder carries `X-Preview-Error: true` and is not cached.",
         "parameters": [
           {
             "name": "streamId",
@@ -171,7 +175,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "Use `0` for a still image or `spin` for a WebM turntable video. Older previews on `app.speckle.systems` may have a stitched sprite (`all`) instead of a video."
+            "description": "Use `0` for a still image or `spin` for a WebM turntable video. A preview made by the Speckle Next viewer has only `0`. Older previews on `app.speckle.systems` may have a stitched sprite (`all`) instead of a video."
           },
           {
             "name": "postprocess",
@@ -197,7 +201,7 @@
                 }
               },
               "X-Preview-Error-Code": {
-                "description": "`PREVIEW_NOT_FOUND` (no finished render yet) or `ANGLE_NOT_FOUND` (the preview has no such key).",
+                "description": "`PREVIEW_NOT_FOUND` (no preview yet) or `ANGLE_NOT_FOUND` (the preview has no such key).",
                 "schema": {
                   "type": "string"
                 }
@@ -267,7 +271,7 @@
           },
           {}
         ],
-        "description": "Get the latest preview for the named model. Public projects need no token. Otherwise, your token must allow access to the project and the version. An unavailable preview returns a placeholder PNG. While the render is queued, running or failed, the placeholder carries `X-Preview-Error: true` and is not cached. Append `/{angle}` to choose the preview format. Add `?postprocess=og` to the still image URL for a 1200×627 Open Graph image.",
+        "description": "Get the latest preview for the named model. Public projects need no token. Otherwise, your token must allow access to the project and the version. An unavailable preview returns a placeholder PNG. Until a preview exists, the placeholder carries `X-Preview-Error: true` and is not cached. Append `/{angle}` to choose the preview format. Add `?postprocess=og` to the still image URL for a 1200×627 Open Graph image.",
         "parameters": [
           {
             "name": "streamId",
@@ -311,7 +315,7 @@
                 }
               },
               "X-Preview-Error-Code": {
-                "description": "`PREVIEW_NOT_FOUND` (no finished render yet) or `ANGLE_NOT_FOUND` (the preview has no such key).",
+                "description": "`PREVIEW_NOT_FOUND` (no preview yet) or `ANGLE_NOT_FOUND` (the preview has no such key).",
                 "schema": {
                   "type": "string"
                 }
@@ -381,7 +385,7 @@
           },
           {}
         ],
-        "description": "Get the latest preview for the named model. Public projects need no token. Otherwise, your token must allow access to the project and the version. An unavailable preview returns a placeholder PNG. While the render is queued, running or failed, the placeholder carries `X-Preview-Error: true` and is not cached.",
+        "description": "Get the latest preview for the named model. Public projects need no token. Otherwise, your token must allow access to the project and the version. An unavailable preview returns a placeholder PNG. Until a preview exists, the placeholder carries `X-Preview-Error: true` and is not cached.",
         "parameters": [
           {
             "name": "streamId",
@@ -408,7 +412,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "Use `0` for a still image or `spin` for a WebM turntable video. Older previews on `app.speckle.systems` may have a stitched sprite (`all`) instead of a video."
+            "description": "Use `0` for a still image or `spin` for a WebM turntable video. A preview made by the Speckle Next viewer has only `0`. Older previews on `app.speckle.systems` may have a stitched sprite (`all`) instead of a video."
           },
           {
             "name": "postprocess",
@@ -434,7 +438,7 @@
                 }
               },
               "X-Preview-Error-Code": {
-                "description": "`PREVIEW_NOT_FOUND` (no finished render yet) or `ANGLE_NOT_FOUND` (the preview has no such key).",
+                "description": "`PREVIEW_NOT_FOUND` (no preview yet) or `ANGLE_NOT_FOUND` (the preview has no such key).",
                 "schema": {
                   "type": "string"
                 }
@@ -504,7 +508,7 @@
           },
           {}
         ],
-        "description": "Get the preview of a specific version. Public projects need no token. Otherwise, your token must allow access to the project and the version. An unavailable preview returns a placeholder PNG. While the render is queued, running or failed, the placeholder carries `X-Preview-Error: true` and is not cached. Append `/{angle}` to choose the preview format. Add `?postprocess=og` to the still image URL for a 1200×627 Open Graph image.",
+        "description": "Get the preview of a specific version. Public projects need no token. Otherwise, your token must allow access to the project and the version. An unavailable preview returns a placeholder PNG. Until a preview exists, the placeholder carries `X-Preview-Error: true` and is not cached. Append `/{angle}` to choose the preview format. Add `?postprocess=og` to the still image URL for a 1200×627 Open Graph image.",
         "parameters": [
           {
             "name": "streamId",
@@ -548,7 +552,7 @@
                 }
               },
               "X-Preview-Error-Code": {
-                "description": "`PREVIEW_NOT_FOUND` (no finished render yet) or `ANGLE_NOT_FOUND` (the preview has no such key).",
+                "description": "`PREVIEW_NOT_FOUND` (no preview yet) or `ANGLE_NOT_FOUND` (the preview has no such key).",
                 "schema": {
                   "type": "string"
                 }
@@ -618,7 +622,7 @@
           },
           {}
         ],
-        "description": "Get the preview of a specific version. Public projects need no token. Otherwise, your token must allow access to the project and the version. An unavailable preview returns a placeholder PNG. While the render is queued, running or failed, the placeholder carries `X-Preview-Error: true` and is not cached.",
+        "description": "Get the preview of a specific version. Public projects need no token. Otherwise, your token must allow access to the project and the version. An unavailable preview returns a placeholder PNG. Until a preview exists, the placeholder carries `X-Preview-Error: true` and is not cached.",
         "parameters": [
           {
             "name": "streamId",
@@ -645,7 +649,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "Use `0` for a still image or `spin` for a WebM turntable video. Older previews on `app.speckle.systems` may have a stitched sprite (`all`) instead of a video."
+            "description": "Use `0` for a still image or `spin` for a WebM turntable video. A preview made by the Speckle Next viewer has only `0`. Older previews on `app.speckle.systems` may have a stitched sprite (`all`) instead of a video."
           },
           {
             "name": "postprocess",
@@ -671,7 +675,7 @@
                 }
               },
               "X-Preview-Error-Code": {
-                "description": "`PREVIEW_NOT_FOUND` (no finished render yet) or `ANGLE_NOT_FOUND` (the preview has no such key).",
+                "description": "`PREVIEW_NOT_FOUND` (no preview yet) or `ANGLE_NOT_FOUND` (the preview has no such key).",
                 "schema": {
                   "type": "string"
                 }
@@ -747,7 +751,7 @@
           },
           {}
         ],
-        "description": "Available on `app.speckle.systems`, not on Speckle Next. For Speckle Next, request a preview by version ID instead. Public projects need no token. Otherwise, your token must allow access to the project and the version. An unavailable preview returns a placeholder PNG. While the render is queued, running or failed, the placeholder carries `X-Preview-Error: true` and is not cached. Append `/{angle}` to choose the preview format. Add `?postprocess=og` to the still image URL for a 1200×627 Open Graph image.",
+        "description": "Available on `app.speckle.systems`, not on Speckle Next. For Speckle Next, request a preview by version ID instead. Public projects need no token. Otherwise, your token must allow access to the project and the version. An unavailable preview returns a placeholder PNG. Until a preview exists, the placeholder carries `X-Preview-Error: true` and is not cached. Append `/{angle}` to choose the preview format. Add `?postprocess=og` to the still image URL for a 1200×627 Open Graph image.",
         "parameters": [
           {
             "name": "streamId",
@@ -791,7 +795,7 @@
                 }
               },
               "X-Preview-Error-Code": {
-                "description": "`PREVIEW_NOT_FOUND` (no finished render yet) or `ANGLE_NOT_FOUND` (the preview has no such key).",
+                "description": "`PREVIEW_NOT_FOUND` (no preview yet) or `ANGLE_NOT_FOUND` (the preview has no such key).",
                 "schema": {
                   "type": "string"
                 }
@@ -867,7 +871,7 @@
           },
           {}
         ],
-        "description": "Available on `app.speckle.systems`, not on Speckle Next. For Speckle Next, request a preview by version ID instead. Public projects need no token. Otherwise, your token must allow access to the project and the version. An unavailable preview returns a placeholder PNG. While the render is queued, running or failed, the placeholder carries `X-Preview-Error: true` and is not cached.",
+        "description": "Available on `app.speckle.systems`, not on Speckle Next. For Speckle Next, request a preview by version ID instead. Public projects need no token. Otherwise, your token must allow access to the project and the version. An unavailable preview returns a placeholder PNG. Until a preview exists, the placeholder carries `X-Preview-Error: true` and is not cached.",
         "parameters": [
           {
             "name": "streamId",
@@ -894,7 +898,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "Use `0` for a still image or `spin` for a WebM turntable video. Older previews on `app.speckle.systems` may have a stitched sprite (`all`) instead of a video."
+            "description": "Use `0` for a still image or `spin` for a WebM turntable video. A preview made by the Speckle Next viewer has only `0`. Older previews on `app.speckle.systems` may have a stitched sprite (`all`) instead of a video."
           },
           {
             "name": "postprocess",
@@ -920,7 +924,7 @@
                 }
               },
               "X-Preview-Error-Code": {
-                "description": "`PREVIEW_NOT_FOUND` (no finished render yet) or `ANGLE_NOT_FOUND` (the preview has no such key).",
+                "description": "`PREVIEW_NOT_FOUND` (no preview yet) or `ANGLE_NOT_FOUND` (the preview has no such key).",
                 "schema": {
                   "type": "string"
                 }

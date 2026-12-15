@@ -9,8 +9,9 @@ description: 'Register Databricks tables as data sources in Speckle for the AI c
 <Note>
   The Databricks integration is in **Beta** and is enabled per workspace. Before you can register
   tables, an IT administrator must prepare Databricks and connect the SQL warehouse in Speckle. If
-  your project's **Integrations** does not show Databricks, ask your IT administrator to follow
-  [Enable Databricks integration](/it-admin/integrations/databricks).
+  **Connect a source**, in the **File** menu on the **Data** page, does not list **Databricks**, ask
+  your IT administrator to follow [Enable Databricks
+  integration](/it-admin/integrations/databricks).
 </Note>
 
 ## Setup
@@ -19,7 +20,10 @@ These steps assume an IT administrator has already connected a Databricks SQL wa
 
 <Steps>
   <Step title="Browse to your table">
-    In Speckle, open your project's **Integrations \> Databricks**, expand **catalog \> schema**, and find the table you want. Only catalogs, schemas, and tables your IT administrator has granted access to will appear. Select a table to preview its rows.
+    In the project sidebar, select **Data**. On that page, open the **File** menu in the menu bar,
+    then **Connect a source**, then **Databricks**, expand **catalog > schema**, and find the table
+    you want. Only catalogs, schemas, and tables your IT administrator has granted access to will
+    appear. Select a table to preview its rows.
 
     <Frame>
       <img src="/images/connectors/data-warehouses/databricks_preview_table.png" alt="Browsing and previewing a Databricks table" />

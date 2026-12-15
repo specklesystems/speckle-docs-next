@@ -9,9 +9,9 @@ description: 'Register read-only Microsoft Fabric tables and views as data sourc
 <Note>
   The Microsoft Fabric integration is in **Beta** and is enabled per workspace. Before you can
   register tables or views, an IT administrator must prepare Microsoft Fabric and connect a
-  Warehouse or Lakehouse in Speckle. If your project's **Integrations** does not show Microsoft
-  Fabric, ask your IT administrator to follow [Enable Microsoft Fabric
-  integration](/it-admin/integrations/microsoft-fabric).
+  Warehouse or Lakehouse in Speckle. If **Connect a source**, in the **File** menu on the **Data**
+  page, does not list **Microsoft Fabric**, ask your IT administrator to follow [Enable Microsoft
+  Fabric integration](/it-admin/integrations/microsoft-fabric).
 </Note>
 
 Speckle reads tables and views from a Fabric **Warehouse** or from a **Lakehouse** through its SQL analytics endpoint. It never writes to Fabric.
@@ -22,7 +22,11 @@ These steps assume an IT administrator has already connected a Fabric Warehouse 
 
 <Steps>
   <Step title="Browse to your table or view">
-    In Speckle, open your project's **Integrations \> Microsoft Fabric**. If your workspace has several connections, pick one from the list at the top of the page. Expand a Warehouse or Lakehouse, then a **schema**, and select a table or view to preview its rows. A connection limited to one Warehouse or Lakehouse starts at its schemas.
+    In the project sidebar, select **Data**. On that page, open the **File** menu in the menu bar,
+    then **Connect a source**, then **Microsoft Fabric**. If your workspace has several connections,
+    pick one from the list at the top of the page. Expand a Warehouse or Lakehouse, then a
+    **schema**, and select a table or view to preview its rows. A connection limited to one Warehouse
+    or Lakehouse starts at its schemas.
 
     <Frame>
       <img src="/images/connectors/data-warehouses/fabric_preview_table.png" alt="Browsing and previewing a Microsoft Fabric table or view" />

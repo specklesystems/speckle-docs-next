@@ -8,16 +8,21 @@
     "type": "warning"
   },
   "colors": {
-    "primary": "#155DFC",
-    "light": "#51A2FF",
-    "dark": "#2B7FFF"
+    "primary": "#326BF6",
+    "light": "#326BF6",
+    "dark": "#1852EE"
   },
   "background": {
     "color": {
-      "light": "#FAFAFA",
-      "dark": "#09090B"
+      "light": "#F2F3F6",
+      "dark": "#08090C"
     }
   },
+  "fonts": {
+    "heading": { "family": "Inter", "weight": 600 },
+    "body": { "family": "Inter", "weight": 400 }
+  },
+  "appearance": { "default": "system" },
   "favicon": "/favicon-docs.svg",
   "icons": {
     "library": "fontawesome"
@@ -58,8 +63,8 @@
     ],
     "primary": {
       "type": "button",
-      "label": "Open Speckle",
-      "href": "https://app.speckle.systems/?utm_source=Docs&utm_medium=SignUp&utm_campaign=Docs"
+      "label": "Open Speckle Next",
+      "href": "https://next.speckle.systems/?utm_source=Docs&utm_medium=SignUp&utm_campaign=NextDocs"
     }
   },
   "footer": {

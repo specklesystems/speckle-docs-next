@@ -77,7 +77,7 @@ Pull requests run [`.github/workflows/docs-pr-checks.yml`](.github/workflows/doc
   - Mintlify keeps apostrophes in heading anchors (`## Who's affected` → `#who’s-affected`). Headings are worded without apostrophes, and the `heading-no-apostrophes` markdownlint rule fails any that slip in.
 - **Missing assets** — `pnpm check:assets` (local image and download files; **blocking**)
 - **Structure** — redirects, orphans, image framing (**blocking**)
-- **Accessibility** — `pnpm check:a11y` (`mint a11y`; full site; **blocking**)
+- **Accessibility** — `pnpm check:a11y` (`mint a11y --skip-contrast`; missing alt text; full site; **blocking**)
 - **Image placeholders** — `pnpm report:placeholders` (outstanding `{/* IMAGE_PLACEHOLDER: … */}` comments; **informational**, always green)
 
 Require the blocking jobs on `main`:

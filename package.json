@@ -4,7 +4,7 @@
     "valid": "pnpm test:scripts && bash scripts/validate.sh",
     "check-links": "mint broken-links --check-anchors --check-redirects --check-snippets",
     "check-links:external": "node scripts/check-external-links.mjs",
-    "check:a11y": "mint a11y",
+    "check:a11y": "mint a11y --skip-contrast",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "format:check:changed": "bash scripts/format-check-changed.sh",

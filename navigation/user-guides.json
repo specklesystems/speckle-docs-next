@@ -7,11 +7,7 @@
   "groups": [
     {
       "group": "Quick Reference",
-      "pages": [
-        "quickstart/welcome",
-        "quickstart/quickstart",
-        "quickstart/faq"
-      ]
+      "pages": ["quickstart/welcome", "quickstart/quickstart", "quickstart/faq"]
     },
     {
       "group": "Your Speckle Workspace",

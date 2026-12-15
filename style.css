@@ -65,6 +65,8 @@ div:has(> .frame) + div:has(> .frame) {
   --sp-link: #1852ee;
   --sp-button: #326bf6;
   --sp-surface-2: #ffffff; /* cards, callouts, code frames */
+  --sp-surface-card: #ffffff; /* callout header: a Next widget header */
+  --sp-surface-flat: #ffffff; /* callout body: white in light, the pane in dark */
   --sp-header-height: 44px;
   --sidebar-width: 15.5rem; /* Next sidebar, not Mintlify's 18rem */
 }
@@ -82,6 +84,8 @@ div:has(> .frame) + div:has(> .frame) {
   --sp-link: #4e82f7;
   --sp-button: #326bf6;
   --sp-surface-2: #13151a;
+  --sp-surface-card: #101216;
+  --sp-surface-flat: #0c0e12;
 }
 
 body {
@@ -333,4 +337,119 @@ h1 {
 html.dark .code-block .code-block-background {
   background-color: var(--sp-surface-2) !important;
   border-radius: 10px !important;
+}
+
+/* A callout is a flat Next card. The header is the 42px card row: muted
+   icon, semibold label, surface-card. The body is the pane. Light fills
+   both white, because a half step cannot show there. The outline is the
+   hairline, drawn inside the edge. Mintlify's link colour is !important
+   inside @layer utilities, so the text rules sit in that layer. */
+.callout {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0 !important;
+  padding: 0 !important;
+  position: relative;
+  overflow: hidden;
+  background-color: var(--sp-surface-flat) !important;
+  border-color: transparent !important;
+  border-radius: 10px !important;
+}
+
+.callout::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px var(--sp-border);
+  pointer-events: none;
+}
+
+.callout [data-component-part='callout-icon'] {
+  display: flex !important;
+  align-items: center;
+  gap: 8px;
+  width: 100% !important;
+  height: 42px;
+  margin: 0 !important;
+  padding: 0 10px 0 16px;
+  background-color: var(--sp-surface-card);
+  color: var(--sp-text-highlighted);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.callout[data-callout-type='note'] [data-component-part='callout-icon']::after {
+  content: 'Note';
+}
+
+.callout[data-callout-type='tip'] [data-component-part='callout-icon']::after {
+  content: 'Tip';
+}
+
+.callout[data-callout-type='info'] [data-component-part='callout-icon']::after {
+  content: 'Info';
+}
+
+.callout[data-callout-type='check'] [data-component-part='callout-icon']::after {
+  content: 'Check';
+}
+
+.callout[data-callout-type='warning'] [data-component-part='callout-icon']::after {
+  content: 'Warning';
+}
+
+.callout [data-component-part='callout-content'] {
+  margin: 0 !important;
+  padding: 16px !important;
+}
+
+@layer utilities {
+  .callout [data-component-part='callout-content'] {
+    color: var(--sp-text-highlighted) !important;
+  }
+
+  .callout [data-component-part='callout-content'] a {
+    color: var(--sp-link) !important;
+  }
+
+  .callout [data-component-part='callout-icon'] svg {
+    color: var(--sp-text) !important;
+  }
+}
+
+/* The close control's words have to be in the first paint. The page script
+   runs after it, so the label lives here. The padding is the room that label takes. */
+[data-layout-item='banner'] {
+  padding-right: 11rem !important;
+}
+
+[data-layout-item='banner'] button {
+  width: auto !important;
+  height: auto !important;
+  padding: 0.2rem 0.55rem !important;
+  gap: 0.35rem !important;
+  white-space: nowrap !important;
+}
+
+[data-layout-item='banner'] button::after {
+  content: 'Hide for this visit';
+}
+
+/* Below the desktop bar the close control is centered on the wrapped
+   sentence. Put it on its own line so the warning can be read straight through. */
+@media (max-width: 1023px) {
+  [data-layout-item='banner'] {
+    flex-direction: column !important;
+    padding-right: 2.5rem !important;
+    padding-bottom: 0.75rem !important;
+  }
+
+  [data-layout-item='banner'] button {
+    position: static !important;
+    transform: none !important;
+    margin-top: 0.35rem !important;
+  }
 }

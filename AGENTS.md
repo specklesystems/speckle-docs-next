@@ -51,7 +51,7 @@ Speckle's documentation site, built with Mintlify. This file is the only always-
 - **User pages stay user-facing:** keep feature flags, Helm values and environment variables in the deployment guide. On user pages, state availability and link to setup.
 - **Self-hosted features** (Workspaces, Admin Support Mode, Saved Views, multiple regions, ACC integration, file imports): the user-facing page carries its own `<Note>` explaining what a Speckle Next Enterprise administrator needs to configure, linked to the relevant section of `it-admin/server/deployment/enterprise-license`. Include role restrictions where they apply. Workspaces are always on.
 - **Intelligence:** the assistant is available on hosted workspaces. For self-hosted Speckle Next, state that a server administrator enables it and configures the provider, then link to `it-admin/server/deployment/enterprise-license#enable-intelligence`.
-- **Plan labels:** frontmatter `tag` is for `Enterprise` and `Third-Party` only; Alpha/Beta go in a `<Badge>` atop the body. Keep billing light: no plan limits or prices, just "available on the **Enterprise** plan"; other plans contact sales@speckle.systems.
+- **Plan labels:** frontmatter `tag` is one of `Enterprise`, `Third-Party`, or `Next`. Alpha/Beta go in a `<Badge>` atop the body. `Next` marks a user-guide group, and each page in it that has no other tag, for steps that exist only on Speckle Next. Do not replace `Enterprise` or `Third-Party`. Leave **Self-host Speckle Next** unlabeled: the group name already says Speckle Next. Keep billing light: no plan limits or prices, just "available on the **Enterprise** plan"; other plans contact sales@speckle.systems.
 
 ## Area docs
 

@@ -69,7 +69,7 @@ The server stores these fields when the version is created. Read them from the v
 | `createdAt`          | When the server created the version.                                                                                       |
 | `authorUser`         | The publishing user, or `null` when no author is available.                                                                |
 | `referencedObject`   | The root object id, or a bundle reference for a bundle version. `null` beyond the version history limit.                   |
-| `previewUrl`         | The URL of the server-rendered preview image.                                                                              |
+| `previewUrl`         | The URL of the version's [preview image](/developers/api/previews/preview-service).                                        |
 | `totalChildrenCount` | The object count the publisher reported at creation time, not a count the server verified. Optional, and only via GraphQL. |
 | `parents`            | Ids of the versions this one was derived from. Optional, and only via GraphQL.                                             |
 

@@ -36,7 +36,14 @@ Compare ready replicas with desired replicas. If a pod keeps restarting, use its
 | MCP lists projects but a model is blank    | Check [storage origins](/it-admin/server/deployment/enterprise-license#enable-the-mcp-service), the pod's access to signed URLs and WebSocket forwarding on the MCP hostname.                                       |
 | File uploads but processing stalls         | Check [Kubernetes Jobs](/it-admin/server/deployment/jobs) for scheduling, image access and callback errors.                                                                                                         |
 | Model exists but the viewer is blank       | Inspect browser network errors for signed storage requests. Check the client endpoint, certificate and [bucket CORS](/it-admin/server/configuration/database-setup#prepare-a-private-bucket).                       |
-| Geometry loads but thumbnails are missing  | Check `kubectl -n speckle logs deployment/speckle-preview-service --since=15m` and access to the preview queue.                                                                                                     |
+| Geometry loads but thumbnails are missing  | As a project member, open the version in a new tab. Leave the view unchanged for a few seconds after it loads, then [check the preview requests](#check-the-preview-requests).                                      |
+
+## Check the preview requests
+
+In the browser's network panel, inspect the GraphQL responses. Even an HTTP `200` response can contain `errors`.
+
+- For `UseViewer3PreviewCapture_UploadPreview`, check `errors` and the `uploadVersionPreview` result.
+- If there was no upload, check `UseViewer3PreviewCapture_VersionPreview`. The viewer needs `previewState: MISSING` and permission to upload (`permissions.canUploadPreview`). It also needs an [undisturbed view of one version](/developers/api/previews/preview-service#how-a-version-gets-its-preview).
 
 ## Set up alerts
 

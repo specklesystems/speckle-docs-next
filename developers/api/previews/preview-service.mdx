@@ -6,15 +6,35 @@ description: 'Fetch the preview image of a Speckle project, model or version ove
 
 Use the preview endpoints when your app, report, or link card needs a picture of a model: a
 thumbnail in a project list, an image in a generated report, or an Open Graph image when a link is
-shared. Speckle renders previews in the background after each publish and serves them as images.
-For an interactive 3D view, embed the [viewer](/developers/viewer/introduction) instead.
+shared. For an interactive 3D view, embed the [viewer](/developers/viewer/introduction) instead.
+
+## How a version gets its preview
+
+On Speckle Next, the viewer in a project member's browser makes the preview. When a signed-in
+member opens a version that has no preview, the viewer can save its first view as the version's
+preview. Visitors of a public project and people who open a share link don't create previews.
+
+Open the version on its own in the full-page viewer. Embedded viewers, saved views, comparisons
+and views with multiple models don't create previews.
+
+The viewer tries only for the first version you open in 3D after the page loads. It saves nothing
+if you click, scroll or press a key before the capture, or if the view filters, isolates, colors
+or cuts the model.
+
+Once a version has a preview, it keeps it. A model's preview doesn't update when one of its
+[linked models](/connectors/revit/linked-models) finishes converting or gets a new version.
+
+<Note>
+  Treat a preview as a thumbnail, not as proof of what the version contains. A member's browser
+  sends the image, and the first image saved stays.
+</Note>
 
 ## Get a preview
 
-Request the preview of the newest model version you can access in a project. On self-hosted Speckle Next, replace `app.speckle.systems` with your server hostname:
+Request the preview of the newest model version you can access in a project. On self-hosted Speckle Next, replace `next.speckle.systems` with your server hostname:
 
 ```bash
-curl -o preview.png https://app.speckle.systems/preview/PROJECT_ID
+curl -o preview.png https://next.speckle.systems/preview/PROJECT_ID
 ```
 
 You should get a PNG. Public projects need no token; for a private project, add
@@ -33,23 +53,26 @@ URL-encode the `/` in a nested model name.
 
 ## Other images of the same preview
 
-The default preview is a still image (`0`). Append `/spin` to get a WebM turntable video, for example `/preview/{projectId}/spin`. For a 1200×627 Open Graph image with the project name, add `?postprocess=og` to the still image URL.
+The default preview is a still image (`0`). For a 1200×627 Open Graph image with the project name, add `?postprocess=og` to the still image URL.
 
-Older previews on `app.speckle.systems` may have a stitched sprite (`all`) instead of a video.
+Some previews also have a WebM turntable video: append `/spin`, for example `/preview/{projectId}/spin`. A preview made by the viewer has only the still image. Older previews on `app.speckle.systems` may have a stitched sprite (`all`) instead of a video.
 
 A key the preview does not have returns a placeholder with `X-Preview-Error-Code: ANGLE_NOT_FOUND`.
 
 ## When there is no preview yet
 
-A project, model or version without a preview gets a placeholder PNG. While a
-render is queued, running, or failed, the response carries `X-Preview-Error: true` and an
-`X-Preview-Error-Code`, and it is not cached. Check that header rather than the status code if your
-app needs to know whether it got a real preview.
+On Speckle Next, an existing version without a preview returns a placeholder PNG with
+`X-Preview-Error: true` and `X-Preview-Error-Code: PREVIEW_NOT_FOUND`. If the server finds no
+version, for example in an empty model or a project with no versions you can access, it can return
+the same placeholder without either header. Neither response is cached.
+
+Use the placeholder rather than polling for an image. A version published by a script may never
+get a preview. If a member's browser later saves one, the same URL returns it.
 
 For authorization and not-found errors, check the HTTP status (`401`, `403` or `404`). The response body can still be a placeholder image.
 
-## Self-hosted servers
+## Self-hosted Speckle Next
 
-Previews need the preview service running alongside the server, with Redis for its job queue. On
-Speckle Cloud it is already running. On a self-hosted Speckle Next server, the Helm chart deploys
-it with the server; see [Install with Helm](/it-admin/server/deployment/kubernetes-with-helm).
+Previews need no extra service. The viewer in your users' browsers makes them, and the API server
+stores them with the version. See [Plan the Speckle Next deployment](/it-admin/server/architecture)
+for what the Helm chart runs.

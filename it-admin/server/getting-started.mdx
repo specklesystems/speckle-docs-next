@@ -61,7 +61,7 @@ kubectl get gatewayclass
 kubectl get priorityclass
 ```
 
-The API and web app use `high-priority`. Previews and monitoring use `low-priority`. If either class is missing, have the cluster administrator create it. These example priorities are relative to each other; check them against the other workloads on your cluster first. Don't replace existing classes.
+The API and web app use `high-priority`. Monitoring uses `low-priority`. If either class is missing, have the cluster administrator create it. These example priorities are relative to each other; check them against the other workloads on your cluster first. Don't replace existing classes.
 
 ```bash
 kubectl create priorityclass high-priority --value=100 --preemption-policy=Never

@@ -16,8 +16,9 @@ The [Enterprise license key](/it-admin/server/deployment/enterprise-license#lice
 | Web app          | Serves the browser interface.                                                                                      |
 | API server       | Authenticates users, checks permissions, manages projects and schedules work.                                      |
 | Kubernetes Jobs  | Convert uploads, prepare viewer data and process files on demand. They need capacity beyond the long-running pods. |
-| Preview service  | Generates model thumbnails. The default CPU renderer doesn't require a GPU.                                        |
 | Database monitor | Collects PostgreSQL metrics for your monitoring system.                                                            |
+
+Speckle Next has no preview service. When a project member opens a version without a preview, the viewer in their browser can capture one, and the API server stores it. Not every open produces a preview, and versions without one show a placeholder.
 
 [Speckle MCP](/it-admin/server/deployment/enterprise-license#speckle-mcp) is optional. It lets external AI clients work with projects on your server. It runs in a separate pod and needs its own HTTPS hostname on the same Gateway. Use a separate Redis or Valkey instance for MCP sign-ins so they don't compete with queued work.
 

@@ -60,11 +60,6 @@ them.
 A locked model that has result files is published as it was last saved. The pane does not save it
 again, because saving an analysed model in ETABS deletes its result files.
 
-<Warning>
-  Publishing the result files needs a connector version later than 0.2.1. Version 0.2.1 uploads only
-  the `.edb`, and it saves the model before every publish, also when the model is locked.
-</Warning>
-
 The result files are left out when they are over the size the server takes. The card then shows
 **analysis results left out: over the size the server takes**, and the model is published without
 them. The limits are:

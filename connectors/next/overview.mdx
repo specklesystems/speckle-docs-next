@@ -12,8 +12,9 @@ publishes as one document. Each publish uploads the whole saved file, and the se
 into a new version of that document. The same pane then shows the issues on the document, so you
 can find their elements in your design tool.
 
-The connectors do not load models into your design tool. If you use the current Speckle connectors
-today, read [What is different from the current connectors](/connectors/next/differences) first.
+The connectors do not load models into your design tool. If you publish with the connectors for
+app.speckle.systems, read [What is different from the app.speckle.systems
+connectors](/connectors/next/differences) first.
 
 Each connector has its own page:
 
@@ -34,7 +35,7 @@ that has no documents, sign-in stops with this message, with the address of the 
 > app.speckle.systems does not work with this connector. Publish to it with the current Speckle
 > connector.
 
-On such a server, use the [current connectors](/connectors/installation).
+On such a server, use the [connectors for that server](/connectors/installation).
 
 ## Install a connector
 
@@ -42,13 +43,13 @@ Each design tool has its own installer. The connectors run on Windows.
 
 | Design tool | Installer                                                                                                   | Version |
 | ----------- | ----------------------------------------------------------------------------------------------------------- | ------- |
-| Revit       | [Download](https://releases.speckle.dev/next/installers/revit/speckle-next.revit.installer-0.2.1.msi)       | 0.2.1   |
-| Rhino       | [Download](https://releases.speckle.dev/next/installers/rhino/speckle-next.rhino.installer-0.2.1.msi)       | 0.2.1   |
-| AutoCAD     | [Download](https://releases.speckle.dev/next/installers/autocad/speckle-next.autocad.installer-0.2.1.msi)   | 0.2.1   |
-| ETABS       | [Download](https://releases.speckle.dev/next/installers/etabs/speckle-next.etabs.installer-0.2.1.msi)       | 0.2.1   |
-| SketchUp    | [Download](https://releases.speckle.dev/next/installers/sketchup/speckle-next.sketchup.installer-0.2.1.msi) | 0.2.1   |
+| Revit       | [Download](https://releases.speckle.dev/next/installers/revit/speckle-next.revit.installer-0.3.0.msi)       | 0.3.0   |
+| Rhino       | [Download](https://releases.speckle.dev/next/installers/rhino/speckle-next.rhino.installer-0.3.0.msi)       | 0.3.0   |
+| AutoCAD     | [Download](https://releases.speckle.dev/next/installers/autocad/speckle-next.autocad.installer-0.3.0.msi)   | 0.3.0   |
+| ETABS       | [Download](https://releases.speckle.dev/next/installers/etabs/speckle-next.etabs.installer-0.3.0.msi)       | 0.3.0   |
+| SketchUp    | [Download](https://releases.speckle.dev/next/installers/sketchup/speckle-next.sketchup.installer-0.3.0.msi) | 0.3.0   |
 
-Version 0.2.1 was released on 1 December 2026. When a newer version is out, the pane shows
+Version 0.3.0 was released on 7 December 2026. When a newer version is out, the pane shows
 [Update available](#update-a-connector).
 
 <Steps>
@@ -83,12 +84,6 @@ To remove a connector, uninstall it in Windows **Settings**, like any other app.
 </Steps>
 
 The pane waits up to five minutes for the sign-in. Select **Cancel sign-in** to stop waiting.
-
-<Note>
-  In Revit, Rhino, AutoCAD and ETABS, sign-in in the browser needs a connector version later than
-  0.2.1. Version 0.2.1 of these connectors opens the sign-in page in the pane. The SketchUp
-  connector opens it in the browser in version 0.2.1 too.
-</Note>
 
 You sign in once on a computer. Every Speckle Next connector on that computer uses the same
 accounts.
@@ -188,8 +183,8 @@ was created without a selection, the pane shows **No selected objects on this is
 
 ### Apply a change request
 
-A change request is a set of property edits that someone submitted in the web app. See [Update
-parameters from the model viewer](/beta/parameter-updater). An issue with a change request shows
+A change request is a set of property edits. In the web app, **Update parameters** collects the
+edits and **Submit change requests** sends them on the issue. An issue with a change request shows
 its edits, each with the value before and after.
 
 Select **Apply in Revit** to write the edits into the file. The button names your design tool, and
@@ -233,8 +228,8 @@ Open the **More** menu at the top of the pane.
 Neither action deletes anything on the server. The document and its versions stay where they are.
 
 <Note>
-  **Unlink this file** needs a connector version later than 0.2.1. In Revit, Rhino, AutoCAD and
-  SketchUp the link is saved inside the file, so save the file after you unlink it.
+  In Revit, Rhino, AutoCAD and SketchUp the link is saved inside the file, so save the file after
+  you unlink it.
 </Note>
 
 ## Moved or copied files
@@ -274,10 +269,7 @@ To send logs to support, open the **More** menu and select **Open logs folder**.
 `%LocalAppData%\SpeckleNext\logs`. It holds one file for each day, and files older than 14 days are
 deleted.
 
-<Note>
-  **Open logs folder** needs a connector version later than 0.2.1. SketchUp does not write log
-  files: copy the lines from **Activity** instead.
-</Note>
+<Note>SketchUp does not write log files. Copy the lines from **Activity** instead.</Note>
 
 Include the version of your design tool and of the connector. Both are at the top of the **More**
 menu. Post your question on the [Community Forum](https://speckle.community/).

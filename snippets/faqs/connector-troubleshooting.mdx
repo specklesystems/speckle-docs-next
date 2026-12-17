@@ -30,7 +30,7 @@
     <Accordion title="Why do I get a certificate verify failed error when I publish or load a model?">
     This usually means your company's VPN, proxy or firewall is inspecting (re-signing) HTTPS traffic to Speckle's file storage, and the connector doesn't trust your company's certificate. Signing in and browsing your projects can still work, because they use a different connection. The error may read `unable to get local issuer certificate`.
 
-    Ask your IT team to exclude the domains listed in [Firewall and network requirements](/it-admin/setup#firewall-and-network-requirements), especially `*.digitaloceanspaces.com`, from HTTPS/SSL inspection. Allowing them alone isn't enough.
+    The same block can stop a model loading in the browser. Ask your IT team to follow [Configure a VPN for Speckle Next](/it-admin/vpn). On hosted Speckle Next they exclude the domains in [Firewall and network requirements](/it-admin/setup#firewall-and-network-requirements), especially `*.digitaloceanspaces.com`, from HTTPS inspection. On a self-hosted server they exclude your server domain and your object storage endpoint. Allowing a domain alone isn't enough.
     </Accordion>
 
     <Accordion title="How do I uninstall my connector?">

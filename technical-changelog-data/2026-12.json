@@ -8,6 +8,13 @@
         "from": "2026-12-01T00:00:00Z",
         "to": "2026-12-12T16:00:00Z"
       }
+    },
+    {
+      "week": "2026-W51",
+      "window": {
+        "from": "2026-12-11T15:00:00Z",
+        "to": "2026-12-18T15:00:00Z"
+      }
     }
   ],
   "entries": [
@@ -397,6 +404,456 @@
       "component": "AI Chat",
       "text": "You can keep typing while the project chat works: a message sent mid-answer waits as a card, and Steer hands it to the running answer.",
       "date": "2026-12-01"
+    },
+    {
+      "sourceHash": "898eab75b0aa62e225d4b0ec5be2aefa61185853a79cefb9f9069eaec65c8c95",
+      "status": "available",
+      "kind": "feature",
+      "area": "Web app",
+      "component": "Data Validation",
+      "text": "A [check](/checks/read-check-results) that did not judge every model reads Partial, its card says how many models have a result, a share link is created only when that result is whole for you, and an alert on that run is not a pass.",
+      "date": "2026-12-17"
+    },
+    {
+      "sourceHash": "e0ba71e3540b253d68e75db67735d8c6eb9fd6bf5b6e3651a5aea2ead4d23362",
+      "status": "available",
+      "kind": "feature",
+      "area": "Web app",
+      "component": "Model Viewer",
+      "text": "In the [3D view](/3d-viewer/exploration) you can show up to eight properties when you hover an object.",
+      "date": "2026-12-17"
+    },
+    {
+      "sourceHash": "1560cc7a6b8222282c637ac4e73413a9c5e2dfcd5246d604291223c44f822167",
+      "status": "available",
+      "kind": "feature",
+      "area": "Web app",
+      "component": "Reports",
+      "text": "An [alert](/alerts/hear-when-a-run-needs-you) email has a one-click unsubscribe, checked again when it is sent. Queued alert emails stop after 4 in an hour or 15 in a day for that person. The in-app notification still arrives.",
+      "date": "2026-12-17"
+    },
+    {
+      "sourceHash": "9d92826892eeb3705522c02841ed76cc956fd13f0382fdb6e29bc97f38002691",
+      "status": "available",
+      "kind": "feature",
+      "area": "Web app",
+      "component": "Workspace administration",
+      "text": "A server admin can join a workspace as its admin from Team.",
+      "date": "2026-12-17"
+    },
+    {
+      "sourceHash": "f87bafc71c8535964c0d2b500e000bce33d83b4bded0437e50718e1ec3e4f797",
+      "status": "available",
+      "kind": "feature",
+      "area": "Web app",
+      "component": "AI Chat",
+      "text": "Instructions and Skills live in the Library. An admin can open their history, restore an earlier revision, and archive one before deleting it.",
+      "date": "2026-12-16"
+    },
+    {
+      "sourceHash": "7e843c73fb5048779084d5d108563fd6184f0b6a6d9d94e7e3a442634fc44d18",
+      "status": "available",
+      "kind": "improvement",
+      "area": "Web app",
+      "component": "AI Chat",
+      "text": "Agents opens a new agent instead of a list, and the sidebar groups agents by day.",
+      "date": "2026-12-16"
+    },
+    {
+      "sourceHash": "c1790d05b4724d8eb6e52b4aa56b5bf9613dc7851ded95a487b390f98045c7b6",
+      "status": "available",
+      "kind": "improvement",
+      "area": "Web app",
+      "component": "AI Chat",
+      "text": "You can send a message while an attached file is still being read.",
+      "date": "2026-12-16"
+    },
+    {
+      "sourceHash": "b2f83190cbe06dcd19029591aaae7e259aff21abc53eca2c3db961b46ec9b99d",
+      "status": "available",
+      "kind": "feature",
+      "area": "Web app",
+      "component": "Data Validation",
+      "text": "A workspace admin can write a Library check, preview its rules on a sample model, group checks into sets, and a project editor can publish one into a project.",
+      "date": "2026-12-16"
+    },
+    {
+      "sourceHash": "cb5ff912952989cab7dd785f188867d9ea7a37edbd222a59658c31578d18abe3",
+      "status": "available",
+      "kind": "fix",
+      "area": "Web app",
+      "component": "Identity and access",
+      "text": "Chat asks you to sign in again when the SSO session has expired.",
+      "date": "2026-12-16"
+    },
+    {
+      "sourceHash": "bda24054ace9d4bcbfd1d83ace33d31728b039c182ce7e846463abe116d0225f",
+      "status": "available",
+      "kind": "fix",
+      "area": "Web app",
+      "component": "Model Viewer",
+      "text": "A refresh moves the 3D only after the server has accepted the move.",
+      "date": "2026-12-16"
+    },
+    {
+      "sourceHash": "e8b796d56ea7ed8ca816477860342d985302882506d2f96d7037ed56b55dfa36",
+      "status": "available",
+      "kind": "feature",
+      "area": "Web app",
+      "component": "Model Viewer",
+      "text": "On a [drawing](/drawings/read-a-sheet), hovering an element can show a property, and labels for the elements a filter matched can be saved on the sheet.",
+      "date": "2026-12-16"
+    },
+    {
+      "sourceHash": "a2e4d76a6a859013f46f7f3a3caf947bc1e2ff2e6b1f90f12889f9257f5fd020",
+      "status": "available",
+      "kind": "fix",
+      "area": "Web app",
+      "component": "Model Viewer",
+      "text": "Saving a drawing keeps labels other people added, and a filter shows every match.",
+      "date": "2026-12-16"
+    },
+    {
+      "sourceHash": "8d67d20861e5a47edb220f65033eae10bf114248edb4a3eb2de24fbd646b9102",
+      "status": "available",
+      "kind": "feature",
+      "area": "Web app",
+      "component": "Projects, Models and Versions",
+      "text": "The workspace sidebar shows Library instead of Documents, and a Documents address opens the Library documents section.",
+      "date": "2026-12-16"
+    },
+    {
+      "sourceHash": "af0cec2bc7816222061ab12795c55d4d6c03872ac4cd1ceacd50869ed61bfdf1",
+      "status": "available",
+      "kind": "fix",
+      "area": "Web app",
+      "component": "Reports",
+      "text": "An alert opened from the Projects list stays beside that project preview.",
+      "date": "2026-12-16"
+    },
+    {
+      "sourceHash": "7d4df12be259a2d22559628dad779e1d11dd813483dafa6ccf4a223157949b72",
+      "status": "available",
+      "kind": "improvement",
+      "area": "Web app",
+      "component": "Workflows",
+      "text": "The assistant says when a workflow run is partial for the person reading it.",
+      "date": "2026-12-16"
+    },
+    {
+      "sourceHash": "4f71caa0e71ec679d6f0879ca9e98683c5b17eaf27dc1c4d41f58de121821279",
+      "status": "available",
+      "kind": "fix",
+      "area": "Web app",
+      "component": "Workflows",
+      "text": "One model change starts one run of a workflow, even when that change touches several federations.",
+      "date": "2026-12-16"
+    },
+    {
+      "sourceHash": "c97f335ad880dc1c2631dc5e97c18b129973cf2947ab867c3c41d12e326759ce",
+      "status": "available",
+      "kind": "feature",
+      "area": "Web app",
+      "component": "Workspace administration",
+      "text": "A server admin can grant the Rust Revit drawings extractor to one workspace. The grant is off until that admin turns it on.",
+      "date": "2026-12-16"
+    },
+    {
+      "sourceHash": "d62643bba6c254d10b3d843aa9c52a2dc95c25ba118de9598fef778f4abde7e1",
+      "status": "available",
+      "kind": "fix",
+      "area": "Web app",
+      "component": "Workspace administration",
+      "text": "The workspace home opens for members, not only admins.",
+      "date": "2026-12-16"
+    },
+    {
+      "sourceHash": "998dc0cb839e15fe2e87d38ba7dda7f4fcb1a4bae027f5b66dfc8ca8f573ef02",
+      "status": "available",
+      "kind": "feature",
+      "area": "Web app",
+      "component": "AI Chat",
+      "text": "You can attach files from the composer, by picking, dropping or pasting, and send that batch to the project or only to that agent.",
+      "date": "2026-12-15"
+    },
+    {
+      "sourceHash": "3221d8b15db1a5bcbdddfe0834a60f93c055ee8cab5d283ee498e40d90083ea5",
+      "status": "available",
+      "kind": "feature",
+      "area": "Web app",
+      "component": "AI Chat",
+      "text": "Project chat can read any sheet of an Excel workbook, as a table or as text, not only the first sheet.",
+      "date": "2026-12-15"
+    },
+    {
+      "sourceHash": "2f160918cea4fb6d9136a275bf7391d7b8b6b31b6506b84392ed1da4b018d2f1",
+      "status": "available",
+      "kind": "feature",
+      "area": "Web app",
+      "component": "AI Chat",
+      "text": "You can choose how hard the assistant thinks, beside the model, for that conversation. The choice stops at Extra high and says what each level is for.",
+      "date": "2026-12-15"
+    },
+    {
+      "sourceHash": "0f8a9376a96944508d02453a27b33b4c6a91c03a30a9a646189876b465f2053a",
+      "status": "available",
+      "kind": "fix",
+      "area": "Web app",
+      "component": "AI Chat",
+      "text": "Escape stops the current turn, a chat that failed to open can be retried, and a check card shows the same pass rate as its editor.",
+      "date": "2026-12-15"
+    },
+    {
+      "sourceHash": "aa4a976c7428724a2ebe6fe10a57ca686b17c43e96c4397a6e9e8db9b3aebf20",
+      "status": "available",
+      "kind": "fix",
+      "area": "Web app",
+      "component": "AI Chat",
+      "text": "A Windows-1252 text file is read, and a paste too long to send is attached instead.",
+      "date": "2026-12-15"
+    },
+    {
+      "sourceHash": "63dae2253273798719aa0b521bbe93738b1528f2ca46f9bf7b24ec068f23e892",
+      "status": "landed",
+      "kind": "feature",
+      "area": "Developer platform",
+      "component": "Custom apps",
+      "text": "The Speckle connection can list publishing activity, contributors and version history for the projects you can see.",
+      "date": "2026-12-15"
+    },
+    {
+      "sourceHash": "ee3243151387304533c367d485526b6783473e5f8b82955df1d5e036155f337f",
+      "status": "landed",
+      "kind": "fix",
+      "area": "Developer platform",
+      "component": "Custom apps",
+      "text": "Pinned viewers come back, and the connection says when Speckle needs to be connected again.",
+      "date": "2026-12-15"
+    },
+    {
+      "sourceHash": "4b4c351f1e5dfdcad964cddd934871b0d71ebea52a936e6af9f2826da7917515",
+      "status": "landed",
+      "kind": "fix",
+      "area": "Server",
+      "component": "File uploads",
+      "text": "An upload whose job disappeared is marked finished instead of left running.",
+      "date": "2026-12-15"
+    },
+    {
+      "sourceHash": "166cd502bb490eb5158cfec859a136b56b0cbeca99b0915c3286e2447a394a7c",
+      "status": "available",
+      "kind": "feature",
+      "area": "Web app",
+      "component": "Model Viewer",
+      "text": "Opening a version in the viewer saves its thumbnail from that browser, and a missing preview is no longer queued for a preview service.",
+      "date": "2026-12-15"
+    },
+    {
+      "sourceHash": "6b5370258f6b456c03abe944a2f842d42afb0195ac86951034983fed41b23425",
+      "status": "available",
+      "kind": "feature",
+      "area": "Web app",
+      "component": "Parameter Updater",
+      "text": "A [transform](/transforms/make-a-transform) choice can list up to 500 values.",
+      "date": "2026-12-15"
+    },
+    {
+      "sourceHash": "4a2c5ff6cbde2d3e684b3a9a558f2b1e4d84fbe92b410e239a93a25c30598198",
+      "status": "available",
+      "kind": "feature",
+      "area": "Web app",
+      "component": "Parameter Updater",
+      "text": "A transform can run on an earlier version of its model, not only the latest.",
+      "date": "2026-12-15"
+    },
+    {
+      "sourceHash": "a4e17dd50dd63a8449a50e91e2bc601f90b91c612102d24ac09fd0b1763217eb",
+      "status": "available",
+      "kind": "feature",
+      "area": "Web app",
+      "component": "Parameter Updater",
+      "text": "A transform can fill several related properties in steps, and each step reads the answers before it.",
+      "date": "2026-12-15"
+    },
+    {
+      "sourceHash": "02b8d1443557f11bc034548c913391c87509ad4b6f6dd7b801e407366d3d1df2",
+      "status": "available",
+      "kind": "fix",
+      "area": "Web app",
+      "component": "Reports",
+      "text": "Mirrored change reports stay off unless that mirror is turned on, and a disabled mirror does not queue emails.",
+      "date": "2026-12-15"
+    },
+    {
+      "sourceHash": "40cbe27ab8fbc3caf1a69dfd206745169c97a152ef3fe959e3ac4221a21b463b",
+      "status": "available",
+      "kind": "feature",
+      "area": "Web app",
+      "component": "Workflows",
+      "text": "An equipment check compares one project table (xlsx or csv) with the models and shows which types are short.",
+      "date": "2026-12-15"
+    },
+    {
+      "sourceHash": "1e839f5e83cb8502e8137cf5420d649780664e8e7d4b614a7b121cee23a8460f",
+      "status": "available",
+      "kind": "fix",
+      "area": "Web app",
+      "component": "Workflows",
+      "text": "A workflow card opens when no output was picked.",
+      "date": "2026-12-15"
+    },
+    {
+      "sourceHash": "0b1a5eb0dd5c551253cdb31fe9b44fc9170632eefd9f9a710256032318557b45",
+      "status": "available",
+      "kind": "removed",
+      "area": "Web app",
+      "component": "AI Chat",
+      "text": "Project chat no longer runs the build value check.",
+      "date": "2026-12-14"
+    },
+    {
+      "sourceHash": "2bc3fd92c7a754befb0a6e789dd05840c9081cf5228018aa888a5c9b959259c9",
+      "status": "available",
+      "kind": "feature",
+      "area": "Web app",
+      "component": "AI Chat",
+      "text": "You can ask about a schedule printed in groups in a PDF and get its rows, without a subtotal counted twice.",
+      "date": "2026-12-14"
+    },
+    {
+      "sourceHash": "629768a2f781014d047e9b81ee8dd294be87cfd5b2d285e3641b9c164395d904",
+      "status": "landed",
+      "kind": "fix",
+      "area": "Integrations",
+      "component": "Cloud integrations",
+      "text": "ProjectWise sync lists only the latest version of a document, and detects a change by the file's modified time.",
+      "date": "2026-12-14"
+    },
+    {
+      "sourceHash": "b15c03e0bec35913abb2b2326358f39013ee99fa276e54a9c27016c2f901674e",
+      "status": "landed",
+      "kind": "feature",
+      "area": "Developer platform",
+      "component": "Custom apps",
+      "text": "A self-hosted Speckle Next server can pin the sign-in address for its Speckle connection.",
+      "date": "2026-12-14"
+    },
+    {
+      "sourceHash": "3f1dce93cf35572f8a96945147e4d21bfe576fe34e47c648fb3c58ac2eab2726",
+      "status": "available",
+      "kind": "feature",
+      "area": "Web app",
+      "component": "Data Validation",
+      "text": "In Clash settings, the [suggested checks](/checks/make-a-check) card shows the last run, takes guidance before the first, and names who can turn AI on.",
+      "date": "2026-12-14"
+    },
+    {
+      "sourceHash": "233de1c1bfd46864fb564d6911d9b6e22d2fa52a9bb45fe7197fbd6e74a8933b",
+      "status": "available",
+      "kind": "fix",
+      "area": "Web app",
+      "component": "Data Validation",
+      "text": "Reloading a draft keeps the model version it started on, and a save over a newer draft is refused.",
+      "date": "2026-12-14"
+    },
+    {
+      "sourceHash": "3b1bc2c6cd583881fb4f43bfc455a75d8cbdc14d0bbaef3aa2aa40dd923dbc80",
+      "status": "available",
+      "kind": "improvement",
+      "area": "Web app",
+      "component": "Data Validation",
+      "text": "Check names may repeat, and an unpublished check is visible only to the person drafting it.",
+      "date": "2026-12-14"
+    },
+    {
+      "sourceHash": "a8d4e4ebf111baac6fdab223bb24c55a1b604d1b271c0f93b1b0ea252c4c03b6",
+      "status": "available",
+      "kind": "improvement",
+      "area": "Web app",
+      "component": "Data Validation",
+      "text": "\"Nothing matched\" and \"Some rules matched nothing\" rank below Passing.",
+      "date": "2026-12-14"
+    },
+    {
+      "sourceHash": "6ff447e9975c15b23eae00b573f22f8fc83574a9373a2ee881d50bf6cff22233",
+      "status": "landed",
+      "kind": "fix",
+      "area": "Server",
+      "component": "File sync",
+      "text": "A file in a synced folder counts as a new revision when its size or modified time changes, not by a content hash.",
+      "date": "2026-12-14"
+    },
+    {
+      "sourceHash": "decc02f5d99780e2f6956fc96556cdab55b6551f45f6de52faf9e34bb3e3caa5",
+      "status": "available",
+      "kind": "fix",
+      "area": "Web app",
+      "component": "Model Viewer",
+      "text": "A double click that steps into an object no longer flashes it selected.",
+      "date": "2026-12-14"
+    },
+    {
+      "sourceHash": "62d4dc1fad356a0c87639aee4953b7dd039d3ab7c104dce4c5f76d6f47ebac0d",
+      "status": "available",
+      "kind": "improvement",
+      "area": "Web app",
+      "component": "Projects, Models and Versions",
+      "text": "Several models dropped on Data upload together, and their progress stays visible when a filter hides their rows.",
+      "date": "2026-12-14"
+    },
+    {
+      "sourceHash": "56be3f66bdf02b616575013608c5de9e385c8fae622d7b553688be6b2cb9a603",
+      "status": "available",
+      "kind": "fix",
+      "area": "Web app",
+      "component": "Projects, Models and Versions",
+      "text": "The Revit link check stays on screen while a cloud model is read, and you can skip it.",
+      "date": "2026-12-14"
+    },
+    {
+      "sourceHash": "ef34746738c73c1c815c147867ab354c53ccdca44ced1dcf2797612f65cc2c5a",
+      "status": "available",
+      "kind": "feature",
+      "area": "Web app",
+      "component": "Workflows",
+      "text": "Clash shows what a new version changed between a project's models, what to look at first, and you can ask about that run. A workspace admin can hide Clash from the project menu.",
+      "date": "2026-12-13"
+    },
+    {
+      "sourceHash": "ef0540e507bb60ad968406155cd3fb761c3e7468b4d5534b7ae327e5ca770564",
+      "status": "available",
+      "kind": "feature",
+      "area": "Web app",
+      "component": "AI Chat",
+      "text": "A chat question waits for a pick, and the models you pick stay on the card as chips you can open.",
+      "date": "2026-12-12"
+    },
+    {
+      "sourceHash": "3868524b537943e53bc48a9f32f79f5663ae370af8e9f54233a6e3edc509cd31",
+      "status": "available",
+      "kind": "improvement",
+      "area": "Web app",
+      "component": "AI Chat",
+      "text": "A shared chat shows answered questions as cards, and Share says Copied only after the link is copied.",
+      "date": "2026-12-12"
+    },
+    {
+      "sourceHash": "311e03480bf0abe04e1a44940c017d35f58aa7441a96810c69ecc53a78cb4567",
+      "status": "available",
+      "kind": "feature",
+      "area": "Web app",
+      "component": "AI Chat",
+      "text": "A chat answer or a report can show its figures as one table, with tabs, a total and a download of every row to Excel.",
+      "date": "2026-12-12"
+    },
+    {
+      "sourceHash": "cc7d40ab1a946854f321ec89576798f3fc1505c6256a70446d7f7e81959d9c0f",
+      "status": "available",
+      "kind": "improvement",
+      "area": "Web app",
+      "component": "AI Chat",
+      "text": "An answer names a model version as v3, not its id.",
+      "date": "2026-12-12"
     }
   ]
 }

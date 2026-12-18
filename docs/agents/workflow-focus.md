@@ -38,7 +38,7 @@ Naming those artefacts here does not move their guides. There is no Chat group, 
 - Lead with the outcome, then the steps. The feature name is the label on the control.
 - Reader nouns: Report, Check, Transform, Audit, Agents. Say Report where the product says report.
 - Checks and Transforms are Beta. The page opens with `<Badge>Beta</Badge>`.
-- Clash triage and programme validation are one status sentence on the check page until the product has them. Schedules and releases are one status sentence on the report page until the product has them. The page for each comes when it exists.
+- Clash and Requirements are one sentence on the check page, naming their sidebar rows, until each has its own guide. Schedules and releases are one status sentence on the report page until the product has them. The page for each comes when it exists.
 - One topic, one page. Use this order when deciding which guide comes next. A migration of an existing surface page stays on that page. A new Speckle Next guide takes its place in the order above.
 
 ## The product feature and the situation guides

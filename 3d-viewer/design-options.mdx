@@ -1,28 +1,35 @@
 ---
 title: Choose which Revit design option the viewer shows
 sidebarTitle: Design options
-description: 'Show a different option from each Revit design option set in the 3D viewer, go back to the primary options, and keep a choice in a saved view.'
+description: 'Show one option from each Revit design option set in the 3D viewer instead of every option at once, or show the primary options in one step.'
 tag: 'Next'
 ---
 
-Review the alternatives in a Revit model without going back to Revit: the **Design options** tab
-in the 3D viewer shows the option you pick from each design option set. The published model does
-not change. You change only what the viewer shows.
+A Revit model with design options opens with every option showing at once, overlapping. Use the
+**Design options** tab in the 3D viewer to show one option from each set, so you can review the
+alternatives without going back to Revit. Your picks change only what you see. The published model
+does not change.
 
 A design option set holds alternatives for one part of the design: several options, one of them
 marked primary. When you publish a Revit model, each element records its design option, the set
 that option belongs to, and whether that option is the primary.
 
-## Open the Design options tab
+## Spot a model with design options
 
-{/* IMAGE_PRERELEASE: speckle-next jbr/design-options-picker-prototype@f8b4129434 — recheck against the released UI. */}
+The first time you open a model with design options in a session, a notice says **This model
+contains Revit design options, shown overlapping.** Select **Show primaries** to show the primary
+option of every set, or **Design options** to open the tab.
+
+{/* IMAGE_PRERELEASE: speckle-next jbr/design-options-picker-prototype@3e6c989ca1 — recheck against the released UI. */}
 
 <Frame>
   <img
-    src="/images/3d-viewer/design-options/panel-primary-options.png"
-    alt="Design options tab reading Primary options, with a host model and a linked model, each listing its design option sets and options with element counts and the primary marked."
+    src="/images/3d-viewer/design-options/notice-overlapping.png"
+    alt="Notice reading This model contains Revit design options, shown overlapping, with Show primaries and Design options buttons."
   />
 </Frame>
+
+## Open the Design options tab
 
 <Steps>
   <Step title="Open the model in 3D">
@@ -30,125 +37,129 @@ that option belongs to, and whether that option is the primary.
   </Step>
   <Step title="Select Design options">
     In the panel beside the 3D view, select the **Design options** tab. It can sit under **More**.
-    You should see **Primary options** in the tab header.
+    You should see **All options** in the tab header.
   </Step>
 </Steps>
 
-The tab lists each Revit model in the scene. The host model has a box icon and each linked model a
-link icon. The number beside a model is how many of its elements are shown. Under each model are
-its design option sets. A set row names the option it shows. Select a set row to fold or unfold its
-options.
+{/* IMAGE_PRERELEASE: speckle-next jbr/design-options-picker-prototype@3e6c989ca1 — recheck against the released UI. */}
 
-## Show another option
+<Frame>
+  <img
+    src="/images/3d-viewer/design-options/panel-all-options.png"
+    alt="Design options tab reading All options, with one model of 3 sets, each reading All options (overlapping). Options list their element counts and mark the primary; one primary has no elements in this publish, and one set reads No options in this set."
+  />
+</Frame>
+
+The tab lists each loaded model that has design options, with its number of sets. Under each model
+are its sets. A set row names what it shows: **All options (overlapping)** until you pick an
+option. Select a set row to fold or unfold its options.
+
+Each option shows its number of elements, and **primary** marks the set's primary option:
+
+- An option with no elements in the loaded version reads **no elements in this publish**.
+- A primary with no elements adds **Picking it shows nothing for this set.**
+- A set with nothing to pick reads **No options in this set**.
+
+When no loaded model has design options, the tab says **No design options in the loaded models.**
+Sets appear for Revit models published with design option data.
+
+## Show one option
 
 <Steps>
   <Step title="Find the set">
-    Find the set in its model. Its options are listed under it, each with its number of elements.
-    **primary** marks the set's primary option, and **empty** marks an option with no elements.
+    Find the set in its model. Its options are listed under it, with **All options (overlapping)**
+    first.
   </Step>
   <Step title="Pick an option">
-    Select the option you want to see. The viewer shows it instead of the set's other options, and
-    the set row names it.
+    Select the option you want to see. The set row names it, and the viewer hides the set's other
+    options.
   </Step>
 </Steps>
 
-{/* IMAGE_PRERELEASE: speckle-next jbr/design-options-picker-prototype@f8b4129434 — recheck against the released UI. */}
+{/* IMAGE_PRERELEASE: speckle-next jbr/design-options-picker-prototype@3e6c989ca1 — recheck against the released UI. */}
 
 <Frame>
   <img
     src="/images/3d-viewer/design-options/option-picked.png"
-    alt="Design options tab reading 1 set off primary, with a non-primary option picked in one set, a dot on the tab, and the line about shown and hidden elements and the note about joins and room areas at the bottom."
+    alt="Design options tab reading 30 hidden by design options, with one option picked in the first set and the other sets still showing all options."
   />
 </Frame>
 
-The tab header counts the sets that are not on their primary, for example **1 set off primary**,
-and a dot shows on the tab. The line at the bottom of the panel says how many elements your pick
-shows and hides.
-Elements in the main model, outside any design option, always show.
+The tab header counts the objects your picks hide in the 3D view, for example **30 hidden by
+design options**, and a dot shows on the tab. This count can differ from the element counts beside
+the options. To show every option of a set again, select its **All options (overlapping)** row.
 
-<Note>
-  Joins and room areas were calculated in Revit against the primary options. The panel shows this
-  reminder while any set shows another option.
-</Note>
+Elements in the main model, outside any design option, always show. So do elements with no design
+option data, such as elements from a linked model.
 
-## Go back to the primary options
+## Show the primaries or every option
 
-Select **Back to primaries**, the reset icon in the tab header. Every set in every model shows its
-primary option again. The line at the bottom of the panel says how many sets were reset. Select
-**Undo** in that line to bring your choices back.
+The tab header has two icon buttons:
 
-**Back to primaries** is unavailable while every set already shows its primary.
+- **Show primaries**, the star, picks the primary option of every set in every loaded model.
+- **Show all options**, the stacked layers, removes every pick, so each set shows all its options
+  again. It is unavailable while nothing is picked.
 
-## Keep a choice in a saved view or issue
+After either one, **Undo Show primaries** or **Undo Show all options** appears at the top of the tab.
+Select it to bring back your earlier picks.
 
-A [saved view](/3d-viewer/saved-views) or an [issue](/3d-viewer/issues) you create keeps your
-design option choices for the version it is saved on. Loading another version of the model starts
-from that version's primary options.
-
-When you open a saved view, the panel names it. Sets marked **from view** use the view's choice.
-Change one and you change only what you see, until you save the view again. See [Manage a
-view](/3d-viewer/saved-views#manage-a-view).
-
-{/* IMAGE_PRERELEASE: speckle-next jbr/design-options-picker-prototype@f8b4129434 — recheck against the released UI. */}
+{/* IMAGE_PRERELEASE: speckle-next jbr/design-options-picker-prototype@3e6c989ca1 — recheck against the released UI. */}
 
 <Frame>
   <img
-    src="/images/3d-viewer/design-options/opened-from-saved-view.png"
-    alt="Design options tab opened from a saved view, naming the view, with two set rows marked from view."
+    src="/images/3d-viewer/design-options/show-primaries.png"
+    alt="Design options tab after Show primaries: the header reads 274 hidden by design options, Undo Show primaries is at the top, and two sets name their primary options."
   />
 </Frame>
 
-### When a saved view no longer matches the version
+## See what your picks hide
 
-Options and sets change between versions. When a saved view's choices no longer match the loaded
-version, the panel lists each one that does not:
+The counts beside the version in the 3D view include what your picks hide, for example **30 by
+design options**. Select it to open the **Design options** tab. The **hidden** count beside it
+includes those objects too.
 
-- **An option was renamed.** The panel gives the new name and the set row is marked **renamed**.
-  The view's choice still applies.
-- **An option was deleted.** The set shows its primary instead and the row is marked **saved option
-  gone**.
-- **A set was deleted.** The view's choice for that set is ignored.
-
-Save the view again to drop the choices that no longer exist.
-
-{/* IMAGE_PRERELEASE: speckle-next jbr/design-options-picker-prototype@f8b4129434 — recheck against the released UI. */}
+{/* IMAGE_PRERELEASE: speckle-next jbr/design-options-picker-prototype@3e6c989ca1 — recheck against the released UI. */}
 
 <Frame>
   <img
-    src="/images/3d-viewer/design-options/saved-view-mismatch.png"
-    alt="Design options tab opened from a saved view whose choices do not match the loaded version: one option renamed, one option gone with its set showing the primary, and one set gone."
+    src="/images/3d-viewer/design-options/readout-by-design-options.png"
+    alt="Counts beside the version: 8,967 shown, 30 hidden, and 30 by design options."
   />
 </Frame>
 
-## Review a version published from one Revit view
+**Show all** and **Reset filters** on the toolbar leave your picks in place. When your picks still
+hide objects, a note says so, for example **Design option picks still hide 30 objects.** Select
+**Show all options** on the note to remove the picks too.
 
-A version published with the **By View** method holds only what that Revit view showed. See
-[Choose what a publish includes](/connectors/next/revit#choose-what-a-publish-includes). The panel
-names the Revit view and lists each set with the option the view showed. You cannot pick another
-option, and **Back to primaries** is unavailable. The tab header still counts each set where the
-view showed an option other than the primary.
+## When picks reset
 
-{/* IMAGE_PRERELEASE: speckle-next jbr/design-options-picker-prototype@f8b4129434 — recheck against the released UI. */}
+Picks belong to the version you have loaded:
 
-<Frame>
-  <img
-    src="/images/3d-viewer/design-options/version-from-revit-view.png"
-    alt="Design options tab for a version published from one Revit view, naming the view, with each set showing the option the view showed and nothing to pick."
-  />
-</Frame>
+- **Another version.** Loading another version of the model starts over with every option showing.
+  The tab, or a note when the tab is closed, says **Design option picks reset for this version.**
+- **Saved views, issues and links.** These do not keep design option picks. Someone who opens them
+  sees every option.
+- **Comparing versions.** Picks apply to the loaded version, not to the version it is compared
+  with.
 
-To compare other options, the model owner publishes the full model with the **Entire model**
-method.
+## Models published from one view or a selection
+
+A model published from a single Revit view, or from a selection, holds only part of the model. Its
+options can have no elements, and the tab says so under the model, for example **Published from a
+single Revit view: options outside it may have no elements here.** You can still pick options. See
+[Choose what a publish includes](/connectors/next/revit#choose-what-a-publish-includes).
 
 ## FAQ
 
 <AccordionGroup>
-  <Accordion title="Does picking an option change the model for other people?">
-    No. The published model stays as it is, and other people still see the primary options. To share
-    your choice, save a view or create an issue while it shows.
+  <Accordion title="Why does a set show nothing after Show primaries?">
+    Its primary option has no elements in this publish. In the tab, that option says **Picking it
+    shows nothing for this set.** When the tab is closed, a note names the set. Pick another option,
+    or select **All options (overlapping)**.
   </Accordion>
-  <Accordion title="What happens when the primary option changes in a newer version?">
-    Loading the newer version shows its primary options. The line at the bottom of the panel names
-    each set whose primary changed, and each set that was reset from your earlier choice.
+  <Accordion title="Why is there no Design options button on the notice?">
+    The button appears only when the **Design options** tab is in your layout. A layout you arranged
+    before the tab existed can leave it out. Select **Reset layout** in **Settings** → **Layout** to
+    get it back. See [Arrange panels](/3d-viewer/interface-nav#arrange-panels).
   </Accordion>
 </AccordionGroup>

@@ -20,12 +20,12 @@ The first time you open a model with design options in a session, a notice says 
 Revit design options. The primary options are shown.** Select **Design options** on the notice to
 open the tab.
 
-{/* IMAGE_PRERELEASE: speckle-next jbr/design-options-picker-prototype@2b167472f7 — recheck against the released UI. */}
+{/* IMAGE_PRERELEASE: speckle-next jbr/design-options-picker-prototype@47a55df5e7 — recheck against the released UI. */}
 
 <Frame>
   <img
     src="/images/3d-viewer/design-options/notice-primaries.png"
-    alt="Notice reading This model has Revit design options. The primary options are shown. Pick others in the Design options panel, with a Design options button."
+    alt="Notice reading This model has Revit design options. The primary options are shown. Pick others in the Design options tab, with a Design options button."
   />
 </Frame>
 
@@ -41,7 +41,7 @@ open the tab.
   </Step>
 </Steps>
 
-{/* IMAGE_PRERELEASE: speckle-next jbr/design-options-picker-prototype@2b167472f7 — recheck against the released UI. */}
+{/* IMAGE_PRERELEASE: speckle-next jbr/design-options-picker-prototype@47a55df5e7 — recheck against the released UI. */}
 
 <Frame>
   <img
@@ -56,7 +56,7 @@ every option. Select a set row to fold or unfold its options.
 
 Each option shows its number of elements, and **primary** marks the set's primary option:
 
-- An option with no elements in the loaded version reads **no elements in this publish**.
+- An option with no elements in the loaded version reads **0 elements**.
 - A primary with no elements adds **No elements in this publish: the set shows nothing while it is
   picked.**
 - A set with nothing to pick reads **No options in this set**.
@@ -77,26 +77,25 @@ Sets appear for Revit models published with design option data.
   </Step>
 </Steps>
 
-{/* IMAGE_PRERELEASE: speckle-next jbr/design-options-picker-prototype@2b167472f7 — recheck against the released UI. */}
+{/* IMAGE_PRERELEASE: speckle-next jbr/design-options-picker-prototype@47a55df5e7 — recheck against the released UI. */}
 
 <Frame>
   <img
     src="/images/3d-viewer/design-options/option-picked.png"
-    alt="Design options tab with Glass box picked in the Entrance set, which now names Glass box, while Facade keeps Curtain wall · primary."
+    alt="Design options tab reading 234 hidden, with Glass box picked in the Entrance set, which now names Glass box, while Facade keeps Curtain wall · primary."
   />
 </Frame>
 
-Beside the switch, the tab counts the objects your picks hide in the 3D view, for example **234
-hidden by design options**, and a dot shows on the tab. This count can differ from the element
-counts beside the options. To show every option of one set, select its **All options
-(overlapping)** row.
+At the top of the tab, a count shows the objects your picks hide in the 3D view, for example **234
+hidden**, and a dot shows on the tab. This count can differ from the element counts beside the
+options. To show every option of one set, select its **All options (overlapping)** row.
 
 Elements in the main model, outside any design option, always show. So do elements with no design
 option data, such as elements from a linked model.
 
 ## Go back to the primaries or show every option
 
-Two icon buttons sit at the end of the tab's toolbar:
+Two icon buttons sit at the end of that count's row:
 
 - **Show primaries**, the star, picks the primary option of every set in every loaded model. It is
   unavailable while the primaries are already shown.
@@ -106,7 +105,7 @@ Two icon buttons sit at the end of the tab's toolbar:
 After either one, **Undo Show primaries** or **Undo Clear picks** appears at the top of the tab.
 Select it to bring back your earlier picks.
 
-{/* IMAGE_PRERELEASE: speckle-next jbr/design-options-picker-prototype@2b167472f7 — recheck against the released UI. */}
+{/* IMAGE_PRERELEASE: speckle-next jbr/design-options-picker-prototype@47a55df5e7 — recheck against the released UI. */}
 
 <Frame>
   <img
@@ -117,8 +116,8 @@ Select it to bring back your earlier picks.
 
 ## Turn design options off
 
-**Apply design options**, the first switch in the tab's toolbar, is on when you open the viewer.
-Turn it off to see every option at once without losing your picks:
+**Apply design options**, the switch on its own row under the count, is on when you open the
+viewer. Turn it off to see every option at once without losing your picks:
 
 - Every option of every set shows in the 3D view.
 - Your picks stay checked in the tab, but you can't change them. **Show primaries** and **Clear
@@ -128,12 +127,12 @@ Turn it off to see every option at once without losing your picks:
 
 Turn **Apply design options** back on to see your picks again.
 
-{/* IMAGE_PRERELEASE: speckle-next jbr/design-options-picker-prototype@2b167472f7 — recheck against the released UI. */}
+{/* IMAGE_PRERELEASE: speckle-next jbr/design-options-picker-prototype@47a55df5e7 — recheck against the released UI. */}
 
 <Frame>
   <img
     src="/images/3d-viewer/design-options/panel-off.png"
-    alt="Design options tab with Apply design options off: the line about design options being off sits above the sets, and Canopy and Curtain wall stay checked as the picks."
+    alt="Design options tab reading Design options off, with Apply design options off: the line about design options being off sits above the sets, and Canopy and Curtain wall stay checked as the picks."
   />
 </Frame>
 
@@ -143,7 +142,7 @@ The counts beside the version in the 3D view include what your picks hide, for e
 design options**. Select it to open the **Design options** tab. The **hidden** count beside it
 includes those objects too.
 
-{/* IMAGE_PRERELEASE: speckle-next jbr/design-options-picker-prototype@2b167472f7 — recheck against the released UI. */}
+{/* IMAGE_PRERELEASE: speckle-next jbr/design-options-picker-prototype@47a55df5e7 — recheck against the released UI. */}
 
 <Frame>
   <img
@@ -155,7 +154,7 @@ includes those objects too.
 While **Apply design options** is off and you have picks, the counts read **Design options off**
 instead.
 
-{/* IMAGE_PRERELEASE: speckle-next jbr/design-options-picker-prototype@2b167472f7 — recheck against the released UI. */}
+{/* IMAGE_PRERELEASE: speckle-next jbr/design-options-picker-prototype@47a55df5e7 — recheck against the released UI. */}
 
 <Frame>
   <img
@@ -178,7 +177,7 @@ In the **Share** menu, **Download USDZ** opens two choices:
 **Visible scene** is on offer as soon as a model with design options opens, because the primaries
 hide the other options. It is also on offer when you hide, isolate or filter objects yourself.
 
-{/* IMAGE_PRERELEASE: speckle-next jbr/design-options-picker-prototype@2b167472f7 — recheck against the released UI. */}
+{/* IMAGE_PRERELEASE: speckle-next jbr/design-options-picker-prototype@47a55df5e7 — recheck against the released UI. */}
 
 <Frame>
   <img
@@ -218,7 +217,7 @@ single Revit view: options outside it may have no elements here.** You can still
     picked.** Pick another option, or select **All options (overlapping)**.
   </Accordion>
   <Accordion title="Why can't I pick an option?">
-    **Apply design options** is off. Turn it on in the tab's toolbar to change your picks.
+    **Apply design options** is off. Turn it on near the top of the tab to change your picks.
   </Accordion>
   <Accordion title="Why is there no Design options button on the notice?">
     The button appears only when the **Design options** tab is in your layout. A layout you arranged

@@ -131,6 +131,33 @@ includes those objects too.
 hide objects, a note says so, for example **Design option picks still hide 30 objects.** Select
 **Show all options** on the note to remove the picks too.
 
+## Download a USDZ with your picks
+
+When your picks hide part of a model, **Download USDZ** in the **Share** menu reads **Chosen design
+options or all options** and opens a menu:
+
+- **Whole model · chosen design options** downloads the whole model without the options your picks
+  hide. The file is named after the model with `-chosen-design-options.usdz` at the end.
+- **Whole model · all options** downloads everything, with the options overlapping. Your picks stay
+  as they are in the viewer.
+- **Visible scene** downloads only what is visible. It appears when you have also hidden, isolated
+  or filtered objects yourself, and the result differs from the chosen design options file. It also
+  leaves out the hidden options, and its file name ends the same way.
+
+{/* IMAGE_PRERELEASE: speckle-next jbr/design-options-picker-prototype@467f6517ad — recheck against the released UI. */}
+
+<Frame>
+  <img
+    src="/images/3d-viewer/design-options/usdz-download-choices.png"
+    alt="Share menu with Download USDZ reading Chosen design options or all options, open to Whole model · chosen design options and Whole model · all options. The Design options tab beside it reads 30 hidden by design options, with Glass box picked in the Entrance set."
+  />
+</Frame>
+
+The message after the download ends with **· chosen design options** or **· all design options**,
+so you can tell which file you have. With no picks, **Download USDZ** downloads the whole
+model, or offers **Whole model** and **Visible scene** when you have hidden, isolated or filtered
+objects.
+
 ## When picks reset
 
 Picks belong to the version you have loaded:

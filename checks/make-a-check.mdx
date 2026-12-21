@@ -1,7 +1,7 @@
 ---
 title: Start a check that runs on new versions of its models
 sidebarTitle: Make a check
-description: Choose Check in the picker, try the rules on one model, then publish the models the check runs on.
+description: Set up and try your rules, then publish the check so it runs when those models get new versions.
 tag: 'Next'
 ---
 
@@ -57,6 +57,35 @@ A design review, a quantity takeoff, or another job is in [Situations](/situatio
   The chat may also ask **Which models should it run on**. Those models preview beside the chat.
   They fill **Runs on**, and you can change them before you publish.
 </Note>
+
+## Edit rule conditions
+
+{/* IMAGE_PLACEHOLDER: Check rule editor — a scope group set to Any of with + Condition visible, and a negated check condition with its not badge and … menu open. */}
+
+Group conditions in the rule editor when you want to include several kinds of elements or test several requirements at once. Every **scope** row must match for an element to be included. The **check** row decides whether each included element passes or fails.
+
+### Group conditions
+
+Open the **…** menu (**Condition actions**) on a scope or check row. For example, to include both doors and windows, start with a scope row for doors, choose **Add alternative (or)**, and set the new condition to windows. The **Any of** group matches elements in either category.
+
+Use **Add requirement (and)** to require both conditions. If the surrounding rows already require every condition, this adds a row alongside the current one. Otherwise, it creates an **All of** group. Use the selector at the top of the group to change its mode. Select **+ Condition** inside the group to add another condition in that mode.
+
+| Mode           | When the group matches                 |
+| -------------- | -------------------------------------- |
+| **All of**     | Every condition matches.               |
+| **Any of**     | At least one condition matches.        |
+| **None of**    | Zero conditions match.                 |
+| **Not all of** | At least one condition fails to match. |
+
+You can nest groups up to two levels deep. The rule summary uses parentheses to show which conditions belong together when groups are combined. The menu offers **Ungroup** when moving the conditions up a level keeps the same logic.
+
+### Negate a condition
+
+Choose **Negate (not)** from the condition's **…** menu. The row shows a **not** badge. Choose **Remove negation** to undo it. To test that text does not contain `TEMP`, negate **Contains** with the value `TEMP`. To test that text does not start with `TEMP`, negate **Matches** with the pattern `^TEMP.*`.
+
+A negated comparison can also match elements that lack the property. For example, a negated check on **Fire Rating** can say **Elements with no Fire Rating pass.** To require the property as well, choose **Fail elements with no Fire Rating** on the check row, **Skip elements with no Fire Rating** on a scope row, or **Require Fire Rating** inside a group. The editor adds a condition that requires **Fire Rating** to be present.
+
+Select **Run** on the edited rule to see the updated verdicts on your preview model.
 
 ## Publish the check
 

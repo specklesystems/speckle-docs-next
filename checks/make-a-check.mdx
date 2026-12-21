@@ -74,7 +74,10 @@ Publishing the first time turns the check on. A new version of any model under *
 
 In the editor header, open the **…** menu named **More for this check**, then select **Open the check**. On that page, point at the switch. It reads **On: new versions of its models run it**. Turn it off and it reads **Off: new versions are not checked**.
 
-<Note>A check runs on at most 100 models.</Note>
+<Note>
+  A check runs on at most 150 models. Choose more under **Runs on** and the dialog says how many to
+  remove before it publishes.
+</Note>
 
 Read what failed on [Read check results](/checks/read-check-results).
 
@@ -84,5 +87,16 @@ Read what failed on [Read check results](/checks/read-check-results).
   <Accordion title="What if a chosen model has no version">
     In the editor, a model with no version says **This model has no versions yet.** Pick a model
     that has a version to try the rules.
+  </Accordion>
+  <Accordion title="Why does a check run on at most 150 models">
+    The limit keeps each check quick and dependable. Every model adds work each time the check runs,
+    so one check on hundreds of models takes longer to finish and its results are harder to read. A
+    project can have as many checks as you need. For a large project, make several checks, each on
+    its own set of models, such as one per building, discipline or package.
+  </Accordion>
+  <Accordion title="What if I ask the chat for more than 100 models">
+    The chat sets at most 100 models for a check, though a check runs on up to 150. Let the chat set
+    up to 100, then add the rest under **Runs on** when you publish. To change the models of a check
+    on more than 100, choose them under **Runs on** too.
   </Accordion>
 </AccordionGroup>

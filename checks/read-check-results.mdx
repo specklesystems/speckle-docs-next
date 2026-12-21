@@ -42,7 +42,15 @@ In the results table, hover over **Nothing matched** or focus the cell with the 
 
 The note can name a property that no element in the model has when every match requires it. A property used only inside an **Any of**, **None of**, or **Not all of** group, or only in a negated condition, cannot explain an empty result on its own. When the check cannot determine a cause, the note says only **0 elements matched.**
 
+A rule that reads a [file or model value](/checks/make-a-check#check-the-file-or-model) judges no elements when the model lacks a value that its check requires. A version published from a connector has no file name, for example.
+
 If you expected elements to match, [review the scope rows and groups](/checks/make-a-check#edit-rule-conditions) and compare them with the properties on that model version.
+
+## Read a model rule
+
+A rule that [judges the model once](/checks/make-a-check#judge-the-model-once) shows **Failed** or a passing mark instead of an element count. It lists no objects and selects nothing in **3D**.
+
+**Not judged** means the model has no value for what the rule checks, or the rule scope leaves the model out.
 
 ## Show a failing object
 

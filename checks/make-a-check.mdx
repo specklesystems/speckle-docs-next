@@ -85,7 +85,39 @@ Choose **Negate (not)** from the condition's **…** menu. The row shows a **not
 
 A negated comparison can also match elements that lack the property. For example, a negated check on **Fire Rating** can say **Elements with no Fire Rating pass.** To require the property as well, choose **Fail elements with no Fire Rating** on the check row, **Skip elements with no Fire Rating** on a scope row, or **Require Fire Rating** inside a group. The editor adds a condition that requires **Fire Rating** to be present.
 
-Select **Run** on the edited rule to see the updated verdicts on your preview model.
+Select **Run** on the edited rule to see the updated verdicts on your preview model. A rule that reads a [file or model value](#check-the-file-or-model) is judged only when the published check runs.
+
+## Check the file or model
+
+{/* IMAGE_PLACEHOLDER: Check rule editor — an expanded rule with Checks set to The model, and the property picker open showing file name, file extension, model name and source application. */}
+
+Use these values to enforce a naming convention, or to limit which files a model may come from. Each one is shared by the whole model:
+
+| Value                  | What it reads                                                     |
+| ---------------------- | ----------------------------------------------------------------- |
+| **file name**          | The name of the file the version came from.                       |
+| **file extension**     | The extension of that file, in lower case without the dot: `rvt`. |
+| **model name**         | The name of the model.                                            |
+| **source application** | The application that made the version.                            |
+
+<Note>
+  A version published from a connector has no file name or file extension. Check **model name** if
+  your models arrive through connectors.
+</Note>
+
+### Judge the model once
+
+Expand the rule and set **Checks** to **The model**. The rule then passes or fails each model as a whole. For example, set the check to **file name**, **Matches**, `MEP_*`.
+
+A model rule reads only the four values above. It cannot use **Equals property**, **Equals template**, or related objects. Switching an existing rule to **The model** removes its related objects.
+
+### Judge each element by its file
+
+Keep **Checks** on **Each element** and choose one of the four values as a condition. Every element takes the value of its model, so a check of **file name** **Matches** `MEP_*` fails every element from a wrongly named file. You can then find those elements in **3D**.
+
+To require an element property to appear in the file name, choose **Equals template** on **file name** and turn on regex. Enter a pattern such as `^{{discipline}}_.*$`, then bind `discipline` to the element property.
+
+If a model has no value that the check requires, the rule judges none of its elements. Inside an **Any of**, **None of**, or **Not all of** group, or in a negated condition, a missing value counts as no match instead. A negated file name check therefore passes on a version published from a connector.
 
 ## Publish the check
 

@@ -1,13 +1,13 @@
 ---
-title: Read what each model and each rule failed in a check
+title: Find which elements failed each rule in a check run
 sidebarTitle: Read results
-description: Select a check to see each model against each rule, then select a failing object in the 3D.
+description: See how each model did against each rule and locate failing objects in 3D.
 tag: 'Next'
 ---
 
 <Badge>Beta</Badge>
 
-A check result shows each model against each rule, so you can see what failed before you look at the object. Select an object row and the **3D** on that model selects it and zooms to it.
+A check result shows which rules failed on each model. Select a failing object in the results to highlight it and zoom to it in **3D**.
 
 Start the check on [Make a check](/checks/make-a-check).
 
@@ -35,6 +35,14 @@ Start the check on [Make a check](/checks/make-a-check).
 </Note>
 
 <Tip>Select **Run** on the check to run it now.</Tip>
+
+## Find why a rule matched nothing
+
+In the results table, hover over **Nothing matched** or focus the cell with the keyboard. **0 elements matched.** means the rule judged zero elements in that model.
+
+The note can name a property that no element in the model has when every match requires it. A property used only inside an **Any of**, **None of**, or **Not all of** group, or only in a negated condition, cannot explain an empty result on its own. When the check cannot determine a cause, the note says only **0 elements matched.**
+
+If you expected elements to match, [review the scope rows and groups](/checks/make-a-check#edit-rule-conditions) and compare them with the properties on that model version.
 
 ## Show a failing object
 

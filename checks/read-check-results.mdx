@@ -36,6 +36,21 @@ Start the check on [Make a check](/checks/make-a-check).
 
 <Tip>Select **Run** on the check to run it now.</Tip>
 
+## Find the most important failures
+
+The author of a check can [set a priority](/checks/make-a-check#set-rule-priority) on each rule. Once any rule is High or Low:
+
+- rules show **High**, **Med**, or **Low**
+- failed rules come first, from High to Low, in rule lists and in the columns of the results table
+
+{/* IMAGE_PLACEHOLDER: Check page — the high-priority failed line and All priorities above the rule list, with a failed High rule first. */}
+
+When a check has High rules, a line also says how many failed, for example **2 high-priority rules failed in 3 models**. It says too when a high-priority rule found nothing to check, or when a model was not read.
+
+To narrow a rule list, select **All priorities** above it and untick the priorities to hide. Select **Show all** to bring the rules back. The filter changes only the list, not the pass rate or a BCF export.
+
+<Note>A shared link shows the priorities the run had when it started.</Note>
+
 ## Find why a rule matched nothing
 
 In the results table, hover over **Nothing matched** or focus the cell with the keyboard. **0 elements matched.** means the rule judged zero elements in that model.

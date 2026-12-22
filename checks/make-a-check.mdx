@@ -119,6 +119,18 @@ To require an element property to appear in the file name, choose **Equals templ
 
 If a model has no value that the check requires, the rule judges none of its elements. Inside an **Any of**, **None of**, or **Not all of** group, or in a negated condition, a missing value counts as no match instead. A negated file name check therefore passes on a version published from a connector.
 
+## Set rule priority
+
+Give the rules that matter most a higher priority, so their failures come first in the results. Each rule is **High priority**, **Medium priority** (the default), or **Low priority**. Priority does not change a verdict or the pass rate.
+
+{/* IMAGE_PLACEHOLDER: Check editor — one rule selected in the rule list, its priority menu open on High priority, Medium priority and Low priority, and High and Med labels on the rules. */}
+
+To set it, select a rule in the editor and choose from the priority menu under it. The same menu sits beside each rule name when you edit rules by hand. Once any rule is High or Low, every rule shows **High**, **Med**, or **Low**.
+
+On a published check, select **Edit**, set the priorities, then publish the new version.
+
+<Tip>You can also ask the chat, for example to make your fire rating rule high priority.</Tip>
+
 ## Publish the check
 
 {/* IMAGE_PLACEHOLDER: Publish the check dialog — Name, Runs on with models chosen, and Publish. */}

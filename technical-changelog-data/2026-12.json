@@ -15,6 +15,13 @@
         "from": "2026-12-11T15:00:00Z",
         "to": "2026-12-18T15:00:00Z"
       }
+    },
+    {
+      "week": "2026-W52",
+      "window": {
+        "from": "2026-12-18T15:00:00Z",
+        "to": "2026-12-25T15:00:00Z"
+      }
     }
   ],
   "entries": [
@@ -854,6 +861,420 @@
       "component": "AI Chat",
       "text": "An answer names a model version as v3, not its id.",
       "date": "2026-12-12"
+    },
+    {
+      "sourceHash": "e7f00627ba2a45b7b7163c0619d3ad12934680c209086680734a45c9dcb71f62",
+      "status": "landed",
+      "kind": "feature",
+      "area": "Developer platform",
+      "component": "Custom apps",
+      "text": "The Speckle connection can download a project document through a signed link.",
+      "date": "2026-12-23"
+    },
+    {
+      "sourceHash": "a99dcd35ad3f1cdf013cd91aea67aee28547e9223500a0fc6faa078e3a5a7396",
+      "status": "available",
+      "kind": "fix",
+      "area": "Web app",
+      "component": "Identity and access",
+      "text": "Authorizing an app sends the session token in a header, not in the page address.",
+      "date": "2026-12-23"
+    },
+    {
+      "sourceHash": "1cfb17868fd2163b0f2825998fc3520b963fe3d88d342cd946b9f60166f6a88b",
+      "status": "available",
+      "kind": "fix",
+      "area": "Web app",
+      "component": "Projects, Models and Versions",
+      "text": "A file that became a model opens the model page.",
+      "date": "2026-12-23"
+    },
+    {
+      "sourceHash": "2448449cd235ab7e328bef1e8532e319290727b5af5081664cda243f02ec1020",
+      "status": "available",
+      "kind": "improvement",
+      "area": "Web app",
+      "component": "Projects, Models and Versions",
+      "text": "Drawings and schedules from a run appear one by one, and a failed run keeps the files already published.",
+      "date": "2026-12-23"
+    },
+    {
+      "sourceHash": "f60478f1b6394e2e9ee7bcea8ffa60fae8209560dc83de5e52827e3e88421c02",
+      "status": "available",
+      "kind": "fix",
+      "area": "Web app",
+      "component": "Workflows",
+      "text": "A workflow file downloads instead of opening as a page in the browser.",
+      "date": "2026-12-23"
+    },
+    {
+      "sourceHash": "02aa8383891bc045cf4c7f23c9a695e2d2b51d9ca8ff22150d254ef333d23c21",
+      "status": "available",
+      "kind": "fix",
+      "area": "Web app",
+      "component": "AI Chat",
+      "text": "DeepSeek looks up the model before it finishes a chat turn.",
+      "date": "2026-12-22"
+    },
+    {
+      "sourceHash": "a6c2782bf76247b56be29c3da3d19e728fbe81beb7f2d8cbfb52f9d0fe690358",
+      "status": "landed",
+      "kind": "fix",
+      "area": "Integrations",
+      "component": "Cloud integrations",
+      "text": "ProjectWise lists datasources on case-sensitive servers, and shows each datasource's display name.",
+      "date": "2026-12-22"
+    },
+    {
+      "sourceHash": "20a3378df5038e469017ab5446b6b5afd4a8d9d8769489a2cab53164f039126b",
+      "status": "landed",
+      "kind": "feature",
+      "area": "Developer platform",
+      "component": "Custom apps",
+      "text": "The Speckle connection can download a drawing PDF through a short-lived link.",
+      "date": "2026-12-22"
+    },
+    {
+      "sourceHash": "a59da9212744cc70b36ae62f43976400d54e632fa2e05097bdb98854ab57c21a",
+      "status": "available",
+      "kind": "feature",
+      "area": "Web app",
+      "component": "Data Validation",
+      "text": "A check can judge a model by its file name and other version facts.",
+      "date": "2026-12-22"
+    },
+    {
+      "sourceHash": "8e7fe2e399c49d8c916ab57bf0fc48b83ee7ab3170d9b5481c9d3c39edc5e503",
+      "status": "available",
+      "kind": "feature",
+      "area": "Web app",
+      "component": "Data Validation",
+      "text": "You can rank a check rule High, Medium or Low, from the editor or the chat.",
+      "date": "2026-12-22"
+    },
+    {
+      "sourceHash": "45d07cb706288b48f52addedc79a043a6a1db7e499ff3b9a9fafb13665d51c09",
+      "status": "available",
+      "kind": "feature",
+      "area": "Web app",
+      "component": "Data Validation",
+      "text": "The assistant can write, explain and edit grouped check conditions.",
+      "date": "2026-12-22"
+    },
+    {
+      "sourceHash": "35210d1e3e1b2c1c33f46a50dea5b37dd957f9c789215decc6772044a541a228",
+      "status": "available",
+      "kind": "fix",
+      "area": "Web app",
+      "component": "Data Validation",
+      "text": "The On switch on Checks, Transforms and related lists stays clear of the row actions.",
+      "date": "2026-12-22"
+    },
+    {
+      "sourceHash": "a7f9a357aed927db05298c190021430430c559fe07952b0424fe807dc9550344",
+      "status": "landed",
+      "kind": "feature",
+      "area": "Server",
+      "component": "Deployment and Maintenance",
+      "text": "A server admin can open an operations wall for next at ops.speckle.systems.",
+      "date": "2026-12-22"
+    },
+    {
+      "sourceHash": "74120d7ad6d0b24d165a76b28ba0fba97ab53b0d1ab10cd03fdf7d94b17a1f00",
+      "status": "available",
+      "kind": "improvement",
+      "area": "Web app",
+      "component": "Projects, Models and Versions",
+      "text": "Add data groups Sync from a CDE, Warehouses, Publish from a design app, and Take data out.",
+      "date": "2026-12-22"
+    },
+    {
+      "sourceHash": "ba73a853bc610595d6d4690baf50fbc8bc0e8a81f747e862d504d5f3ba65213e",
+      "status": "available",
+      "kind": "fix",
+      "area": "Web app",
+      "component": "Projects, Models and Versions",
+      "text": "A connector name stays readable in a narrow list.",
+      "date": "2026-12-22"
+    },
+    {
+      "sourceHash": "afd3d83e297c0d019a4f02046197303e1eeef28a73f5ab799313aa486ff620fd",
+      "status": "available",
+      "kind": "improvement",
+      "area": "Web app",
+      "component": "Projects, Models and Versions",
+      "text": "The sidebar lists Google Drive, SharePoint and Trimble Connect under Data when the project has files from them.",
+      "date": "2026-12-22"
+    },
+    {
+      "sourceHash": "9b18675abe47e0e654ac4b2547e550dfc2c1bb1ee800b888a954f668b9f0d10c",
+      "status": "available",
+      "kind": "fix",
+      "area": "Web app",
+      "component": "Projects, Models and Versions",
+      "text": "An NWD lists its source models under the file again.",
+      "date": "2026-12-22"
+    },
+    {
+      "sourceHash": "9705efd2247c1252323e9f42210ba13eaf3eab8eb48b894901a8e3154708c83b",
+      "status": "available",
+      "kind": "feature",
+      "area": "Web app",
+      "component": "Reports",
+      "text": "You can arrange a [report](/reports/read-and-arrange-a-report) page by hand and change what a card shows by asking the chat.",
+      "date": "2026-12-22"
+    },
+    {
+      "sourceHash": "3a67443e54d6560fa5a52927088bf8d0cdd05d3ffc28705622ae41332fd420d5",
+      "status": "available",
+      "kind": "fix",
+      "area": "Web app",
+      "component": "Reports",
+      "text": "An open report follows its agent's preview, and a new report can start from its page.",
+      "date": "2026-12-22"
+    },
+    {
+      "sourceHash": "647fe351f45324a8e0da9e137865577e2b288964a030caddbbc2982dec60a250",
+      "status": "available",
+      "kind": "feature",
+      "area": "Web app",
+      "component": "Workspace administration",
+      "text": "A workspace admin can turn on Gemini and DeepSeek for the project chat; both stay off until then.",
+      "date": "2026-12-22"
+    },
+    {
+      "sourceHash": "f0d46d718f3747260e3c8ec232edf49d31885f2bf358f66ee48a5a1fde0063d2",
+      "status": "available",
+      "kind": "feature",
+      "area": "Web app",
+      "component": "AI Chat",
+      "text": "You can pick a [drawing](/drawings/read-a-sheet) from the composer's @ menu and ask about that sheet.",
+      "date": "2026-12-21"
+    },
+    {
+      "sourceHash": "c51d71befce5d7a0c9f36c877e5a185f7041689920e2dabdf12246573a29c477",
+      "status": "landed",
+      "kind": "feature",
+      "area": "Developer platform",
+      "component": "Custom apps",
+      "text": "The Speckle connection can upload a project file.",
+      "date": "2026-12-21"
+    },
+    {
+      "sourceHash": "ff3bac16939abcdedae5626668c7b690bf935ad0a774d1e0e4d78d0a5beff654",
+      "status": "landed",
+      "kind": "improvement",
+      "area": "Web app",
+      "component": "Data Validation",
+      "text": "On a new Library check, you can open your own chat beside the editor.",
+      "date": "2026-12-21"
+    },
+    {
+      "sourceHash": "3f4f15c9439f7030ce02eb8e6f6e8f5e4af6afe78891e4361ddc82bf1988278a",
+      "status": "available",
+      "kind": "improvement",
+      "area": "Web app",
+      "component": "Data Validation",
+      "text": "When you publish a check, you can search every model, and a check runs on up to 150 models.",
+      "date": "2026-12-21"
+    },
+    {
+      "sourceHash": "9e5d5ac2fc6ec5cb29105080dee15cde58645743787dba11a89d7e8967a8e6f5",
+      "status": "available",
+      "kind": "feature",
+      "area": "Web app",
+      "component": "Data Validation",
+      "text": "A [check](/checks/make-a-check) rule can group conditions with and, or and not.",
+      "date": "2026-12-21"
+    },
+    {
+      "sourceHash": "4a44df71361548a268b60a48ba7ed244e894c3870b0c097733d20a85dc33cd3b",
+      "status": "landed",
+      "kind": "improvement",
+      "area": "Web app",
+      "component": "Model Viewer",
+      "text": "A 3D drawing card shows a stored thumbnail when the drawings run saved one.",
+      "date": "2026-12-21"
+    },
+    {
+      "sourceHash": "dfa3b8e138077cc3a1c2192765dfbfff0418f4e019b38dae88ef4763608f48af",
+      "status": "available",
+      "kind": "fix",
+      "area": "Web app",
+      "component": "Projects, Models and Versions",
+      "text": "Download is offered for a synced or mirrored version.",
+      "date": "2026-12-21"
+    },
+    {
+      "sourceHash": "795bcad0b5d1a43c8fff1563d5f37ce6b1897253ae0463e4b8e56e5ed23bdae3",
+      "status": "available",
+      "kind": "improvement",
+      "area": "Web app",
+      "component": "Workspace administration",
+      "text": "Account and workspace menus stay a fixed width, and a long name shows in full on hover.",
+      "date": "2026-12-21"
+    },
+    {
+      "sourceHash": "2b651abb183ab2cc0f3a8ac333df0e467f7f7db19c21f60d51018b855487c7d2",
+      "status": "available",
+      "kind": "feature",
+      "area": "Web app",
+      "component": "Model Viewer",
+      "text": "A Revit model with [design options](/3d-viewer/design-options) opens on its primary options, and the Design options tab picks others.",
+      "date": "2026-12-20"
+    },
+    {
+      "sourceHash": "6eabe8daf8e6eb8cbc2933b7aee8f8931ea208c2461101c98853454b5e9cbf62",
+      "status": "available",
+      "kind": "feature",
+      "area": "Web app",
+      "component": "Model Viewer",
+      "text": "The Health panel shows Revit model counts, including views, sheets and design options.",
+      "date": "2026-12-20"
+    },
+    {
+      "sourceHash": "43db2624878fa54905d02901020cdbe2fc00942738e06218fbdb9eeaeeca8359",
+      "status": "available",
+      "kind": "improvement",
+      "area": "Web app",
+      "component": "Reports",
+      "text": "A From Library card names the Library block it takes updates from.",
+      "date": "2026-12-20"
+    },
+    {
+      "sourceHash": "5441e1fc831e327600c121e7605a44632ad549a587e8beb4be8613aff17785dd",
+      "status": "available",
+      "kind": "fix",
+      "area": "Web app",
+      "component": "Reports",
+      "text": "Updating a From Library copy keeps each output on the right name when a revision reuses a suffix.",
+      "date": "2026-12-20"
+    },
+    {
+      "sourceHash": "bd9bd95815f8670da021b6c2f8bdd7b86ce8920e977525987808ac4f98ce2a27",
+      "status": "available",
+      "kind": "improvement",
+      "area": "Web app",
+      "component": "Data Validation",
+      "text": "New check and New check set in the Library open beside a column.",
+      "date": "2026-12-19"
+    },
+    {
+      "sourceHash": "37cf0dcf3a6c42c6b84664b9004f3fea71ea133b1b17a904b17efe5ef67f0860",
+      "status": "available",
+      "kind": "fix",
+      "area": "Web app",
+      "component": "Identity and access",
+      "text": "A workspace SSO session with no access shows an error instead of breaking the request.",
+      "date": "2026-12-19"
+    },
+    {
+      "sourceHash": "fbbeae74b65f2bf149132a6b5260bcb1e0989f47546b207ade539eab90fc63c6",
+      "status": "available",
+      "kind": "feature",
+      "area": "Web app",
+      "component": "Model Health",
+      "text": "On a Revit model, Model health lists families, families without instances, and the largest family.",
+      "date": "2026-12-19"
+    },
+    {
+      "sourceHash": "ac492ff49c1c3ac2ebd45955fbf84d95ba935e0527c3b361dacc43244db373e5",
+      "status": "available",
+      "kind": "fix",
+      "area": "Web app",
+      "component": "Model Viewer",
+      "text": "If Snow fails to start, the saved Snow choice is kept for the next visit.",
+      "date": "2026-12-19"
+    },
+    {
+      "sourceHash": "e99523b651ab1bd1fba17cb184d50013c56aa55ef176878be7140d572f5a879c",
+      "status": "available",
+      "kind": "improvement",
+      "area": "Web app",
+      "component": "Model Viewer",
+      "text": "A snowflake in the 3D view turns Snow on or off for this visit.",
+      "date": "2026-12-19"
+    },
+    {
+      "sourceHash": "a223b224151b7cb022682eaf80cc5ef752d645698b89bc04e3b88494ee61ed0e",
+      "status": "available",
+      "kind": "feature",
+      "area": "Web app",
+      "component": "Reports",
+      "text": "A report block copied from the Library can be updated or replaced from a later revision, and an edit can be published back.",
+      "date": "2026-12-19"
+    },
+    {
+      "sourceHash": "b30306ac0b5d1a2444e8f87a93c3d285b4fbcbe008d38daf0ff575f60e96525b",
+      "status": "available",
+      "kind": "feature",
+      "area": "Web app",
+      "component": "Reports",
+      "text": "After a Library publish request is approved, the report copy can follow the new Library block.",
+      "date": "2026-12-19"
+    },
+    {
+      "sourceHash": "c37d98919efbde0a491f6b964df5eab71ccf50d97a6ce36261cf97f586f3df70",
+      "status": "available",
+      "kind": "improvement",
+      "area": "Web app",
+      "component": "Workflows",
+      "text": "An area check or equipment check tool says it is not that kind of check, without an internal name.",
+      "date": "2026-12-19"
+    },
+    {
+      "sourceHash": "fb5e70b338c6e19be0e6d9f2052e7ce33e0d5476b87b49d8dc26c23003f62993",
+      "status": "available",
+      "kind": "improvement",
+      "area": "Web app",
+      "component": "AI Chat",
+      "text": "A new conversation uses the reasoning effort you last picked.",
+      "date": "2026-12-18"
+    },
+    {
+      "sourceHash": "16366fccde94976b35da22e123a3cdc3a9f6b76962baacaf6391a77264df6bd0",
+      "status": "landed",
+      "kind": "feature",
+      "area": "Server",
+      "component": "Data Residency",
+      "text": "A UK data region is configured for hosted Speckle Next and stays unused until it is registered.",
+      "date": "2026-12-18"
+    },
+    {
+      "sourceHash": "591e4adb1f419e8c269ed9879e6881e9e1ed576a2245cb85aa3765f7c20e5976",
+      "status": "available",
+      "kind": "feature",
+      "area": "Web app",
+      "component": "Data Validation",
+      "text": "In the Library, Data standards shows check sets, checks and rules side by side.",
+      "date": "2026-12-18"
+    },
+    {
+      "sourceHash": "09f97701352821a5f8b8482520d5cfce710c57157dc964952182b1d36a8ea0af",
+      "status": "available",
+      "kind": "feature",
+      "area": "Web app",
+      "component": "Model Viewer",
+      "text": "The 3D view offers Snow as a view mode.",
+      "date": "2026-12-18"
+    },
+    {
+      "sourceHash": "054fbb288d5f9ec2aeac6c5f9b9048e9412afd1006122ef13aff92f9cba83154",
+      "status": "available",
+      "kind": "feature",
+      "area": "Web app",
+      "component": "Projects, Models and Versions",
+      "text": "The [drawings](/drawings/read-a-sheet) list groups views by type, expands a sheet to the views on it, and a 3D drawing card can open the drawing.",
+      "date": "2026-12-18"
+    },
+    {
+      "sourceHash": "611f94af08d6587c7ca37eed930d29115d41e5bcc0e5d34273fc0edc99e78072",
+      "status": "available",
+      "kind": "feature",
+      "area": "Web app",
+      "component": "Reports",
+      "text": "You can add a Library block to a [report](/reports/make-a-report).",
+      "date": "2026-12-18"
     }
   ]
 }

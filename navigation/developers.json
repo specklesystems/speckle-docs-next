@@ -159,6 +159,7 @@
           "group": "Guides",
           "pages": [
             "developers/api/guides/low-code-properties",
+            "developers/api/guides/revit-design-options",
             "developers/api/guides/file-uploads",
             "developers/api/guides/project-metadata",
             "developers/api/guides/updating-syncs",

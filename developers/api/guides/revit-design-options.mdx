@@ -1,0 +1,195 @@
+---
+title: Find the primary Revit design option in your own app
+sidebarTitle: Revit design options
+description: Read a Revit model's design option sets, the primary option of each set, and the elements in each option from the version's bundle files.
+---
+
+Use this guide if you build your own app on Speckle data and want it to open a Revit model on its
+primary design options, or let people switch between the alternatives.
+
+In Revit, a design option set holds alternatives for one part of the design, and one of them is
+marked as the **primary** option. For how this looks in Speckle's own viewer, see [Choose which Revit
+design option the viewer shows](/3d-viewer/design-options).
+
+You read two things from the version, and join them on the option's id:
+
+- **The list of sets**: every set, its options, and which option is primary.
+- **Each element's option**: the id of the design option the element belongs to.
+
+## Prerequisites
+
+- A version of a Revit model published with design option data, stored as a
+  [bundle](/developers/api/graphql#tell-the-two-formats-apart)
+- A Speckle personal access token with the `streams:read` scope, from a user who can read the
+  project ([Building with PATs](/developers/authentication/pats))
+- The project, model, and version ids ([Find your
+  IDs](/developers/api/guides/low-code-properties#find-your-ids))
+
+The example uses Python with `duckdb` and `requests`. The SQL is the same in any language that runs
+DuckDB. For TypeScript and C# setup, see [Query a bundle](/developers/api/graphql#query-a-bundle).
+
+## Where the data is
+
+The version's files come from the [artifacts
+endpoint](/developers/api/graphql#read-element-properties). You need four of them:
+
+| File ends in           | Holds                                                         |
+| ---------------------- | ------------------------------------------------------------- |
+| `.eav.model.parquet`   | Facts about the whole model, including the design option sets |
+| `.eav.eav.parquet`     | Property values of each element                               |
+| `.eav.paths.parquet`   | The property names those values use                           |
+| `.eav.objects.parquet` | The id of each element                                        |
+
+In the `model` file, the sets are the rows whose `path` starts with `designOptions.`:
+
+| `path`                                                    | Value column    | Holds                                             |
+| --------------------------------------------------------- | --------------- | ------------------------------------------------- |
+| `designOptions.sets.{setId}.name`                         | `value_string`  | The set's name                                    |
+| `designOptions.sets.{setId}.primaryOptionId`              | `value_double`  | The primary option's id, or `0` for none          |
+| `designOptions.sets.{setId}.options.{optionId}.name`      | `value_string`  | The option's name                                 |
+| `designOptions.sets.{setId}.options.{optionId}.isPrimary` | `value_boolean` | Whether this option is the set's primary          |
+| `designOptions.scope`                                     | `value_string`  | What was published: `all`, `view`, or `selection` |
+
+On each element, the property `properties.Design Option.Id` holds the id of its option.
+
+## Read the sets and their primary option
+
+This query returns one row per option. `primary_option_id` is null when the set has no primary, and
+`option_id` is null when the set has no options.
+
+```sql
+WITH parts AS (
+  SELECT string_split(path, '.') AS p, value_string, value_double
+  FROM read_parquet('{model}')
+  WHERE path LIKE 'designOptions.sets.%'
+),
+sets AS (
+  SELECT CAST(p[3] AS BIGINT) AS set_id,
+         MAX(value_string) FILTER (WHERE p[4] = 'name') AS set_name,
+         CAST(NULLIF(MAX(value_double) FILTER (WHERE p[4] = 'primaryOptionId'), 0) AS BIGINT)
+           AS primary_option_id
+  FROM parts
+  GROUP BY 1
+),
+options AS (
+  SELECT CAST(p[3] AS BIGINT) AS set_id, CAST(p[5] AS BIGINT) AS option_id,
+         value_string AS option_name
+  FROM parts
+  WHERE p[4] = 'options' AND p[6] = 'name'
+)
+SELECT set_id, set_name, primary_option_id, option_id, option_name
+FROM sets LEFT JOIN options USING (set_id)
+ORDER BY set_id, option_id
+```
+
+A model with two sets returns rows like these. In **Entrance**, **Canopy** is the primary:
+
+| `set_id` | `set_name` | `primary_option_id` | `option_id` | `option_name` |
+| -------- | ---------- | ------------------- | ----------- | ------------- |
+| 5001     | Entrance   | 5002                | 5002        | Canopy        |
+| 5001     | Entrance   | 5002                | 5003        | Glass box     |
+| 6001     | Facade     | 6002                | 6002        | Curtain wall  |
+| 6001     | Facade     | 6002                | 6003        | Brick         |
+
+## Read which option each element belongs to
+
+This query returns one row per element that belongs to a design option:
+
+```sql
+SELECT o.application_id AS object_id, CAST(e.value_double AS BIGINT) AS option_id
+FROM read_parquet('{eav}') e
+JOIN read_parquet('{paths}') p USING (path_index)
+JOIN read_parquet('{objects}') o USING (object_index)
+WHERE p.path = 'properties.Design Option.Id'
+```
+
+Elements that aren't in the result belong to no option. Always show them: they are the main model,
+which is common to every option, or elements with no design option data, such as those from a linked
+model.
+
+## Run both queries
+
+Save the two queries as `SETS_SQL` and `ELEMENTS_SQL`, then fill in the file addresses and run them:
+
+```python
+import duckdb, requests
+
+ARTIFACTS_URL = (
+    "https://app.speckle.systems/api/v2/projects/PROJECT_ID"
+    "/models/MODEL_ID/versions/VERSION_ID/artifacts"
+)
+
+response = requests.get(ARTIFACTS_URL, headers={"Authorization": f"Bearer {TOKEN}"})
+response.raise_for_status()
+urls = {
+    key: file["url"]
+    for file in response.json()["files"]
+    for key in ("model", "eav", "paths", "objects")
+    if file["name"].endswith(f".eav.{key}.parquet")
+}
+
+con = duckdb.connect()
+con.execute("INSTALL httpfs")
+con.execute("LOAD httpfs")
+
+# The model file is optional: without it, the version has no design option sets.
+sets = con.execute(SETS_SQL.format(**urls)).fetchall() if "model" in urls else []
+elements = con.execute(ELEMENTS_SQL.format(**urls)).fetchall()
+
+# Hide every option that isn't the primary of its set.
+hidden_options = {
+    option_id
+    for _, _, primary_id, option_id, _ in sets
+    if primary_id is not None and option_id is not None and option_id != primary_id
+}
+hidden_elements = {object_id for object_id, option_id in elements if option_id in hidden_options}
+```
+
+You should see every non-primary option's elements in `hidden_elements`. Hide those, and your app
+opens on the primary options. To show another option of a set, hide the set's other options instead.
+
+<Note>
+  A nested part, such as a run of a stair, can be an object of its own with no design option id.
+  When you hide an element, hide its parts too. The `SUBELEMENT`
+  [relation](/developers/object-model/relations) links an element to its parts.
+</Note>
+
+## What the primary flag means
+
+The primary option is the one marked primary in Revit when the version was published. Speckle copies
+it and never infers it.
+
+- **It isn't a viewer choice.** Options that people pick in Speckle's viewer don't change it.
+- **It can change between versions.** Read it again for each version you load.
+- **It doesn't mean the option has elements.** A primary can be empty, or its elements can be left
+  out when only one view or a selection was published. Check `designOptions.scope` before you offer
+  a choice of options: only `all` means every option was included.
+- **It can be missing.** For a set with no primary, show all its options or ask the person to pick.
+
+## If you use the properties export
+
+The [properties export](/developers/api/guides/low-code-properties) doesn't include the list of sets,
+but each element in a design option carries its own copy of the answer:
+
+| `path`                                | Holds                                     |
+| ------------------------------------- | ----------------------------------------- |
+| `properties.Design Option.Name`       | The option's name                         |
+| `properties.Design Option.Set`        | The set's name                            |
+| `properties.Design Option.Is Primary` | `true` if the option is the set's primary |
+| `properties.Design Option.Id`         | The option's id                           |
+| `properties.Design Option.Set Id`     | The set's id                              |
+
+Read the ids from `value_num` and **Is Primary** from `value_text`. Main model elements have only
+**Name**, set to `Main Model`.
+
+This is enough to find the elements of the primary options. It can't show you an option or a set
+with no elements, so use the `model` file to list every choice.
+
+## Troubleshooting
+
+| What you see                             | What it means                                                                                                                     |
+| ---------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| The artifacts endpoint returns an error  | Check the token and the three ids, then check that the version is a [bundle](/developers/api/graphql#tell-the-two-formats-apart). |
+| No `designOptions.` rows                 | The Revit model has no design option sets, or the version was published without design option data.                               |
+| A set is listed but none of its elements | The set's options are empty, or this publish left them out. Check `designOptions.scope`.                                          |
+| A file address stops working             | The addresses expire after an hour. Call the artifacts endpoint again.                                                            |

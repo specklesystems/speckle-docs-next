@@ -10,6 +10,8 @@ The Speckle Next changelog starts here, with changes from 1 December 2026.
 
 ### AI Chat
 
+- **Feature:** You can pick a [drawing](/drawings/read-a-sheet) from the composer's @ menu and ask about that sheet.
+
 - **Feature:** Instructions and Skills live in the Library. An admin can open their history, restore an earlier revision, and archive one before deleting it.
 
 - **Feature:** You can choose how hard the assistant thinks, beside the model, for that conversation. The choice stops at Extra high and says what each level is for.
@@ -42,6 +44,8 @@ The Speckle Next changelog starts here, with changes from 1 December 2026.
 
 - **Feature:** You can keep typing while the project chat works: a message sent mid-answer waits as a card, and Steer hands it to the running answer.
 
+- **Improvement:** A new conversation uses the reasoning effort you last picked.
+
 - **Improvement:** Agents opens a new agent instead of a list, and the sidebar groups agents by day.
 
 - **Improvement:** You can send a message while an attached file is still being read.
@@ -64,6 +68,8 @@ The Speckle Next changelog starts here, with changes from 1 December 2026.
 
 - **Improvement:** The new-agent screen no longer asks you to pick Ask, Workflow or Check before you start.
 
+- **Fix:** DeepSeek looks up the model before it finishes a chat turn.
+
 - **Fix:** Escape stops the current turn, a chat that failed to open can be retried, and a check card shows the same pass rate as its editor.
 
 - **Fix:** A Windows-1252 text file is read, and a paste too long to send is attached instead.
@@ -78,11 +84,25 @@ The Speckle Next changelog starts here, with changes from 1 December 2026.
 
 ### Reports
 
+- **Feature:** You can arrange a [report](/reports/read-and-arrange-a-report) page by hand and change what a card shows by asking the chat.
+
+- **Feature:** A report block copied from the Library can be updated or replaced from a later revision, and an edit can be published back.
+
+- **Feature:** After a Library publish request is approved, the report copy can follow the new Library block.
+
+- **Feature:** You can add a Library block to a [report](/reports/make-a-report).
+
 - **Feature:** An [alert](/alerts/hear-when-a-run-needs-you) email has a one-click unsubscribe, checked again when it is sent. Queued alert emails stop after 4 in an hour or 15 in a day for that person. The in-app notification still arrives.
 
 - **Feature:** Alerts can measure change over time and escalate; alert severity is Info or Needs attention.
 
 - **Feature:** The project chat can set up, change and test-send a report's alerts, and offers an alert when a result is worth watching.
+
+- **Improvement:** A From Library card names the Library block it takes updates from.
+
+- **Fix:** An open report follows its agent's preview, and a new report can start from its page.
+
+- **Fix:** Updating a From Library copy keeps each output on the right name when a revision reuses a suffix.
 
 - **Fix:** An alert opened from the Projects list stays beside that project preview.
 
@@ -90,11 +110,19 @@ The Speckle Next changelog starts here, with changes from 1 December 2026.
 
 ### Projects, Models and Versions
 
+- **Feature:** The [drawings](/drawings/read-a-sheet) list groups views by type, expands a sheet to the views on it, and a 3D drawing card can open the drawing.
+
 - **Feature:** The workspace sidebar shows Library instead of Documents, and a Documents address opens the Library documents section.
 
 - **Feature:** Dropping a folder on the Data page uploads its files, shows what will be converted, and keeps the folder hierarchy.
 
 - **Feature:** You can download several selected files from Data as one ZIP archive, named by model or project, and drawing PDFs are named by sheet.
+
+- **Improvement:** Drawings and schedules from a run appear one by one, and a failed run keeps the files already published.
+
+- **Improvement:** Add data groups Sync from a CDE, Warehouses, Publish from a design app, and Take data out.
+
+- **Improvement:** The sidebar lists Google Drive, SharePoint and Trimble Connect under Data when the project has files from them.
 
 - **Improvement:** Several models dropped on Data upload together, and their progress stays visible when a filter hides their rows.
 
@@ -102,23 +130,45 @@ The Speckle Next changelog starts here, with changes from 1 December 2026.
 
 - **Improvement:** A filter in column view keeps the columns and lets you pick models across subfolders.
 
+- **Fix:** A file that became a model opens the model page.
+
+- **Fix:** An NWD lists its source models under the file again.
+
+- **Fix:** A connector name stays readable in a narrow list.
+
+- **Fix:** Download is offered for a synced or mirrored version.
+
 - **Fix:** The Revit link check stays on screen while a cloud model is read, and you can skip it.
 
 - **Fix:** A new folder opens as soon as it is created.
 
 ### Workspace administration
 
+- **Feature:** A workspace admin can turn on Gemini and DeepSeek for the project chat; both stay off until then.
+
 - **Feature:** A server admin can join a workspace as its admin from Team.
 
 - **Feature:** A server admin can grant the Rust Revit drawings extractor to one workspace. The grant is off until that admin turns it on.
+
+- **Improvement:** Account and workspace menus stay a fixed width, and a long name shows in full on hover.
 
 - **Fix:** The workspace home opens for members, not only admins.
 
 ### Identity and access
 
+- **Fix:** Authorizing an app sends the session token in a header, not in the page address.
+
+- **Fix:** A workspace SSO session with no access shows an error instead of breaking the request.
+
 - **Fix:** Chat asks you to sign in again when the SSO session has expired.
 
 ### Model Viewer
+
+- **Feature:** A Revit model with [design options](/3d-viewer/design-options) opens on its primary options, and the Design options tab picks others.
+
+- **Feature:** The Health panel shows Revit model counts, including views, sheets and design options.
+
+- **Feature:** The 3D view offers Snow as a view mode.
 
 - **Feature:** In the [3D view](/3d-viewer/exploration) you can show up to eight properties when you hover an object.
 
@@ -134,6 +184,10 @@ The Speckle Next changelog starts here, with changes from 1 December 2026.
 
 - **Feature:** A Revit host model can be opened in 3D without its linked models.
 
+- **Improvement:** A 3D drawing card shows a stored thumbnail when the drawings run saved one.
+
+- **Improvement:** A snowflake in the 3D view turns Snow on or off for this visit.
+
 - **Improvement:** The Models panel remembers each card's grouping for each combination of models.
 
 - **Improvement:** Element and check-result table headers show whether a parameter is an instance or a type parameter.
@@ -141,6 +195,8 @@ The Speckle Next changelog starts here, with changes from 1 December 2026.
 - **Improvement:** On phones and tablets you can measure by touch, and menus open full screen.
 
 - **Improvement:** The viewer shows a ring on the point an orbit turns around.
+
+- **Fix:** If Snow fails to start, the saved Snow choice is kept for the next visit.
 
 - **Fix:** Saving a drawing keeps labels other people added, and a filter shows every match.
 
@@ -158,7 +214,21 @@ The Speckle Next changelog starts here, with changes from 1 December 2026.
 
 - **Feature:** Saved views can be private or shared with the project, and a toggle sets which kind a new view is.
 
+### Model Health
+
+- **Feature:** On a Revit model, Model health lists families, families without instances, and the largest family.
+
 ### Data Validation
+
+- **Feature:** The assistant can write, explain and edit grouped check conditions.
+
+- **Feature:** You can rank a check rule High, Medium or Low, from the editor or the chat.
+
+- **Feature:** A check can judge a model by its file name and other version facts.
+
+- **Feature:** A [check](/checks/make-a-check) rule can group conditions with and, or and not.
+
+- **Feature:** In the Library, Data standards shows check sets, checks and rules side by side.
 
 - **Feature:** A [check](/checks/read-check-results) that did not judge every model reads Partial, its card says how many models have a result, a share link is created only when that result is whole for you, and an alert on that run is not a pass.
 
@@ -168,11 +238,19 @@ The Speckle Next changelog starts here, with changes from 1 December 2026.
 
 - **Feature:** A check or report can run on a saved federation, including one built in chat, and runs again when a followed model gets a new version or the federation's members change.
 
+- **Improvement:** When you publish a check, you can search every model, and a check runs on up to 150 models.
+
+- **Improvement:** On a new Library check, you can open your own chat beside the editor.
+
+- **Improvement:** New check and New check set in the Library open beside a column.
+
 - **Improvement:** Check names may repeat, and an unpublished check is visible only to the person drafting it.
 
 - **Improvement:** "Nothing matched" and "Some rules matched nothing" rank below Passing.
 
 - **Improvement:** A check's results name the federation it ran on and the model version each result judged.
+
+- **Fix:** The On switch on Checks, Transforms and related lists stays clear of the row actions.
 
 - **Fix:** Reloading a draft keeps the model version it started on, and a save over a newer draft is refused.
 
@@ -192,7 +270,11 @@ The Speckle Next changelog starts here, with changes from 1 December 2026.
 
 - **Feature:** Clash shows what a new version changed between a project's models, what to look at first, and you can ask about that run. A workspace admin can hide Clash from the project menu.
 
+- **Improvement:** An area check or equipment check tool says it is not that kind of check, without an internal name.
+
 - **Improvement:** The assistant says when a workflow run is partial for the person reading it.
+
+- **Fix:** A workflow file downloads instead of opening as a page in the browser.
 
 - **Fix:** One model change starts one run of a workflow, even when that change touches several federations.
 
@@ -201,6 +283,14 @@ The Speckle Next changelog starts here, with changes from 1 December 2026.
 - **Fix:** A workflow run opens only for a viewer who can read every model it read, and starting a workflow from chat respects project permissions.
 
 ## Server
+
+### Deployment and Maintenance
+
+- **Feature:** A server admin can open an operations wall for next at ops.speckle.systems.
+
+### Data Residency
+
+- **Feature:** A UK data region is configured for hosted Speckle Next and stays unused until it is registered.
 
 ### File sync
 
@@ -220,11 +310,19 @@ The Speckle Next changelog starts here, with changes from 1 December 2026.
 
 - **Feature:** Google Drive sync (Beta) brings Google Drive files into a project on workspaces it is enabled for; on Enterprise workspaces an admin decides whether members may use it, with Google accounts from the workspace's verified domains.
 
+- **Fix:** ProjectWise lists datasources on case-sensitive servers, and shows each datasource's display name.
+
 - **Fix:** ProjectWise sync lists only the latest version of a document, and detects a change by the file's modified time.
 
 ## Developer platform
 
 ### Custom apps
+
+- **Feature:** The Speckle connection can download a project document through a signed link.
+
+- **Feature:** The Speckle connection can download a drawing PDF through a short-lived link.
+
+- **Feature:** The Speckle connection can upload a project file.
 
 - **Feature:** The Speckle connection can list publishing activity, contributors and version history for the projects you can see.
 

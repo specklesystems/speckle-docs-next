@@ -31,24 +31,24 @@ DuckDB. For TypeScript and C# setup, see [Query a bundle](/developers/api/graphq
 ## Where the data is
 
 The version's files come from the [artifacts
-endpoint](/developers/api/graphql#read-element-properties). You need four of them:
+endpoint](/developers/api/graphql#read-element-properties). You need five of them:
 
-| File ends in           | Holds                                                         |
-| ---------------------- | ------------------------------------------------------------- |
-| `.eav.model.parquet`   | Facts about the whole model, including the design option sets |
-| `.eav.eav.parquet`     | Property values of each element                               |
-| `.eav.paths.parquet`   | The property names those values use                           |
-| `.eav.objects.parquet` | The id of each element                                        |
+| File ends in                  | Holds                                                         |
+| ----------------------------- | ------------------------------------------------------------- |
+| `.eav.model.parquet`          | Facts about the whole model, including the design option sets |
+| `.eav.eav.parquet`            | Property values of each element                               |
+| `.eav.paths.parquet`          | The property names those values use                           |
+| `.eav.objects.parquet`        | The `application_id` of each element                          |
+| `.envelope.relations.parquet` | Links between elements, such as a stair and its runs          |
 
 In the `model` file, the sets are the rows whose `path` starts with `designOptions.`:
 
-| `path`                                                    | Value column    | Holds                                             |
-| --------------------------------------------------------- | --------------- | ------------------------------------------------- |
-| `designOptions.sets.{setId}.name`                         | `value_string`  | The set's name                                    |
-| `designOptions.sets.{setId}.primaryOptionId`              | `value_double`  | The primary option's id, or `0` for none          |
-| `designOptions.sets.{setId}.options.{optionId}.name`      | `value_string`  | The option's name                                 |
-| `designOptions.sets.{setId}.options.{optionId}.isPrimary` | `value_boolean` | Whether this option is the set's primary          |
-| `designOptions.scope`                                     | `value_string`  | What was published: `all`, `view`, or `selection` |
+| `path`                                               | Value column   | Holds                                             |
+| ---------------------------------------------------- | -------------- | ------------------------------------------------- |
+| `designOptions.sets.{setId}.name`                    | `value_string` | The set's name                                    |
+| `designOptions.sets.{setId}.primaryOptionId`         | `value_double` | The primary option's id, or `0` for none          |
+| `designOptions.sets.{setId}.options.{optionId}.name` | `value_string` | The option's name                                 |
+| `designOptions.scope`                                | `value_string` | What was published: `all`, `view`, or `selection` |
 
 On each element, the property `properties.Design Option.Id` holds the id of its option.
 
@@ -93,23 +93,36 @@ A model with two sets returns rows like these. In **Entrance**, **Canopy** is th
 
 ## Read which option each element belongs to
 
-This query returns one row per element that belongs to a design option:
+This query returns one row per element that belongs to a design option. A nested part, such as a run
+of a stair, can have no option id of its own, so the query gives it the option of the element it is
+part of. Those links are the `SUBELEMENT` [relation](/developers/object-model/relations), number 3.
 
 ```sql
-SELECT o.application_id AS object_id, CAST(e.value_double AS BIGINT) AS option_id
-FROM read_parquet('{eav}') e
-JOIN read_parquet('{paths}') p USING (path_index)
-JOIN read_parquet('{objects}') o USING (object_index)
-WHERE p.path = 'properties.Design Option.Id'
+WITH RECURSIVE members AS (
+  SELECT e.object_index, CAST(e.value_double AS BIGINT) AS option_id
+  FROM read_parquet('{eav}') e
+  JOIN read_parquet('{paths}') p USING (path_index)
+  WHERE p.path = 'properties.Design Option.Id'
+),
+reach AS (
+  SELECT object_index, option_id FROM members
+  UNION
+  SELECT r.dst, reach.option_id
+  FROM reach
+  JOIN read_parquet('{relations}') r ON r.src = reach.object_index AND r.rel = 3
+  WHERE r.dst NOT IN (SELECT object_index FROM members)
+)
+SELECT o.application_id, reach.option_id
+FROM reach JOIN read_parquet('{objects}') o USING (object_index)
 ```
 
-Elements that aren't in the result belong to no option. Always show them: they are the main model,
-which is common to every option, or elements with no design option data, such as those from a linked
-model.
+Always show the elements that aren't in the result. They are the main model, which is common to
+every option, or elements with no design option data, such as those from a linked model.
 
 ## Run both queries
 
-Save the two queries as `SETS_SQL` and `ELEMENTS_SQL`, then fill in the file addresses and run them:
+Save the two queries as the strings `SETS_SQL` and `ELEMENTS_SQL`, exactly as they are above. The
+script replaces `{model}` and the other file names with the version's file addresses.
 
 ```python
 import duckdb, requests
@@ -118,22 +131,32 @@ ARTIFACTS_URL = (
     "https://app.speckle.systems/api/v2/projects/PROJECT_ID"
     "/models/MODEL_ID/versions/VERSION_ID/artifacts"
 )
+TOKEN = "YOUR_TOKEN"
+FILES = {
+    "model": ".eav.model.parquet",
+    "eav": ".eav.eav.parquet",
+    "paths": ".eav.paths.parquet",
+    "objects": ".eav.objects.parquet",
+    "relations": ".envelope.relations.parquet",
+}
 
 response = requests.get(ARTIFACTS_URL, headers={"Authorization": f"Bearer {TOKEN}"})
 response.raise_for_status()
 urls = {
     key: file["url"]
     for file in response.json()["files"]
-    for key in ("model", "eav", "paths", "objects")
-    if file["name"].endswith(f".eav.{key}.parquet")
+    for key, suffix in FILES.items()
+    if file["name"].endswith(suffix)
 }
 
 con = duckdb.connect()
 con.execute("INSTALL httpfs")
 con.execute("LOAD httpfs")
 
-# The model file is optional: without it, the version has no design option sets.
+# The model file is optional, so a version can have no list of sets.
 sets = con.execute(SETS_SQL.format(**urls)).fetchall() if "model" in urls else []
+if not sets:
+    raise SystemExit("This version has no design option data.")
 elements = con.execute(ELEMENTS_SQL.format(**urls)).fetchall()
 
 # Hide every option that isn't the primary of its set.
@@ -142,17 +165,14 @@ hidden_options = {
     for _, _, primary_id, option_id, _ in sets
     if primary_id is not None and option_id is not None and option_id != primary_id
 }
-hidden_elements = {object_id for object_id, option_id in elements if option_id in hidden_options}
+hidden_elements = {app_id for app_id, option_id in elements if option_id in hidden_options}
 ```
 
-You should see every non-primary option's elements in `hidden_elements`. Hide those, and your app
-opens on the primary options. To show another option of a set, hide the set's other options instead.
+You should see the `application_id` of every element in a non-primary option in `hidden_elements`.
+Hide the objects in your app that have those ids, and it opens on the primary options. The
+[properties export](/developers/api/guides/low-code-properties) returns the same id as `object_id`.
 
-<Note>
-  A nested part, such as a run of a stair, can be an object of its own with no design option id.
-  When you hide an element, hide its parts too. The `SUBELEMENT`
-  [relation](/developers/object-model/relations) links an element to its parts.
-</Note>
+To show another option of a set, hide the set's other options instead.
 
 ## What the primary flag means
 
@@ -169,27 +189,17 @@ it and never infers it.
 ## If you use the properties export
 
 The [properties export](/developers/api/guides/low-code-properties) doesn't include the list of sets,
-but each element in a design option carries its own copy of the answer:
+so it can't show you an empty option, or tell you what was published. For a flow that only needs to
+know whether an element is in a primary option, filter the rows for `path` equal to
+`properties.Design Option.Is Primary`. `value_text` is `true` or `false`.
 
-| `path`                                | Holds                                     |
-| ------------------------------------- | ----------------------------------------- |
-| `properties.Design Option.Name`       | The option's name                         |
-| `properties.Design Option.Set`        | The set's name                            |
-| `properties.Design Option.Is Primary` | `true` if the option is the set's primary |
-| `properties.Design Option.Id`         | The option's id                           |
-| `properties.Design Option.Set Id`     | The set's id                              |
-
-Read the ids from `value_num` and **Is Primary** from `value_text`. Main model elements have only
-**Name**, set to `Main Model`.
-
-This is enough to find the elements of the primary options. It can't show you an option or a set
-with no elements, so use the `model` file to list every choice.
+Don't hide every element marked `false`: in a set with no primary, that hides all the options.
 
 ## Troubleshooting
 
-| What you see                             | What it means                                                                                                                     |
-| ---------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| The artifacts endpoint returns an error  | Check the token and the three ids, then check that the version is a [bundle](/developers/api/graphql#tell-the-two-formats-apart). |
-| No `designOptions.` rows                 | The Revit model has no design option sets, or the version was published without design option data.                               |
-| A set is listed but none of its elements | The set's options are empty, or this publish left them out. Check `designOptions.scope`.                                          |
-| A file address stops working             | The addresses expire after an hour. Call the artifacts endpoint again.                                                            |
+| What you see                             | What it means                                                                                                                                                                                        |
+| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| The artifacts endpoint returns an error  | Check the token and the three ids, then check that the version is a [bundle](/developers/api/graphql#tell-the-two-formats-apart).                                                                    |
+| No `designOptions.` rows                 | The Revit model has no design option sets, or the version was published without design option data. If the model has sets in Revit, show every element and tell the person that options can overlap. |
+| A set is listed but none of its elements | The set's options are empty, or this publish left them out. Check `designOptions.scope`.                                                                                                             |
+| A file address stops working             | The addresses expire after an hour. Call the artifacts endpoint again.                                                                                                                               |

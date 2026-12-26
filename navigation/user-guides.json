@@ -15,7 +15,12 @@
         "workspaces/introduction",
         {
           "group": "Projects, Models, and Versions",
-          "pages": ["workspaces/projects", "workspaces/models", "workspaces/versions"]
+          "pages": [
+            "workspaces/projects",
+            "workspaces/models",
+            "workspaces/versions",
+            "workspaces/download-ifc"
+          ]
         },
         {
           "group": "Access and Identity",

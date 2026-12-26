@@ -13,7 +13,8 @@ record of the model. It is not meant for further authoring.
 
 <Note>
   Speckle turns on IFC downloads for each workspace. When **Download IFC** is not in the menu,
-  [contact us](mailto:support@speckle.systems) to enable it on yours.
+  [contact us](mailto:support@speckle.systems) to enable it on yours. On self-hosted Speckle Next,
+  ask your server administrator.
 </Note>
 
 ## Choose IFC or zipped IFC
@@ -62,7 +63,13 @@ Open the **Share** menu and select **Download IFC** or **Download IFC, zipped (.
 hide, isolate or filter objects, or pick design options, each one opens two choices:
 
 - **Whole model** downloads everything in the model.
-- **Visible scene** downloads only what the 3D view shows. The file name ends in `_visible`.
+- **Visible scene** leaves out the geometry of objects you hid, isolated away or filtered out. The
+  file name ends in `_visible`. Section planes do not cut the download.
+
+<Warning>
+  Do not use **Visible scene** to remove confidential data. The file can still name a hidden object
+  that holds a visible one, with its properties.
+</Warning>
 
 Each download holds one model. When several models are loaded, select an object in the model you want
 first.
@@ -72,9 +79,9 @@ first.
 When the download finishes, a message stays open until you close it. For a single file it gives the
 IFC schema, the number of objects and the file size.
 
-If the title says **check it before you share it**, read the lines that start with **Check first**.
-They name what the file could not keep, such as objects that lost geometry, or a unit that Speckle
-had to assume. Select **Copy details** to keep the list.
+Read any line that starts with **Check first** before you send the file. These lines name what the
+file could not keep, such as objects that lost geometry, or a unit that Speckle had to assume.
+Select **Copy details** to keep the list.
 
 ## What the file contains
 

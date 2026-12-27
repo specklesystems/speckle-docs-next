@@ -112,8 +112,9 @@ The embed options are:
   for all embeds, the option is on and locked.
 
 <Note>
-  An embed shows the viewer's panels, toolbar and **Share** menu. Turn on **Hide viewer controls**
-  to show the 3D scene only.
+  An embed shows the viewer's toolbar and **Share** menu. It also shows the side panels, such as
+  **Filters**, when the iframe is at least 896 pixels wide. The copied code sets `width="600"`, so
+  increase it to show the panels. Turn on **Hide viewer controls** to show the 3D scene only.
 </Note>
 
 ## If sharing does not work
@@ -156,8 +157,9 @@ Check these first:
     in **Danger zone** needs the **Owner** role.
   </Accordion>
   <Accordion title="Why does my embed show no filters or toolbar?">
-    The embed was created with **Hide viewer controls** on, which shows the 3D scene only. Create
-    the embed again with that option off.
+    If only the filters and other side panels are missing, the iframe is too narrow. Set its width
+    to 896 pixels or more. If the toolbar is missing too, the embed was created with **Hide viewer
+    controls** on. Create the embed again with that option off.
   </Accordion>
 </AccordionGroup>
 

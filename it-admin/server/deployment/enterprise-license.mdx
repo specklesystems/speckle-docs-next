@@ -55,9 +55,9 @@ featureFlags:
 ```
 
 <Warning>
-  While `adminSupportModeEnabled` is on, server administrators can read workspace data and join
-  workspaces as admins. Review [who can access customer data and when](/it-admin/support-mode)
-  first.
+  While `adminSupportModeEnabled` is on, server administrators and accounts with the server role
+  **Support** can read workspace data. Server administrators can also join workspaces as admins.
+  Review [who can access customer data and when](/it-admin/support-mode) first.
 </Warning>
 
 1. Merge both settings into your Helm overrides and [apply the update](/it-admin/server/upgrades/introduction#apply-the-update).

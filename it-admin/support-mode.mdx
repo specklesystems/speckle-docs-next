@@ -4,7 +4,9 @@ description: 'Enable and manage temporary admin access to workspaces for support
 noindex: true
 ---
 
-When a workspace issue requires support, your server admin may need to inspect or fix data. Admin support mode gives them that access. Server admins can read workspace data without asking. To make changes, they request a support session that a workspace admin approves, or join the workspace as an admin.
+When a workspace issue requires support, your server admin may need to inspect or fix data. Admin support mode gives them that access. Server admins, and accounts with the server role **Support**, can read workspace data without asking. To change projects and their data, they request a support session that a workspace admin approves. A server admin can also join the workspace as an admin.
+
+Workspace plans and feature grants are managed in **Server settings** and need no support session.
 
 <Note>
   On self-hosted Speckle Next, only server administrators can [configure admin support
@@ -21,9 +23,10 @@ When admin support mode is enabled, server admins have different levels of acces
 | **Write**    | Yes (approved by workspace admin) | Edit projects, modify data, and make changes within the workspace   |
 
 <Warning>
-  While admin support mode is on, a server admin can also join any workspace as a workspace admin.
+  While admin support mode is on, a server admin can also join a workspace as a workspace admin.
   Joining needs no support session and no approval, and it is permanent: the person stays an admin
-  after support mode is turned off, until someone removes them from the workspace.
+  after support mode is turned off, until someone removes them from the workspace. A workspace with
+  domain protection still asks for a matching email address.
 </Warning>
 
 <Note>

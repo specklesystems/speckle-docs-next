@@ -4,7 +4,7 @@ description: 'Enable and manage temporary admin access to workspaces for support
 noindex: true
 ---
 
-When a workspace issue requires support, your server admin may need to inspect or fix data. Admin support mode gives them that access. Server admins, and accounts with the server role **Support**, can read workspace data without asking. To change projects and their data, they start a support session. A server admin's session starts at once, without approval. A **Support** account waits for a workspace admin to approve the request.
+When a workspace issue requires support, your server admin may need to inspect or fix data. Admin support mode gives them that access. Server admins, and accounts with the server role **Support**, can read workspace data without asking. To make changes in a workspace, they start a support session. A server admin's session starts at once, without approval. A **Support** account waits for a workspace admin to approve the request.
 
 Workspace plans and feature grants are managed in **Server settings** and need no support session.
 
@@ -17,15 +17,14 @@ Workspace plans and feature grants are managed in **Server settings** and need n
 
 While admin support mode is on, access depends on the person's server role and on whether they have an active support session:
 
-| Access                                  | Server admin                          | **Support** role                                |
-| --------------------------------------- | ------------------------------------- | ----------------------------------------------- |
-| **Read** projects, models and versions  | No session needed                     | No session needed                               |
-| **Write**: edit projects and their data | Needs a session, which starts at once | Needs a session that a workspace admin approves |
+| Access                                                               | Server admin                          | **Support** role                                |
+| -------------------------------------------------------------------- | ------------------------------------- | ----------------------------------------------- |
+| **Read** projects, models and versions                               | No session needed                     | No session needed                               |
+| **Write**: change projects, workspace settings, SSO and member roles | Needs a session, which starts at once | Needs a session that a workspace admin approves |
 
 <Warning>
   A server admin's own session needs no approval, and Speckle doesn't notify workspace admins when
-  it starts. You can check what happened in the workspace settings: see [Check who had
-  access](#check-who-had-access).
+  it starts. See [Check who had access](#check-who-had-access).
 </Warning>
 
 <Warning>
@@ -50,7 +49,7 @@ A session has one of these statuses:
 - **Expired**: the session passed its expiration time, and write access ended.
 - **Revoked**: a workspace admin or the person who holds the session ended it.
 
-Someone with an active session can use **Add admin** to give another server admin or **Support** account a session for the same workspace. That session is active at once and needs no approval from a workspace admin. It is separate from the first one, so revoking one leaves the other active.
+Someone with an active session can use **Add admin** to give another server admin or **Support** account a session for the same workspace. That session is active at once and needs no approval from a workspace admin. It is separate from the first one, so revoking one leaves the other active. It has the same expiration, and workspace admins aren't notified.
 
 Multiple concurrent sessions are possible. One person can have active sessions for different workspaces, and a workspace can have active sessions from several people.
 
@@ -59,13 +58,13 @@ Multiple concurrent sessions are possible. One person can have active sessions f
 ### Check who had access
 
 - **Support sessions**: open **Workspace Settings > Support**. The table lists every session, with who approved it and when.
-- **Reading and changing data**: open **Workspace Settings > Access** and select the **Audit log** tab. **Support access** entries show who used support mode to reach the workspace or a project. They include reading, which needs no session.
+- **Use of support access**: open **Workspace Settings > Access** and select the **Audit log** tab. **Support access** entries show who used support mode to reach the workspace or a project. They include reading, which needs no session. The log doesn't show what the person viewed or changed.
 
 A server admin who joined the workspace is listed with its members instead.
 
 ### Approve a support request
 
-Only requests from **Support** accounts need your approval.
+Only requests from **Support** accounts need your approval. Approve a request only if you trust the person to act as a workspace admin: the session lets them change projects, workspace settings, SSO and member roles.
 
 <Steps>
   <Step title="Open the Support settings page">

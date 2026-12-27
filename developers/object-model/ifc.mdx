@@ -1,0 +1,144 @@
+---
+title: Read IFC data from a script
+sidebarTitle: IFC data
+description: Find the class, property sets, quantities and storey of each element in an uploaded IFC file, with the property paths and relations to use.
+---
+
+Upload an IFC file and each element becomes an object that you can filter and count from a script.
+This page lists the property paths and relations to read. For how to upload one, see [Direct
+uploads](/connectors/direct-uploads/introduction#ifc).
+
+<Note>
+  This page covers IFC files uploaded to Speckle in 2026.9 or later. For the object graph of earlier
+  imports, see [IFC schema](/developers/data-schema/connectors/ifc-schema).
+</Note>
+
+## List the walls in an IFC model
+
+This example prints the storey, name, fire rating and area of each wall. It assumes `account`,
+`project_id`, `model_id` and `version_id` are set, as in [Load a
+model](/developers/sdks/python/migrate-to-2026-9#load-a-model).
+
+```python lines icon="python"
+from specklepy.api import operations
+
+with operations.receive3(account, project_id, model_id, version_id) as model:
+    walls = [o for o in model.objects if o.get_string("ifcType") == "IfcWall"]
+
+    for wall in walls:
+        level = wall.level.name if wall.level else "No storey"
+        fire_rating = wall.get_string("Property Sets.Pset_WallCommon.FireRating")
+        area = wall.get_double("Quantities.Qto_WallBaseQuantities.NetSideArea")
+        print(level, wall.name, fire_rating, area)
+```
+
+A value prints as `None` when the file does not hold it.
+
+<Tip>
+  `ifcType` is the exact class in the file. In many IFC2X3 files, walls are `IfcWallStandardCase`,
+  so check for both classes.
+</Tip>
+
+## Property paths
+
+Set and property names are the ones in the file, so they differ between authoring applications.
+
+| What you want                   | Path                                      | Path or value, for example                              |
+| ------------------------------- | ----------------------------------------- | ------------------------------------------------------- |
+| IFC class                       | `ifcType`                                 | `IfcWall`                                               |
+| Attribute of the element        | `Attributes.<name>`                       | `Attributes.PredefinedType`                             |
+| Property of the element         | `Property Sets.<set>.<property>`          | `Property Sets.Pset_WallCommon.FireRating`              |
+| Quantity                        | `Quantities.<set>.<quantity>`             | `Quantities.Qto_WallBaseQuantities.NetSideArea`         |
+| Attribute of the element's type | `Element Type Attributes.<name>`          | `Element Type Attributes.Name`                          |
+| Property of the element's type  | `Element Type Property Sets.<set>.<name>` | `Element Type Property Sets.Pset_WallCommon.IsExternal` |
+| Material name                   | `IFC Material.Name`                       | `Concrete`                                              |
+| Classification code             | `Classification <system>.Reference`       | `Classification Uniclass.Reference`                     |
+| Name of the storey              | `Building Storey`                         | `Level 1`                                               |
+
+The GlobalId is the object's `application_id`. Use it to find one element with
+`model.object_by_application_id(global_id)`.
+
+### Read a property from the element or its type
+
+IFC files can store a property on the element or on its type, and Speckle keeps the two apart. Check
+the element first, then its type:
+
+```python lines icon="python"
+def property_value(obj, set_name, name):
+    value = obj[f"Property Sets.{set_name}.{name}"]
+    if value is None:
+        value = obj[f"Element Type Property Sets.{set_name}.{name}"]
+    return value
+```
+
+## Relations
+
+IFC relationships become [relations](/developers/object-model/relations) between objects:
+
+| In the IFC file                        | Relation                    | In specklepy                 |
+| -------------------------------------- | --------------------------- | ---------------------------- |
+| Element in a storey                    | `ON_LEVEL`                  | `obj.level`                  |
+| Element in a site, building or storey  | `IN_COLLECTION`             | `obj.collection`             |
+| Element in a space                     | `IN_ROOM`, `IN_COLLECTION`  | `obj.room`, `obj.collection` |
+| Part of an element                     | `SUBELEMENT`                | `obj.parent`, `obj.children` |
+| Part of an `IfcElementAssembly`        | `IN_ASSEMBLY`, `SUBELEMENT` | `obj.assembly`, `obj.parent` |
+| Door or window that fills an opening   | `HOSTED_ON`                 | `obj.host`                   |
+| Element that bounds a space            | `BOUNDS`                    | `obj.bounds_rooms`           |
+| Elements connected through their ports | `CONNECTS_TO`               | `obj.connected_to`           |
+| Member of a system                     | `IN_SYSTEM`                 | `obj.systems`                |
+| Member of a group                      | `IN_GROUP`                  | `obj.groups`                 |
+
+Sites, buildings, storeys and spaces are objects too, with properties of their own.
+`obj.collection.path` gives the full location, such as `['Project', 'Site', 'Building', 'Level 1']`.
+A part has no collection of its own, so read the collection of its parent.
+
+## Units
+
+Geometry is in metres. Property and quantity values keep the numbers in the file: a length of `1200`
+in a millimetre file stays `1200`.
+
+`model.properties` holds facts about the whole file:
+
+| Key                                                           | What it holds                                       |
+| ------------------------------------------------------------- | --------------------------------------------------- |
+| `sourceFile.units`                                            | Length unit of the file, such as `mm`               |
+| `crs.horizontal.nativeCode`                                   | Coordinate reference system, such as `EPSG:27700`   |
+| `modelPlacement.options.mapConversion.transform`              | Transform from model coordinates to map coordinates |
+| `geolocation.anchor.latitude`, `geolocation.anchor.longitude` | Location of the site, in degrees                    |
+| `projectLocation.trueNorthAngle`                              | Angle to true north, in radians                     |
+
+A key is missing when the file does not hold that information, or when the file was uploaded before
+Speckle recorded it.
+
+<Note>
+  Areas and volumes can use units that do not match the length unit. A file in millimetres often
+  gives areas in square metres. specklepy does not return the unit of each value, so check a known
+  element before you add up quantities.
+</Note>
+
+## Data that is not included
+
+- **Properties with more than one value:** lists, values chosen from a list and ranges are left out.
+  Only single values are kept.
+- **Openings:** an `IfcOpeningElement` is not an object. The relation from a door or window goes
+  straight to its wall.
+- **Lines of annotations:** an `IfcAnnotation` drawn with lines is an object with properties but no
+  geometry.
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="Why did a code such as 0042 come back as 42.0?">
+    Text that looks like a number is also stored as a number, and `obj["path"]` returns the number
+    first. Use `get_string` to get the text as it is in the file.
+  </Accordion>
+  <Accordion title="Why is a property missing from an IFC I uploaded a while ago?">
+    A version keeps the data that Speckle read on the day of the upload. Upload the file again to
+    create a new version, then read that one. On a self-hosted server, what an upload includes also
+    depends on the release your server runs.
+  </Accordion>
+  <Accordion title="Are the paths the same for a model published from Revit?">
+    No. These paths are for uploaded IFC files. A model from a connector uses the property names of
+    its own application.
+  </Accordion>
+</AccordionGroup>

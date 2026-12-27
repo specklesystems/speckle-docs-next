@@ -34,11 +34,39 @@ For the options below, merge settings into your Helm overrides, then [apply the 
 
 ## File imports
 
-Configure [Kubernetes Jobs](/it-admin/server/deployment/jobs) before accepting uploads. Jobs handle file conversion, viewer data generation and file processing. You don't need a separate conversion service. Some formats need additional credentials, including [Rhino conversion for 3dm and obj](/it-admin/server/deployment/jobs#rhino-conversion-for-3dm-and-obj).
+Configure [Kubernetes Jobs](/it-admin/server/deployment/jobs) before accepting uploads. Jobs handle file conversion, viewer data generation and file processing. You don't need a separate conversion service. Some formats are off until you turn them on:
+
+- [Rhino and OBJ files](/it-admin/server/deployment/jobs#rhino-conversion-for-3dm-and-obj), which also need a Rhino billing token
+- [Point cloud and ReCap files](/it-admin/server/deployment/jobs#point-cloud-imports) (beta)
+- [Archicad files](/it-admin/server/deployment/jobs#archicad-imports) (beta)
 
 ## (Optional) Admin support mode
 
 By default, being a server administrator doesn't grant support access to every workspace. Set `featureFlags.adminSupportModeEnabled: true` only after reviewing [who can access customer data and when](/it-admin/support-mode).
+
+## (Optional) IFC downloads
+
+[Download a model as IFC](/workspaces/download-ifc) is in beta. You turn it on for each workspace, whatever its plan. To change it, you need two settings that you can turn off again afterwards:
+
+```yaml
+featureFlags:
+  overridePlanFeatures: true
+  adminSupportModeEnabled: true
+```
+
+<Warning>
+  While `adminSupportModeEnabled` is on, server administrators and accounts with the server role
+  **Support** can read workspace data. Server administrators can also join workspaces as admins.
+  Review [who can access customer data and when](/it-admin/support-mode) first.
+</Warning>
+
+1. Merge both settings into your Helm overrides and [apply the update](/it-admin/server/upgrades/introduction#apply-the-update).
+2. Sign in as a server administrator. Open **Server settings**, then **Workspaces**, and select the workspace.
+3. On the **Feature grants** tab, turn on **IFC export**.
+4. Open a project in that workspace and select **Data**. **Download IFC** appears in a model's menu.
+5. Set each setting back to `false` if you don't need it for anything else, and apply the update again. The workspace keeps its IFC downloads. Any server administrator who joined a workspace in the meantime stays an admin there until someone removes them.
+
+To turn IFC downloads off for a workspace, turn both settings on again and turn off **IFC export**.
 
 ## (Optional) Saved views
 

@@ -1,6 +1,6 @@
 ---
 title: Direct uploads
-description: 'Upload files directly to your Speckle projects and view them in your browser—no desktop software or connector needed. Supported formats, Tekla Structures, Vectorworks, Solibri, TrimBIM, ETABS, Tekla Structural Designer, AVEVA Review, GIS, and point cloud uploads.'
+description: 'Upload files directly to your Speckle projects and view them in your browser—no desktop software or connector needed. Supported formats, Archicad, Tekla Structures, Vectorworks, Solibri, TrimBIM, ETABS, Tekla Structural Designer, AVEVA Review, GIS, and point cloud uploads.'
 ---
 
 import CoordinationWorkflowRevit from '/snippets/connectors/coordination-workflow-revit.mdx'
@@ -117,6 +117,7 @@ Connect](/connectors/cloud-integrations/trimble-connect#supported-file-formats).
 | Shapefile (zipped)                 | .shp.zip                                                     | Supported     |
 | File geodatabase (zipped)          | .gdb.zip                                                     | Supported     |
 | QGIS project                       | .qgz, .qgs                                                   | Supported     |
+| Archicad                           | .pla, .pln                                                   | Beta          |
 | Point cloud                        | .las, .laz, .e57, .ply, .pcd, .pts, .ptx, .xyz               | Beta          |
 | ReCap scan                         | .rcs                                                         | Beta          |
 | ReCap project (zipped)             | .rcp.zip                                                     | Beta          |
@@ -234,6 +235,39 @@ OBJ files are converted with geometry preserved.
 Known limitations:
 
 - Materials aren't supported
+
+### Archicad (PLA and PLN)
+
+<Badge>Beta</Badge>
+
+Upload an Archicad project to publish it without opening Archicad or installing its connector. The
+file must be saved in Archicad 25 or later.
+
+<Note>
+  On self-hosted Speckle Next, your server administrator must [turn on Archicad
+  imports](/it-admin/server/deployment/jobs#archicad-imports).
+</Note>
+
+Upload a `.pla` archive rather than a `.pln` project where you can. A `.pln` does not contain its
+library, so doors, windows, objects, and parts of stairs and railings are missing from the model.
+
+What is published:
+
+- Elements that have 3D geometry, with their name, type, story and layer
+- Built-in and user-defined properties, classifications and IFC properties
+- Surface colours
+
+Known limitations:
+
+- Textures, 2D elements and saved views are not published
+- A `.pla` can still miss built-in library parts that are not saved in the archive
+- Some built-in properties are missing, such as the sill and head heights of doors and windows
+
+To choose what to publish by view or element type, use the [Archicad
+connector](/connectors/archicad) instead.
+
+If a file saved in Archicad 24 or earlier fails to convert, open it in Archicad 25 or later, save
+it, and upload it again.
 
 ### Tekla Structures
 

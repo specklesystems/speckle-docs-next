@@ -444,7 +444,7 @@ The script prints the ingestion ID. To follow the conversion, use it as in Step 
 <AccordionGroup>
   <Accordion title="Which file formats can I upload?">
     <Warning>
-      The upload path does not accept **STL**, **3MF**, **3DS**, **AMF**, **DXF**, **X**,
+      Speckle Next does not accept **STL**, **3MF**, **3DS**, **AMF**, **DXF**, **X**,
       **IGS/IGES**, **FBX**, or **SLDPRT**.
     </Warning>
 
@@ -453,7 +453,7 @@ The script prints the ingestion ID. To follow the conversion, use it as in Step 
     the formats that changed in 2026.9.
 
     The list differs between servers. For example, [app.speckle.systems](https://app.speckle.systems)
-    does not accept `.ifczip`. To read the list of the server you upload to, query
+    accepts `.stl`, `.dxf` and `.amf`, but not `.pla` or `.pln`. To read the list of the server you upload to, query
     `serverInfo { configuration { acceptedIngestionFileTypes } }`.
 
     On self-hosted Speckle Next, the available formats depend on your converter image, settings and credentials.
@@ -469,9 +469,10 @@ The script prints the ingestion ID. To follow the conversion, use it as in Step 
 <Accordion title="Why is a format unavailable on our Speckle Next server?">
   Some converters need additional credentials. For example, to import 3DM files, ask your server
   administrator to [configure Rhino
-  conversion](/it-admin/server/deployment/jobs#rhino-conversion-for-3dm-and-obj). Point cloud
-  formats are off until your administrator [turns them
-  on](/it-admin/server/deployment/jobs#point-cloud-imports).
+  conversion](/it-admin/server/deployment/jobs#rhino-conversion-for-3dm-and-obj). [Point
+  cloud](/it-admin/server/deployment/jobs#point-cloud-imports) and
+  [Archicad](/it-admin/server/deployment/jobs#archicad-imports) formats are off until your
+  administrator turns them on.
 </Accordion>
 
   <Accordion title="Where did the StartFileImport mutation go?">

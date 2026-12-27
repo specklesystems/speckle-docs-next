@@ -70,6 +70,13 @@ too. See [Download a model as IFC](/workspaces/download-ifc).
   Access and Permissions](/workspaces/roles-and-seats).
 </Warning>
 
+<Warning>
+  Anyone with a view link that has no password can download the model from the **Share** menu
+  without signing in: as USDZ, and as IFC where your workspace has **Download IFC**. The same is
+  true of an embed. **Hide viewer controls** removes the menu, but does not protect the model's
+  data.
+</Warning>
+
 ### Manage links
 
 Open **Project settings** → **Links**. From a link's menu you can **Go to what it opens**, **View
@@ -105,8 +112,9 @@ The embed options are:
   for all embeds, the option is on and locked.
 
 <Note>
-  Inside another site, an embed shows the 3D scene only. The model tree, **Filters**, selection
-  details, and toolbar do not appear, whichever options you choose.
+  An embed shows the viewer's toolbar and **Share** menu. It also shows the side panels, such as
+  **Filters**, when the iframe is at least 896 pixels wide. The copied code sets `width="600"`, so
+  increase it to show the panels. Turn on **Hide viewer controls** to show the 3D scene only.
 </Note>
 
 ## If sharing does not work
@@ -149,8 +157,9 @@ Check these first:
     in **Danger zone** needs the **Owner** role.
   </Accordion>
   <Accordion title="Why does my embed show no filters or toolbar?">
-    Embeds on another site show the 3D scene only. Open the model in the web app to filter, select,
-    or measure.
+    If only the filters and other side panels are missing, the iframe is too narrow. Set its width
+    to 896 pixels or more. If the toolbar is missing too, the embed was created with **Hide viewer
+    controls** on. Create the embed again with that option off.
   </Accordion>
 </AccordionGroup>
 

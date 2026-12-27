@@ -64,7 +64,8 @@
             "developers/object-model/overview",
             "developers/object-model/relations",
             "developers/object-model/version-metadata",
-            "developers/object-model/geometry-encoding"
+            "developers/object-model/geometry-encoding",
+            "developers/object-model/ifc"
           ]
         },
         {

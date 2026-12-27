@@ -9,12 +9,14 @@ inspect objects, and how to move the camera. For an overview, see [Open and expl
 
 ## Layout
 
-{/* IMAGE_PLACEHOLDER: Full viewer page on a wide window — version and counts at the top left of the 3D; Orbit and Walk, Share, Fullscreen, and Settings at its top right; toolbar at the bottom; navigation cube; tabs under the 3D; Models tabs and Selection on the right; the Panels button in the page header; Ask about this model… in the project sidebar. */}
+{/* IMAGE_PLACEHOLDER: Full viewer page on a wide window with one model open — version and counts at the top left of the 3D; Orbit and Walk, Share, Fullscreen, and Settings at its top right; toolbar at the bottom; navigation cube; tabs under the 3D; Models tabs and Selection on the right; the Panels button in the page header; Ask about this model… in the project sidebar. */}
 
 **Over the 3D:**
 
-- **Version and counts**, top left. Select the version to open another one. It reads **Latest**, or
-  how many versions behind it is. The counts show how many objects are shown, selected, or hidden.
+- **Version**, top left, when one model is open. It reads **Latest**, or how many versions behind it
+  is. Select it to open another version. With several models open, use **Change version…** in the
+  **⋯** menu of the model in **Models**.
+- **Counts**, top left, show how many objects are shown, selected, or hidden.
 - **Orbit** and **Walk**, top right, switch how you [move the camera](#move-the-camera).
 - **Share**, top right, copies a link to the view, saves the view, shares or embeds the model, and
   downloads an image or a file. See [Share your models](/3d-viewer/sharing).
@@ -121,30 +123,24 @@ The panel header holds **Search the scene**, **Follow 3D selection**, **Tree act
 **Add** (**+**). **Tree actions** has **Expand one level** and **Collapse one level** for the whole
 tree. To add more models to the scene, see [Model federation](/3d-viewer/federation).
 
-Right-click a model card header, or use **⋯**, for:
+Right-click a model's name in the tree, or use its **⋯** menu, for:
 
-- **Expand one level** and **Collapse one level**
-- **Group by…** — opens the grouping editor (see below). While it is open, the option reads **Hide
-  grouping options**.
-- **Search this model** — opens a search field on the card.
+- **Filter this model…** isolates the model, zooms to it, and opens **Filters** for it.
+- **Change version…** opens another version of the model.
 - **Model placement** — see [Inspect model placement](#inspect-model-placement).
-- **Use published hierarchy** — appears when the model carries the hierarchy it was published
-  with and the tree is currently grouped another way.
+- **Tree** holds **Expand one level**, **Collapse one level**, **Search this model**, and **Group
+  by…**. It also holds **Use published hierarchy** when the model carries the hierarchy it was
+  published with and the tree is grouped another way.
 
 When several models are loaded, the same menu also offers **Isolate model** (or **Un-isolate
-model**), **Hide model** (or **Show model**), and **Remove from scene**. Glyphs in the card header
-show isolate and hide at a glance and toggle the same state.
+model**), **Hide model** (or **Show model**), and **Remove from scene**.
 
-<Frame caption="Model card menu">
-  <img
-    src="/images/3d-viewer/interface-nav/models-card-menu.png"
-    alt="The speckle tower card menu with Expand one level, Collapse one level, Group by…, Search this model, Model placement, Isolate model, Hide model, and Remove from scene."
-  />
-</Frame>
+{/* IMAGE_PLACEHOLDER: Model menu in the Models panel with several models loaded — Isolate model, Hide model, Filter this model…, Change version…, Model placement, Tree, and Remove from scene. */}
 
 ### Group objects in the tree
 
-**Group by…** opens the grouping strip and its editor. A collapsed strip shows **Grouped by** plus
+In the model's **⋯** menu, select **Tree**, then **Group by…**. This opens the grouping strip and its
+editor. A collapsed strip shows **Grouped by** plus
 the current levels joined with ›. Select that summary to reopen the editor.
 
 The editor lists one row per tree level. Drag the grip to reorder levels. Each row is a searchable

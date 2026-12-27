@@ -44,6 +44,30 @@ Configure [Kubernetes Jobs](/it-admin/server/deployment/jobs) before accepting u
 
 By default, being a server administrator doesn't grant support access to every workspace. Set `featureFlags.adminSupportModeEnabled: true` only after reviewing [who can access customer data and when](/it-admin/support-mode).
 
+## (Optional) IFC downloads
+
+[Download a model as IFC](/workspaces/download-ifc) is in beta. You turn it on for each workspace, whatever its plan. To change it, you need two settings that you can turn off again afterwards:
+
+```yaml
+featureFlags:
+  overridePlanFeatures: true
+  adminSupportModeEnabled: true
+```
+
+<Warning>
+  While `adminSupportModeEnabled` is on, server administrators can read workspace data and join
+  workspaces as admins. Review [who can access customer data and when](/it-admin/support-mode)
+  first.
+</Warning>
+
+1. Merge both settings into your Helm overrides and [apply the update](/it-admin/server/upgrades/introduction#apply-the-update).
+2. Sign in as a server administrator. Open **Server settings**, then **Workspaces**, and select the workspace.
+3. On the **Feature grants** tab, turn on **IFC export**.
+4. Open a project in that workspace and select **Data**. **Download IFC** appears in a model's menu.
+5. Set each setting back to `false` if you don't need it for anything else, and apply the update again. The workspace keeps its IFC downloads.
+
+To turn IFC downloads off for a workspace, turn both settings on again and turn off **IFC export**.
+
 ## (Optional) Saved views
 
 [Saved views](/3d-viewer/saved-views) are on by default. If they aren't available on your server, check whether your overrides disable `featureFlags.savedViewsEnabled` and whether the user has permission to save a view in the project.

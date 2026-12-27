@@ -1,0 +1,129 @@
+---
+title: Download a model as IFC
+sidebarTitle: Download as IFC
+description: Save a Speckle model as an IFC file from Data, the model page or the viewer, and check what the file keeps before you share it.
+tag: 'Next'
+---
+
+<Badge>Beta</Badge>
+
+Download a model as IFC to hand it over or archive it, whichever application it came from. Speckle
+writes a new IFC file from the version you pick, with its geometry and properties. The file is a
+record of the model. It is not meant for further authoring.
+
+<Note>
+  Speckle turns on IFC downloads for each workspace. When **Download IFC** is not in the menu,
+  [contact us](mailto:support@speckle.systems) to enable it on yours. On self-hosted Speckle Next,
+  ask your server administrator.
+</Note>
+
+## Choose IFC or zipped IFC
+
+Both downloads hold the same model.
+
+| Menu item                          | File      | Choose it when                                                                                  |
+| ---------------------------------- | --------- | ----------------------------------------------------------------------------------------------- |
+| **Download IFC**                   | `.ifc`    | The recipient uses Navisworks or an online viewer, or you do not know what they use.            |
+| **Download IFC, zipped (.ifczip)** | `.ifczip` | You want a smaller file and the recipient can open `.ifczip`. The IFC inside can be up to 4 GB. |
+
+<Tip>
+  If an application does not open the `.ifczip`, change the file ending to `.zip` and extract the
+  `.ifc`.
+</Tip>
+
+## Download from Data
+
+{/* IMAGE_PLACEHOLDER: Data — one model row with the … menu open on Download USDZ, Download IFC, and Download IFC, zipped (.ifczip). */}
+
+<Steps>
+  <Step title="Open Data">Open the project and select **Data**.</Step>
+  <Step title="Choose the models">
+    Open one model's **...** menu. For several models, select them, then right-click the selection.
+  </Step>
+  <Step title="Download the IFC">
+    Select **Download IFC** or **Download IFC, zipped (.ifczip)**. You should see the message **IFC
+    downloaded** when the file is saved.
+  </Step>
+</Steps>
+
+You get one file for each model's latest version. For several models, the browser asks you to choose
+a folder if it can. Otherwise each file downloads on its own, and the browser may ask permission for
+each one.
+
+To download an older version, open the model page and use the **...** menu on that version's row.
+
+The file name holds the model name, the date and the start of the version id, for example
+`Hillside_2026-03-06_5e2ea080.ifc`.
+
+## Download from the viewer
+
+{/* IMAGE_PLACEHOLDER: Viewer Share menu — Download IFC open to Whole model and Visible scene, with the Beta badge, while a filter hides part of the model. */}
+
+Open the **Share** menu and select **Download IFC** or **Download IFC, zipped (.ifczip)**. When you
+hide, isolate or filter objects, or pick design options, each one opens two choices:
+
+- **Whole model** downloads everything in the model.
+- **Visible scene** leaves out the geometry of objects you hid, isolated away or filtered out. The
+  file name ends in `_visible`. Section planes do not cut the download.
+
+<Warning>
+  Do not use **Visible scene** to remove confidential data. The file can still name a hidden object
+  that holds a visible one, with its properties.
+</Warning>
+
+Each download holds one model. When several models are loaded, select an object in the model you want
+first.
+
+## Check the file before you share it
+
+When the download finishes, a message stays open until you close it. For a single file it gives the
+IFC schema, the number of objects and the file size.
+
+Read any line that starts with **Check first** before you send the file. These lines name what the
+file could not keep, such as objects that lost geometry, or a unit that Speckle had to assume.
+Select **Copy details** to keep the list.
+
+## What the file contains
+
+Speckle writes IFC4, or IFC4X3_ADD2 when the model came from an IFC that needs its road, railway or
+bridge classes. It does not write IFC2X3, so a model uploaded as IFC2X3 downloads in a later schema.
+
+The class of each object depends on where the model came from:
+
+| Source                     | IFC classes                                                                                                           |
+| -------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| IFC                        | The classes and GlobalIds of the original. A class that the new schema lacks is renamed or becomes a generic element. |
+| Revit                      | The class set in Revit, otherwise one based on the Revit category, such as `IfcWall` for walls.                       |
+| Civil 3D and Plant 3D      | A class based on the object type, such as `IfcPipeSegment` for pipes. Other types are generic elements.               |
+| Rhino, SketchUp and others | Generic elements (`IfcBuildingElementProxy`).                                                                         |
+
+Objects keep their properties. For a model that came from an IFC, the geometry is written as triangles,
+and openings and ports are left out.
+
+### Set the class of a Revit element
+
+When the message counts generic elements, you can give them a class in Revit:
+
+1. Enter a valid IFC class, such as `IfcFurniture`, in **Export to IFC As** on the element, or in
+   **Export Type to IFC As** on its type.
+2. Publish the model again.
+3. Download a new IFC.
+
+Speckle ignores a class that is not valid.
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="Can I get back the IFC file I uploaded?">
+    Not with **Download IFC**, which always writes a new file. To get the original, see [Can I
+    download uploaded files?](/connectors/direct-uploads/introduction#faq).
+  </Accordion>
+  <Accordion title="Why does it say that this version can't be downloaded as IFC?">
+    The version is stored in an earlier data format. Publish or upload the model again, then
+    download the new version.
+  </Accordion>
+  <Accordion title="Can I upload the zipped IFC to Speckle again?">
+    Yes. Uploads accept `.ifczip` files. See [Direct
+    uploads](/connectors/direct-uploads/introduction#ifc).
+  </Accordion>
+</AccordionGroup>

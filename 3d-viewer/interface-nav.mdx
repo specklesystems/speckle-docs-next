@@ -17,8 +17,9 @@ overview, see [Open and explore models in the 3D viewer](/3d-viewer/introduction
 </Frame>
 
 - **Top bar:** the breadcrumb (project, **Models**, model name) and **Share**. **Share** offers
-  **Share model...**, **Embed model...**, **Copy ID**, and **Download image**. See [Share your
-  models](/3d-viewer/sharing). When Speckle Intelligence is available, **Ask about this model…** is
+  **Share model...**, **Embed model...**, **Copy ID**, **Download image**, and **Download USDZ**.
+  See [Share your models](/3d-viewer/sharing) and [Download a USDZ from the
+  viewer](#download-a-usdz-from-the-viewer). When Speckle Intelligence is available, **Ask about this model…** is
   at the bottom of the project sidebar, not next to **Share**.
 - **Left sidebar:** the workspace switcher at the top, then the **Models**, **Filters**,
   **Views**, and **Issues** tabs. **Selection** sits under those tabs by default. On a first
@@ -29,42 +30,38 @@ overview, see [Open and explore models in the 3D viewer](/3d-viewer/introduction
   view**, and **Copy view link**. **Show all** appears when objects are hidden or isolated, and
   **Reset filters** appears when filters are active.
 - **Status bar:** panel icons, undo, redo, fit, **Screenshot** (downloads a PNG of the canvas,
-  including sketches and measurements), **USDZ**, keyboard shortcuts, and **Settings**. See
-  [Download a USDZ from the viewer](#download-a-usdz-from-the-viewer).
+  including sketches and measurements), keyboard shortcuts, and **Settings**.
 - **Navigation cube:** at the bottom-right of the canvas, for standard camera directions.
 
 ## Download a USDZ from the viewer
 
-**USDZ** in the status bar downloads the loaded model as a `.usdz` file. The tooltip says **Export
-USDZ** and shows an **Experimental** badge. On a narrow window the control is hidden. To download
-without opening the viewer, see [Download a USDZ](/workspaces/versions#download-a-usdz).
+Open the **Share** menu and select **Download USDZ**, which is in beta. You need a role on the
+project, and view-only access is enough. To download without opening the viewer, see [Download a
+USDZ](/workspaces/versions#download-a-usdz).
 
-<Frame caption="USDZ menu while a category filter leaves 136 objects visible">
+<Frame>
   <img
-    src="/images/3d-viewer/interface-nav/usdz-export-scene.png"
-    alt="Status bar with USDZ open to Export model and Export scene, Reset filters, and 136 matching filter, with walls visible in the scene."
+    src="/images/3d-viewer/design-options/usdz-download-choices.png"
+    alt="Share menu with Download USDZ open to Whole model and Visible scene."
   />
 </Frame>
 
-When the whole model is visible, select **USDZ**. The file downloads immediately. Its name is the
-model name plus `.usdz`. Characters other than letters, numbers, `_`, and `-` are replaced with
-hyphens.
+When the whole model is visible, the file downloads immediately. Its name is the model name plus
+`.usdz`. Characters other than letters, numbers, `_`, and `-` are replaced with hyphens.
 
-When you isolate objects, filter the scene, or hide objects, and at least one object in that model
-stays visible, **USDZ** opens a menu:
+When you hide, isolate or filter objects, or pick design options, **Download USDZ** opens two
+choices:
 
-- **Export model** downloads the whole version and ignores what is hidden.
-- **Export scene** downloads only the objects that are visible.
+- **Whole model** downloads everything in the model and ignores what is hidden.
+- **Visible scene** downloads only the objects that are visible.
 
 <Note>
-  If a filter or isolate leaves nothing visible in that model, the menu does not open. **USDZ**
-  still downloads the whole model.
+  If nothing in the model is visible, the two choices are not offered. **Download USDZ** then
+  downloads the whole model.
 </Note>
 
 With several models loaded, the download uses the model of the last object you selected. If nothing
 is selected, it uses the first model that loaded into the scene.
-
-If there is nothing to export, the tooltip says **No bundle to export**.
 
 ## Arrange panels
 

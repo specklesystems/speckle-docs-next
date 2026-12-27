@@ -184,7 +184,8 @@ or to see what changed between two specific points in time. More info about [Com
 ## Download a USDZ
 
 You can download a model as a USDZ file without opening the 3D viewer. Each download is one `.usdz`
-file for one version. The viewer can also export what is on screen. See [Download a USDZ from the
+file for one version. You need a role on the project, and view-only access is enough. The viewer can
+also export what is on screen. See [Download a USDZ from the
 viewer](/3d-viewer/interface-nav#download-a-usdz-from-the-viewer).
 
 ### From Data
@@ -203,7 +204,7 @@ viewer](/3d-viewer/interface-nav#download-a-usdz-from-the-viewer).
 
 When you select more than one model, the browser asks you to choose a folder if it can. Cancel that
 dialog and nothing is saved. If the browser cannot choose a folder, each file downloads on its own.
-A message titled **Multiple downloads** says the browser may ask permission for each file.
+The browser may ask permission for each file.
 
 The file name is the model name plus `.usdz`. Characters other than letters, numbers, `_`, and `-`
 are replaced with hyphens. If two files in the same download would share a name, the later file gets
@@ -216,9 +217,13 @@ version on that row. On the newest row, that is the latest version. The file nam
 and the start of the version id, for example `Hillside_2026-03-06_5e2ea080.usdz`.
 
 <AccordionGroup>
-  <Accordion title="Why is Download USDZ disabled on a version row?">
-    The tooltip says **Version is not queryable (migrate or use a schema v3 version)**. That row
-    cannot be downloaded.
+  <Accordion title="Why does Download USDZ say Nothing to download?">
+    The version is stored in an earlier data format. Publish or upload the model again, then
+    download the new version.
+  </Accordion>
+  <Accordion title="Why is Download USDZ disabled for me?">
+    On a public project, only people with a role on the project can download. Sign in if you have a
+    role, or ask the project owner to add you.
   </Accordion>
 </AccordionGroup>
 

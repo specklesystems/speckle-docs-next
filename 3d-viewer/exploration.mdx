@@ -109,12 +109,12 @@ to load properties** or **Failed to resolve filter matches**, reload the page.
 stack. When several models are loaded, a scope control can limit the table to one model or to the
 current selection.
 
-{/* IMAGE_PLACEHOLDER: Elements bottom dock — object table with count, Update parameters, Export view to Excel. */}
+{/* IMAGE_PLACEHOLDER: Elements tab open under the 3D — object table with count, Update parameters, Export view to Excel. */}
 
 <Steps>
   <Step title="Open Elements">
-    Select **Elements** in the bottom dock, or press Shift+T. You should see a table of objects and
-    a count.
+    Select **Elements** under the 3D, or press Shift+T. You should see a table of objects and a
+    count.
   </Step>
   <Step title="Inspect a row">
     Select a row. **Selection** shows that object's properties. Double-click the row to frame it in
@@ -135,7 +135,8 @@ Updater](/beta/parameter-updater).
 
 ## Inspect raw data and relations
 
-These panels start hidden; turn them on from the status bar **Settings** → **Layout**.
+**Inspector**, **SQL**, **Browse**, and **Materials** are tabs under the 3D. **Health** is with the
+tabs beside it.
 
 - **Inspector** shows the selected object's relations as a diagram or as rows, plus a raw table of
   its properties. When nothing is selected it reads **Select an object in the viewer to inspect its
@@ -219,10 +220,6 @@ model. See [Saved views](/3d-viewer/saved-views).
   <Accordion title="Why does a filter hide the whole model?">
     When no objects match, **Filters** shows **No objects match — everything is hidden**. Change the
     values, switch **All** to **Any**, enable a disabled card, or use **Reset filters**.
-  </Accordion>
-  <Accordion title='Why do I see "Too many objects selected to add individually"?'>
-    Your selection is too large to add to Chat object by object. Right-click a group in the scene
-    tree instead to add it as a whole.
   </Accordion>
   <Accordion title="Can I color the model from a numeric filter?">
     No. A number card does not colour the scene. **Color by values** is on text, relation, and SQL

@@ -448,9 +448,13 @@ The script prints the ingestion ID. To follow the conversion, use it as in Step 
       **IGS/IGES**, **FBX**, **PLY**, or **SLDPRT**.
     </Warning>
 
-    [app.speckle.systems](https://app.speckle.systems) supports IFC, RVT, NWC, NWD, DWG, 3DM, and
+    [next.speckle.systems](https://next.speckle.systems) supports IFC, RVT, NWC, NWD, DWG, 3DM, and
     others. See [Direct uploads](/connectors/direct-uploads/introduction) for the current list and
     the formats that changed in 2026.9.
+
+    The list differs between servers. For example, [app.speckle.systems](https://app.speckle.systems)
+    does not accept `.ifczip`. To read the list of the server you upload to, query
+    `serverInfo { configuration { acceptedIngestionFileTypes } }`.
 
     On self-hosted Speckle Next, the available formats depend on your converter image and credentials.
 

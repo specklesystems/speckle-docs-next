@@ -75,22 +75,26 @@ def property_value(obj, set_name, name):
 
 IFC relationships become [relations](/developers/object-model/relations) between objects:
 
-| In the IFC file                        | Relation                    | In specklepy                 |
-| -------------------------------------- | --------------------------- | ---------------------------- |
-| Element in a storey                    | `ON_LEVEL`                  | `obj.level`                  |
-| Element in a site, building or storey  | `IN_COLLECTION`             | `obj.collection`             |
-| Element in a space                     | `IN_ROOM`, `IN_COLLECTION`  | `obj.room`, `obj.collection` |
-| Part of an element                     | `SUBELEMENT`                | `obj.parent`, `obj.children` |
-| Part of an `IfcElementAssembly`        | `IN_ASSEMBLY`, `SUBELEMENT` | `obj.assembly`, `obj.parent` |
-| Door or window that fills an opening   | `HOSTED_ON`                 | `obj.host`                   |
-| Element that bounds a space            | `BOUNDS`                    | `obj.bounds_rooms`           |
-| Elements connected through their ports | `CONNECTS_TO`               | `obj.connected_to`           |
-| Member of a system                     | `IN_SYSTEM`                 | `obj.systems`                |
-| Member of a group                      | `IN_GROUP`                  | `obj.groups`                 |
+| In the IFC file                             | Relation                    | In specklepy                 |
+| ------------------------------------------- | --------------------------- | ---------------------------- |
+| Element in a storey                         | `ON_LEVEL`                  | `obj.level`                  |
+| Element in a site, building or storey       | `IN_COLLECTION`             | `obj.collection`             |
+| Element in a space                          | `IN_ROOM`, `IN_COLLECTION`  | `obj.room`, `obj.collection` |
+| Part of an element                          | `SUBELEMENT`                | `obj.parent`, `obj.children` |
+| Part of an `IfcElementAssembly`             | `IN_ASSEMBLY`, `SUBELEMENT` | `obj.assembly`, `obj.parent` |
+| Door or window that fills an opening        | `HOSTED_ON`                 | `obj.host`                   |
+| Element that bounds a space                 | `BOUNDS`                    | `obj.bounds_rooms`           |
+| Elements connected through their ports      | `CONNECTS_TO`               | `obj.connected_to`           |
+| Spaces joined by a door or an open boundary | `CONNECTS_TO`               | `obj.connected_to`           |
+| Member of a system                          | `IN_SYSTEM`                 | `obj.systems`                |
+| Member of a group                           | `IN_GROUP`                  | `obj.groups`                 |
 
 Sites, buildings, storeys and spaces are objects too, with properties of their own.
 `obj.collection.path` gives the full location, such as `['Project', 'Site', 'Building', 'Level 1']`.
 A part has no collection of its own, so read the collection of its parent.
+
+`obj.connected_to` can list the same object twice, because some connections are stored in both
+directions. Remove duplicates before you count them.
 
 ## Units
 

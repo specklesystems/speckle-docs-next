@@ -282,14 +282,14 @@ Set both together. A token without the flag does not enable the formats. With th
 
 ### Point cloud imports
 
-Point cloud and ReCap files are off by default. To accept them, turn on the formats:
+Point cloud and ReCap imports are in beta and off by default. To accept them, turn on the formats:
 
 ```yaml
 featureFlags:
   pointCloudConversionEnabled: true
 ```
 
-They need no extra credentials, but the converter image must include point cloud conversion. With an image that does not, the server accepts the files and their conversions fail. ReCap projects are unpacked during conversion, so allow temporary disk space for several times the upload size.
+They need no extra credentials, but the converter image must include point cloud conversion. With an image that does not, the server accepts the files and their conversions fail. Most of these conversions write temporary files, and ReCap projects are also unpacked, so allow temporary disk space for several times the upload size.
 
 See [Upload a point cloud](/connectors/direct-uploads/introduction#upload-a-point-cloud) for the accepted files.
 

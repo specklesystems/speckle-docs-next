@@ -117,9 +117,9 @@ Connect](/connectors/cloud-integrations/trimble-connect#supported-file-formats).
 | Shapefile (zipped)                 | .shp.zip                                                     | Supported     |
 | File geodatabase (zipped)          | .gdb.zip                                                     | Supported     |
 | QGIS project                       | .qgz, .qgs                                                   | Supported     |
-| Point cloud                        | .las, .laz, .e57, .ply, .pcd, .pts, .ptx, .xyz               | Supported     |
-| ReCap scan                         | .rcs                                                         | Supported     |
-| ReCap project (zipped)             | .rcp.zip                                                     | Supported     |
+| Point cloud                        | .las, .laz, .e57, .ply, .pcd, .pts, .ptx, .xyz               | Beta          |
+| ReCap scan                         | .rcs                                                         | Beta          |
+| ReCap project (zipped)             | .rcp.zip                                                     | Beta          |
 | Tekla Structures                   | .tekla, .db1                                                 | Where enabled |
 | Other mesh and interchange formats | .stl, .3mf, .3ds, .amf, .dxf, .x, .igs, .iges, .fbx, .sldprt | Not supported |
 
@@ -666,6 +666,8 @@ Speckle support if it still fails.
 
 ### Upload a point cloud
 
+<Badge>Beta</Badge>
+
 Upload a laser scan or another point cloud to see it in the viewer, on its own or with your models.
 Each file becomes one model that holds one point cloud object. Its properties give the number of
 points, the source format and the extents.
@@ -677,7 +679,8 @@ points, the source format and the extents.
 
 A ReCap project keeps its scans in a separate folder, so upload both together:
 
-1. Zip the `.rcp` file with its **Support** folder.
+1. Zip the `.rcp` file with its scans folder. The folder has the project's name followed by
+   `Support`, for example `Site survey Support`.
 2. Name the zip after the project and end it in `.rcp.zip`, for example `Site survey.rcp.zip`.
 3. Upload the zip.
 

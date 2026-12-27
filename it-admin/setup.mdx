@@ -178,57 +178,45 @@ Speckle requires outbound HTTPS connections to function. Allowlist the following
 
 Allow outbound HTTPS (port 443) connections to:
 
-| Domain                           | Purpose                                                              | Required For                             |
-| -------------------------------- | -------------------------------------------------------------------- | ---------------------------------------- |
-| `app.speckle.systems`            | API, web application, authentication                                 | Workspaces on `app.speckle.systems`      |
-| `next.speckle.systems`           | API, web application, authentication                                 | Hosted Speckle Next                      |
-| `bashboards.netlify.app`         | Intelligence dashboards on `app.speckle.systems`                     | Analytics and dashboards (optional)      |
-| `docs.speckle.systems`           | Documentation for `app.speckle.systems`                              | Reference access (optional)              |
-| `next-docs.speckle.systems`      | Speckle Next documentation                                           | Reference access (optional)              |
-| `dui.speckle.systems`            | The pane of the connectors for `app.speckle.systems`                 | Those connectors                         |
-| `speckle-junior-dui.netlify.app` | The pane of the [Speckle Next connectors](/connectors/next/overview) | Speckle Next connectors                  |
-| `releases.speckle.systems`       | Manual connector ZIP downloads                                       | Manual installation                      |
-| `releases.speckle.dev`           | Connector feed data and installers                                   | Connector installation and update checks |
-| `speckle.community`              | Support forum, community resources                                   | Support access (optional)                |
-| `www.speckle.systems`            | Connector downloads, documentation                                   | Connector installation                   |
-| `*.digitaloceanspaces.com`       | File storage and uploads                                             | Publishing, loading, file uploads        |
+| Domain                                   | Purpose                                                              | Required For                             |
+| ---------------------------------------- | -------------------------------------------------------------------- | ---------------------------------------- |
+| `app.speckle.systems`                    | API, web application, authentication                                 | Workspaces on `app.speckle.systems`      |
+| `next.speckle.systems`                   | API, web application, authentication                                 | Hosted Speckle Next                      |
+| `bashboards.netlify.app`                 | Intelligence dashboards on `app.speckle.systems`                     | Analytics and dashboards (optional)      |
+| `docs.speckle.systems`                   | Documentation for `app.speckle.systems`                              | Reference access (optional)              |
+| `next-docs.speckle.systems`              | Speckle Next documentation                                           | Reference access (optional)              |
+| `dui.speckle.systems`                    | The pane of the connectors for `app.speckle.systems`                 | Those connectors                         |
+| `speckle-junior-dui.netlify.app`         | The pane of the [Speckle Next connectors](/connectors/next/overview) | Speckle Next connectors                  |
+| `releases.speckle.systems`               | Manual connector ZIP downloads                                       | Manual installation                      |
+| `releases.speckle.dev`                   | Connector feed data and installers                                   | Connector installation and update checks |
+| `speckle.community`                      | Support forum, community resources                                   | Support access (optional)                |
+| `speckle.systems`, `www.speckle.systems` | Connector downloads, documentation                                   | Connector installation                   |
+| `*.digitaloceanspaces.com`               | File storage and uploads                                             | Publishing, loading, file uploads        |
 
 <Note>
-  The two `netlify.app` hosts are not covered by a rule for `*.speckle.systems`. Allow each one by
-  its full name.
+  A rule for `*.speckle.systems` does not cover the two `netlify.app` hosts or `speckle.systems`
+  itself. Allow each one by its full name. The `netlify.app` names can change, so check this table
+  again if a pane or a dashboard stops loading.
 </Note>
 
 ### API endpoints
 
-The following endpoints must be accessible for full functionality. They are shown for hosted Speckle Next. If your workspace is on `app.speckle.systems`, use that host instead. Allow the whole host where you can: a rule for each path can block a feature that uses another one.
+Allow every path on your server host, for HTTPS and for secure WebSocket connections (WSS), both on port 443. The web app, sign-in, the API and file attachments use different paths on the same host, so a rule for each path blocks some of them.
 
-GraphQL API:
+The addresses below are for hosted Speckle Next. If your workspace is on `app.speckle.systems`, use that host instead.
 
-- `https://next.speckle.systems/graphql`
-
-REST API:
-
-- `https://next.speckle.systems/api/v1/*`
-- `https://next.speckle.systems/api/v2/*`
-
-Authentication:
-
-- `https://next.speckle.systems/auth/*`
-- `https://next.speckle.systems/oauth/*`
-- `https://next.speckle.systems/api/v1/workspaces/*/sso/oidc/callback` (for SSO)
-
-WebSocket (for real-time features):
-
-- Allow WebSocket connections (WSS) to `next.speckle.systems` for real-time features in the web application
+- GraphQL API: `https://next.speckle.systems/graphql`
+- WebSocket, for live updates in the web app: `wss://next.speckle.systems/graphql`
+- SSO callback: `https://next.speckle.systems/api/v1/workspaces/*/sso/oidc/callback`
 
 File storage:
 
-- Publishing and loading models, and file uploads, use presigned URLs on `*.digitaloceanspaces.com` (for example `ams3.digitaloceanspaces.com`). Connectors and browsers connect to these hosts directly, not through the server. If you encounter issues, ensure the server host and `*.digitaloceanspaces.com` are fully allowlisted.
+- Publishing and loading models, and file uploads, use presigned URLs on `*.digitaloceanspaces.com` (for example `nyc3.digitaloceanspaces.com`). Connectors and browsers connect to these hosts directly, not through the server. If you encounter issues, ensure the server host and `*.digitaloceanspaces.com` are fully allowlisted.
 - TLS inspection can stay on. The C# connectors use the operating system certificate store and accept your inspection certificate when that CA is installed there. A client that does not use that store fails with `certificate verify failed`. See [Configure a VPN for Speckle Next](/it-admin/vpn).
 
 ### Self-hosted servers
 
-If your organization self-hosts Speckle Next, replace `next.speckle.systems` with your server's domain in all URLs above, and replace `*.digitaloceanspaces.com` with your object storage endpoint: connectors and browsers upload and download files from it directly. Ensure both are allowlisted and accessible from user workstations. Connectors still need their own domains from the table above, `speckle-junior-dui.netlify.app` for the Speckle Next connectors and `dui.speckle.systems` for the others.
+If your organization self-hosts Speckle Next, replace `next.speckle.systems` with your server's domain in all URLs above, and replace `*.digitaloceanspaces.com` with your object storage endpoint: connectors and browsers upload and download files from it directly. Ensure both are allowlisted and accessible from user workstations. Connectors still need their pane host from the table above (`speckle-junior-dui.netlify.app` for the Speckle Next connectors, `dui.speckle.systems` for the others) and `releases.speckle.dev` for installers and updates.
 
 <Info>
   For infrastructure requirements, see [Prepare the cluster](/it-admin/server/getting-started).

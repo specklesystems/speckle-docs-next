@@ -17,7 +17,7 @@ Use this when Speckle Next traffic must stay on the VPN.
 The full domain list is [Firewall and network requirements](/it-admin/setup#firewall-and-network-requirements). These hosts are the ones a VPN usually misses:
 
 - `next.speckle.systems` for the web app, the API, and sign-in. If your workspace is on `app.speckle.systems`, use that host here and in the steps below
-- `*.speckle.systems` and `*.speckle.dev` for connectors, downloads, and update checks
+- `*.speckle.systems`, `speckle.systems` and `*.speckle.dev` for connectors, downloads, and update checks
 - `speckle-junior-dui.netlify.app` for the pane of the [Speckle Next connectors](/connectors/next/overview)
 - `*.digitaloceanspaces.com` for model files and uploads on hosted Speckle Next
 
@@ -64,8 +64,8 @@ You should see the model in the browser, and the connector should finish the pub
 
 <Note>
   On self-hosted Speckle Next, apply the same rules to your server domain and to your object storage
-  endpoint. Connectors still need the connector domains, `speckle-junior-dui.netlify.app` or
-  `dui.speckle.systems`. See [Self-hosted servers](/it-admin/setup#self-hosted-servers).
+  endpoint. Connectors still need the connector domains. See [Self-hosted
+  servers](/it-admin/setup#self-hosted-servers).
 </Note>
 
 ## FAQ

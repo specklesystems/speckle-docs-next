@@ -1,6 +1,6 @@
 ---
 title: Direct uploads
-description: 'Upload files directly to your Speckle projects and view them in your browser—no desktop software or connector needed. Supported formats, Tekla Structures, Vectorworks, Solibri, TrimBIM, ETABS, Tekla Structural Designer, AVEVA Review, and GIS uploads.'
+description: 'Upload files directly to your Speckle projects and view them in your browser—no desktop software or connector needed. Supported formats, Tekla Structures, Vectorworks, Solibri, TrimBIM, ETABS, Tekla Structural Designer, AVEVA Review, GIS, and point cloud uploads.'
 ---
 
 import CoordinationWorkflowRevit from '/snippets/connectors/coordination-workflow-revit.mdx'
@@ -77,9 +77,8 @@ The two routes serve different purposes. Uploads read a file, so they cover form
 ## Supported file formats
 
 <Warning>
-  The upload path does not accept **STL**, **3MF**, **3DS**, **AMF**, **DXF**, **X**, **E57**,
-  **IGS/IGES**, **FBX**, **PLY**, or **SLDPRT** files. Move affected workflows to a supported
-  format.
+  The upload path does not accept **STL**, **3MF**, **3DS**, **AMF**, **DXF**, **X**, **IGS/IGES**,
+  **FBX**, or **SLDPRT** files. Move affected workflows to a supported format.
 </Warning>
 
 The format rules apply to drag-and-drop uploads in the web app and to uploads through the API.
@@ -88,38 +87,41 @@ Existing models stay readable; the rules affect importing new files and uploadin
 Availability depends on the conversion services enabled for your workspace. Cloud syncs (ACC,
 ProjectWise, Trimble Connect, and SharePoint) accept the same formats as uploads, except Tekla Structures:
 cloud syncs accept neither `.tekla` nor `.db1` files. A synced QGIS project fails to convert,
-because a sync cannot add its project folder zip: sync the project's data files instead. An ACC
-sync of an `.rvm` can carry its attribute export and P&IDs; see [AVEVA Review
+because a sync cannot add its project folder zip: sync the project's data files instead. A synced
+ReCap project (`.rcp`) fails without its scans: upload it as a zip instead. An ACC sync of an `.rvm` can carry its attribute export and P&IDs; see [AVEVA Review
 files](/connectors/cloud-integrations/acc#aveva-review-files). Other cloud syncs publish an `.rvm`
 without them. Trimble Connect syncs additionally accept the
 formats Trimble Connect converts to TrimBIM; see [Sync models from Trimble
 Connect](/connectors/cloud-integrations/trimble-connect#supported-file-formats).
 
-| Format                             | Extensions                                                               | Support       |
-| ---------------------------------- | ------------------------------------------------------------------------ | ------------- |
-| IFC                                | .ifc, .ifczip                                                            | Supported     |
-| Revit                              | .rvt                                                                     | Supported     |
-| Navisworks                         | .nwc, .nwd                                                               | Supported     |
-| AutoCAD                            | .dwg                                                                     | Supported     |
-| Rhino                              | .3dm                                                                     | Supported     |
-| Wavefront                          | .obj                                                                     | Supported     |
-| SketchUp                           | .skp                                                                     | Supported     |
-| STEP                               | .step, .stp                                                              | Supported     |
-| MicroStation                       | .dgn                                                                     | Supported     |
-| Vectorworks                        | .vwx                                                                     | Supported     |
-| Solibri                            | .smc                                                                     | Supported     |
-| TrimBIM                            | .trb                                                                     | Supported     |
-| ETABS                              | .edb                                                                     | Supported     |
-| Tekla Structural Designer          | .tsmd                                                                    | Supported     |
-| AVEVA Review                       | .rvm                                                                     | Supported     |
-| GeoPackage                         | .gpkg                                                                    | Supported     |
-| GeoJSON                            | .geojson, .geojsonl                                                      | Supported     |
-| KML                                | .kml                                                                     | Supported     |
-| Shapefile (zipped)                 | .shp.zip                                                                 | Supported     |
-| File geodatabase (zipped)          | .gdb.zip                                                                 | Supported     |
-| QGIS project                       | .qgz, .qgs                                                               | Supported     |
-| Tekla Structures                   | .tekla, .db1                                                             | Where enabled |
-| Other mesh and interchange formats | .stl, .3mf, .3ds, .amf, .dxf, .x, .e57, .igs, .iges, .fbx, .ply, .sldprt | Not supported |
+| Format                             | Extensions                                                   | Support       |
+| ---------------------------------- | ------------------------------------------------------------ | ------------- |
+| IFC                                | .ifc, .ifczip                                                | Supported     |
+| Revit                              | .rvt                                                         | Supported     |
+| Navisworks                         | .nwc, .nwd                                                   | Supported     |
+| AutoCAD                            | .dwg                                                         | Supported     |
+| Rhino                              | .3dm                                                         | Supported     |
+| Wavefront                          | .obj                                                         | Supported     |
+| SketchUp                           | .skp                                                         | Supported     |
+| STEP                               | .step, .stp                                                  | Supported     |
+| MicroStation                       | .dgn                                                         | Supported     |
+| Vectorworks                        | .vwx                                                         | Supported     |
+| Solibri                            | .smc                                                         | Supported     |
+| TrimBIM                            | .trb                                                         | Supported     |
+| ETABS                              | .edb                                                         | Supported     |
+| Tekla Structural Designer          | .tsmd                                                        | Supported     |
+| AVEVA Review                       | .rvm                                                         | Supported     |
+| GeoPackage                         | .gpkg                                                        | Supported     |
+| GeoJSON                            | .geojson, .geojsonl                                          | Supported     |
+| KML                                | .kml                                                         | Supported     |
+| Shapefile (zipped)                 | .shp.zip                                                     | Supported     |
+| File geodatabase (zipped)          | .gdb.zip                                                     | Supported     |
+| QGIS project                       | .qgz, .qgs                                                   | Supported     |
+| Point cloud                        | .las, .laz, .e57, .ply, .pcd, .pts, .ptx, .xyz               | Beta          |
+| ReCap scan                         | .rcs                                                         | Beta          |
+| ReCap project (zipped)             | .rcp.zip                                                     | Beta          |
+| Tekla Structures                   | .tekla, .db1                                                 | Where enabled |
+| Other mesh and interchange formats | .stl, .3mf, .3ds, .amf, .dxf, .x, .igs, .iges, .fbx, .sldprt | Not supported |
 
 <Note>
   If your Autodesk (or other) software can export a Navisworks Cache file (`.nwc`) or a Navisworks
@@ -578,7 +580,7 @@ name tells Speckle what the zip holds:
   `<name>.shp.zip`. A zip can hold several shapefiles.
 - Zip the `.gdb` folder and name the zip `<name>.gdb.zip`.
 
-Speckle does not accept a zip with any other name. The model is named without the double
+Speckle does not accept zipped GIS data with any other name. The model is named without the double
 suffix: `parcels.shp.zip` publishes the model `parcels`.
 
 #### Upload a QGIS project
@@ -662,9 +664,42 @@ These parts of the data are not published:
 If the upload fails after it starts, check that the file opens in QGIS before retrying. Contact
 Speckle support if it still fails.
 
+### Upload a point cloud
+
+<Badge>Beta</Badge>
+
+Upload a laser scan or another point cloud to see it in the viewer, on its own or with your models.
+Each file becomes one model that holds one point cloud object. Its properties give the number of
+points, the source format and the extents.
+
+<Note>
+  On self-hosted Speckle Next, your server administrator must [turn on point cloud
+  imports](/it-admin/server/deployment/jobs#point-cloud-imports).
+</Note>
+
+A ReCap project keeps its scans in a separate folder, so upload both together:
+
+1. Zip the `.rcp` file with its scans folder. The folder has the project's name followed by
+   `Support`, for example `Site survey Support`.
+2. Name the zip after the project and end it in `.rcp.zip`, for example `Site survey.rcp.zip`.
+3. Upload the zip.
+
+<Tip>
+  Start an `.xyz` file with a header line that names its columns, for example `X Y Z R G B`. Without
+  one, Speckle works out the columns from the first lines of the file.
+</Tip>
+
+Known limitations:
+
+- Speckle keeps the coordinates in the file and does not convert units
+- A `.ply` mesh is published as points: its faces are left out
+- Gaussian splats are not supported: a splat saved as `.ply` uploads, but does not display correctly
+- Scans that are hidden in a ReCap project are left out
+- The viewer's measure tool does not measure to points
+
 ## Formats the upload path does not accept
 
-The upload path does not accept STL, 3MF, 3DS, AMF, DXF, X, E57, IGS/IGES, FBX, PLY, or SLDPRT.
+The upload path does not accept STL, 3MF, 3DS, AMF, DXF, X, IGS/IGES, FBX, or SLDPRT.
 Export to a supported format or publish through a supported desktop connector. Check the resulting
 model before switching your workflow: uploads and connector publishing can produce different
 geometry and properties. See [Uploads and connectors produce different

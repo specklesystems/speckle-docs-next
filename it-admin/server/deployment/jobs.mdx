@@ -280,6 +280,19 @@ Set both together. A token without the flag does not enable the formats. With th
   monitor usage in your McNeel account.
 </Warning>
 
+### Point cloud imports
+
+Point cloud and ReCap imports are in beta and off by default. To accept them, turn on the formats:
+
+```yaml
+featureFlags:
+  pointCloudConversionEnabled: true
+```
+
+They need no extra credentials, but the converter image must include point cloud conversion. With an image that does not, the server accepts the files and their conversions fail. Most of these conversions write temporary files, and ReCap projects are also unpacked, so allow temporary disk space for several times the upload size.
+
+See [Upload a point cloud](/connectors/direct-uploads/introduction#upload-a-point-cloud) for the accepted files.
+
 ### Report to the server inside the cluster
 
 By default, Job pods reach the server through its public URL. If the pool nodes cannot reach that URL, for example because your load balancer does not route traffic that starts inside the cluster, let Jobs use the server's in-cluster address instead:
@@ -375,6 +388,10 @@ Every time you update the chart, also update `converterImage` to the newest conv
   <Accordion title="IFC imports work, but 3dm and obj files are rejected. Why?">
     Rhino conversion is off. Set `featureFlags.rhinoConversionEnabled` together with the token, as
     in [Rhino conversion for 3dm and obj](#rhino-conversion-for-3dm-and-obj).
+  </Accordion>
+  <Accordion title="Point cloud files are rejected. Why?">
+    Point cloud imports are off. Set `featureFlags.pointCloudConversionEnabled`, as in [Point cloud
+    imports](#point-cloud-imports).
   </Accordion>
   <Accordion title="An import Job starts, then fails without reaching the server or storage. Why?">
     The pool nodes cannot reach your server's public URL or your blob storage endpoint. Open that

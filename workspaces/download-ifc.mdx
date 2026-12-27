@@ -21,14 +21,14 @@ record of the model. It is not meant for further authoring.
 You need a role on the project, of your own or through the workspace. Guests and people who can only
 view can download too. [View links](/3d-viewer/sharing) do not offer the download.
 
-## Choose IFC or zipped IFC
+## Choose standard or zipped
 
-Both downloads hold the same model.
+**Download IFC** asks for the file type. Both types hold the same model.
 
-| Menu item                          | File      | Choose it when                                                                                  |
-| ---------------------------------- | --------- | ----------------------------------------------------------------------------------------------- |
-| **Download IFC**                   | `.ifc`    | The recipient uses Navisworks or an online viewer, or you do not know what they use.            |
-| **Download IFC, zipped (.ifczip)** | `.ifczip` | You want a smaller file and the recipient can open `.ifczip`. The IFC inside can be up to 4 GB. |
+| Choice               | File      | Choose it when                                                                                  |
+| -------------------- | --------- | ----------------------------------------------------------------------------------------------- |
+| **Standard (.ifc)**  | `.ifc`    | The recipient uses Navisworks or an online viewer, or you do not know what they use.            |
+| **Zipped (.ifczip)** | `.ifczip` | You want a smaller file and the recipient can open `.ifczip`. The IFC inside can be up to 4 GB. |
 
 <Tip>
   If an application does not open the `.ifczip`, change the file ending to `.zip` and extract the
@@ -40,7 +40,7 @@ Both downloads hold the same model.
 <Frame>
   <img
     src="/images/workspaces/download-ifc/data-row-menu-download-ifc.png"
-    alt="Data page with a model's menu open on Download USDZ, Download IFC and Download IFC, zipped (.ifczip)"
+    alt="Data page with a model's menu open and Download IFC open to Standard (.ifc) and Zipped (.ifczip)"
   />
 </Frame>
 
@@ -50,8 +50,8 @@ Both downloads hold the same model.
     Open one model's **...** menu. For several models, select them, then right-click the selection.
   </Step>
   <Step title="Download the IFC">
-    Select **Download IFC** or **Download IFC, zipped (.ifczip)**. You should see the message **IFC
-    downloaded** when the file is saved.
+    Select **Download IFC**, then **Standard (.ifc)** or **Zipped (.ifczip)**. You should see the
+    message **IFC downloaded** when the file is saved.
   </Step>
 </Steps>
 
@@ -69,12 +69,15 @@ The file name holds the model name, the date and the start of the version id, fo
 <Frame>
   <img
     src="/images/workspaces/download-ifc/viewer-share-menu-download-ifc.png"
-    alt="Viewer Share menu with Download IFC open to Whole model and Visible scene while a Category filter hides part of the model"
+    alt="Viewer Share menu with Download IFC open to Whole model and Visible scene, each as .ifc or zipped, while a Category filter hides part of the model"
   />
 </Frame>
 
-Open the **Share** menu and select **Download IFC** or **Download IFC, zipped (.ifczip)**. When you
-hide, isolate or filter objects, or pick design options, each one opens two choices:
+Open the **Share** menu and select **Download IFC**, then **Standard (.ifc)** or **Zipped
+(.ifczip)**.
+
+When you hide, isolate or filter objects, or pick design options, the menu lists four choices
+instead: **Whole model** and **Visible scene**, each as `.ifc` or zipped (`.ifczip`).
 
 - **Whole model** downloads everything in the model.
 - **Visible scene** leaves out the geometry of objects you hid, isolated away or filtered out. The

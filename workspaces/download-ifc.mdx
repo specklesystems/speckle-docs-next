@@ -12,6 +12,12 @@ writes a new IFC file from the version you pick, with its geometry and propertie
 record of the model. It is not meant for further authoring.
 
 <Note>
+  **The file is IFC4, with mesh geometry.** Only a model that came from an IFC with road, railway or
+  bridge classes is written as IFC4X3_ADD2 instead. Speckle does not write IFC2X3, and the file does
+  not claim a model view definition (MVD) such as Reference View or Design Transfer View.
+</Note>
+
+<Note>
   Speckle turns on IFC downloads for each workspace. When **Download IFC** is not in the menu,
   [contact us](mailto:support@speckle.systems) to enable it on yours. On self-hosted Speckle Next,
   ask your server administrator to [turn on IFC

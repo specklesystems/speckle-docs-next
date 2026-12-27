@@ -123,6 +123,13 @@ The class of each object depends on where the model came from:
 Objects keep their properties. For a model that came from an IFC, the geometry is written as triangles,
 and openings and ports are left out.
 
+<Note>
+  For a Revit model that names an EPSG coordinate system, Speckle writes the map position in the
+  unit of that system when it is not the metre. The units come from the [EPSG
+  Dataset](https://epsg.org), which is owned by IOGP. The [EPSG Dataset Terms of
+  Use](https://epsg.org/terms-of-use.html) apply.
+</Note>
+
 ### Set the class of a Revit element
 
 When the message counts generic elements, you can give them a class in Revit:

@@ -456,7 +456,7 @@ The script prints the ingestion ID. To follow the conversion, use it as in Step 
     does not accept `.ifczip`. To read the list of the server you upload to, query
     `serverInfo { configuration { acceptedIngestionFileTypes } }`.
 
-    On self-hosted Speckle Next, the available formats depend on your converter image and credentials.
+    On self-hosted Speckle Next, the available formats depend on your converter image, settings and credentials.
 
     <Note>
       Self-hosting Speckle Next needs Speckle Next Enterprise and a [license
@@ -469,7 +469,9 @@ The script prints the ingestion ID. To follow the conversion, use it as in Step 
 <Accordion title="Why is a format unavailable on our Speckle Next server?">
   Some converters need additional credentials. For example, to import 3DM files, ask your server
   administrator to [configure Rhino
-  conversion](/it-admin/server/deployment/jobs#rhino-conversion-for-3dm-and-obj).
+  conversion](/it-admin/server/deployment/jobs#rhino-conversion-for-3dm-and-obj). Point cloud
+  formats are off until your administrator [turns them
+  on](/it-admin/server/deployment/jobs#point-cloud-imports).
 </Accordion>
 
   <Accordion title="Where did the StartFileImport mutation go?">

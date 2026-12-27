@@ -289,7 +289,9 @@ featureFlags:
   pointCloudConversionEnabled: true
 ```
 
-They need no extra credentials. See [Upload a point cloud](/connectors/direct-uploads/introduction#upload-a-point-cloud) for the accepted files.
+They need no extra credentials, but the converter image must include point cloud conversion. With an image that does not, the server accepts the files and their conversions fail. ReCap projects are unpacked during conversion, so allow temporary disk space for several times the upload size.
+
+See [Upload a point cloud](/connectors/direct-uploads/introduction#upload-a-point-cloud) for the accepted files.
 
 ### Report to the server inside the cluster
 
@@ -386,6 +388,10 @@ Every time you update the chart, also update `converterImage` to the newest conv
   <Accordion title="IFC imports work, but 3dm and obj files are rejected. Why?">
     Rhino conversion is off. Set `featureFlags.rhinoConversionEnabled` together with the token, as
     in [Rhino conversion for 3dm and obj](#rhino-conversion-for-3dm-and-obj).
+  </Accordion>
+  <Accordion title="Point cloud files are rejected. Why?">
+    Point cloud imports are off. Set `featureFlags.pointCloudConversionEnabled`, as in [Point cloud
+    imports](#point-cloud-imports).
   </Accordion>
   <Accordion title="An import Job starts, then fails without reaching the server or storage. Why?">
     The pool nodes cannot reach your server's public URL or your blob storage endpoint. Open that

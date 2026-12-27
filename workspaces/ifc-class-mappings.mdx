@@ -1,0 +1,132 @@
+---
+title: Set the IFC classes your workspace uses
+sidebarTitle: IFC class mappings
+description: Make IFC class mappings so that IFC files downloaded from Speckle use the classes your office or client asks for.
+tag: 'Next'
+---
+
+<Badge>Beta</Badge>
+
+Offices, clients and national standards ask for different IFC classes for the same object. An IFC class
+mapping holds your choices, so every [IFC download](/workspaces/download-ifc) in the workspace can use
+them and nobody has to correct the file afterwards.
+
+A mapping changes the IFC class of an object. Geometry and properties stay the same, and a mapping never
+leaves an object out of the file.
+
+<Note>
+  Mappings come with IFC downloads, which Speckle turns on for each workspace. [Contact
+  us](mailto:support@speckle.systems) to enable them on yours. On self-hosted Speckle Next, ask your
+  server administrator to [turn on IFC
+  downloads](/it-admin/server/deployment/enterprise-license#optional-ifc-downloads).
+</Note>
+
+## Find the mappings
+
+{/* IMAGE_PLACEHOLDER: IFC class mappings page — the list with at least two mappings, one of them the default. */}
+
+Where the page is depends on your workspace:
+
+- **Your workspace has the Library:** the mappings are in the **Library**.
+- **Your workspace does not have the Library:** the mappings are in **Workspace settings**.
+
+The page works the same in both places. If your workspace gets the Library later, your mappings stay as
+they are.
+
+## Who can do what
+
+| Role                                        | What they can do                                                                    |
+| ------------------------------------------- | ----------------------------------------------------------------------------------- |
+| Workspace admin                             | Make, edit, import and archive mappings, and choose the default.                    |
+| Workspace member                            | Open the mappings and read them.                                                    |
+| Anyone who can download IFC, guests as well | Use a mapping in a download. Guests see the names and descriptions of the mappings. |
+
+<Tip>
+  Write the name and description for the person who downloads, for example which client or standard
+  the mapping is for. Leave confidential details out of both.
+</Tip>
+
+## Choose what to map
+
+Start from Speckle's standard classes and set only what your office does differently. Everything you do
+not set keeps following the standard, also when Speckle improves it. One mapping can hold both kinds of
+choice:
+
+| Models from                    | You set a class for  | Example                                    |
+| ------------------------------ | -------------------- | ------------------------------------------ |
+| Revit                          | A Revit category     | Floors become `IfcCovering`                |
+| AutoCAD, Civil 3D and Plant 3D | A layer, with a rule | Objects on layer `A-WALL` become `IfcWall` |
+
+You can add a predefined type to a class, such as `FLOORING` for `IfcCovering`. If IFC has no type that fits,
+write your own. The class itself must be one that IFC4 has.
+
+### Revit categories
+
+A class that somebody set in Revit, on the element or its type, always comes before the mapping. See
+[Set the class of a Revit element](/workspaces/download-ifc#set-the-class-of-a-revit-element).
+
+Curtain walls stay `IfcCurtainWall` when you map walls to another class, because Revit has one category
+for both.
+
+### Layer rules
+
+A rule holds a layer name or a pattern. `C-ROAD.*` matches every layer that starts with `C-ROAD`.
+
+- A rule has to match the whole layer name. Capital and small letters count as the same.
+- When several rules match a layer, the last one in the list decides.
+- Layers that no rule matches follow Speckle's standard.
+
+## Import a mapping you already have
+
+You can start from the mapping file your office uses today:
+
+| From     | File                       | What Speckle uses                                                     |
+| -------- | -------------------------- | --------------------------------------------------------------------- |
+| Revit    | `.txt`                     | The IFC class and predefined type of each category                    |
+| Civil 3D | `.json`, `.xlsx` or `.csv` | The rules for layers. Rules for blocks, styles or codes are not used. |
+
+After the import, Speckle shows what it did not use and what you should check. Expect these differences:
+
+- **Subcategories in a Revit file** are not used. Speckle maps the whole category.
+- **Categories and layers that are not exported** in the original stay in the download, with Speckle's
+  standard class.
+- **Classes that IFC4 does not have** are not used.
+
+## Choose a default
+
+Make a default when your workspace has several mappings. It is preselected when a download asks which one
+to use, and people can still pick another. See [Which mapping a download
+uses](/workspaces/download-ifc#use-the-ifc-classes-of-your-workspace).
+
+A workspace has one default at most. Without one, nothing is preselected and people have to choose. The
+default does not decide anything when only one mapping fits the model: the download uses that one.
+
+## Change or retire a mapping
+
+Each time you save a mapping, Speckle keeps a new revision. Downloads use the latest one. The message at
+the end of a download names the revision, so you can tell which classes a file was made with. You can go
+back to an earlier revision.
+
+If a colleague saved the mapping while you were editing, Speckle warns you instead of overwriting their
+work.
+
+Archive a mapping that people should no longer use. Downloads stop offering it, and you can restore it
+later. If you archive the default, the workspace has no default until you choose another.
+
+IFC files that people already downloaded do not change.
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="Why did no object get a class from my mapping?">
+    For a Revit model, check that the mapping sets the categories in that model, and that the
+    elements have no class of their own in Revit. For the other models, compare your layer rules
+    with the layer names. **Copy details** in the message after a download lists the layers that no
+    rule matches.
+  </Accordion>
+  <Accordion title="Can I use a mapping for models from IFC, Rhino, SketchUp or Archicad?">
+    No. A model that came from an IFC file keeps the classes of that file. The others follow
+    Speckle's standard. See [What the file
+    contains](/workspaces/download-ifc#what-the-file-contains).
+  </Accordion>
+</AccordionGroup>

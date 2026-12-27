@@ -46,7 +46,8 @@
           "pages": [
             "workspaces/configuration",
             "workspaces/usage",
-            "workspaces/configuration/project-metadata"
+            "workspaces/configuration/project-metadata",
+            "workspaces/ifc-class-mappings"
           ]
         }
       ]

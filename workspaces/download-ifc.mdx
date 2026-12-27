@@ -125,6 +125,35 @@ When the message counts generic elements, you can give them a class in Revit:
 
 Speckle ignores a class that is not valid.
 
+## Use the IFC classes of your workspace
+
+{/* IMAGE_PLACEHOLDER: Download IFC dialog — two mappings with names and descriptions, the default selected, and Speckle's standard as the last choice. */}
+
+A workspace admin can make [IFC class mappings](/workspaces/ifc-class-mappings), which replace some of
+the classes above with the ones your office uses. Mappings work for models from Revit, AutoCAD, Civil 3D
+and Plant 3D. For a Revit element, a class set in Revit still comes first.
+
+What happens when you download depends on how many mappings fit the model:
+
+| Mappings that fit | What the download does                                                                    |
+| ----------------- | ----------------------------------------------------------------------------------------- |
+| None              | Uses Speckle's standard classes, without asking.                                          |
+| One               | Uses that mapping, without asking.                                                        |
+| Several           | Asks you to choose. The default of your workspace is preselected, if one is set and fits. |
+
+A mapping fits a Revit model when it has classes for Revit categories. It fits an AutoCAD, Civil 3D or
+Plant 3D model when it has rules for layers.
+
+When Speckle asks, choose a mapping or **Speckle's standard**, then select **Download**. When nothing is
+preselected, **Download** stays disabled until you choose. If you download several models at once, Speckle
+asks at most once for the Revit models and once for the AutoCAD, Civil 3D and Plant 3D models.
+
+The message at the end names the mapping and its revision, and says how many objects got their class from
+it. It also names categories or layers that still need a class. Tell a workspace admin, who can add them
+to the mapping. For layers, **Copy details** gives you the whole list.
+
+Everyone who can download sees the names and descriptions of the mappings, guests on the project as well.
+
 ## FAQ
 
 <AccordionGroup>
@@ -144,5 +173,13 @@ Speckle ignores a class that is not valid.
   <Accordion title="Can I upload the zipped IFC to Speckle again?">
     Yes. Uploads accept `.ifczip` files. See [Direct
     uploads](/connectors/direct-uploads/introduction#ifc).
+  </Accordion>
+  <Accordion title="Can I download with Speckle's standard classes instead of our mapping?">
+    Yes, when the download asks you to choose. With only one mapping that fits, the download uses it
+    without asking.
+  </Accordion>
+  <Accordion title="Why does it say that an IFC class mapping can't be used any more?">
+    A workspace admin may have archived it while you were downloading. Select **Try again** to use
+    the current mappings, or **Use Speckle's standard** to download without that one.
   </Accordion>
 </AccordionGroup>

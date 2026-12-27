@@ -23,8 +23,9 @@ While admin support mode is on, access depends on the person's server role and o
 | **Write**: edit projects and their data | Needs a session, which starts at once | Needs a session that a workspace admin approves |
 
 <Warning>
-  A server admin's own session needs no approval, and Speckle doesn't notify workspace admins when it
-  starts. To see who has had access, open **Workspace Settings > Support**, which lists every session.
+  A server admin's own session needs no approval, and Speckle doesn't notify workspace admins when
+  it starts. You can check what happened in the workspace settings: see [Check who had
+  access](#check-who-had-access).
 </Warning>
 
 <Warning>
@@ -49,11 +50,18 @@ A session has one of these statuses:
 - **Expired**: the session passed its expiration time, and write access ended.
 - **Revoked**: a workspace admin or the person who holds the session ended it.
 
-Someone with an active session can use **Add admin** to give another server admin or **Support** account a session for the same workspace. That session is active at once and needs no approval from a workspace admin.
+Someone with an active session can use **Add admin** to give another server admin or **Support** account a session for the same workspace. That session is active at once and needs no approval from a workspace admin. It is separate from the first one, so revoking one leaves the other active.
 
 Multiple concurrent sessions are possible. One person can have active sessions for different workspaces, and a workspace can have active sessions from several people.
 
 ## As a workspace admin
+
+### Check who had access
+
+- **Support sessions**: open **Workspace Settings > Support**. The table lists every session, with who approved it and when.
+- **Reading and changing data**: open **Workspace Settings > Access** and select the **Audit log** tab. **Support access** entries show who used support mode to reach the workspace or a project. They include reading, which needs no session.
+
+A server admin who joined the workspace is listed with its members instead.
 
 ### Approve a support request
 
@@ -120,7 +128,7 @@ Click the actions menu (**...**) on the session row in **Workspace Settings > Su
 <Frame>
   <img
     src="/images/it-admin/support-mode/request-support-access.png"
-    alt="Support Access section in Server Settings showing the Request Support Access button"
+    alt="Support access section in Server settings with the button that requests access"
   />
 </Frame>
 
@@ -153,7 +161,7 @@ When you have an active support session and navigate to the supported workspace,
 <Frame>
   <img
     src="/images/it-admin/support-mode/session-details-dropdown.png"
-    alt="Session details dropdown showing workspace name, approval info, and End Support Session button"
+    alt="Session details with the workspace name, who approved the session and the button that ends it"
   />
 </Frame>
 

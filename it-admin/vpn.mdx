@@ -4,7 +4,7 @@ sidebarTitle: 'VPN and proxy'
 description: 'Allow Speckle Next through a VPN or secure web gateway so sign-in, model load, and publish keep working.'
 ---
 
-A VPN or secure web gateway can block model load and publish while sign-in still works. Sign-in uses `app.speckle.systems` on hosted Speckle Next. Model files use `*.digitaloceanspaces.com` on a separate connection. A rule that covers only the app host leaves load and publish broken.
+A VPN or secure web gateway can block model load and publish while sign-in still works. Sign-in uses `next.speckle.systems` on hosted Speckle Next. Model files use `*.digitaloceanspaces.com` on a separate connection. A rule that covers only the app host leaves load and publish broken.
 
 Keep the VPN on, and leave TLS inspection on. The C# connectors trust the operating system certificate store, so they accept the certificate your gateway presents when your inspection CA is installed there. Individuals have turned inspection off on their own machines. A company has not agreed to turn it off for Speckle Next.
 
@@ -16,14 +16,15 @@ Use this when Speckle Next traffic must stay on the VPN.
 
 The full domain list is [Firewall and network requirements](/it-admin/setup#firewall-and-network-requirements). These hosts are the ones a VPN usually misses:
 
-- `app.speckle.systems` for the web app, the API, and sign-in
+- `next.speckle.systems` for the web app, the API, and sign-in. If your workspace is on `app.speckle.systems`, use that host here and in the steps below
 - `*.speckle.systems` and `*.speckle.dev` for connectors, downloads, and update checks
+- `speckle-junior-dui.netlify.app` for the pane of the [Speckle Next connectors](/connectors/next/overview)
 - `*.digitaloceanspaces.com` for model files and uploads on hosted Speckle Next
 
 <Steps>
   <Step title="Allow the domains">
-    Allow outbound HTTPS on port 443 to those hosts, by domain name. `app.speckle.systems` is served
-    by Cloudflare, so its IP addresses change and an IP allowlist goes stale.
+    Allow outbound HTTPS on port 443 to those hosts, by domain name. `next.speckle.systems` is
+    served by Cloudflare, so its IP addresses change and an IP allowlist goes stale.
   </Step>
   <Step title="Leave TLS inspection on">
     Install your inspection CA for the machine or the user. The C# connectors, such as Revit and
@@ -35,7 +36,7 @@ The full domain list is [Firewall and network requirements](/it-admin/setup#fire
     application, such as Revit or Rhino.
   </Step>
   <Step title="Allow WebSocket on 443">
-    Allow secure WebSocket connections to `app.speckle.systems`. The web app uses them for live
+    Allow secure WebSocket connections to `next.speckle.systems`. The web app uses them for live
     updates, and the Power BI 3D visual uses them to stream geometry.
   </Step>
 </Steps>
@@ -45,7 +46,7 @@ If the VPN forces an HTTP proxy, set that proxy on the operating system and allo
 <Warning>
   A client that does not use the operating system certificate store reports `certificate verify
   failed` or `unable to get local issuer certificate` when it meets your inspection certificate. On
-  hosted Speckle Next that traffic is `app.speckle.systems` and `*.digitaloceanspaces.com`. Install
+  hosted Speckle Next that traffic is `next.speckle.systems` and `*.digitaloceanspaces.com`. Install
   the inspection CA where that client looks, or bypass the tunnel for that client.
 </Warning>
 
@@ -63,8 +64,8 @@ You should see the model in the browser, and the connector should finish the pub
 
 <Note>
   On self-hosted Speckle Next, apply the same rules to your server domain and to your object storage
-  endpoint. Connectors still need the connector domains, such as `dui.speckle.systems`. See
-  [Self-hosted servers](/it-admin/setup#self-hosted-servers).
+  endpoint. Connectors still need the connector domains, `speckle-junior-dui.netlify.app` or
+  `dui.speckle.systems`. See [Self-hosted servers](/it-admin/setup#self-hosted-servers).
 </Note>
 
 ## FAQ

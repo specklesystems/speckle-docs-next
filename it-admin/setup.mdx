@@ -178,55 +178,55 @@ Speckle requires outbound HTTPS connections to function. Allowlist the following
 
 Allow outbound HTTPS (port 443) connections to:
 
-| Domain                       | Purpose                                           | Required For                        |
-| ---------------------------- | ------------------------------------------------- | ----------------------------------- |
-| `app.speckle.systems`        | Main API, web application, authentication         | All functionality                   |
-| `next.speckle.systems`       | Speckle Next API, web application, authentication | Speckle Next                        |
-| `dashboards.speckle.systems` | Intelligence dashboards                           | Analytics and dashboards (optional) |
-| `docs.speckle.systems`       | Documentation for `app.speckle.systems`           | Reference access (optional)         |
-| `next-docs.speckle.systems`  | Speckle Next documentation                        | Reference access (optional)         |
-| `dui.speckle.systems`        | Desktop UI updates and components                 | Connector functionality             |
-| `releases.speckle.systems`   | Manual connector ZIP downloads                    | Manual installation                 |
-| `releases.speckle.dev`       | Connector feed data                               | Connector update checks             |
-| `speckle.community`          | Support forum, community resources                | Support access (optional)           |
-| `www.speckle.systems`        | Connector downloads, documentation                | Connector installation              |
-| `*.digitaloceanspaces.com`   | File storage and uploads                          | Publishing, loading, file uploads   |
+| Domain                           | Purpose                                                              | Required For                        |
+| -------------------------------- | -------------------------------------------------------------------- | ----------------------------------- |
+| `app.speckle.systems`            | API, web application, authentication                                 | Workspaces on `app.speckle.systems` |
+| `next.speckle.systems`           | API, web application, authentication                                 | Hosted Speckle Next                 |
+| `bashboards.netlify.app`         | Intelligence dashboards on `app.speckle.systems`                     | Analytics and dashboards (optional) |
+| `docs.speckle.systems`           | Documentation for `app.speckle.systems`                              | Reference access (optional)         |
+| `next-docs.speckle.systems`      | Speckle Next documentation                                           | Reference access (optional)         |
+| `dui.speckle.systems`            | The pane of the connectors for `app.speckle.systems`                 | Those connectors                    |
+| `speckle-junior-dui.netlify.app` | The pane of the [Speckle Next connectors](/connectors/next/overview) | Speckle Next connectors             |
+| `releases.speckle.systems`       | Manual connector ZIP downloads                                       | Manual installation                 |
+| `releases.speckle.dev`           | Connector feed data                                                  | Connector update checks             |
+| `speckle.community`              | Support forum, community resources                                   | Support access (optional)           |
+| `www.speckle.systems`            | Connector downloads, documentation                                   | Connector installation              |
+| `*.digitaloceanspaces.com`       | File storage and uploads                                             | Publishing, loading, file uploads   |
 
 <Note>
-  The `dashboards.speckle.systems` domain is hosted on Netlify infrastructure during beta. If you
-  encounter connectivity issues, contact [support@speckle.systems](mailto:support@speckle.systems)
-  for current hosting details.
+  The two `netlify.app` hosts are not covered by a rule for `*.speckle.systems`. Allow each one by
+  its full name.
 </Note>
 
 ### API endpoints
 
-The following endpoints must be accessible for full functionality:
+The following endpoints must be accessible for full functionality. They are shown for hosted Speckle Next. If your workspace is on `app.speckle.systems`, use that host instead.
 
 GraphQL API:
 
-- `https://app.speckle.systems/graphql`
+- `https://next.speckle.systems/graphql`
 
 REST API:
 
-- `https://app.speckle.systems/api/v1/*`
+- `https://next.speckle.systems/api/v1/*`
 
 Authentication:
 
-- `https://app.speckle.systems/api/v1/auth/*`
-- `https://app.speckle.systems/api/v1/workspaces/*/sso/oidc/callback` (for SSO)
+- `https://next.speckle.systems/api/v1/auth/*`
+- `https://next.speckle.systems/api/v1/workspaces/*/sso/oidc/callback` (for SSO)
 
 WebSocket (for real-time features):
 
-- Allow WebSocket connections (WSS) to `app.speckle.systems` for real-time features in the web application
+- Allow WebSocket connections (WSS) to `next.speckle.systems` for real-time features in the web application
 
 File storage:
 
-- Publishing and loading models, and file uploads, use presigned URLs on `*.digitaloceanspaces.com` (for example `ams3.digitaloceanspaces.com`). Connectors and browsers connect to these hosts directly, not through `app.speckle.systems`. If you encounter issues, ensure `app.speckle.systems` and `*.digitaloceanspaces.com` are fully allowlisted.
+- Publishing and loading models, and file uploads, use presigned URLs on `*.digitaloceanspaces.com` (for example `ams3.digitaloceanspaces.com`). Connectors and browsers connect to these hosts directly, not through the server. If you encounter issues, ensure the server host and `*.digitaloceanspaces.com` are fully allowlisted.
 - TLS inspection can stay on. The C# connectors use the operating system certificate store and accept your inspection certificate when that CA is installed there. A client that does not use that store fails with `certificate verify failed`. See [Configure a VPN for Speckle Next](/it-admin/vpn).
 
 ### Self-hosted servers
 
-If your organization self-hosts Speckle Next, replace `app.speckle.systems` with your server's domain in all URLs above, and replace `*.digitaloceanspaces.com` with your object storage endpoint: connectors and browsers upload and download files from it directly. Ensure both are allowlisted and accessible from user workstations. Connectors still need the connector domains in the table above, such as `dui.speckle.systems`.
+If your organization self-hosts Speckle Next, replace `next.speckle.systems` with your server's domain in all URLs above, and replace `*.digitaloceanspaces.com` with your object storage endpoint: connectors and browsers upload and download files from it directly. Ensure both are allowlisted and accessible from user workstations. Connectors still need their own domains from the table above, `speckle-junior-dui.netlify.app` for the Speckle Next connectors and `dui.speckle.systems` for the others.
 
 <Info>
   For infrastructure requirements, see [Prepare the cluster](/it-admin/server/getting-started).
@@ -240,7 +240,7 @@ If your organization self-hosts Speckle Next, replace `app.speckle.systems` with
 
 ### Regional considerations
 
-`app.speckle.systems` is served through Cloudflare, which uses a global CDN with dynamic IP addresses that change frequently. For this reason, domain-based firewall rules are strongly recommended over IP-based rules.
+`app.speckle.systems` and `next.speckle.systems` are served through Cloudflare, which uses a global CDN with dynamic IP addresses that change frequently. For this reason, domain-based firewall rules are strongly recommended over IP-based rules.
 
 If your organization requires IP-based firewall rules, you can refer to [Cloudflare's published IP ranges](https://www.cloudflare.com/ips/). However, these ranges are large and change regularly, making domain-based rules more reliable and easier to maintain.
 
@@ -366,7 +366,7 @@ Depending on your environment, the IP ranges may need to be added to:
 
   <Accordion title="Can we deploy connectors without internet access?">
     No. Connectors require internet access to authenticate users, load
-    Desktop UI from `dui.speckle.systems`, and transfer data. A self-hosted
+    their pane from the [connector domains](#required-domains), and transfer data. A self-hosted
     Speckle Next server keeps your model data on your own infrastructure. For
     an isolated network, contact
     [support@speckle.systems](mailto:support@speckle.systems) before you plan

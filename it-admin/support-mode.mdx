@@ -4,7 +4,7 @@ description: 'Enable and manage temporary admin access to workspaces for support
 noindex: true
 ---
 
-When a workspace issue requires support, your server admin may need to inspect or fix data. Admin support mode gives them that access. Server admins, and accounts with the server role **Support**, can read workspace data without asking. To change projects and their data, they request a support session that a workspace admin approves. A server admin can also join the workspace as an admin.
+When a workspace issue requires support, your server admin may need to inspect or fix data. Admin support mode gives them that access. Server admins, and accounts with the server role **Support**, can read workspace data without asking. To change projects and their data, they start a support session. A server admin's session starts at once, without approval. A **Support** account waits for a workspace admin to approve the request.
 
 Workspace plans and feature grants are managed in **Server settings** and need no support session.
 
@@ -15,12 +15,17 @@ Workspace plans and feature grants are managed in **Server settings** and need n
 
 ## Read vs write access
 
-When admin support mode is enabled, server admins have different levels of access depending on whether a support session is active:
+While admin support mode is on, access depends on the person's server role and on whether they have an active support session:
 
-| Access level | Support session required?         | What server admins can do                                           |
-| ------------ | --------------------------------- | ------------------------------------------------------------------- |
-| **Read**     | No                                | View workspace projects, models, and versions to investigate issues |
-| **Write**    | Yes (approved by workspace admin) | Edit projects, modify data, and make changes within the workspace   |
+| Access                                  | Server admin                          | **Support** role                                |
+| --------------------------------------- | ------------------------------------- | ----------------------------------------------- |
+| **Read** projects, models and versions  | No session needed                     | No session needed                               |
+| **Write**: edit projects and their data | Needs a session, which starts at once | Needs a session that a workspace admin approves |
+
+<Warning>
+  A server admin's own session needs no approval, and Speckle doesn't notify workspace admins when it
+  starts. To see who has had access, open **Workspace Settings > Support**, which lists every session.
+</Warning>
 
 <Warning>
   While admin support mode is on, a server admin can also join a workspace as a workspace admin.
@@ -37,18 +42,22 @@ When admin support mode is enabled, server admins have different levels of acces
 
 ## How support sessions work
 
-Support sessions follow a request-and-approve lifecycle:
+A session has one of these statuses:
 
-1. **Pending** — Server admin requests access; workspace admins are notified by email
-2. **Active** — Workspace admin approves; server admin gains write access
-3. **Expired** — Session passes its expiration time and access is automatically removed
-4. **Revoked** — Either party manually ends the session
+- **Pending**: a **Support** account has requested access. Workspace admins are notified by email. Requests from server admins skip this status.
+- **Active**: the person has write access. A server admin's session starts here.
+- **Expired**: the session passed its expiration time, and write access ended.
+- **Revoked**: a workspace admin or the person who holds the session ended it.
 
-Multiple concurrent sessions are possible. A server admin can have active sessions for different workspaces, and a workspace can have active sessions from multiple server admins.
+Someone with an active session can use **Add admin** to give another server admin or **Support** account a session for the same workspace. That session is active at once and needs no approval from a workspace admin.
+
+Multiple concurrent sessions are possible. One person can have active sessions for different workspaces, and a workspace can have active sessions from several people.
 
 ## As a workspace admin
 
 ### Approve a support request
+
+Only requests from **Support** accounts need your approval.
 
 <Steps>
   <Step title="Open the Support settings page">
@@ -58,7 +67,7 @@ Multiple concurrent sessions are possible. A server admin can have active sessio
     Find the pending request you want to review in the sessions table.
   </Step>
   <Step title="Approve the request">
-    Click the actions menu (**...**) on the session row and select **Approve**. The session status changes to **Active** and the server admin receives an email confirmation and gains write access.
+    Click the actions menu (**...**) on the session row and select **Approve**. The session status changes to **Active**. The person who asked gains write access and receives an email.
   </Step>
 </Steps>
 
@@ -69,7 +78,7 @@ Multiple concurrent sessions are possible. A server admin can have active sessio
   />
 </Frame>
 
-You should see the session status change to **Active** and the server admin receive an email confirmation.
+You should see the session status change to **Active**.
 
 <Frame>
   <img
@@ -80,9 +89,11 @@ You should see the session status change to **Active** and the server admin rece
 
 ### Revoke a session
 
+You can end any pending or active session, including one that a server admin started without approval. While admin support mode is on, a server admin can start another session afterwards.
+
 Click the actions menu (**...**) on the session row in **Workspace Settings > Support** and select **Revoke**. Expired sessions appear with an **Expired** status in the sessions table.
 
-## As a server admin
+## As a server admin or Support account
 
 <Note>
   On self-hosted Speckle Next, only server administrators can [configure admin support
@@ -93,16 +104,16 @@ Click the actions menu (**...**) on the session row in **Workspace Settings > Su
 
 <Steps>
   <Step title="Open workspace details">
-    Go to **Server Settings > Workspaces** and select the workspace you need to access. You see the workspace details page with the Support Access section.
+    Go to **Server Settings > Workspaces** and select the workspace you need to access. You see the workspace details page with the **Support access** section.
   </Step>
   <Step title="Request access">
-    In the **Support Access** section, click **Request Support Access**. The Request Support Access dialog opens.
+    In the **Support access** section, click **Request access**. The **Request support access** dialog opens.
   </Step>
   <Step title="Set an expiration (optional)">
     In the dialog, optionally set an expiration date and time. The minimum is 10 minutes from now. If left empty, the session will not expire and must be revoked manually.
   </Step>
   <Step title="Submit the request">
-    Click **Request Access**. The request status shows **Pending** in the Support Access section and all workspace admins receive an email notification with a link to review the request.
+    Click **Request access**. The **Support access** section shows the status of your session.
   </Step>
 </Steps>
 
@@ -113,14 +124,10 @@ Click the actions menu (**...**) on the session row in **Workspace Settings > Su
   />
 </Frame>
 
-<Frame>
-  <img
-    src="/images/it-admin/support-mode/request-dialog.png"
-    alt="Request Support Access dialog with optional expiration date"
-  />
-</Frame>
+What you should see depends on your server role:
 
-You should see the request status as **Pending** in the Support Access section until a workspace admin approves or you revoke it.
+- **Server admin**: the status is **Active**, and you can make changes at once.
+- **Support**: the status is **Pending** until a workspace admin approves the request or you revoke it. All workspace admins receive an email with a link to review it.
 
 <Frame>
   <img
@@ -134,7 +141,7 @@ You should see the request status as **Pending** in the Support Access section u
 When you have an active support session and navigate to the supported workspace, the interface changes to indicate support mode:
 
 - The navigation bar shows a red border and a red **Support mode** label
-- A session details icon appears in the navbar; clicking it shows the workspace name, who approved the session, the expiration, and an **End Support Session** button
+- A session details icon appears in the navbar; clicking it shows the workspace name, who approved the session, the expiration, and an **End support session** button
 
 <Frame>
   <img
@@ -150,25 +157,25 @@ When you have an active support session and navigate to the supported workspace,
   />
 </Frame>
 
-Support sessions apply to all authentication tokens for the server admin, including connector sessions (Revit, Rhino, etc.).
+A support session applies wherever that person is signed in, including connectors such as Revit and Rhino.
 
 ### End or revoke a session
 
-Click **Revoke** in the Support Access section on the workspace's server settings page, or click **End Support Session** in the navbar dropdown while in support mode. Sessions also end automatically when the expiration time passes.
+Click **Revoke** in the **Support access** section on the workspace's server settings page, or click **End support session** in the navbar dropdown while in support mode. Sessions also end automatically when the expiration time passes.
 
 ## FAQ
 
 <AccordionGroup>
   <Accordion title="What happens when a session expires?">
-    The server admin loses write access immediately. The session appears as **Expired** in the sessions table. The admin retains read-only access (no session required). To regain write access, the admin must request a new session.
+    The person loses write access immediately. The session appears as **Expired** in the sessions table. They keep read access while admin support mode is on. To make changes again, they request a new session, under the same approval rule.
   </Accordion>
 
-<Accordion title="Can multiple server admins have active sessions for the same workspace?">
-  Yes. Multiple server admins can have concurrent active sessions for the same workspace, and a
-  single server admin can have active sessions across different workspaces.
+<Accordion title="Can several people have active sessions for the same workspace?">
+  Yes. Several server admins and **Support** accounts can have active sessions for the same
+  workspace, and one person can have active sessions for different workspaces.
 </Accordion>
 
   <Accordion title="Do support sessions work with connectors?">
-    Yes. Support sessions are tied to the user, not to a specific token or application. Any authenticated session for the server admin (including connectors like Revit, Rhino, and Archicad) will have support access while the session is active.
+    Yes. Support sessions are tied to the user, not to a specific token or application. Every place that person is signed in, including connectors such as Revit, Rhino and Archicad, has support access while the session is active.
   </Accordion>
 </AccordionGroup>

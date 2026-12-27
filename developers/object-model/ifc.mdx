@@ -93,8 +93,15 @@ Sites, buildings, storeys and spaces are objects too, with properties of their o
 `obj.collection.path` gives the full location, such as `['Project', 'Site', 'Building', 'Level 1']`.
 A part has no collection of its own, so read the collection of its parent.
 
+### List each connected object once
+
 `obj.connected_to` can list the same object twice, because some connections are stored in both
-directions. Remove duplicates before you count them.
+directions. Use this helper before you count connected objects:
+
+```python lines icon="python"
+def unique_neighbours(obj):
+    return list(dict.fromkeys(obj.connected_to))
+```
 
 ## Units
 

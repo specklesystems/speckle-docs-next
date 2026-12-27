@@ -1,37 +1,45 @@
 ---
 title: Interface and navigation
-description: Find your way around the 3D viewer — panels, toolbar, status bar, context menus, the Models tree, the Selection panel, and keyboard shortcuts.
+description: Find your way around the 3D viewer — the panels, the controls over the 3D, the right-click menu, the Models tree, the Selection panel, and keyboard shortcuts.
 ---
 
-The 3D viewer arranges its tools in dockable panels around the canvas. This page covers the
-layout, how to rearrange it, how to select and inspect objects, and how to move the camera. For an
-overview, see [Open and explore models in the 3D viewer](/3d-viewer/introduction).
+Every viewer tool is in one of three places: over the 3D, in the tabs beside it, or in the tabs
+under it. This page covers where to find each one, how to make room for the 3D, how to select and
+inspect objects, and how to move the camera. For an overview, see [Open and explore models in the 3D viewer](/3d-viewer/introduction).
 
 ## Layout
 
-<Frame caption="1 Top bar · 2 Left sidebar · 3 Elements · 4 Toolbar · 5 Status bar · 6 Navigation cube">
-  <img
-    src="/images/3d-viewer/interface-nav/viewer-chrome.png"
-    alt="Speckle Tower in the 3D viewer with the default panels open."
-  />
-</Frame>
+{/* IMAGE_PLACEHOLDER: Full viewer page on a wide window — version and counts at the top left of the 3D; Orbit and Walk, Share, Fullscreen, and Settings at its top right; toolbar at the bottom; navigation cube; tabs under the 3D; Models tabs and Selection on the right; the Panels button in the page header; Ask about this model… in the project sidebar. */}
 
-- **Top bar:** the breadcrumb (project, **Models**, model name) and **Share**. **Share** offers
-  **Share model...**, **Embed model...**, **Copy ID**, **Download image**, and **Download USDZ**.
-  See [Share your models](/3d-viewer/sharing) and [Download a USDZ from the
-  viewer](#download-a-usdz-from-the-viewer). When Speckle Intelligence is available, **Ask about this model…** is
-  at the bottom of the project sidebar, not next to **Share**.
-- **Left sidebar:** the workspace switcher at the top, then the **Models**, **Filters**,
-  **Views**, and **Issues** tabs. **Selection** sits under those tabs by default. On a first
-  visit, **Selection** is open so the canvas is not empty. On narrower widths the left sidebar
-  becomes a slide-over.
-- **Bottom dock:** **Elements**, a table of every object in the loaded models.
-- **Toolbar:** fit to view (or zoom to selection), **Section**, **Sketch**, **Measure**, **Save
-  view**, and **Copy view link**. **Show all** appears when objects are hidden or isolated, and
-  **Reset filters** appears when filters are active.
-- **Status bar:** panel icons, undo, redo, fit, **Screenshot** (downloads a PNG of the canvas,
-  including sketches and measurements), keyboard shortcuts, and **Settings**.
-- **Navigation cube:** at the bottom-right of the canvas, for standard camera directions.
+**Over the 3D:**
+
+- **Version and counts**, top left. Select the version to open another one. It reads **Latest**, or
+  how many versions behind it is. The counts show how many objects are shown, selected, or hidden.
+- **Orbit** and **Walk**, top right, switch how you [move the camera](#move-the-camera).
+- **Share**, top right, copies a link to the view, saves the view, shares or embeds the model, and
+  downloads an image or a file. See [Share your models](/3d-viewer/sharing).
+- **Fullscreen** and **Settings** are next to **Share**. See [Change how the model is
+  drawn](#change-how-the-model-is-drawn).
+- **Toolbar**, bottom: fit to view (or zoom to selection), **Section**, **Measure**, and
+  **Sketch**. **Show all** appears when objects are hidden or isolated, and **Reset filters**
+  appears when filters are active.
+- **Navigation cube**, bottom right, for standard camera directions.
+
+**Beside the 3D**, on the right:
+
+- **Models**, **Filters**, **Design options**, **Views**, **Issues**, **Drawings**, **Tooltip**,
+  and **Health** share one set of tabs. Point at an icon to see its name. Tabs that do not
+  fit are under **More**.
+- **Selection** is below them and shows the properties of what you select.
+
+**Under the 3D**, folded until you select a tab:
+
+- **Elements** lists every object in the loaded models as a table.
+- **Materials**, **Browse**, **SQL**, and **Inspector** show the data behind the model. See
+  [Inspect raw data and relations](/3d-viewer/exploration#inspect-raw-data-and-relations).
+
+When Speckle Intelligence is available, **Ask about this model…** is at the bottom of the project
+sidebar.
 
 ## Download a USDZ from the viewer
 
@@ -65,67 +73,53 @@ is selected, it uses the first model that loaded into the scene.
 
 ## Arrange panels
 
-Panels are dockable. Drag a panel icon onto another panel to make a labelled tab group, split it
-into the bottom dock, collapse it, or resize it.
+Give the 3D more room by hiding or folding the panels. You cannot move a panel to another place.
 
-The status bar **Settings** menu holds **Orthographic**, **Grid**, and **Reference points**.
-**Layout** in that menu lists every panel as a checkbox. **Models** stays on. **Lock layout**
-stops accidental drags. **Reset layout** restores the default arrangement after you unlock.
+- **Hide the panels beside the 3D:** select **Panels** at the right of the page header. Select it
+  again to bring them back.
+- **Open the tabs under the 3D:** select a tab, such as **Elements**. The arrow at the right of the
+  tabs folds them again.
+- **Fold Selection:** select the arrow in its header.
+- **Fill the screen:** select **Fullscreen**. To leave, select **Exit fullscreen** on the toolbar.
 
-Right-click a panel icon in the tab strip or status bar to move it. The menu lists only slots that
-panel can occupy: **Move to sidebar**, **Move to sidebar bottom**, **Move to bottom panel**, or
-**Move to bottom right**. **Remove panel** hides it; turn it back on from **Layout**. **Models**
-has no **Remove panel**. With **Lock layout** on, the move options are omitted.
+On a narrow page, the panels beside the 3D start hidden. Select **Panels** to show them. A panel's
+[keyboard shortcut](#keyboard-shortcuts) also brings them back.
 
-<Frame caption="Settings, with Layout open">
-  <img
-    src="/images/3d-viewer/interface-nav/settings-layout.png"
-    alt="Settings menu with Orthographic, Grid, and Reference points, and the Layout list with Materials, Browse, SQL, and Inspector unchecked, plus Lock layout and Reset layout."
-  />
-</Frame>
+## Change how the model is drawn
 
-These panels start hidden. Turn them on from **Settings** → **Layout**:
+Open **Settings** at the top right of the 3D:
 
-- **Materials** lists materials and colours in the loaded models. Select the usage count to pick
-  the objects that use that material.
-- **Browse** pages through tables in the published data.
-- **SQL** runs a query against the attached models.
-- **Inspector** shows relations and the raw property table for the selected object.
-- **Health** lists Revit warnings and Revit links that were not included, where the published model carries them. See [Model health](/3d-viewer/exploration#model-health).
+- **Orthographic** turns off perspective.
+- **Grid** and **Reference points** show or hide each one.
+- **Outlines** draws the edges of objects. While it is on, **Outline style** sets their thickness
+  and colour.
+- **View mode** switches between **Shaded**, **Arctic**, and **Snow**.
 
-For what you can do with these, see [Inspect raw data and
-relations](/3d-viewer/exploration#inspect-raw-data-and-relations).
+{/* IMAGE_PLACEHOLDER: Viewer Settings menu open — Orthographic, Grid, Reference points, Outlines ticked, Outline style, View mode, and Keyboard shortcuts. */}
 
 ## Right-click the canvas
 
-Right-click the canvas for **Hide** or **Show**, **Isolate** or **Un-isolate**, **Fit to view**,
-**Copy application ID**, **Add to chat**, and **Clear selection**.
+Right-click an object for **Fit to view**, **Isolate** or **Un-isolate**, **Hide** or **Show**,
+**Copy application ID**, **New issue**, and **Clear selection**.
 
-- With more than one object selected, the options read **Hide selection**, **Isolate selection**
-  (or **Show selection** and **Un-isolate selection**), and **Add selection to chat**.
+- With more than one object selected, the options read **Isolate selection**, **Hide selection**,
+  and **New issue from selection**.
 - Right-clicking a selected object keeps the whole selection. Right-clicking an unselected object
-  replaces the selection with that pick.
-- **Add to chat** pins the pick for [Speckle Intelligence](/analytics/intelligence). If too many
-  objects are selected to pin individually, right-click a group in the **Models** tree instead; the
-  option then reads **Add "…" to chat** with the group's name.
+  replaces the selection with that object.
+- **New issue** ties the issue to the selected objects. See [Issues](/3d-viewer/issues).
 
 Right-click a row in **Models** for the same options except **Copy application ID**.
 
-<Frame caption="Canvas context menu">
-  <img
-    src="/images/3d-viewer/interface-nav/canvas-context-menu.png"
-    alt="Canvas context menu on Speckle Tower with Hide, Isolate, Fit to view, Copy application ID, Add to chat, and Clear selection."
-  />
-</Frame>
+{/* IMAGE_PLACEHOLDER: Canvas right-click menu on a selected object — Fit to view, Isolate, Hide, Copy application ID, New issue, and Clear selection. */}
 
 ## Use the Models panel
 
 **Models** shows the loaded models as a tree. Click a row to select that object in the scene, and
 the scene highlights it. Select an object in the scene and its row is revealed in the tree.
 
-The panel header holds **Add model to scene** (**+**), search, **Expand one level**, **Collapse one
-level**, and **Follow 3D selection**. To add more models to the scene, see [Model
-federation](/3d-viewer/federation).
+The panel header holds **Search the scene**, **Follow 3D selection**, **Tree actions** (**⋯**), and
+**Add** (**+**). **Tree actions** has **Expand one level** and **Collapse one level** for the whole
+tree. To add more models to the scene, see [Model federation](/3d-viewer/federation).
 
 Right-click a model card header, or use **⋯**, for:
 
@@ -193,8 +187,7 @@ Click geometry, or click rows in **Models**. Open **Selection** with Shift+O.
 **type**, or **category**. Property groups auto-expand. A **Pinned** group stays at the top when you
 pin a path. Revit material quantity blocks are condensed into readable rows named like
 **Concrete Area** or **Concrete Volume**, using the material name. A **Relations** group at the bottom lists related
-objects by relation kind. Search the list with **Filter properties**. When nothing is selected,
-**Selection** shows **Select an element**.
+objects by relation kind. Search the list with **Filter properties**.
 
 The panel header has **Zoom**, **Isolate**, and **Hide** for the selected object.
 
@@ -226,20 +219,22 @@ the structure as consistent as they can, but the available attributes vary by ho
 ## Move the camera
 
 - **Orbit, pan, and zoom** with the mouse or trackpad.
+- **Walk:** select **Walk** at the top right of the 3D to move through the model at eye height. When
+  the model has levels, a menu beside **Walk** takes you to another level. Select **Orbit** to go
+  back.
 - **Fit:** the toolbar fit control frames the visible model, or zooms to the selection when
   something is selected. Shift+Space does the same. Objects far from the rest of the model are left
   out, so one stray element doesn't leave the model tiny on screen.
 - **Standard views:** select a face of the navigation cube, or press Alt+1–5 for Top, Front, Left,
   Back, and Right.
-- **Projection:** Shift+P, or **Orthographic** in the status bar **Settings**, toggles orthographic
-  projection.
+- **Projection:** Shift+P, or **Orthographic** in **Settings**, toggles orthographic projection.
 - **Fly:** W A S D or the arrow keys move; E or Page Up moves up; Q or Page Down moves down. Hold
   Shift for faster, Alt for slower.
 
 ## Keyboard shortcuts
 
-Open the cheat sheet from the status bar or with `?`. Bindings use Cmd on macOS and Ctrl
-elsewhere. Shortcuts are off in embedded viewers.
+To see every shortcut, press `?`, or open **Settings** and select **Keyboard shortcuts**. Shortcuts
+are off in embedded viewers.
 
 - Panels: Shift+M **Models**, Shift+F **Filters**, Shift+V **Views**, Shift+I **Issues**, Shift+T
   **Elements**, Shift+O **Selection**.
@@ -249,7 +244,8 @@ elsewhere. Shortcuts are off in embedded viewers.
 - Camera: Shift+Space **Fit view / zoom to selection**, Shift+P **Orthographic projection**,
   Alt+1–5 standard views.
 - Display: Shift+G **Grid**, Shift+X **Reference points**.
-- History: Cmd/Ctrl+Z **Undo**, Cmd/Ctrl+Shift+Z **Redo**.
+- While you use **Measure** or **Sketch**: Cmd+Z on macOS, or Ctrl+Z elsewhere, undoes the last
+  step.
 
 ## FAQ
 
@@ -259,13 +255,13 @@ elsewhere. Shortcuts are off in embedded viewers.
     menu, to focus on it.
   </Accordion>
   <Accordion title="Where did Dev mode go?">
-    The viewer has no Dev mode. To see an object's raw property rows and its relations, turn on
-    **Inspector** from **Settings** → **Layout**. See [Inspect raw data and
+    The viewer has no Dev mode. To see an object's raw property rows and its relations, open
+    **Inspector** under the 3D. See [Inspect raw data and
     relations](/3d-viewer/exploration#inspect-raw-data-and-relations).
   </Accordion>
-  <Accordion title="I moved panels around and want the default back. How?">
-    Open **Settings** → **Layout** in the status bar, turn off **Lock layout** if it is on, then
-    select **Reset layout**.
+  <Accordion title="Where did Lock layout and Reset layout go?">
+    The viewer no longer has them. Panels stay in one place, so there is no arrangement to lock or
+    reset.
   </Accordion>
   <Accordion title="Can I reposition federated models in the viewer?">
     No. **Model placement** lets you inspect the published datum. Changing placement on publish is

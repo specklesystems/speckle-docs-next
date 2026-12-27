@@ -5,9 +5,9 @@ description: Open a model in the Speckle web app, find your way around the viewe
 ---
 
 The 3D viewer opens any model you publish to Speckle in your browser. Geometry starts appearing
-while the model is still downloading. Panels for **Models**, **Filters**, **Views**, **Issues**,
-**Selection**, and **Elements** dock around the canvas, and the toolbar holds **Section**,
-**Sketch**, and **Measure**.
+while the model is still downloading. Tabs beside and under the 3D hold **Models**, **Filters**,
+**Views**, **Issues**, **Selection**, and **Elements**, and the toolbar holds **Section**,
+**Measure**, and **Sketch**.
 
 <Warning>
   The 3D viewer requires WebGPU. There is no fallback. Firefox on macOS currently allows eight GPU
@@ -26,8 +26,8 @@ is stored locally, so opening the same version again prefers that cache.
 
 You should see objects in the scene before the background download finishes.
 
-When you open an earlier version of a model, its card in **Models** shows **Older version**.
-Select that badge to load the latest version.
+When you open an earlier version of a model, the version at the top left of the 3D shows how many
+versions behind it is. Select it to choose the latest version.
 
 <Note>
   Point clouds published from a connector do not render in the viewer yet. Everything else in the
@@ -44,25 +44,16 @@ Select that badge to load the latest version.
 
 ## Find your way around
 
-<Frame caption="1 Top bar · 2 Left sidebar · 3 Elements · 4 Toolbar · 5 Status bar · 6 Navigation cube">
-  <img
-    src="/images/3d-viewer/interface-nav/viewer-chrome.png"
-    alt="Speckle Tower in the 3D viewer with the default panels open."
-  />
-</Frame>
+{/* IMAGE_PLACEHOLDER: Full viewer page on a wide window — controls over the 3D, Models tabs and Selection on the right, and the tabs under the 3D. */}
 
-- The **top bar** shows where you are (project, then model) and holds **Share**.
-- The **left sidebar** holds the workspace switcher and the **Models**, **Filters**, **Views**,
-  and **Issues** tabs. **Selection** sits under those tabs and shows properties for the current
-  pick.
-- **Elements** sits in the bottom dock and lists every object in the loaded models.
-- The **toolbar** at the bottom of the canvas holds fit, **Section**, **Sketch**, **Measure**,
-  **Save view**, and **Copy view link**.
-- The **status bar** holds panel icons, undo, redo, fit, **Screenshot**, keyboard
-  shortcuts, and **Settings**.
-- The **navigation cube** at the bottom-right of the canvas sets standard camera directions.
+- **Over the 3D**, the top left shows the version and how many objects are shown. The top right
+  holds **Orbit** and **Walk**, **Share**, **Fullscreen**, and **Settings**.
+- The **toolbar** at the bottom of the 3D holds fit, **Section**, **Measure**, and **Sketch**.
+- **Beside the 3D**, tabs hold **Models**, **Filters**, **Views**, **Issues**, and more.
+  **Selection** is below them and shows the properties of what you select.
+- **Under the 3D**, **Elements** lists every object in the loaded models. Select the tab to open it.
 
-Panels are dockable: you can regroup, move, hide, and restore them. See [Interface and
+To hide the panels beside the 3D, select **Panels** in the page header. See [Interface and
 navigation](/3d-viewer/interface-nav).
 
 ## What you can do
@@ -127,9 +118,9 @@ here yet**. Its details still open.
   </Accordion>
   <Accordion title="Where did the section box, view modes, explode, and lighting go?">
     The viewer cuts with individual section planes instead of a box — see [Cut with section
-    planes](/3d-viewer/exploration#cut-with-section-planes). View modes (Pen, Arctic, Shaded),
-    explode, and lighting controls are not in this viewer. Projection and the grid are in the status
-    bar **Settings**.
+    planes](/3d-viewer/exploration#cut-with-section-planes). View modes, projection, and the grid
+    are in **Settings** at the top right of the 3D. Explode and lighting controls are not in this
+    viewer.
   </Accordion>
   <Accordion title="Why does my embedded model have no filters or toolbar?">
     If only the filters and other side panels are missing, the iframe is too narrow. Set its width

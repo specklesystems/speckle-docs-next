@@ -293,6 +293,19 @@ They need no extra credentials, but the converter image must include point cloud
 
 See [Upload a point cloud](/connectors/direct-uploads/introduction#upload-a-point-cloud) for the accepted files.
 
+### Archicad imports
+
+Archicad imports are in beta and off by default. To accept `.pla` and `.pln` files, turn on the formats:
+
+```yaml
+featureFlags:
+  archicadConversionEnabled: true
+```
+
+They need no extra credentials, but the converter image must include Archicad conversion. With an image that does not, the server accepts the files and their conversions fail.
+
+See [Archicad](/connectors/direct-uploads/introduction#archicad-pla-and-pln) for what is published.
+
 ### Report to the server inside the cluster
 
 By default, Job pods reach the server through its public URL. If the pool nodes cannot reach that URL, for example because your load balancer does not route traffic that starts inside the cluster, let Jobs use the server's in-cluster address instead:
@@ -389,9 +402,9 @@ Every time you update the chart, also update `converterImage` to the newest conv
     Rhino conversion is off. Set `featureFlags.rhinoConversionEnabled` together with the token, as
     in [Rhino conversion for 3dm and obj](#rhino-conversion-for-3dm-and-obj).
   </Accordion>
-  <Accordion title="Point cloud files are rejected. Why?">
-    Point cloud imports are off. Set `featureFlags.pointCloudConversionEnabled`, as in [Point cloud
-    imports](#point-cloud-imports).
+  <Accordion title="Point cloud or Archicad files are rejected. Why?">
+    Those imports are off by default. Turn them on as in [Point cloud imports](#point-cloud-imports)
+    or [Archicad imports](#archicad-imports).
   </Accordion>
   <Accordion title="An import Job starts, then fails without reaching the server or storage. Why?">
     The pool nodes cannot reach your server's public URL or your blob storage endpoint. Open that

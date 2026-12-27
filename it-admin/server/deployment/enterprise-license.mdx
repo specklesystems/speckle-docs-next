@@ -34,7 +34,11 @@ For the options below, merge settings into your Helm overrides, then [apply the 
 
 ## File imports
 
-Configure [Kubernetes Jobs](/it-admin/server/deployment/jobs) before accepting uploads. Jobs handle file conversion, viewer data generation and file processing. You don't need a separate conversion service. Some formats need additional credentials, including [Rhino conversion for 3dm and obj](/it-admin/server/deployment/jobs#rhino-conversion-for-3dm-and-obj).
+Configure [Kubernetes Jobs](/it-admin/server/deployment/jobs) before accepting uploads. Jobs handle file conversion, viewer data generation and file processing. You don't need a separate conversion service. Some formats are off until you turn them on:
+
+- [Rhino and OBJ files](/it-admin/server/deployment/jobs#rhino-conversion-for-3dm-and-obj), which also need a Rhino billing token
+- [Point cloud and ReCap files](/it-admin/server/deployment/jobs#point-cloud-imports) (beta)
+- [Archicad files](/it-admin/server/deployment/jobs#archicad-imports) (beta)
 
 ## (Optional) Admin support mode
 

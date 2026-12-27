@@ -18,6 +18,9 @@ record of the model. It is not meant for further authoring.
   downloads](/it-admin/server/deployment/enterprise-license#optional-ifc-downloads).
 </Note>
 
+You need a role on the project, of your own or through the workspace. Guests and people who can only
+view can download too. [View links](/3d-viewer/sharing) do not offer the download.
+
 ## Choose IFC or zipped IFC
 
 Both downloads hold the same model.
@@ -128,6 +131,11 @@ Speckle ignores a class that is not valid.
   <Accordion title="Can I get back the IFC file I uploaded?">
     Not with **Download IFC**, which always writes a new file. To get the original, see [Can I
     download uploaded files?](/connectors/direct-uploads/introduction#faq).
+  </Accordion>
+  <Accordion title="Why is Download IFC disabled for me?">
+    When the message starts with **Only people on this project can export it**, you are viewing a
+    public project without a role on it. Sign in if you have one, or ask the project owner to add
+    you.
   </Accordion>
   <Accordion title="Why does it say that this version can't be downloaded as IFC?">
     The version is stored in an earlier data format. Publish or upload the model again, then

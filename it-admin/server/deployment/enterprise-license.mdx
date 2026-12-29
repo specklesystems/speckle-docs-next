@@ -77,10 +77,10 @@ checks. You turn it on for each workspace, whatever its plan. The grant needs th
 characters in the `workflows_run_token_secret` entry of the [`server-vars`
 Secret](/it-admin/server/configuration/environment-variables#workflows-signing-secret). Keep the
 value out of `values.yaml`. Without that secret, the server refuses to start. While the module is
-off, **Requirements** on **Feature grants** is **Not available**. The check editor and the
-assistant need [Intelligence](/it-admin/server/deployment/enterprise-license#enable-intelligence)
-and the workflow harness (`workflows.harness.enabled`). **New** can still create a draft without
-the assistant. Sandboxes run in the jobs namespace (`jobSystem.namespace`). The chart default is
+off, **Requirements** on **Feature grants** is **Not available**. The check editor needs
+[Intelligence](/it-admin/server/deployment/enterprise-license#enable-intelligence). The assistant
+needs Intelligence and the workflow harness (`workflows.harness.enabled`). **New** can still create
+a draft without the assistant. Sandboxes run in the jobs namespace (`jobSystem.namespace`). The chart default is
 `conversion`. The [job system](/it-admin/server/deployment/jobs) guide uses `speckle-jobs`. Create
 that namespace before you turn the harness on.
 
@@ -89,7 +89,7 @@ The server needs that token to create sandboxes. The chart does not ship the age
 controller and its CRDs. Install those on the cluster before you turn the harness on.
 
 <Warning>
-  Leave `workflows.runBackend` at the chart default `thread` and saved workflow SQL, JavaScript, and
+  If `workflows.runBackend` stays at the chart default `thread`, saved workflow SQL, JavaScript, and
   Python run in a worker thread of the server pod. Set it to `job` so each run is a `workflow-run`
   Job. `job` needs `featureFlags.jobRunnerEnabled`; without the job system the server refuses to
   start.

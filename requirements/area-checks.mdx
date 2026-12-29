@@ -20,10 +20,11 @@ Open [Requirements](/requirements/overview) first if the sidebar row is missing.
 <Note>Starting a check needs the **Editor** or **Owner** role on the project.</Note>
 
 <Note>
-  Without the assistant, **New area check** and the check's full page return you to **Overview**. On
-  a project with no model version, **Overview** then sends you to **Data**. Select the check on
-  **Areas** to open it beside the list.
+  Without the assistant, **New area check** still starts a draft, then the editor returns you to
+  **Overview**. Select the check on **Areas** to open it beside the list.
 </Note>
+
+<Note>On a project with no model version, **Overview** sends you to **Data**.</Note>
 
 ## Start an area check
 
@@ -67,7 +68,15 @@ most 50 models. A compare reads at most 150 models.
 <Note>
   A CSV brief lists planned rooms when it has the columns `room_number`, `room_name`, `room_type`,
   `department`, `level`, and `required_count`. Missing columns show **Brief columns not
-  recognised**. An Excel bind is kept, and the editor shows **Cannot show planned rooms**.
+  recognised**.
+</Note>
+
+<Note>An Excel bind is kept, and the editor shows **Cannot show planned rooms**.</Note>
+
+<Note>
+  A compare reads `room_key`, `area_min_raw`, and `area_max_raw` from a bound CSV. Variance by
+  department, use, and count needs `room_key`. Without that column the page says **Brief has no room
+  keys**.
 </Note>
 
 When you bind a federation, the editor says **The compare reads this federation's members when it
@@ -160,9 +169,5 @@ you publish that area check.
   <Accordion title="What if Mapping review says the page is out of date">
     The line is **Page out of date. Reload to see the latest draft.** Select **Reload page**, then
     Accept or Dismiss. Those buttons stay unavailable until the page reloads.
-  </Accordion>
-  <Accordion title="Why can a federation not be compared">
-    A federation holds at most 50 models, so a federation you can create stays under the compare
-    limit of 150. Bind models instead when you need more than 50, up to 150 on the editor.
   </Accordion>
 </AccordionGroup>

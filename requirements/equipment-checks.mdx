@@ -23,10 +23,11 @@ Open [Requirements](/requirements/overview) first if the sidebar row is missing.
 <Note>Starting a check needs the **Editor** or **Owner** role on the project.</Note>
 
 <Note>
-  Without the assistant, **New check** and the check's full page return you to **Overview**. On a
-  project with no model version, **Overview** then sends you to **Data**. Select the check on
-  **Equipment** to open it beside the list.
+  Without the assistant, **New check** still starts a draft, then the editor returns you to
+  **Overview**. Select the check on **Equipment** to open it beside the list.
 </Note>
+
+<Note>On a project with no model version, **Overview** sends you to **Data**.</Note>
 
 ## Start an equipment check
 
@@ -50,10 +51,11 @@ Upload the list to the project's files first. Then:
   **Edit this equipment check**.
 </Tip>
 
-Name the list and the models to count in chat. Nothing is counted until you accept the type
-mapping. The editor shows **Equipment list** and **Models and categories**. Each card says **Change
-in chat**. Until a list or models are chosen, the card says **Not chosen yet**. When the check
-names no categories, it counts the 11 default equipment categories.
+Name the list and the models to count in chat. A chat bind of models stops at 100. Nothing is
+counted until you accept the type mapping. The editor shows **Equipment list** and **Models and
+categories**. Each card says **Change in chat**. Until a list or models are chosen, the card says
+**Not chosen yet**. When the check names no categories, it counts the 11 default equipment
+categories.
 
 ## Accept the type mapping
 
@@ -61,11 +63,13 @@ The assistant proposes which list type each model type stands for. On **Type map
 select **Accept** to record the matches, or **Dismiss** to drop the proposal. **Change in chat**
 asks for a different match.
 
-Accept can publish the check when the latest version already has the list and the models bound.
-A first check can stay **Draft** after Accept. The editor has no Publish button. If the header
-still says **Draft**, publish from the chat. The card is **Publish this check?** Select **Publish
-check**. If Accept records the mapping on the draft but publish fails, the toast says **Type
-mapping accepted, not published**.
+Accept can publish the check when the latest version already has the list and the models bound,
+planned quantities or items on that list, and an accepted mapping that still matches those binds.
+A first check can stay **Draft** after Accept.
+
+The editor has no Publish button. If the header still says **Draft**, publish from the chat. The
+card is **Publish this check?** Select **Publish check**. If Accept records the mapping on the
+draft but publish fails, the toast says **Type mapping accepted, not published**.
 
 {/* IMAGE_PLACEHOLDER: Equipment check Mappings — Accepted type mapping, Change in chat, and Not on the list. */}
 

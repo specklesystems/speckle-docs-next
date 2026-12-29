@@ -556,7 +556,7 @@ The web app score is not returned pre-computed. Derive it from `summary` and `me
    - else → **fail**
 7. Per-rule status uses the same logic on each rule's pass/fail ratio.
 
-**Worked example:** `pass=870`, `fail=130` → `pass_rate=0.87` → `score_pct=87`. With project `passThreshold=0.9`, status is **warning**. The same counts yield **pass** for a rule with `rulePassThreshold` of `0.85`.
+**Worked example:** `pass=870`, `fail=130` → `pass_rate=0.87` → `score_pct=87`. With project `passThreshold=0.9` and `warningThreshold=0.7`, status is **warning**. Without a `warningThreshold`, it is **fail**. The same counts yield **pass** for a rule with `rulePassThreshold` of `0.85`.
 
 Thresholds are stored in `metadata.displayConfig` on each check (returned on `projectInsights` / `insight` queries). They are set in the Data Validation UI. Consumers read the stored config; updating checks via API is out of scope for this guide.
 

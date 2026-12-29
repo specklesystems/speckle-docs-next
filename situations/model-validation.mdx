@@ -1,13 +1,12 @@
 ---
 title: 'Model validation'
 sidebarTitle: 'Model validation'
-description: 'Test a rule with a Property checker widget, turn it into a saved Data Validation check, then fix failures and re-run until models meet your standard.'
+description: 'Test a rule with a Property checker widget, turn it into a check that runs on every new version, then fix failures and re-run until models meet your standard.'
 ---
 
 Use this guide when you want a repeatable way to check model data quality in Speckle. Try a rule
-quickly with a **Property checker** widget on a dashboard, save the rules that matter as a **Data
-Validation check**, then fix failures in the authoring tool and re-run until the model meets your
-standard. For BIM coordinators and modellers who define and run quality rules.
+quickly with a **Property checker** widget on a dashboard, save the rules that matter as a
+**check**, then fix failures in the authoring tool until the model meets your standard. For BIM coordinators and modellers who define and run quality rules.
 
 The steps on this page are how you do this. A step that starts a report uses [Make a report](/reports/make-a-report), a step that starts a check uses [Make a check](/checks/make-a-check), and a step that starts a transform uses [Make a transform](/transforms/make-a-transform).
 
@@ -23,8 +22,8 @@ The steps on this page are how you do this. A step that starts a report uses [Ma
     names follow our naming standard?". Group them by discipline or project phase.
   </Step>
   <Step title="Pick a quick check or a saved check">
-    Use a **Property checker** widget to explore one rule on a dashboard. Use a Data Validation
-    check for rules that must run the same way on every version, with history.
+    Use a **Property checker** widget to explore one rule on a dashboard. Use a check for rules that
+    must run the same way on every version.
   </Step>
   <Step title="Plan where results are read">
     Decide whether people will read results on a dashboard or on the check's result page. You should
@@ -66,157 +65,83 @@ If the rule proves useful, note its property, predicate, and value. You will reu
 check. For the dashboard-only version of this workflow, see [Run a quick validation
 check](/analytics/dashboards/common-workflows#run-a-quick-validation-check).
 
-## Save the rules as a Data Validation check
+## Save the rules as a check
 
-**When to use:** You want rules that run the same way every time, on one or more tracked models,
-with a result history.
+**When to use:** You want rules that run the same way every time a model gets a new version.
 
 <Steps>
-  <Step title="Open Checks">In the project sidebar, open **Checks**.</Step>
-  <Step title="Author the rules">
-    Add one rule per requirement, using `WHERE` to scope the elements and `CHECK` for what must be
-    true. Set each rule's severity and message.
+  <Step title="Start the check">
+    [Start a check](/checks/make-a-check#start-the-check) and describe your rules, or [import
+    them](/checks/rule-reference#import-rules-from-ids-cobie-or-speckle) from an IDS, COBie, or
+    Speckle file. Use one rule for each requirement.
   </Step>
-  <Step title="Run preview">
-    Run preview on a representative version. Tighten `WHERE` if the scope is too broad.
+  <Step title="Try it on a real model">
+    Pick a model your team knows well. If a rule judges elements it should not, narrow its **scope**
+    rows.
   </Step>
-  <Step title="Save the check">
-    Name the check, choose the tracked models, set the pass threshold, and choose manual or auto
-    trigger. You should see the check under **Checks**.
+  <Step title="Publish the check">
+    Select **Publish**, name the check, and choose the models under **Runs on**. It now runs each
+    time one of them gets a new version.
   </Step>
 </Steps>
 
-Rules, tracked models, and trigger are fixed once you save. To change them, create a new check.
-See [Checks](/analytics/data-validation/checks) for rule structure, predicates, related objects,
-and calculated values.
-
-<Tip>
-  To run the check on every new version without anyone starting it, save it with the **auto**
-  trigger. See [Validate incoming models
-  automatically](/situations/validate-incoming-models-automatically).
-</Tip>
+To write or change a rule by hand, see [Rule reference](/checks/rule-reference).
 
 ## Review the results
 
 <Steps>
-  <Step title="Start from the score">
-    Open the check from **Checks** and read the overall score and the rules with the most failures.
+  <Step title="Find the failing rules">
+    Open the check from **Checks**. The results table shows how each model did on each rule.
   </Step>
-  <Step title="Drill into a rule">
-    Expand a rule to see how many elements each `WHERE` and `CHECK` step kept.
+  <Step title="Look at the failing elements">
+    Select a model, then a rule. Select a failing element in the table to see it in **3D**, and
+    confirm that it is a real problem.
   </Step>
-  <Step title="Look at failing elements">
-    Select **View result** on a model card. Select failing rows in the table to focus those elements
-    in the viewer and confirm they are real problems.
-  </Step>
-  <Step title="Refine the rules">
-    Rebuild noisy rules in a new check, then compare its results with the original.
+  <Step title="Correct a rule that is wrong">
+    Select **Edit**, change the rule, and publish the new version.
   </Step>
 </Steps>
 
-See [Viewing Results](/analytics/data-validation/viewing-results) for statuses, history, and
-thresholds.
+See [Read check results](/checks/read-check-results).
 
-## Fix failures and re-run
+## Fix failures and check again
 
 <Steps>
-  <Step title="Share results with model authors">
-    Send the check's result page to the people who own the models, and point them to the most
-    critical rules first. Export **BCF** from the result if your team tracks issues in another tool.
+  <Step title="Tell the model authors">
+    Raise an [issue](/3d-viewer/issues#issues-from-check-results) on a failing element, or [share
+    the results](/checks/share-check-results) as a link, an Excel file, or BCF.
   </Step>
   <Step title="Fix the model in the authoring tool">
     Correct properties, naming, and assignments in Revit, Rhino, or the other source application.
   </Step>
-  <Step title="Publish and check again">
-    Publish a new version, then re-run the check or let its **auto** trigger run it. You should see
-    previously failing elements pass.
+  <Step title="Publish a new version">
+    The check runs again on the new version. Elements that were fixed now pass.
   </Step>
 </Steps>
-
-Repeat until failure counts are acceptable for the current phase of work. Some `info` rules may
-stay as known exceptions; only `error` rules drive the overall score.
-
-## Reuse rules across projects
-
-A saved check belongs to its project and tracked models. To apply the same standard in another
-project, recreate the check there. On an empty check, **Import IDS**, **Import COBie**, and **Import
-Speckle** turn an existing requirements file into rules. See [Import rules from IDS, COBie, or
-Speckle](/analytics/data-validation/checks#import-rules-from-ids-cobie-or-speckle).
-
-### Move rules from a Model Validation widget
-
-The **Model Validation** dashboard widget is retired: you can't add it to a dashboard. Saved
-dashboards that use it, and their rulesets, are kept. Move the rules into a Data Validation check:
-
-<Steps>
-  <Step title="Export the ruleset">
-    On a dashboard that has the widget, open **Model validation (beta)** in the sidebar and export
-    the ruleset as JSON.
-  </Step>
-  <Step title="Open Checks">In the project sidebar, open **Checks**.</Step>
-  <Step title="Import the file">Select **Import Speckle** and choose the file.</Step>
-  <Step title="Review the import">
-    Read the import notes for skipped rules or conditions, then run preview before you save.
-  </Step>
-</Steps>
-
-The retired widget's JSON export does not include values from [lookup
-tables](/analytics/dashboards/lookup-tables), and Data Validation checks do not read those tables.
-Check every imported rule that took its allowed values from one.
 
 ## Best practices
 
-- **Start small**: Begin with a few high‑value rules and add more as teams build confidence, rather
-  than starting with an exhaustive but noisy check.
-- **Separate checks by intent**: Group rules into checks that share a goal, such as safety, naming,
-  or documentation; this keeps results easier to interpret.
-- **Treat rules as living standards**: Update rules as your standards evolve, but communicate
-  changes clearly so teams understand new failures.
-- **Use severity consistently**: Use `error` for requirements that must pass and `info` for helpful
-  hints that should not change the score.
-- **Document assumptions**: When a rule encodes an assumption (e.g. level naming or parameter
-  usage), capture that assumption in the message text.
+- **Start small.** Begin with a few rules that matter, and add more once the team trusts the results.
+- **Keep one goal per check.** Separate safety, naming, and documentation, so each result is easy to
+  read.
+- **Rank the rules.** Give the most important ones **High priority**, so their failures come first.
+- **Tell people when a rule changes.** Otherwise new failures look like a mistake in the model.
 
 ## FAQ
 
 <AccordionGroup>
-  <Accordion title="When should I use Property checker instead of a Data Validation check?">
-    Use Property checker to explore one rule quickly or test an idea on a dashboard. Use a Data
-    Validation check when the rule is stable, important, and should run on every version with a
-    history of results.
+  <Accordion title="Can one check be used across multiple projects">
+    No, a check belongs to one project. If your workspace has the Library, you can add a check from
+    it to each project. Otherwise, import the same rules file in each one.
   </Accordion>
-  <Accordion title="Can one check be used across multiple projects?">
-    No. A check belongs to one project. Recreate it in each project where the same standard applies,
-    importing rules from a shared IDS, COBie, or Speckle file where possible.
-  </Accordion>
-  <Accordion title="What happens if I need to change a rule in a saved check?">
-    You can't edit the rules of a saved check; only its name and description. Create a new check
-    with the changed rule. Past results stay with the original check.
-  </Accordion>
-  <Accordion title="How do I handle exceptions without changing the rule?">
-    Mark intentional exceptions with a property in the authoring tool, and exclude them in the
-    rule's `WHERE` conditions. For rare exceptions, you may decide to tolerate specific failures
-    instead of weakening the rule.
-  </Accordion>
-  <Accordion title="Can I validate several models at once?">
-    Yes, on the **Enterprise** plan a check can track more than one model. See [Multi-model
-    checks](/analytics/data-validation/overview#multi-model-checks).
-  </Accordion>
-  <Accordion title="How do I know if a rule is too strict?">
-    If a rule produces many failures that are not actionable or realistic to fix, revisit its scope
-    and severity. Consider splitting it into smaller rules so teams can focus on the most important
-    issues.
-  </Accordion>
-  <Accordion title="Who should own checks in a large organisation?">
-    Typically, BIM managers, information managers, or discipline leads own checks. They coordinate
-    changes, review new rules, and make sure project teams understand how validation fits into their
-    workflows.
+  <Accordion title="How do I allow an exception">
+    Mark the element with a property in the authoring tool. In the rule, add a scope row for that
+    property and [negate it](/checks/make-a-check#negate-a-condition), so the rule skips those
+    elements.
   </Accordion>
 </AccordionGroup>
 
 ## See also
 
-- [Data Validation](/analytics/data-validation/overview)
-- [Checks](/analytics/data-validation/checks)
 - [Validate incoming models automatically](/situations/validate-incoming-models-automatically)
 - [Validation widgets in dashboards](/analytics/dashboards/validation-widgets)

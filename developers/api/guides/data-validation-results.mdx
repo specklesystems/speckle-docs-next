@@ -5,15 +5,15 @@ description: Fetch saved Data Validation check results and KPIs using GraphQL an
 ---
 
 <Note>
-  This guide uses the `projectInsights` queries on `app.speckle.systems`. Self-hosted Speckle Next
-  doesn't expose those queries. Enabling Intelligence won't add them.
+  This guide uses the `projectInsights` queries on `app.speckle.systems`. Speckle Next has
+  [checks](/checks/make-a-check) instead of Data Validation and doesn't have those queries.
 </Note>
 
 Use this guide when you need validation KPIs outside the Speckle web app—for example custom dashboards, CI gates, or scheduled reports.
 
 You will use [SpecklePy](/developers/sdks/python/introduction) to run GraphQL queries with `SpeckleClient` and [`execute_query`](/developers/sdks/python/api-reference/client#custom-graphql-queries), fetch saved **Data Validation checks**, read pass/fail summaries, and optionally flatten rule results into a pandas DataFrame. The Python examples are split into notebook cells so you can run them in Jupyter or save as a script. In GraphQL, checks are queried with `type: "model_validation"`.
 
-This guide is GraphQL-only and read-only. For what checks and results mean in the product UI, see [Data Validation overview](/analytics/data-validation/overview). For authentication and the `/graphql` endpoint, see [GraphQL API](/developers/api/graphql).
+This guide is GraphQL-only and read-only. For what checks and results mean in the product UI, see [Data Validation overview](https://docs.speckle.systems/analytics/data-validation/overview). For authentication and the `/graphql` endpoint, see [GraphQL API](/developers/api/graphql).
 
 <Tip>
   **Quick start:** Run [Step 4](#step-4-build-a-kpi-dataframe) cells on this page, or [download the
@@ -556,7 +556,7 @@ The web app score is not returned pre-computed. Derive it from `summary` and `me
    - else → **fail**
 7. Per-rule status uses the same logic on each rule's pass/fail ratio.
 
-**Worked example:** `pass=870`, `fail=130` → `pass_rate=0.87` → `score_pct=87`. With project `passThreshold=0.9`, status is **warning**. The same counts yield **pass** for a rule with `rulePassThreshold` of `0.85`.
+**Worked example:** `pass=870`, `fail=130` → `pass_rate=0.87` → `score_pct=87`. With project `passThreshold=0.9` and `warningThreshold=0.7`, status is **warning**. Without a `warningThreshold`, it is **fail**. The same counts yield **pass** for a rule with `rulePassThreshold` of `0.85`.
 
 Thresholds are stored in `metadata.displayConfig` on each check (returned on `projectInsights` / `insight` queries). They are set in the Data Validation UI. Consumers read the stored config; updating checks via API is out of scope for this guide.
 
@@ -570,9 +570,9 @@ Thresholds are stored in `metadata.displayConfig` on each check (returned on `pr
 
 <Note>
   For PASS, WARN, and FAIL meaning in the UI, see [Viewing results — result
-  states](/analytics/data-validation/viewing-results#result-states). For threshold tuning in the
-  product, see [Checks — thresholds and
-  status](/analytics/data-validation/checks#thresholds-and-status).
+  states](https://docs.speckle.systems/analytics/data-validation/viewing-results#result-states). For
+  threshold tuning in the product, see [Checks — thresholds and
+  status](https://docs.speckle.systems/analytics/data-validation/checks#thresholds-and-status).
 </Note>
 
 ### Build a rule breakdown DataFrame
@@ -752,7 +752,7 @@ After running Step 4:
   BCF export is produced from the results view in the web app and has no API route. The GraphQL
   queries on this page return the same pass, fail, and per-rule data in a form you can write out
   yourself. For the UI export path, see [Viewing results — Export
-  BCF](/analytics/data-validation/viewing-results#export-bcf).
+  BCF](https://docs.speckle.systems/analytics/data-validation/viewing-results#export-bcf).
 </Accordion>
 
   <Accordion title="What is not covered in this guide?">
@@ -766,6 +766,6 @@ After running Step 4:
 - [Building with PATs](/developers/authentication/pats) — creating the token this guide uses
 - [SpecklePy](/developers/sdks/python/introduction) — the SDK the Python examples are built on
 - [SpecklePy model data analytics](/situations/specklepy-model-data-analytics) — related query patterns against model data
-- [Data Validation overview](/analytics/data-validation/overview) — what checks and standards are
-- [Viewing results](/analytics/data-validation/viewing-results) — how the same results read in the web app, including BCF export
-- [Checks — thresholds and status](/analytics/data-validation/checks#thresholds-and-status) — where the thresholds you read here are set
+- [Data Validation overview](https://docs.speckle.systems/analytics/data-validation/overview) — what checks and standards are
+- [Viewing results](https://docs.speckle.systems/analytics/data-validation/viewing-results) — how the same results read in the web app, including BCF export
+- [Checks — thresholds and status](https://docs.speckle.systems/analytics/data-validation/checks#thresholds-and-status) — where the thresholds you read here are set

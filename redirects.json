@@ -52,6 +52,10 @@
     "destination": "/checks/make-a-check"
   },
   {
+    "source": "/analytics/data-validation",
+    "destination": "/checks/make-a-check"
+  },
+  {
     "source": "/analytics/data-validation/overview",
     "destination": "/checks/make-a-check"
   },

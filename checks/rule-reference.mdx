@@ -63,6 +63,7 @@ In the rules card, open the **…** menu and select **Import a rules file…**. 
 
 - Rules read IFC properties, such as `properties.Property Sets.Pset_WallCommon.FireRating`. They match models that came from an IFC file.
 - Requirements on classification, material, entity, or part-of are left out.
+- Every requirement is imported as required. For a **prohibited** one, [negate](/checks/make-a-check#negate-a-condition) the check, or it passes the elements it should fail. For an **optional** one, remove the rule or add a scope row.
 - A pattern becomes **Contains** with the pattern as its text. Change the operator to **Matches** and turn on regex.
 - A limit that excludes its end value becomes **Between**, which includes it.
 
@@ -229,6 +230,11 @@ An element the query does not return is not judged. You can also ask the chat to
   <Accordion title="How do I require that a property is filled in, not only present">
     **Exists** passes an empty value. For a text property, use **Matches** with `?*` instead, which
     needs at least one character.
+  </Accordion>
+  <Accordion title="Where are my Project standards">
+    Speckle Next does not have Project standards. Put the rules in a check instead, and import the
+    file the standard came from if you have it. If your team spent time on Project standards, email
+    [hello@speckle.systems](mailto:hello@speckle.systems).
   </Accordion>
   <Accordion title="How do I use the same rules on another project">
     If your workspace has the Library, select **Add from Library** on **Checks** to add a check that

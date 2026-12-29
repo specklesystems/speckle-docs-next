@@ -1,18 +1,22 @@
 ---
-title: Choose which Revit design option the viewer shows
+title: Choose which design option the viewer shows
 sidebarTitle: Design options
-description: 'A Revit model with design options opens on its primary options. Pick other options in the 3D viewer, go back to the primaries, or show every option.'
+description: 'A model with design options opens on its primary options. Pick other options in the 3D viewer, go back to the primaries, or show every option.'
 tag: 'Next'
 ---
 
-A Revit model with design options opens on its primary options, as Revit shows it: in each design
-option set, the primary option is picked and the other options are hidden. Use the **Design
-options** tab in the 3D viewer to pick other options, so you can review the alternatives without
-going back to Revit. Your picks change only what you see. The published model does not change.
+A model with design options opens on its primary options: in each design option set, the primary
+option is picked and the other options are hidden. A Revit model with design options opens as
+Revit shows it. A model the chat made with design options opens on the current design. Use the
+**Design options** tab in the 3D viewer to pick other options. Your picks change only what you
+see. The published model does not change.
+
+To ask the chat for a new option, see [Ask the chat to make a design
+option](/3d-viewer/make-a-design-option).
 
 A design option set holds alternatives for one part of the design: several options, one of them
-marked primary. When you publish a Revit model, each element records its design option, the set
-that option belongs to, and whether that option is the primary.
+marked primary. Each element records its design option, the set that option belongs to, and
+whether that option is the primary.
 
 ## Spot a model with design options
 
@@ -62,7 +66,9 @@ Each option shows its number of elements, and **primary** marks the set's primar
 - A set with nothing to pick reads **No options in this set**.
 
 When no loaded model has design options, the tab says **No design options in the loaded models.**
-Sets appear for Revit models published with design option data.
+and **They appear for Revit models published with design option data.** Sets also appear for a
+model the chat made with design options. See [Ask the chat to make a design
+option](/3d-viewer/make-a-design-option).
 
 ## Show one option
 
@@ -218,5 +224,13 @@ single Revit view: options outside it may have no elements here.** You can still
   </Accordion>
   <Accordion title="Why can't I pick an option?">
     **Apply design options** is off. Turn it on near the top of the tab to change your picks.
+  </Accordion>
+  <Accordion title="Why does the notice say Revit design options?">
+    The viewer uses that notice for every model with design options, including a model the chat
+    made. Select **Design options** on the notice to open the tab.
+  </Accordion>
+  <Accordion title="The empty tab still mentions Revit. Can a chat-made model have options?">
+    Yes. Sets appear for a model the chat made with design options, even when the empty tab still
+    names Revit. See [Ask the chat to make a design option](/3d-viewer/make-a-design-option).
   </Accordion>
 </AccordionGroup>

@@ -1,5 +1,5 @@
 ---
-title: Compare design rooms with a client area brief
+title: Compare design rooms and areas with a client brief
 sidebarTitle: Area checks
 description: Bind a client area brief and the design, accept the proposed room mapping, publish the area check, and read aligned rooms and variance.
 tag: 'Next'
@@ -32,10 +32,15 @@ Open [Requirements](/requirements/overview) first if the sidebar row is missing.
     see **Search area checks…**.
   </Step>
   <Step title="Start the check">
-    On an empty list, select **New area check**. When the list already has checks, the header button
-    is **New**. The chat is titled **Edit this area check**. The check starts as a draft.
+    Select **New area check**. The chat is titled **Edit this area check**. The check starts as a
+    draft. You should see the editor beside that chat.
   </Step>
 </Steps>
+
+<Tip>
+  When the list already has checks, the header button is **New**. The chat beside it is still titled
+  **Edit this area check**.
+</Tip>
 
 ## Bind the brief and the design
 
@@ -46,18 +51,29 @@ brief**.
 
 Bind the design on the editor. Select **Bind a design source**, choose **Models** or
 **Federation**, then **Save**. A bound source shows **Change the design source**. A federation
-with more than 150 models cannot be compared.
+with more than 150 models cannot be compared. A chat bind of models stops at 100.
 
 {/* IMAGE_PLACEHOLDER: Area check editor — Brief review with Accept and Dismiss, and Bind a design source beside the chat Edit this area check. */}
+
+<Note>
+  Bind the design on the editor. The chat can still ask you to bind a design rooms table. Use **Bind
+  a design source** instead.
+</Note>
+
+<Note>
+  A CSV brief lists planned rooms when it has the columns `room_number`, `room_name`, `room_type`,
+  `department`, `level`, and `required_count`. Missing columns show **Brief columns not
+  recognised**. An Excel bind is kept, and the editor shows **Cannot show planned rooms**.
+</Note>
+
+When you bind a federation, the editor says **The compare reads this federation's members when it
+runs, including rooms your saved filters hide.** and **A followed model's new version, or a change
+to the members, starts a compare. A pinned model's new version, a rename, or a filter edit leaves
+this compare as it is.**
 
 The assistant then proposes how brief rooms match design rooms. On **Mapping review**, select
 **Accept** to record the matches, or **Dismiss** to drop the proposal. A brief room with no design
 room stays unmatched.
-
-<Note>
-  Planned rooms need a CSV brief in this build. An Excel bind is kept, but the rooms are not listed
-  yet.
-</Note>
 
 ## Publish and turn the check on
 
@@ -65,30 +81,44 @@ room stays unmatched.
 
 <Steps>
   <Step title="Publish the check">
-    Select **Publish**. The check shows **Published**. Without a bound brief or design, the toast is
-    **Couldn't publish the area check.** and **Bind a brief or design models first.**
+    Select **Publish**. The check shows **Published**. You should see **Published** in the header.
   </Step>
   <Step title="Leave later versions on">
-    On the Areas list, the switch tip reads **On: later versions are compared.** Turn it off and it
-    reads **Off: later versions are not compared.** A draft with a brief or design bound says
-    **Publish it to turn it on.** A draft that cannot run yet says **Bind a brief or design models,
-    then publish, to turn it on.**
+    On the Areas list, turn the check on. The switch tip reads **On: later versions are compared.**
+    You should see the check marked on.
   </Step>
 </Steps>
+
+<Note>
+  Without a bound brief or design, publish fails. The toast is **Couldn't publish the area check.**
+  and **Bind a brief or design models first.**
+</Note>
+
+<Note>Turn the switch off and the tip reads **Off: later versions are not compared.**</Note>
+
+<Note>
+  A draft with a brief or design bound says **Publish it to turn it on.** A draft that cannot run
+  yet says **Bind a brief or design models, then publish, to turn it on.**
+</Note>
+
+<Tip>The chat can also ask **Publish this area check?** Select **Publish area check**.</Tip>
 
 On the check page, open **Area check actions**. **Run now** compares now. **Turn on** and **Turn
 off** match the list switch. A check that is not ready says **Bind a brief or design models before
 this area check can run.**
 
-If Accept records the mapping on the draft but publish fails, the toast says **Mapping accepted,
-not published**. Publish the check to use that mapping.
+A later **Accept** on **Mapping review** publishes the check when the latest version already has
+the brief, the design, and a mapping that can compare. If Accept records the mapping on the draft
+but publish fails, the toast says **Mapping accepted, not published**. Publish the check to use
+that mapping.
 
 ## Read the compare
 
 {/* IMAGE_PLACEHOLDER: Area check page — aligned rooms percent, Variance chart, Findings, and the colour key On brief, Shortfall, Surplus. */}
 
-The page opens with the aligned-rooms percent. After more than one compare, a sparkline shows
-**Rooms aligned on the last** compares. The summary names how many rooms aligned.
+The page opens with the aligned-rooms percent. After more than one compare, a sparkline shows the
+recent trend. Its tooltip reads **Rooms aligned on the last 3 compares**, with that count of
+recent compares. The summary names how many rooms aligned.
 
 **Numbers** shows **Planned rooms**, **Observed rooms**, **Observed area**, **Aligned**,
 **Deviation**, and **Unassessed**. The brief chart has **Variance**, **Planned**, and **Measured**.
@@ -102,7 +132,8 @@ On the variance model, **Colour is each room against its own band.** The key is 
 ## Set grouping names and area tolerance
 
 **Settings** under Requirements applies to one area check. With no area check it says **No area
-checks yet.** and offers **Open Areas**.
+checks yet.** and offers **Open Areas**. With more than one area check, **Area check** lists them
+and the help says **Choose an area check.**
 
 {/* IMAGE_PLACEHOLDER: Requirements Settings — Groupings with Departments, Add a grouping, Area tolerance, and Save. */}
 
@@ -121,8 +152,8 @@ you publish that area check.
 
 <AccordionGroup>
   <Accordion title="What if Mapping review says the page is out of date">
-    The draft changed after this page loaded. Select **Reload page**, then Accept or Dismiss. Those
-    buttons stay unavailable until the page reloads.
+    The line is **Page out of date. Reload to see the latest draft.** Select **Reload page**, then
+    Accept or Dismiss. Those buttons stay unavailable until the page reloads.
   </Accordion>
   <Accordion title="Why can a federation not be compared">
     A compare reads at most 150 models. Bind a smaller federation, or bind models instead.

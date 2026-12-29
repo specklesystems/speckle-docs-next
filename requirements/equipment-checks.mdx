@@ -1,5 +1,5 @@
 ---
-title: Count placed equipment against an equipment list
+title: Count placed equipment against a project equipment list
 sidebarTitle: Equipment checks
 description: Bind one project equipment list and the design models, accept the type mapping, and read which types are short.
 tag: 'Next'
@@ -37,15 +37,20 @@ Upload the list to the project's files first. Then:
     You should see **Search checks…**.
   </Step>
   <Step title="Start the check">
-    On an empty list, select **New check**. When the list already has checks, the header button is
-    **New**. The chat is titled **Edit this equipment check**. Name the list and the models to
-    count. Nothing is counted until you accept the type mapping.
+    Select **New check**. The chat is titled **Edit this equipment check**. The check starts as a
+    draft. You should see **Equipment list** and **Models and categories**.
   </Step>
 </Steps>
 
-The editor shows **Equipment list** and **Models and categories**. Each card says **Change in
-chat**. Until a list or models are chosen, the card says **Not chosen yet**. When the check names
-no categories, it counts the 11 default equipment categories.
+<Tip>
+  When the list already has checks, the header button is **New**. The chat beside it is still titled
+  **Edit this equipment check**.
+</Tip>
+
+Name the list and the models to count in chat. Nothing is counted until you accept the type
+mapping. The editor shows **Equipment list** and **Models and categories**. Each card says **Change
+in chat**. Until a list or models are chosen, the card says **Not chosen yet**. When the check
+names no categories, it counts the 11 default equipment categories.
 
 ## Accept the type mapping
 
@@ -53,8 +58,11 @@ The assistant proposes which list type each model type stands for. On **Type map
 select **Accept** to record the matches, or **Dismiss** to drop the proposal. **Change in chat**
 asks for a different match.
 
-Accept publishes the check when the list and the models are bound. If Accept records the mapping
-on the draft but publish fails, the toast says **Type mapping accepted, not published**.
+Accept can publish the check when the latest version already has the list and the models bound.
+A first check can stay **Draft** after Accept. The editor has no Publish button. If the header
+still says **Draft**, publish from the chat. The card is **Publish this check?** Select **Publish
+check**. If Accept records the mapping on the draft but publish fails, the toast says **Type
+mapping accepted, not published**.
 
 {/* IMAGE_PLACEHOLDER: Equipment check Mappings — Accepted type mapping, Change in chat, and Not on the list. */}
 
@@ -71,16 +79,18 @@ list and the models. **Findings** groups the latest count **By type**:
 | Status                 | What it means                                            |
 | ---------------------- | -------------------------------------------------------- |
 | **As planned**         | The counted quantity matches the planned quantity.       |
-| **Fewer than planned** | The mapped types are short of the planned quantity.      |
-| **Nothing mapped**     | A planned type has no model type mapped to it.           |
+| **Fewer than planned** | The type is short of the planned quantity.               |
 | **More than planned**  | The counted quantity is above the planned quantity.      |
 | **In the model only**  | A model type is placed and is not on the list.           |
 | **Not assessed**       | The row could not be counted from the list as it stands. |
 
-The **By type** filters use those names. When mapped types are short, the filter reads **Mapped,
-fewer than planned**. **Not assessed** can say a unit was not counted, or a quantity was blank or
-not a number. Fix those rows in the list. Quantity per room type is not available yet. Tag matching
-is not available yet.
+A planned type with no model type mapped stays **Fewer than planned**. Its note reads **No model
+type mapped**. The **By type** filters are **As planned**, **Nothing mapped**, **More than
+planned**, **In the model only**, and **Not assessed**. When mapped types are short, the filter
+reads **Mapped, fewer than planned**. **Not assessed** can say a unit was not counted, or a
+quantity was blank or not a number. Fix those rows in the list. A quantity per room type reads
+**Quantity is per room type. Room-level counts are not available yet.** Tag matching is not
+available yet.
 
 A draft switch says **Accept a type mapping to turn it on**. On a published check, **On: counts
 again when its models change**. Off reads **Off: counts only when you run it**. Open **More

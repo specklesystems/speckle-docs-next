@@ -72,16 +72,48 @@ To turn IFC downloads off for a workspace, turn both settings on again and turn 
 
 [Requirements](/requirements/overview) compares the design with a client brief in area and equipment
 checks. You turn it on for each workspace, whatever its plan. The grant needs the workflows module
-(`featureFlags.workflowsModuleEnabled`). While that module is on, the server also needs
-`workflows.runTokenSecret`, or it refuses to start. While that module is off, **Requirements** on
-**Feature grants** is **Not available**. Starting and editing a check also needs
-[Intelligence](/it-admin/server/deployment/enterprise-license#enable-intelligence).
+(`featureFlags.workflowsModuleEnabled`). Turning that module on also lists **Reports**, **Checks**,
+**Transforms**, and **Audit**. While the module is on, store a signing secret of at least 32
+characters in the `workflows_run_token_secret` entry of the [`server-vars`
+Secret](/it-admin/server/configuration/environment-variables#prepare-the-required-keys). Keep the
+value out of `values.yaml`. Without that secret, the server refuses to start. While the module is
+off, **Requirements** on **Feature grants** is **Not available**. Starting and editing a check also
+needs [Intelligence](/it-admin/server/deployment/enterprise-license#enable-intelligence) and the
+workflow harness (`workflows.harness.enabled`). The chart does not ship the agent-sandbox
+controller and its CRDs. Install those on the cluster before you turn the harness on.
 
-1. Sign in as a server administrator. Open **Server settings**, then **Workspaces**, and select the workspace.
-2. On the **Feature grants** tab, turn on **Requirements**. The description reads **Compare the design with a client brief in area and equipment checks.**
-3. Open a project in that workspace. **Requirements** appears in the project sidebar, with **Areas**, **Equipment**, and **Settings**.
+```yaml
+featureFlags:
+  workflowsModuleEnabled: true
+workflows:
+  runTokenSecret:
+    secretName: server-vars
+    secretKey: workflows_run_token_secret
+  harness:
+    enabled: true
+```
 
-To turn Requirements off for a workspace, turn off **Requirements** on that **Feature grants** tab.
+To change the grant, you need two settings that you can turn off again afterwards:
+
+```yaml
+featureFlags:
+  overridePlanFeatures: true
+  adminSupportModeEnabled: true
+```
+
+<Warning>
+  While `adminSupportModeEnabled` is on, server administrators and accounts with the server role
+  **Support** can read workspace data. Server administrators can also join workspaces as admins.
+  Review [who can access customer data and when](/it-admin/support-mode) first.
+</Warning>
+
+1. Store the signing secret. Merge the workflows module, the harness, Intelligence, and both grant settings into your Helm overrides, then [apply the update](/it-admin/server/upgrades/introduction#apply-the-update).
+2. Sign in as a server administrator. Open **Server settings**, then **Workspaces**, and select the workspace.
+3. On the **Feature grants** tab, turn on **Requirements**. The description reads **Compare the design with a client brief in area and equipment checks. Granted per workspace, never part of a plan tier.**
+4. Open a project in that workspace. **Requirements** appears in the project sidebar, with **Areas**, **Equipment**, and **Settings**.
+5. Set `overridePlanFeatures` and `adminSupportModeEnabled` back to `false` if you don't need them for anything else, and apply the update again. The workspace keeps Requirements. Any server administrator who joined a workspace in the meantime stays an admin there until someone removes them.
+
+To turn Requirements off for a workspace, turn both grant settings on again and turn off **Requirements**. The workspace keeps its stored checks. They stop running by themselves.
 
 ## (Optional) Saved views
 

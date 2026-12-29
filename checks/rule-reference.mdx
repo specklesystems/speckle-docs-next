@@ -63,7 +63,8 @@ In the rules card, open the **…** menu and select **Import a rules file…**. 
 
 - Rules read IFC properties, such as `properties.Property Sets.Pset_WallCommon.FireRating`. They match models that came from an IFC file.
 - Requirements on classification, material, entity, or part-of are left out.
-- Every requirement is imported as required. For a **prohibited** one, [negate](/checks/make-a-check#negate-a-condition) the check, or it passes the elements it should fail. For an **optional** one, remove the rule or add a scope row.
+- Every requirement is imported as required. For a **prohibited** one, [negate](/checks/make-a-check#negate-a-condition) the check, or it passes the elements it should fail. For an **optional** one, add a scope row that the same property **Exists**.
+- A specification that says how many elements the model must have is not checked for that number.
 - A pattern becomes **Contains** with the pattern as its text. Change the operator to **Matches** and turn on regex.
 - A limit that excludes its end value becomes **Between**, which includes it.
 

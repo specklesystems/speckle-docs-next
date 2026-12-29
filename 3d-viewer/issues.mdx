@@ -47,8 +47,9 @@ thing. Assign it, set a priority and due date, and track it until it is resolved
 </Steps>
 
 The issue stores the camera, filters, visibility, and selection at the moment you create it. With
-nothing selected, it stores the view only. To raise an issue that is not tied to a view, select **New
-issue** on the project's **Issues** page instead.
+nothing selected, it stores the view only, and the issue has no tag on the model. To raise an issue
+that is not tied to a view, select **New issue** on the project's **Issues** page instead. That issue
+has no tag on the model either.
 
 <AccordionGroup>
   <Accordion title="Can I create an issue without selecting an object?">
@@ -161,9 +162,9 @@ Attachments help clarify problems visually and provide reference material for th
   <img src="/images/3d-viewer/issues-panel.png" alt="Issues panel" />
 </Frame>
 
-**Issues** lists the issues for the models in the scene. Each card shows the status, title, author,
-priority, reply count, and assignee. Issues marked **Resolved** are hidden by default to keep the
-list focused on active work.
+**Issues** lists the issues for the models in the scene. Each card shows the status, title,
+identifier, author, when it was created, priority, reply count, and assignee. Issues marked
+**Resolved** are hidden by default to keep the list focused on active work.
 
 Select **Filter issues** in the panel header to filter by:
 
@@ -173,11 +174,65 @@ Select **Filter issues** in the panel header to filter by:
 - Labels
 - Overdue
 
-Select **Search issues** to find an issue by text. When nothing matches the search or filters, the
-panel shows **No matching issues**. Select an issue to open its details and replies; the viewer
-restores the view stored with it. In a wide panel, **Select an issue** marks the details area until
-you pick one. Right-click a card, or use **⋯**, for **Open issue
-page**, **Copy link**, and **Delete…**.
+Select **Search issues** to find an issue by text. **Tags on model** in the same header hides or
+shows tags on the model. When nothing matches the search or filters, the panel shows **No matching
+issues**. Select an issue to open its details and replies; the viewer restores the view stored with
+it. In a wide panel, **Select an issue** marks the details area until you pick one. Right-click a
+card, or use **⋯**, for **Copy link** and **Delete…**.
+
+<Frame>
+  <img
+    src="/images/3d-viewer/issues/tags-on-model.png"
+    alt="Issue tags on a building model, each with a status icon and an identifier, and a bubble with the count 4. In the Issues list, HH-4 reads No tag on model"
+  />
+</Frame>
+
+When an issue was raised on one or more objects, the viewer puts a tag on the model. The tag shows
+the status icon and the identifier. Point at a tag to see the title. Select a tag to open the issue.
+The viewer restores the stored view, the same way a link to the issue does. The open issue's tag is
+filled.
+
+Tags follow **Filter issues** and **Search issues**, including issues the list has not loaded yet.
+Issues marked **Resolved** stay off the model while that filter hides them.
+
+Tags that stand close together become a bubble with a count. Select a bubble to zoom in until the
+tags part. When zooming cannot separate them, select the bubble to list the identifiers and titles.
+A bubble that holds the open issue keeps that identifier and adds the rest as a count, such as
+**+4**.
+
+While tags are on, a row shows **No tag on model** when the issue has no tag to show: nothing was
+selected, its object is not in this version, or the issue was saved without the id needed to find
+that object on another version. The issue still opens from the list.
+
+Tags step aside while **Section**, **Measure**, or **Sketch** is on, while you walk, and while the
+**New issue** form is open. An embed does not show tags.
+
+<Frame>
+  <img
+    src="/images/3d-viewer/issues/issues-header.png"
+    alt="The Issues panel header: 15 issues, then Tags on model pressed, Filter issues, Search issues, and New issue. Beside the panel, HH-39 is tagged on the model"
+  />
+</Frame>
+
+Select **Tags on model** in the **Issues** panel header to hide or show the tags. The list and the
+open issue stay as they are. That change lasts while the viewer stays loaded: across models of the
+same project, and for up to ten minutes after you leave the viewer. A page reload, or opening
+another project, starts again from **Issue tags** in **Settings**.
+
+While the panel and **Settings** differ, the **Issue tags** row reads **Hidden for this visit
+only** or **Shown for this visit only**. Select the row once to remember the panel's choice. See
+[Change how the model is drawn](/3d-viewer/interface-nav#change-how-the-model-is-drawn).
+
+While a tool is on, while you walk, or while the **New issue** form is open, **Tags on model** is
+disabled. Point at it to read why: **Tags are away while a tool is on**, **Tags are away while you
+walk**, or **Tags are away while you add an issue**.
+
+There is no **Tags on model** button in an embed, when a workspace admin has turned tags off, or
+when the project's issues are not available.
+
+To hide tags and have the browser remember that, turn off **Issue tags** in **Settings**. A
+workspace admin can turn tags off for everyone in the workspace. See
+[Configuration](/workspaces/configuration).
 
 <AccordionGroup>
   <Accordion title="Can I see issues from multiple models at once?">
@@ -190,6 +245,16 @@ page**, **Copy link**, and **Delete…**.
   <Accordion title="Why does an issue say its view can't be applied?">
     An issue created in the viewer before 2026.9 can show **Legacy issue — its view can't be applied
     here yet**. Its details and replies still open.
+  </Accordion>
+  <Accordion title="Why did a tag disappear when I hid its object?">
+    A tag leaves when its object is hidden, isolated away, or cut away whole by a section. If the
+    issue was raised on several objects, the tag moves to the next one that still shows. Show the
+    object again to bring the tag back.
+  </Accordion>
+  <Accordion title="Why did tags come back after I reloaded the page?">
+    **Tags on model** changes tags for this visit only. A reload starts again from **Issue tags** in
+    **Settings**. To keep tags hidden, turn **Issue tags** off there, or select the row once while
+    it reads **Hidden for this visit only**.
   </Accordion>
 </AccordionGroup>
 
@@ -206,7 +271,7 @@ row. A default project home does not show a control that opens this page.
 When the project home includes the **Open issues** stat, that stat opens the project issues page.
 On that page, **New** creates an issue. Filter by status, priority, assignee, labels, model, or
 overdue. **Open in viewer** returns to the stored view. A default home does not include the stat.
-From an issue in the viewer, **Open issue page** opens that issue. It does not open the project
+From an issue in the viewer, **Copy link** copies a link to that issue. It does not open the project
 issues list.
 
 <AccordionGroup>
@@ -281,11 +346,20 @@ An issue stores the models that were in the scene when you raised it, including 
 you were viewing one. Opening the issue from **Issues** loads those models. If you raised it on an
 earlier version, that version loads, so you see the model as it was when the problem was found. If
 the version cannot load, the viewer shows **Couldn't load the version this issue was created on**.
+If an object the issue was raised on is missing from the version you have open, that issue has no
+tag on that version. The row shows **No tag on model**.
+
+After you open an issue from a tag, **Back to my view** appears on the toolbar. Select it to return
+to the camera, section, hidden objects, selection, filters, and model version from before the first
+tag you opened. The issue stays open, so a reply you have not sent is kept. Opening further issues
+from tags keeps that first view. If the version cannot load, the viewer shows **Couldn't load the
+version you had open**, and **Back to my view** stays. See [Interface and
+navigation](/3d-viewer/interface-nav).
 
 <AccordionGroup>
   <Accordion title="What if the object an issue references was deleted in later versions?">
-    The issue remains accessible, but the object won't be visible in newer versions. Open the issue
-    on the version it was raised on to see the object as it was.
+    The issue remains accessible, but the object won't be visible in newer versions, and the issue
+    has no tag there. Open the issue on the version it was raised on to see the object as it was.
   </Accordion>
   <Accordion title="Should I resolve issues when I publish a new version with fixes?">
     It depends on your workflow. Some teams resolve issues after publishing fixes. Others set them

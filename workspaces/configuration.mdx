@@ -20,7 +20,19 @@ appear only when the plan or your role includes them.
   workspace.
 </Note>
 
-{/* IMAGE_PLACEHOLDER: Workspace settings — General selected, groups Members & access, Projects, Integrations, Usage & data, and AI. */}
+<Frame>
+  <img
+    src="/images/workspaces/configuration/settings-list.png"
+    alt="The workspace settings list with General selected, followed by the groups Members & access, Projects, Integrations, Usage & data, and AI"
+  />
+</Frame>
+
+<Frame>
+  <img
+    src="/images/workspaces/configuration/viewer-card.png"
+    alt="The Viewer card in the workspace's General settings: Default measurement unit set to Meters, and Issue tags on models switched on"
+  />
+</Frame>
 
 <Steps>
   <Step title="Open Settings">
@@ -35,11 +47,18 @@ appear only when the plan or your role includes them.
 Items appear in this order. A section shows only when at least one of its items is available to
 you. A hidden item is gated by plan or permission, not missing from the product.
 
-- **General**: name, short ID, description, logo, and the **AI features** switch. On the
-  Enterprise and Unlimited plans, the AI card also holds two more switches: **Only workspace
-  admins can enable AI** and **Disable public sharing of AI conversations**. Everyone who can open
-  Settings sees this page. Only workspace admins can save changes, turn AI features off, or change
-  the two switches. See [Turn AI features off for the
+- **General**: name, short ID, description, logo, the **Viewer** card, and the **AI features**
+  switch. The **Viewer** card holds **Default measurement unit** and **Issue tags on models**.
+  **Issue tags on models** is on by default. Only workspace admins can change it. When it is off,
+  nobody in the workspace sees tags on the model, and issues stay in the **Issues** list. A model
+  that is already open picks up the change after a reload. People can still hide tags for
+  themselves in the viewer's **Settings**, or from **Tags on model** in the **Issues** panel for
+  the current visit, while the workspace setting is on. See [Issues](/3d-viewer/issues). On the
+  Enterprise and Unlimited plans, the AI card also holds two
+  more switches: **Only workspace admins can enable AI** and **Disable public sharing of AI
+  conversations**. Everyone who can open Settings sees this page. Only workspace admins can save
+  changes, turn AI features off, change **Issue tags on models**, or change the two AI switches.
+  See [Turn AI features off for the
   workspace](/it-admin/setup#turn-ai-features-off-for-the-workspace) and [Enterprise controls for
   AI](/it-admin/setup#enterprise-controls-for-ai).
 - **Members & access**

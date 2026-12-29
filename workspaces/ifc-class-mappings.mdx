@@ -40,7 +40,7 @@ they are.
 | Role                                        | What they can do                                                                    |
 | ------------------------------------------- | ----------------------------------------------------------------------------------- |
 | Workspace admin                             | Make, edit and archive mappings, and choose the default.                            |
-| Workspace member                            | Open the mappings, their classes and their revisions.                               |
+| Workspace member                            | Open the mappings, their classes and their revisions, and download them for Revit.  |
 | Anyone who can download IFC, guests as well | Use a mapping in a download. Guests see the names and descriptions of the mappings. |
 
 <Tip>
@@ -103,6 +103,71 @@ the layer gets.
   `C-ROAD.*`, with a dot before the star.
 </Tip>
 
+## Import a mapping file
+
+If your office already keeps its IFC classes in Revit or Civil 3D, import that file instead of entering
+the classes again. On self-hosted Speckle Next, the server needs version `2026.12.0-alpha.671` or later.
+
+| From     | File                       | What Speckle uses                                                               |
+| -------- | -------------------------- | ------------------------------------------------------------------------------- |
+| Revit    | `.txt`                     | The class and predefined type of each category. Any language of Revit works.    |
+| Civil 3D | `.json`, `.xlsx` or `.csv` | The rules for layers, from the class mapping of the IFC extension for Civil 3D. |
+
+{/* IMAGE_PLACEHOLDER: IFC class mapping editor — the card after an import, with a few rows to decide. */}
+
+<Steps>
+  <Step title="Open the import">
+    Start a new mapping, or open one and select **Edit**. Then select **Import mapping file…**.
+  </Step>
+  <Step title="Choose the file">
+    Select **Choose file**. You should see a card that says how many rows set a class, how many are
+    for you to decide and how many are not used.
+  </Step>
+  <Step title="Check and save">
+    Go through the card and the rows, then save the mapping. Downloads do not change until you save.
+  </Step>
+</Steps>
+
+<Warning>
+  A Revit file replaces all the classes under **Revit categories**. A Civil 3D file replaces all the
+  rules under **CAD layers**. The other tab stays as it is.
+</Warning>
+
+If you have not entered a name yet, the mapping gets the name of the file. Change it if the file name
+holds something confidential, because guests see the name.
+
+To go back, select **Undo import** on the card before you save. If you changed that tab after the import,
+Speckle asks first, because those changes go too.
+
+### Decide on the open rows
+
+Some rows need your choice. They follow Speckle's standard until you decide, and you can save before you
+have decided them all.
+
+- **The class is not in IFC4.** The row shows what the file says. Pick another class, or keep Speckle's
+  standard.
+- **A Revit file gives only `IfcBuildingElementProxy`**, a class that says nothing about the object. Select
+  **Keep Speckle's standard** or **Use IfcBuildingElementProxy** on the card to settle these rows together.
+
+Decide on the Revit rows before you save: Speckle does not keep the list of them. Open layer rules still
+say what the file had when you edit the mapping again.
+
+### Know what is different in Speckle
+
+- **Objects that are not exported** according to the file are still in the download, with Speckle's
+  standard class. Speckle leaves nothing out.
+- **Revit subcategories** are not used. Their objects get the class of the category.
+- **Civil 3D rules for blocks, styles and codes** are not used. In Civil 3D they come before the rules for
+  layers, so some objects can get a different class in Speckle.
+- **Layer rules** have to match the whole layer name in Speckle. Civil 3D may match differently, so check a
+  few of your layers with **Try a layer name**.
+
+## Download a mapping for Revit
+
+Open the mapping, select the three dots at the top of the page, then **Download as Revit mapping file**.
+The `.txt` file holds only the categories that are set in the mapping, and no layer rules. You can also
+import it into another mapping in Speckle.
+
 ## Choose a default
 
 Set a default when your workspace has several mappings. Open the mapping, select the three dots at the
@@ -162,6 +227,11 @@ IFC files that people already downloaded do not change.
     elements have no class of their own in Revit. For the other models, compare your layer rules
     with the layer names. **Copy details** in the message after a download lists the layers that no
     rule matches.
+  </Accordion>
+  <Accordion title="Why does Speckle find no rules in my Civil 3D spreadsheet?">
+    Speckle reads the rule type, the name, the export setting and the class from the first four
+    columns. If your spreadsheet has another layout, import the `.json` file instead. A file that
+    Speckle cannot read changes nothing in your mapping.
   </Accordion>
   <Accordion title="Can I use a mapping for models from IFC, Rhino, SketchUp or Archicad?">
     No. A model that came from an IFC file keeps the classes of that file. The others follow

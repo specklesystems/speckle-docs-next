@@ -1,6 +1,6 @@
 ---
 title: Set up the job system for file imports
-description: Prepare the Kubernetes node pool, permissions and converter image that Speckle Next uses to import files and prepare models for the viewer.
+description: Prepare the Kubernetes node pool, permissions and converter image that Speckle Next uses to import files, prepare models for the viewer and run workflows.
 sidebarTitle: Job system
 tag: Enterprise
 ---
@@ -16,11 +16,12 @@ This page covers everything the job system needs. It assumes the setup of the [K
 
 ## What runs as a Job
 
-| Work                                                                                 | Job name starts with | Image                    |
-| ------------------------------------------------------------------------------------ | -------------------- | ------------------------ |
-| File imports: IFC, Revit, Navisworks, SketchUp, DWG, DGN, STEP and the other formats | `conversion-`        | Converter image          |
-| Viewer data for a publish that arrives without it                                    | `datgen-`            | Converter image          |
-| Workspace file processing: documents, spreadsheets and images                        | `fileproc-`          | The Speckle server image |
+| Work                                                                                        | Job name starts with | Image                    |
+| ------------------------------------------------------------------------------------------- | -------------------- | ------------------------ |
+| File imports: IFC, Revit, Navisworks, SketchUp, DWG, DGN, STEP and the other formats        | `conversion-`        | Converter image          |
+| Viewer data for a publish that arrives without it                                           | `datgen-`            | Converter image          |
+| Workspace file processing: documents, spreadsheets and images                               | `fileproc-`          | The Speckle server image |
+| Workflow runs, including area and equipment checks, once you [turn them on](#workflow-runs) | `wfrun-`             | Workflow runner image    |
 
 Some other features, such as version comparisons, also run their Jobs on this pool.
 
@@ -149,7 +150,7 @@ kubectl -n speckle-jobs create secret generic speckle-registry \
   --from-file=.dockerconfigjson="$HELM_REGISTRY_CONFIG"
 ```
 
-The Secret must pull two images: the converter image and the Speckle server image, which file processing runs. When you rotate the registry token, update the Secret in both namespaces.
+The Secret must pull the converter image and the Speckle server image, which file processing runs. If you turn on [workflow runs](#workflow-runs), it must also pull the workflow runner image. When you rotate the registry token, update the Secret in both namespaces.
 
 <Note>
   Keep `jobSystem.createNamespace` off. You created the namespace with `kubectl`, so a chart that
@@ -306,6 +307,56 @@ They need no extra credentials, but the converter image must include Archicad co
 
 See [Archicad](/connectors/direct-uploads/introduction#archicad-pla-and-pln) for what is published.
 
+### Workflow runs
+
+By default, saved workflows run inside the server pod. This includes the area and equipment checks in [Requirements](/requirements/overview). To give each run its own Job, set the run backend:
+
+```yaml
+workflows:
+  runBackend: job
+```
+
+Set up the workflows module and its signing secret first, as in [Requirements setup](/it-admin/server/deployment/enterprise-license#optional-requirements). With `job` set and `featureFlags.jobRunnerEnabled` off, the server refuses to start.
+
+The Jobs use the workflow runner image that the chart pins to its own version, so you set no tag. If you mirror images, set `workflows.runner.image` to the full path and tag.
+
+Each run requests 1 CPU, 2 GiB of memory and 4 GiB of temporary disk on a pool node. A run fails, and is not retried, when its Job:
+
+- waits more than 2 minutes for a node and its image
+- runs longer than 15 minutes
+- runs out of memory
+
+If your pool scales down to zero nodes, [hold spare capacity](#hold-spare-capacity) so a run does not wait for a new node.
+
+To check it, run a saved workflow and watch the jobs namespace:
+
+```bash
+kubectl -n speckle-jobs get jobs --watch
+```
+
+You should see a `wfrun-…` Job whose pod runs and completes.
+
+<Warning>
+  Workflow runs execute SQL, JavaScript and Python that your users write. Their pods run without
+  root or a ServiceAccount token, but they can reach any address the pool can reach.
+</Warning>
+
+To limit what workflow run pods can reach, turn on their NetworkPolicy. It allows only DNS and the server addresses you list. Your cluster's network plugin must enforce NetworkPolicy.
+
+```yaml
+jobSystem:
+  untrusted:
+    networkPolicy:
+      enabled: true
+      server:
+        cidrs:
+          - <SERVER_PUBLIC_IP>/32
+```
+
+If Jobs [report to the server inside the cluster](#report-to-the-server-inside-the-cluster), set `releasePods: true` under `server` instead of `cidrs`. The policy does not affect imports or file processing.
+
+Run a saved workflow again after you turn the policy on. If the run now fails, first check that the policy lists every address your server's public URL resolves to from the pool.
+
 ### Report to the server inside the cluster
 
 By default, Job pods reach the server through its public URL. If the pool nodes cannot reach that URL, for example because your load balancer does not route traffic that starts inside the cluster, let Jobs use the server's in-cluster address instead:
@@ -395,8 +446,8 @@ Every time you update the chart, also update `converterImage` to the newest conv
   <Accordion title="A Job pod shows ImagePullBackOff. What is missing?">
     The pull Secret in `speckle-jobs`, or credentials that cannot read the image. Create the Secret
     as in [Create the jobs namespace and its pull
-    Secret](#create-the-jobs-namespace-and-its-pull-secret). It must pull both the converter image and
-    the Speckle server image.
+    Secret](#create-the-jobs-namespace-and-its-pull-secret). It must pull the converter image, the
+    Speckle server image and, with workflow runs on, the workflow runner image.
   </Accordion>
   <Accordion title="IFC imports work, but 3dm and obj files are rejected. Why?">
     Rhino conversion is off. Set `featureFlags.rhinoConversionEnabled` together with the token, as

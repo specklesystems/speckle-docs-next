@@ -90,9 +90,9 @@ controller and its CRDs. Install those on the cluster before you turn the harnes
 
 <Warning>
   If `workflows.runBackend` stays at the chart default `thread`, saved workflow SQL, JavaScript, and
-  Python run in a worker thread of the server pod. Set it to `job` so each run is a `workflow-run`
-  Job. `job` needs `featureFlags.jobRunnerEnabled`; without the job system the server refuses to
-  start.
+  Python run in a worker thread of the server pod. Set it to `job` so each run is a [`workflow-run`
+  Job](/it-admin/server/deployment/jobs#workflow-runs). `job` needs `featureFlags.jobRunnerEnabled`;
+  without the job system the server refuses to start.
 </Warning>
 
 ```yaml

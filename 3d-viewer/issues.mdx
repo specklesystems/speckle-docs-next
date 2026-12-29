@@ -174,10 +174,11 @@ Select **Filter issues** in the panel header to filter by:
 - Labels
 - Overdue
 
-Select **Search issues** to find an issue by text. When nothing matches the search or filters, the
-panel shows **No matching issues**. Select an issue to open its details and replies; the viewer
-restores the view stored with it. In a wide panel, **Select an issue** marks the details area until
-you pick one. Right-click a card, or use **⋯**, for **Copy link** and **Delete…**.
+Select **Search issues** to find an issue by text. **Tags on model** in the same header hides or
+shows tags on the model. When nothing matches the search or filters, the panel shows **No matching
+issues**. Select an issue to open its details and replies; the viewer restores the view stored with
+it. In a wide panel, **Select an issue** marks the details area until you pick one. Right-click a
+card, or use **⋯**, for **Copy link** and **Delete…**.
 
 {/* IMAGE_PLACEHOLDER: 3D viewer with a model open — issue tags on objects, each with a status icon and identifier; a count bubble where tags stand close; Issues list with No tag on model on a row that has no tag. */}
 
@@ -201,9 +202,26 @@ that object on another version. The issue still opens from the list.
 Tags step aside while **Section**, **Measure**, or **Sketch** is on, while you walk, and while the
 **New issue** form is open. An embed does not show tags.
 
-To hide tags for yourself, turn off **Issue tags** in **Settings**. The browser remembers that
-choice. See [Change how the model is drawn](/3d-viewer/interface-nav#change-how-the-model-is-drawn).
-A workspace admin can turn tags off for everyone in the workspace. See
+{/* IMAGE_PLACEHOLDER: Issues panel header — Tags on model map pin beside Filter issues, Search issues, and New issue, pressed while tags show on the model. */}
+
+Select **Tags on model** in the **Issues** panel header to hide or show the tags. The list and the
+open issue stay as they are. That change lasts while the viewer stays loaded: across models of the
+same project, and for up to ten minutes after you leave the viewer. A page reload, or opening
+another project, starts again from **Issue tags** in **Settings**.
+
+While the panel and **Settings** differ, the **Issue tags** row reads **Hidden for this visit
+only** or **Shown for this visit only**. Select the row once to remember the panel's choice. See
+[Change how the model is drawn](/3d-viewer/interface-nav#change-how-the-model-is-drawn).
+
+While a tool is on, while you walk, or while the **New issue** form is open, **Tags on model** is
+disabled. Point at it to read why: **Tags are away while a tool is on**, **Tags are away while you
+walk**, or **Tags are away while you add an issue**.
+
+There is no **Tags on model** button in an embed, when a workspace admin has turned tags off, or
+when the project's issues are not available.
+
+To hide tags and have the browser remember that, turn off **Issue tags** in **Settings**. A
+workspace admin can turn tags off for everyone in the workspace. See
 [Configuration](/workspaces/configuration).
 
 <AccordionGroup>
@@ -222,6 +240,11 @@ A workspace admin can turn tags off for everyone in the workspace. See
     A tag leaves when its object is hidden, isolated away, or cut away whole by a section. If the
     issue was raised on several objects, the tag moves to the next one that still shows. Show the
     object again to bring the tag back.
+  </Accordion>
+  <Accordion title="Why did tags come back after I reloaded the page?">
+    **Tags on model** changes tags for this visit only. A reload starts again from **Issue tags** in
+    **Settings**. To keep tags hidden, turn **Issue tags** off there, or select the row once while
+    it reads **Hidden for this visit only**.
   </Accordion>
 </AccordionGroup>
 

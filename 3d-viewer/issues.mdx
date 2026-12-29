@@ -201,7 +201,8 @@ A bubble that holds the open issue keeps that identifier and adds the rest as a 
 
 While tags are on, a row shows **No tag on model** when the issue has no tag to show: nothing was
 selected, its object is not in this version, or the issue was saved without the id needed to find
-that object on another version. The issue still opens from the list.
+that object on another version. An issue from before 2026.9 whose view can't be applied shows it too.
+The issue still opens from the list.
 
 Tags step aside while **Section**, **Measure**, or **Sketch** is on, while you walk, and while the
 **New issue** form is open. An embed does not show tags.
@@ -215,8 +216,9 @@ Tags step aside while **Section**, **Measure**, or **Sketch** is on, while you w
 
 Select **Tags on model** in the **Issues** panel header to hide or show the tags. The list and the
 open issue stay as they are. That change lasts while the viewer stays loaded: across models of the
-same project, and for up to ten minutes after you leave the viewer. A page reload, or opening
-another project, starts again from **Issue tags** in **Settings**.
+same project, and for up to ten minutes after you leave the viewer. The viewer starts again from
+**Issue tags** in **Settings** when you reload the page, open another project, or come back to the
+viewer through a link to an issue, a saved view, a shared view, or a model health warning.
 
 While the panel and **Settings** differ, the **Issue tags** row reads **Hidden for this visit
 only** or **Shown for this visit only**. Select the row once to remember the panel's choice. See
@@ -350,8 +352,9 @@ tag on that version. The row shows **No tag on model**.
 After you open an issue from a tag, **Back to my view** appears on the toolbar. Select it to return
 to the camera, section, hidden objects, selection, filters, and model version from before the first
 tag you opened. The issue stays open, so a reply you have not sent is kept. Opening further issues
-from tags keeps that first view. If the version cannot load, the viewer shows **Couldn't load the
-version you had open**, and **Back to my view** stays. See [Interface and
+from tags keeps that first view. If you close the issue and set up another view yourself, the next
+issue you open keeps that newer view instead. If the version cannot load, the viewer shows
+**Couldn't load the version you had open**, and **Back to my view** stays. See [Interface and
 navigation](/3d-viewer/interface-nav).
 
 <AccordionGroup>

@@ -1,0 +1,143 @@
+---
+title: Ask the chat to make a design option
+sidebarTitle: Make a design option
+description: Ask the chat for an alternative of a published model. Speckle publishes a new model that opens on the current design, with the new option in the Design options tab.
+tag: 'Next'
+---
+
+Ask the chat for an alternative of a model you have already published, for example **Add an option
+called green where the white external walls are replaced with green**. Speckle publishes a new
+model. That model opens on the current design, and the new option is a choice in the **Design
+options** tab. The original model does not change.
+
+You can recolour objects, change a property, move, turn, resize, remove, replace, or add objects.
+A colour or a size changes the look. Quantities, areas, and material names in the properties stay
+as they were, unless you ask to change those too.
+
+To pick among options a model already has, see [Choose which design option the viewer
+shows](/3d-viewer/design-options).
+
+<Note>
+  The assistant is available on hosted workspaces. On self-hosted Speckle Next, a server
+  administrator enables the assistant and configures the provider. See [Enable
+  Intelligence](/it-admin/server/deployment/enterprise-license#enable-intelligence).
+</Note>
+
+An **Editor** or **Owner** can ask for a design option. A **Viewer** cannot publish a model, so
+the chat cannot make one.
+
+On the project **Overview**, ask from **Ask about this project…**. With a model open in the 3D
+viewer, **Ask about this model…** is in that same place.
+
+## Ask for a design option
+
+{/* IMAGE_PLACEHOLDER: Project Overview chat — Ask about this project…, with a request such as Add an option called green where the white external walls are replaced with green. */}
+
+<Steps>
+  <Step title="Open the chat">
+    On the project **Overview**, select **Ask about this project…**. You should see the chat in the
+    sidebar's place.
+  </Step>
+  <Step title="Describe the option">
+    Name the option and the change, and send it. You should see the chat publish a new model. The
+    original model stays as it was.
+  </Step>
+  <Step title="Open the new model">
+    Open the model the chat names. You should see the current design, under the name of its primary
+    option.
+  </Step>
+  <Step title="Pick the new option">
+    In the panel beside the 3D view, select the **Design options** tab. Under the set, select the
+    option. The viewer shows that option and hides the others in the set.
+  </Step>
+</Steps>
+
+The chat may ask a question before it publishes: which objects you meant, whether doors and
+windows hosted on a wall should change too, or whether objects that already belong to a design
+option should stay out. Answer in the same chat.
+
+When nothing matches, the chat creates nothing and names the closest values the model holds.
+
+## What the chat publishes
+
+The chat publishes a new model named after the source with **options** at the end. It pins the
+version you have open. A later option, or a change to an option, is a new version of that same
+options model.
+
+The new model holds the current design as the primary option of each set, plus each option you
+asked for. Independent choices sit in separate sets. You mix sets freely in the **Design
+options** tab.
+
+{/* IMAGE_PLACEHOLDER: Design options tab on a chat-made options model — current design picked as primary, and the new option listed under the same set. */}
+
+The first time you open the model in a session, the notice still says **This model has Revit
+design options. The primary options are shown.** The **Design options** tab is the same tab a
+Revit model with design options uses.
+
+When the source is a Revit model that already has design options, those sets stay. Each set
+switches on its own. An object that already belongs to a design option cannot join another set.
+The chat says so and asks before it leaves those objects out.
+
+A click on a changed block in the options model selects the whole block. The original model still
+selects its parts.
+
+Totals over the whole options model count every option at once.
+
+## Who can open the options model
+
+The new model sits in the same folder as the source. Whoever could see the source when the
+options model was made can see the options model too.
+
+A share or a **Restricted** setting on the source alone carries over. A view link on the source
+does not. A link still opens only what it was made for.
+
+You become **Owner** of the new model. If you cannot list the project's team, you become
+**Editor** instead: you can publish to the model, edit it, and make view links, and you cannot
+see who holds it, share it by name, or delete it.
+
+<Warning>
+  Removing someone from the source, or ending their share, also removes the copy of that access on
+  the options model.
+</Warning>
+
+<Note>
+  A person given the source alone after the options model exists does not get the options model.
+  Share the options model with them as well.
+</Note>
+
+A later role change or restriction on the source does not reach the options model. Folder,
+project, and workspace changes still reach both.
+
+To share or restrict a model, open **Data**, open the model's menu, and select **Share…**. The
+dialog title is **Share** and the model name in quotes. **Restricted** is the switch in that
+dialog.
+
+## Add another option later
+
+Ask in the same chat that made the options model. That chat keeps the options already there and
+publishes a new version.
+
+A new chat makes a separate options model. It does not add to the earlier one. The earlier chat
+is listed under **Agents** on the source model.
+
+When a model of that name already exists and this chat did not make it, the chat uses another
+name.
+
+If the options model is already open, load its latest version to see the new option.
+
+## Limits
+
+- The chat cannot switch the option in the open viewer. It names the option to pick.
+- Saved views and share links open on the current design. Whoever opens one picks the option
+  again.
+- The chat cannot change a Revit model's own design options in Revit. It publishes a separate
+  options model.
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="What happens if the chat cannot copy the source access?">
+    The chat says so and creates nothing. Ask again. If it still creates nothing, ask a project
+    **Owner** to check that you can open the source model.
+  </Accordion>
+</AccordionGroup>

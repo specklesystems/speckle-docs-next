@@ -63,7 +63,8 @@
             "3d-viewer/exploration",
             "3d-viewer/compare-versions",
             "3d-viewer/federation",
-            "3d-viewer/design-options"
+            "3d-viewer/design-options",
+            "3d-viewer/make-a-design-option"
           ]
         },
         {

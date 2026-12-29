@@ -206,8 +206,39 @@ Measurement types:
 - **Angle** — an angle between points you pick on the model.
 - **Area** — the area of a polygon you click out on the model.
 
-Choose the display unit from the unit dropdown in the tool options. To remove one measurement,
-select it and press Delete.
+Choose the display unit from the unit dropdown in the tool options.
+
+### Adjust or delete a measurement
+
+Drag a point to correct one of your measurements, instead of measuring again.
+
+{/* IMAGE_PLACEHOLDER: 3D canvas — a selected Point to point measurement with both points highlighted, and the bar above the toolbar with its name, Undo, and Delete measurement. */}
+
+<Steps>
+  <Step title="Select the measurement">
+    Click its label. A bar above the toolbar names the measurement, and its points stand out.
+  </Step>
+  <Step title="Drag a point">
+    Drag a point to its new position. It snaps to the model, and the value updates as you drag.
+  </Step>
+  <Step title="Finish">Press Esc to clear the selection. The bar closes.</Step>
+</Steps>
+
+<Tip>
+  With **Measure** off, you can also click the line or a point of a measurement in the open view.
+</Tip>
+
+- **Cancel a drag:** press Esc before you let go. The point goes back.
+- **Undo:** press Cmd+Z on macOS or Ctrl+Z elsewhere, or select **Undo** on the bar. This takes back
+  your last change to a measurement. Opening another view can clear what you can undo.
+- **Delete:** press Delete, or select **Delete measurement** on the bar. The message **Measurement
+  deleted** has an **Undo** button.
+
+You can drag the points of **Point to point**, **Angle**, and **Area** measurements. A corner of an
+area stays on the area's plane. To change a **Perpendicular** measurement, delete it and measure
+again. You can change only your own measurements.
+
+If you adjust a measurement while its view is shared, its label shows **Edited**.
 
 Measurements stay on the canvas for the session. If you can save views, they are stored on the
 saved view with sketches, and the eye control on a view card shows or hides them. Without that

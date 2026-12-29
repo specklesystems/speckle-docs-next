@@ -1,0 +1,130 @@
+---
+title: Compare design rooms with a client area brief
+sidebarTitle: Area checks
+description: Bind a client area brief and the design, accept the proposed room mapping, publish the area check, and read aligned rooms and variance.
+tag: 'Next'
+---
+
+An area check compares design rooms with a client area brief. You give the assistant the brief,
+bind design models or a federation, accept the brief and the room mapping, then publish. A
+published check compares again when a later version arrives.
+
+Open [Requirements](/requirements/overview) first if the sidebar row is missing.
+
+<Note>
+  The assistant is available on hosted workspaces. On self-hosted Speckle Next, a server
+  administrator enables the assistant and configures the provider. See [Enable
+  Intelligence](/it-admin/server/deployment/enterprise-license#enable-intelligence).
+</Note>
+
+<Note>
+  Without the assistant, **New area check** and the check's full page return you to **Overview**.
+  Select the check on **Areas** to open it beside the list.
+</Note>
+
+## Start an area check
+
+{/* IMAGE_PLACEHOLDER: Requirements, Areas — New area check, Search area checks, and the empty line An area check compares design rooms to the brief, on every new version. */}
+
+<Steps>
+  <Step title="Open Areas">
+    Under **Requirements**, select **Areas**. An empty list says **No area checks yet**. You should
+    see **Search area checks…**.
+  </Step>
+  <Step title="Start the check">
+    On an empty list, select **New area check**. When the list already has checks, the header button
+    is **New**. The chat is titled **Edit this area check**. The check starts as a draft.
+  </Step>
+</Steps>
+
+## Bind the brief and the design
+
+Give the assistant the brief, such as a note or a file in the project. It proposes planned rooms.
+On **Brief review**, edit a room, its use, its department, or its area, then select **Accept**.
+**Dismiss** drops that proposal. After you accept, you can still edit the brief and select **Save
+brief**.
+
+Bind the design on the editor. Select **Bind a design source**, choose **Models** or
+**Federation**, then **Save**. A bound source shows **Change the design source**. A federation
+with more than 150 models cannot be compared.
+
+{/* IMAGE_PLACEHOLDER: Area check editor — Brief review with Accept and Dismiss, and Bind a design source beside the chat Edit this area check. */}
+
+The assistant then proposes how brief rooms match design rooms. On **Mapping review**, select
+**Accept** to record the matches, or **Dismiss** to drop the proposal. A brief room with no design
+room stays unmatched.
+
+<Note>
+  Planned rooms need a CSV brief in this build. An Excel bind is kept, but the rooms are not listed
+  yet.
+</Note>
+
+## Publish and turn the check on
+
+{/* IMAGE_PLACEHOLDER: Area check editor header — Draft, and Publish. */}
+
+<Steps>
+  <Step title="Publish the check">
+    Select **Publish**. The check shows **Published**. Without a bound brief or design, the toast is
+    **Couldn't publish the area check.** and **Bind a brief or design models first.**
+  </Step>
+  <Step title="Leave later versions on">
+    On the Areas list, the switch tip reads **On: later versions are compared.** Turn it off and it
+    reads **Off: later versions are not compared.** A draft with a brief or design bound says
+    **Publish it to turn it on.** A draft that cannot run yet says **Bind a brief or design models,
+    then publish, to turn it on.**
+  </Step>
+</Steps>
+
+On the check page, open **Area check actions**. **Run now** compares now. **Turn on** and **Turn
+off** match the list switch. A check that is not ready says **Bind a brief or design models before
+this area check can run.**
+
+If Accept records the mapping on the draft but publish fails, the toast says **Mapping accepted,
+not published**. Publish the check to use that mapping.
+
+## Read the compare
+
+{/* IMAGE_PLACEHOLDER: Area check page — aligned rooms percent, Variance chart, Findings, and the colour key On brief, Shortfall, Surplus. */}
+
+The page opens with the aligned-rooms percent. After more than one compare, a sparkline shows
+**Rooms aligned on the last** compares. The summary names how many rooms aligned.
+
+**Numbers** shows **Planned rooms**, **Observed rooms**, **Observed area**, **Aligned**,
+**Deviation**, and **Unassessed**. The brief chart has **Variance**, **Planned**, and **Measured**.
+Variance by department, use, and count uses the panes **Departments**, **Uses**, and **Counts**.
+
+On the variance model, **Colour is each room against its own band.** The key is **On brief**,
+**Shortfall**, and **Surplus**. **Findings** lists each planned room against the design.
+**Needs a look** lists deviations and unassessed rooms. **Planned rooms** lists the accepted brief.
+**Provenance** names the brief, the design, the mapping, and the last run.
+
+## Set grouping names and area tolerance
+
+**Settings** under Requirements applies to one area check. With no area check it says **No area
+checks yet.** and offers **Open Areas**.
+
+{/* IMAGE_PLACEHOLDER: Requirements Settings — Groupings with Departments, Add a grouping, Area tolerance, and Save. */}
+
+**Departments** is the Areas heading. **Add a grouping** adds another name, such as Subdepartment.
+That name is saved with the draft and does not add an Areas heading. **8 groupings is the
+maximum.**
+
+**Area tolerance** widens each room's area band. Leave it blank to use the brief's area band
+exactly. Until a brief is accepted, the help says **Accept a brief on Areas before setting a
+tolerance.**
+
+**Save** writes the draft of that area check. Published group membership and numbers stay until
+you publish that area check.
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="What if Mapping review says the page is out of date">
+    The draft changed after this page loaded. Select **Reload page**, then Accept or Dismiss. Those
+    buttons stay unavailable until the page reloads.
+  </Accordion>
+  <Accordion title="Why can a federation not be compared">
+    A compare reads at most 150 models. Bind a smaller federation, or bind models instead.
+  </Accordion>
+</AccordionGroup>

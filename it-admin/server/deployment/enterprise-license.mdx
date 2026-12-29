@@ -68,6 +68,21 @@ featureFlags:
 
 To turn IFC downloads off for a workspace, turn both settings on again and turn off **IFC export**.
 
+## (Optional) Requirements
+
+[Requirements](/requirements/overview) compares the design with a client brief in area and equipment
+checks. You turn it on for each workspace, whatever its plan. The grant needs the workflows module
+(`featureFlags.workflowsModuleEnabled`). While that module is on, the server also needs
+`workflows.runTokenSecret`, or it refuses to start. While that module is off, **Requirements** on
+**Feature grants** is **Not available**. Starting and editing a check also needs
+[Intelligence](/it-admin/server/deployment/enterprise-license#enable-intelligence).
+
+1. Sign in as a server administrator. Open **Server settings**, then **Workspaces**, and select the workspace.
+2. On the **Feature grants** tab, turn on **Requirements**. The description reads **Compare the design with a client brief in area and equipment checks.**
+3. Open a project in that workspace. **Requirements** appears in the project sidebar, with **Areas**, **Equipment**, and **Settings**.
+
+To turn Requirements off for a workspace, turn off **Requirements** on that **Feature grants** tab.
+
 ## (Optional) Saved views
 
 [Saved views](/3d-viewer/saved-views) are on by default. If they aren't available on your server, check whether your overrides disable `featureFlags.savedViewsEnabled` and whether the user has permission to save a view in the project.

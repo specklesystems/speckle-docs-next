@@ -1,0 +1,95 @@
+---
+title: Count placed equipment against an equipment list
+sidebarTitle: Equipment checks
+description: Bind one project equipment list and the design models, accept the type mapping, and read which types are short.
+tag: 'Next'
+---
+
+An equipment check compares one project table with the equipment placed in the models. The list is
+an `.xlsx` or `.csv` file in the project's files. You accept a proposed type mapping, then read
+which types are short.
+
+The check counts planned quantities of each type. It does not count per room, match item tags, or
+compare and fill properties.
+
+Open [Requirements](/requirements/overview) first if the sidebar row is missing.
+
+<Note>
+  The assistant is available on hosted workspaces. On self-hosted Speckle Next, a server
+  administrator enables the assistant and configures the provider. See [Enable
+  Intelligence](/it-admin/server/deployment/enterprise-license#enable-intelligence).
+</Note>
+
+<Note>
+  Without the assistant, **New check** and the check's full page return you to **Overview**. Select
+  the check on **Equipment** to open it beside the list.
+</Note>
+
+## Start an equipment check
+
+{/* IMAGE_PLACEHOLDER: Requirements, Equipment — New check, Search checks, and one equipment check with its On switch. */}
+
+Upload the list to the project's files first. Then:
+
+<Steps>
+  <Step title="Open Equipment">
+    Under **Requirements**, select **Equipment**. An empty list says **No equipment checks yet**.
+    You should see **Search checks…**.
+  </Step>
+  <Step title="Start the check">
+    On an empty list, select **New check**. When the list already has checks, the header button is
+    **New**. The chat is titled **Edit this equipment check**. Name the list and the models to
+    count. Nothing is counted until you accept the type mapping.
+  </Step>
+</Steps>
+
+The editor shows **Equipment list** and **Models and categories**. Each card says **Change in
+chat**. Until a list or models are chosen, the card says **Not chosen yet**. When the check names
+no categories, it counts the 11 default equipment categories.
+
+## Accept the type mapping
+
+The assistant proposes which list type each model type stands for. On **Type mapping review**,
+select **Accept** to record the matches, or **Dismiss** to drop the proposal. **Change in chat**
+asks for a different match.
+
+Accept publishes the check when the list and the models are bound. If Accept records the mapping
+on the draft but publish fails, the toast says **Type mapping accepted, not published**.
+
+{/* IMAGE_PLACEHOLDER: Equipment check Mappings — Accepted type mapping, Change in chat, and Not on the list. */}
+
+On **Mappings**, an accepted mapping reads **Accepted.** with how many model types mapped to how
+many list types. Types with no list match are under **Not on the list**.
+
+## Read which types are short
+
+{/* IMAGE_PLACEHOLDER: Equipment check Findings — By type filters As planned, Nothing mapped, More than planned, In the model only, and Not assessed, with short types in the table. */}
+
+Open the check beside the list, or on its full page when the assistant is on. The header names the
+list and the models. **Findings** groups the latest count **By type**:
+
+| Status                 | What it means                                            |
+| ---------------------- | -------------------------------------------------------- |
+| **As planned**         | The counted quantity matches the planned quantity.       |
+| **Fewer than planned** | The mapped types are short of the planned quantity.      |
+| **Nothing mapped**     | A planned type has no model type mapped to it.           |
+| **More than planned**  | The counted quantity is above the planned quantity.      |
+| **In the model only**  | A model type is placed and is not on the list.           |
+| **Not assessed**       | The row could not be counted from the list as it stands. |
+
+The **By type** filters use those names. When mapped types are short, the filter reads **Mapped,
+fewer than planned**. **Not assessed** can say a unit was not counted, or a quantity was blank or
+not a number. Fix those rows in the list. Quantity per room type is not available yet. Tag matching
+is not available yet.
+
+A draft switch says **Accept a type mapping to turn it on**. On a published check, **On: counts
+again when its models change**. Off reads **Off: counts only when you run it**. Open **More
+equipment check actions** for **Run now**, **Enable**, and **Disable**.
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="What if Type mapping review says the page is out of date">
+    The line is **Page out of date.** Select **Reload page**, then Accept or Dismiss.
+  </Accordion>
+</AccordionGroup>

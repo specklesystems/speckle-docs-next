@@ -85,24 +85,30 @@ The model limit depends on how you bind the design:
   a design source** instead.
 </Note>
 
-<Note>
-  A CSV brief lists planned rooms when it has the columns `room_number`, `room_name`, `room_type`,
-  `department`, `level`, and `required_count`. Missing columns show **Brief columns not
-  recognised**.
-</Note>
+### Use a CSV as the brief
+
+A CSV brief is a planned-room list. It needs these columns: `room_number`, `room_name`, `room_type`,
+`department`, `level`, and `required_count`. If one is missing, the editor shows **Brief columns not
+recognised** and lists what it needs.
+
+Those columns list the rooms, but they hold no areas. To compare areas from the same CSV, give each
+planned room its own row, and also add these columns:
+
+| Column                            | What it holds                                                                                                          |
+| --------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `room_key`                        | A unique ID for each planned room.                                                                                     |
+| `area_min_raw` and `area_max_raw` | The smallest and largest area allowed. A row is left out of the compare unless both are plain numbers, such as `12.5`. |
+| `required_area_raw`               | The target area. A cell can be empty: the brief area is then midway between the two areas.                             |
+
+Use the same unit as the room areas in your models. The check labels areas in m² and does not convert
+them.
+
+The compare fails if one of these columns is missing. If `room_key` is missing or empty, the
+**Data** card also says **Brief has no room keys**.
 
 <Note>An Excel bind is kept, and the editor shows **Cannot show planned rooms**.</Note>
 
-<Note>
-  A compare reads `room_key`, `area_min_raw`, and `area_max_raw` from a bound CSV. A CSV that has
-  only those columns still shows **Brief columns not recognised**, because planned rooms need the
-  listing columns above.
-</Note>
-
-<Note>
-  Once planned rooms are listed, the **Data** card needs `room_key` for Variance by department, use,
-  and count. If that column is missing or empty, the card says **Brief has no room keys**.
-</Note>
+### Follow changes and match rooms
 
 When you bind a federation, the editor says **The compare reads this federation's members when it
 runs, including rooms your saved filters hide.** and **A followed model's new version, or a change

@@ -40,6 +40,12 @@ kubectl -n speckle describe secret server-vars
 
 All five entries must be present and nonempty. Restrict read access to Secrets and remove any temporary copies of the files once your secret manager has retained them.
 
+## Workflows signing secret
+
+While the workflows module is on (`featureFlags.workflowsModuleEnabled`), add `workflows_run_token_secret` to `server-vars`. Use a unique value of at least 32 characters. Keep it out of `values.yaml`. Without this entry, the server refuses to start.
+
+If you use the create command above, include `--from-file=workflows_run_token_secret="$SECRET_DIR/workflows_run_token_secret"`.
+
 ## Email
 
 To send invitations, password resets and verification messages, configure an SMTP account. Add `email_password` to `server-vars` before enabling email. If you use the command above, include `--from-file=email_password="$SECRET_DIR/email_password"` when creating the Secret.

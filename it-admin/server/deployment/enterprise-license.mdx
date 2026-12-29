@@ -72,15 +72,17 @@ To turn IFC downloads off for a workspace, turn both settings on again and turn 
 
 [Requirements](/requirements/overview) compares the design with a client brief in area and equipment
 checks. You turn it on for each workspace, whatever its plan. The grant needs the workflows module
-(`featureFlags.workflowsModuleEnabled`). Turning that module on also lists **Reports**, **Checks**,
+(`featureFlags.workflowsModuleEnabled`). Turning that module on also lists **Checks**,
 **Transforms**, and **Audit**. While the module is on, store a signing secret of at least 32
 characters in the `workflows_run_token_secret` entry of the [`server-vars`
-Secret](/it-admin/server/configuration/environment-variables#prepare-the-required-keys). Keep the
+Secret](/it-admin/server/configuration/environment-variables#workflows-signing-secret). Keep the
 value out of `values.yaml`. Without that secret, the server refuses to start. While the module is
 off, **Requirements** on **Feature grants** is **Not available**. Starting and editing a check also
 needs [Intelligence](/it-admin/server/deployment/enterprise-license#enable-intelligence) and the
-workflow harness (`workflows.harness.enabled`). The chart does not ship the agent-sandbox
-controller and its CRDs. Install those on the cluster before you turn the harness on.
+workflow harness (`workflows.harness.enabled`). Sandboxes run in the jobs namespace. Turn on the
+[job system](/it-admin/server/deployment/jobs) so the server can create them. The chart does not
+ship the agent-sandbox controller and its CRDs. Install those on the cluster before you turn the
+harness on.
 
 ```yaml
 featureFlags:

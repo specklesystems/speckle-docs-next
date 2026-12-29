@@ -6,8 +6,8 @@ tag: 'Next'
 ---
 
 An area check compares design rooms with a client area brief. You give the assistant the brief,
-bind design models or a federation, accept the brief and the room mapping, then publish. A
-published check compares again when a later version arrives.
+bind design models or a federation, accept the brief and the room mapping, then publish. Publish
+turns a runnable check on. While it stays on, it compares again when a later version arrives.
 
 Open [Requirements](/requirements/overview) first if the sidebar row is missing.
 
@@ -17,9 +17,12 @@ Open [Requirements](/requirements/overview) first if the sidebar row is missing.
   Intelligence](/it-admin/server/deployment/enterprise-license#enable-intelligence).
 </Note>
 
+<Note>Starting a check needs the **Editor** or **Owner** role on the project.</Note>
+
 <Note>
-  Without the assistant, **New area check** and the check's full page return you to **Overview**.
-  Select the check on **Areas** to open it beside the list.
+  Without the assistant, **New area check** and the check's full page return you to **Overview**. On
+  a project with no model version, **Overview** then sends you to **Data**. Select the check on
+  **Areas** to open it beside the list.
 </Note>
 
 ## Start an area check
@@ -50,8 +53,9 @@ On **Brief review**, edit a room, its use, its department, or its area, then sel
 brief**.
 
 Bind the design on the editor. Select **Bind a design source**, choose **Models** or
-**Federation**, then **Save**. A bound source shows **Change the design source**. A federation
-with more than 150 models cannot be compared. A chat bind of models stops at 100.
+**Federation**, then **Save**. A bound source shows **Change the design source**. **Models** on
+the editor takes at most 150 models. A chat bind of models stops at 100. A federation holds at
+most 50 models. A compare reads at most 150 models.
 
 {/* IMAGE_PLACEHOLDER: Area check editor — Brief review with Accept and Dismiss, and Bind a design source beside the chat Edit this area check. */}
 
@@ -75,16 +79,16 @@ The assistant then proposes how brief rooms match design rooms. On **Mapping rev
 **Accept** to record the matches, or **Dismiss** to drop the proposal. A brief room with no design
 room stays unmatched.
 
-## Publish and turn the check on
+## Publish and leave later versions on
 
 {/* IMAGE_PLACEHOLDER: Area check editor header — Draft, and Publish. */}
 
 <Steps>
   <Step title="Publish the check">
-    Select **Publish**. The check shows **Published**. You should see **Published** in the header.
+    Select **Publish**. A runnable check turns on. You should see **Published** in the header.
   </Step>
   <Step title="Leave later versions on">
-    On the Areas list, turn the check on. The switch tip reads **On: later versions are compared.**
+    On the Areas list, leave the check on. The switch tip reads **On: later versions are compared.**
     You should see the check marked on.
   </Step>
 </Steps>
@@ -123,17 +127,19 @@ recent compares. The summary names how many rooms aligned.
 **Numbers** shows **Planned rooms**, **Observed rooms**, **Observed area**, **Aligned**,
 **Deviation**, and **Unassessed**. The brief chart has **Variance**, **Planned**, and **Measured**.
 Variance by department, use, and count uses the panes **Departments**, **Uses**, and **Counts**.
+The first pane title follows the saved grouping name. **Uses** and **Counts** stay as they are.
 
 On the variance model, **Colour is each room against its own band.** The key is **On brief**,
 **Shortfall**, and **Surplus**. **Findings** lists each planned room against the design.
 **Needs a look** lists deviations and unassessed rooms. **Planned rooms** lists the accepted brief.
-**Provenance** names the brief, the design, the mapping, and the last run.
+**Provenance** names the brief, the design, the mapping, the last run, and the check.
 
 ## Set grouping names and area tolerance
 
 **Settings** under Requirements applies to one area check. With no area check it says **No area
-checks yet.** and offers **Open Areas**. With more than one area check, **Area check** lists them
-and the help says **Choose an area check.**
+checks yet.** and offers **Open Areas**. With more than one area check, **Area check** lists them.
+The picker placeholder is **Choose an area check**. Until you pick one, the page says **Choose an
+area check.**
 
 {/* IMAGE_PLACEHOLDER: Requirements Settings — Groupings with Departments, Add a grouping, Area tolerance, and Save. */}
 
@@ -156,6 +162,7 @@ you publish that area check.
     Accept or Dismiss. Those buttons stay unavailable until the page reloads.
   </Accordion>
   <Accordion title="Why can a federation not be compared">
-    A compare reads at most 150 models. Bind a smaller federation, or bind models instead.
+    A federation holds at most 50 models, so a federation you can create stays under the compare
+    limit of 150. Bind models instead when you need more than 50, up to 150 on the editor.
   </Accordion>
 </AccordionGroup>

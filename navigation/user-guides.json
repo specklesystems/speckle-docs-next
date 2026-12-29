@@ -243,6 +243,15 @@
           ]
         },
         {
+          "group": "Requirements",
+          "tag": "Next",
+          "pages": [
+            "requirements/overview",
+            "requirements/area-checks",
+            "requirements/equipment-checks"
+          ]
+        },
+        {
           "group": "Data Conditioning",
           "pages": ["beta/parameter-updater"]
         }

@@ -1,0 +1,142 @@
+---
+title: Count placed equipment against a project equipment list
+sidebarTitle: Equipment checks
+description: Bind one project equipment list and the design models, accept the type mapping, and read which types are short.
+tag: 'Next'
+---
+
+An equipment check compares one project table with the equipment placed in the models. The list is
+an `.xlsx` or `.csv` file in the project's files. You accept a proposed type mapping, then read
+which types are short.
+
+The check counts planned quantities of each type. It does not count per room, match item tags, or
+compare and fill properties.
+
+Open [Requirements](/requirements/overview) first if the sidebar row is missing.
+
+<Note>
+  The assistant is available on hosted workspaces. On self-hosted Speckle Next, a server
+  administrator enables the assistant and configures the provider. See [Enable
+  Intelligence](/it-admin/server/deployment/enterprise-license#enable-intelligence).
+</Note>
+
+<Note>Starting a check needs the **Editor** or **Owner** role on the project.</Note>
+
+<Note>
+  Without the assistant, **New check** still starts a draft, then the editor returns you to
+  **Overview**. Select the check on **Equipment** to open it beside the list.
+</Note>
+
+<Note>On a project with no model version, **Overview** sends you to **Data**.</Note>
+
+## Start an equipment check
+
+{/* IMAGE_PRERELEASE: main@dbfa5aef7a — recheck against the released UI. */}
+
+<Frame>
+  <img
+    src="/images/requirements/equipment-checks/equipment-empty.png"
+    alt="Empty Equipment list. The page says No equipment checks yet, with New check under it. Search checks is at the top."
+  />
+</Frame>
+
+Upload the list to the project's files first. Then:
+
+<Steps>
+  <Step title="Open Equipment">
+    Under **Requirements**, select **Equipment**. An empty list says **No equipment checks yet**.
+    You should see **Search checks…**.
+  </Step>
+  <Step title="Start the check">
+    Select **New check**. The chat is titled **Edit this equipment check**. The check starts as a
+    draft. You should see **Equipment list** and **Models and categories**.
+  </Step>
+</Steps>
+
+<Tip>
+  When the list already has checks, the header button is **New**. The chat beside it is still titled
+  **Edit this equipment check**.
+</Tip>
+
+In chat, name the list and up to 100 models to count. Nothing is counted until you accept the type
+mapping. The editor shows **Equipment list** and **Models and categories**. Each card says **Change
+in chat**. Until a list or models are chosen, the card says **Not chosen yet**. When the check names
+no categories, it counts the 11 default equipment categories.
+
+## Accept the type mapping
+
+The assistant proposes which list type each model type stands for. On **Type mapping review**,
+select **Accept** to record the matches, or **Dismiss** to drop the proposal. **Change in chat**
+asks for a different match.
+
+Accept can publish the check when the latest version already has the list and the models bound,
+planned quantities or items on that list, and an accepted mapping that still matches those binds.
+A first check can stay **Draft** after Accept.
+
+The editor has no Publish button. If the header still says **Draft**, publish from the chat. The
+card is **Publish this check?** Select **Publish check**. If Accept records the mapping on the
+draft but publish fails, the toast says **Type mapping accepted, not published**.
+
+{/* IMAGE_PRERELEASE: main@dbfa5aef7a — recheck against the released UI. */}
+
+<Frame>
+  <img
+    src="/images/requirements/equipment-checks/check-mappings.png"
+    alt="Mappings tab of an equipment check. It says Accepted. 20 model types mapped to 18 list types. 57 model types are not on the list. Change in chat is beside that line. The tables Accepted type mapping and Not on the list are under it."
+  />
+</Frame>
+
+On **Mappings**, an accepted mapping reads **Accepted.** with how many model types mapped to how
+many list types. Types with no list match are under **Not on the list**.
+
+## Read which types are short
+
+{/* IMAGE_PRERELEASE: main@dbfa5aef7a — recheck against the released UI. */}
+
+<Frame>
+  <img
+    src="/images/requirements/equipment-checks/check-findings.png"
+    alt="Findings tab of an equipment check. The By type filters show 12 as planned; 4 mapped, fewer than planned; 2 with nothing mapped; 2 more than planned; 57 in the model only; and 2 not assessed. The table lists placed and planned counts with a status per type, such as Grab bar at 15 of 30, Fewer than planned."
+  />
+</Frame>
+
+Open the check beside the list, or on its full page when the assistant is on. The header names the
+list and the models. **Findings** groups the latest count **By type**:
+
+| Status                 | What it means                                            |
+| ---------------------- | -------------------------------------------------------- |
+| **As planned**         | The counted quantity matches the planned quantity.       |
+| **Fewer than planned** | The type is short of the planned quantity.               |
+| **More than planned**  | The counted quantity is above the planned quantity.      |
+| **In the model only**  | A model type is placed and is not on the list.           |
+| **Not assessed**       | The row could not be counted from the list as it stands. |
+
+A planned type with no model type mapped stays **Fewer than planned**. Its note reads **No model
+type mapped**. The **By type** filters are **As planned**, **Nothing mapped**, **More than
+planned**, **In the model only**, and **Not assessed**. When mapped types are short, the filter
+reads **Mapped, fewer than planned**. The Findings strip prints **Not assessed:** with the counts,
+for example **Not assessed: 1 unit not counted (fix in your list)**. A quantity per room type reads
+**Quantity is per room type. Room-level counts are not available yet.** Tag matching is not
+available yet.
+
+{/* IMAGE_PRERELEASE: main@dbfa5aef7a — recheck against the released UI. */}
+
+<Frame caption="The On switch and the latest result on an equipment check">
+  <img
+    src="/images/requirements/equipment-checks/equipment-list.png"
+    alt="Equipment list with one check for Snowdon Towers, its switch On. The card gives the latest result by type, including 12 as planned and 4 mapped types fewer than planned. Search checks and New are at the top."
+  />
+</Frame>
+
+A draft switch says **Accept a type mapping to turn it on**. On a published check, **On: counts
+again when its models change**. Off reads **Off: counts only when you run it**. Open **More
+equipment check actions** for **Run now**, **Enable**, and **Disable**.
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="What if Type mapping review says the page is out of date">
+    The line is **Page out of date.** Select **Reload page**, then Accept or Dismiss. Those buttons
+    stay unavailable until the page reloads.
+  </Accordion>
+</AccordionGroup>

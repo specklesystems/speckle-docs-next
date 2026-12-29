@@ -1,0 +1,241 @@
+---
+title: Compare design rooms and areas with a client brief
+sidebarTitle: Area checks
+description: Bind a client area brief and the design, accept the proposed room mapping, publish the area check, and read aligned rooms and variance.
+tag: 'Next'
+---
+
+An area check compares design rooms with a client area brief. You give the assistant the brief,
+bind design models or a federation, accept the brief and the room mapping, then publish. Publish
+turns a runnable check on. While it stays on, it compares again when a later version arrives.
+
+Open [Requirements](/requirements/overview) first if the sidebar row is missing.
+
+<Note>
+  The assistant is available on hosted workspaces. On self-hosted Speckle Next, a server
+  administrator enables the assistant and configures the provider. See [Enable
+  Intelligence](/it-admin/server/deployment/enterprise-license#enable-intelligence).
+</Note>
+
+<Note>Starting a check needs the **Editor** or **Owner** role on the project.</Note>
+
+<Note>
+  Without the assistant, **New area check** still starts a draft, then the editor returns you to
+  **Overview**. Select the check on **Areas** to open it beside the list.
+</Note>
+
+<Note>On a project with no model version, **Overview** sends you to **Data**.</Note>
+
+## Start an area check
+
+{/* IMAGE_PRERELEASE: main@dbfa5aef7a — recheck against the released UI. */}
+
+<Frame>
+  <img
+    src="/images/requirements/area-checks/areas-empty.png"
+    alt="Requirements page with no area checks. It says No area checks yet, An area check compares design rooms to the brief, on every new version. New area check is below. Search area checks and New are at the top right."
+  />
+</Frame>
+
+<Steps>
+  <Step title="Open Areas">
+    Under **Requirements**, select **Areas**. An empty list says **No area checks yet**. You should
+    see **Search area checks…**.
+  </Step>
+  <Step title="Start the check">
+    Select **New area check**. The chat is titled **Edit this area check**. The check starts as a
+    draft. You should see the editor beside that chat.
+  </Step>
+</Steps>
+
+<Tip>
+  **New** at the top of the list also starts an area check. It stays there when the list already has
+  checks.
+</Tip>
+
+## Bind the brief and the design
+
+Give the assistant the brief, such as a note or a file in the project. It proposes planned rooms.
+On **Brief review**, edit a room, its use, its department, or its area, then select **Accept**.
+**Dismiss** drops that proposal. After you accept, you can still edit the brief and select **Save
+brief**.
+
+Bind the design on the editor. Select **Bind a design source**, choose **Models** or
+**Federation**, then **Save**. A bound source shows **Change the design source**.
+
+The model limit depends on how you bind the design:
+
+| How you bind                               | Most models                     |
+| ------------------------------------------ | ------------------------------- |
+| **Models** in **Bind a design source**     | 150, the most a compare reads   |
+| **Federation** in **Bind a design source** | 50, the most a federation holds |
+| Models named in chat                       | 100                             |
+
+{/* IMAGE_PRERELEASE: main@dbfa5aef7a — recheck against the released UI. */}
+
+<Frame>
+  <img
+    src="/images/requirements/area-checks/editor-brief-review.png"
+    alt="Area check editor beside the chat Edit this area check. The editor says This area check has no design source, above Bind a design source. Brief review lists 54 proposed rooms with Room, Use, Department, Minimum area, and Maximum area, and has Dismiss and Accept."
+  />
+</Frame>
+
+<Note>
+  Bind the design on the editor. The chat can still ask you to bind a design rooms table. Use **Bind
+  a design source** instead.
+</Note>
+
+### Use a CSV as the brief
+
+A CSV brief is a planned-room list. It needs these columns: `room_number`, `room_name`, `room_type`,
+`department`, `level`, and `required_count`. If one is missing, the editor shows **Brief columns not
+recognised** and lists what it needs.
+
+Those columns list the rooms, but they hold no areas. To compare areas from the same CSV, give each
+planned room its own row, and also add these columns:
+
+| Column                            | What it holds                                                                                                          |
+| --------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `room_key`                        | A unique ID for each planned room.                                                                                     |
+| `area_min_raw` and `area_max_raw` | The smallest and largest area allowed. A row is left out of the compare unless both are plain numbers, such as `12.5`. |
+| `required_area_raw`               | The target area. A cell can be empty: the brief area is then midway between the two areas.                             |
+
+Use the same unit as the room areas in your models. The check labels areas in m² and does not convert
+them.
+
+The compare fails if one of these columns is missing. If `room_key` is missing or empty, the
+**Data** card also says **Brief has no room keys**.
+
+<Note>An Excel bind is kept, and the editor shows **Cannot show planned rooms**.</Note>
+
+### Follow changes and match rooms
+
+When you bind a federation, the editor says **The compare reads this federation's members when it
+runs, including rooms your saved filters hide.** and **A followed model's new version, or a change
+to the members, starts a compare. A pinned model's new version, a rename, or a filter edit leaves
+this compare as it is.**
+
+The assistant then proposes how brief rooms match design rooms. On **Mapping review**, select
+**Accept** to record the matches, or **Dismiss** to drop the proposal. A brief room with no design
+room stays unmatched.
+
+## Publish and leave later versions on
+
+{/* IMAGE_PRERELEASE: main@dbfa5aef7a — recheck against the released UI. */}
+
+<Frame>
+  <img
+    src="/images/requirements/area-checks/editor-publish.png"
+    alt="Area check editor header with Draft beside Publish. The check has a generated brief of 54 rooms and the Snowdon Towers Architectural model as its design source."
+  />
+</Frame>
+
+<Steps>
+  <Step title="Publish the check">
+    Select **Publish**. A runnable check turns on. You should see **Published** in the header.
+  </Step>
+  <Step title="Leave later versions on">
+    On the Areas list, leave the check on. The switch tip reads **On: later versions are compared.**
+    You should see the check marked on.
+  </Step>
+</Steps>
+
+<Note>
+  Without a bound brief or design, publish fails. The toast is **Couldn't publish the area check.**
+  and **Bind a brief or design models first.**
+</Note>
+
+<Note>
+  Publish can turn the check on with a bound brief or design. The room compare waits until you
+  accept the mapping on **Mapping review**.
+</Note>
+
+<Note>Turn the switch off and the tip reads **Off: later versions are not compared.**</Note>
+
+<Note>
+  A draft with a brief or design bound says **Publish it to turn it on.** A draft that cannot run
+  yet says **Bind a brief or design models, then publish, to turn it on.**
+</Note>
+
+<Tip>The chat can also ask **Publish this area check?** Select **Publish area check**.</Tip>
+
+On the check page, open **Area check actions**. **Run now** compares now. **Turn on** and **Turn
+off** match the list switch. A check that is not ready says **Bind a brief or design models before
+this area check can run.**
+
+A later **Accept** on **Mapping review** publishes the check when the latest version already has
+the brief, the design, and a mapping that can compare. If Accept records the mapping on the draft
+but publish fails, the toast says **Mapping accepted, not published**. Publish the check to use
+that mapping.
+
+## Read the compare
+
+{/* IMAGE_PRERELEASE: main@dbfa5aef7a — recheck against the released UI. */}
+
+<Frame>
+  <img
+    src="/images/requirements/area-checks/check-variance.png"
+    alt="Area check page at 87%, with a rising trend line and 47 of 54 rooms aligned. Rooms is 54, Brief area is 4,837 m², and Current area is 5,237.68 m². Variance lists Departments, Uses, and Counts with planned and measured bars. Beside it, the model is coloured by the key On brief, Shortfall, and Surplus."
+  />
+</Frame>
+
+The page opens with the aligned-rooms percent. After more than one compare, a sparkline shows the
+recent trend. Its tooltip reads **Rooms aligned on the last 3 compares**, with that count of
+recent compares. The summary names how many rooms aligned.
+
+The numbers under the summary are **Rooms**, **Brief area**, and **Current area**. **Current area**
+also says how much of it is mapped to the brief. The next card has **Variance**, **Planned**, and
+**Measured**. Variance by department, use, and count uses the panes **Departments**, **Uses**, and
+**Counts**. The first pane title follows the saved grouping name. **Uses** and **Counts** stay as
+they are.
+
+On the variance model, **Colour is each room against its own band.** The key is **On brief**,
+**Shortfall**, and **Surplus**. **Findings** lists each planned room with its observed area. Filter
+it by aligned, deviation, or unassessed. **Needs a look** lists deviations and unassessed rooms.
+**Planned rooms** lists the accepted brief. **Provenance** names the brief, the design, the mapping,
+the last run, and the check.
+
+{/* IMAGE_PRERELEASE: main@dbfa5aef7a — recheck against the released UI. */}
+
+<Frame caption="Findings, filtered to deviation">
+  <img
+    src="/images/requirements/area-checks/check-findings.png"
+    alt="Findings filtered to the 5 rooms in deviation. The table lists each Room with its Observed area, beside the model coloured by aligned, deviation, or unassessed."
+  />
+</Frame>
+
+## Set grouping names and area tolerance
+
+**Settings** under Requirements applies to one area check. With no area check it says **No area
+checks yet.** and offers **Open Areas**. With more than one area check, **Area check** lists them.
+The picker placeholder is **Choose an area check**. Until you pick one, the page says **Choose an
+area check.**
+
+{/* IMAGE_PRERELEASE: main@dbfa5aef7a — recheck against the released UI. */}
+
+<Frame>
+  <img
+    src="/images/requirements/area-checks/requirements-settings.png"
+    alt="Requirements Settings for one area check. Groupings has Departments and Add a grouping. Area tolerance is 2 m², above Save."
+  />
+</Frame>
+
+**Departments** is the Areas heading. **Add a grouping** adds another name, such as Subdepartment.
+That name is saved with the draft and does not add an Areas heading. **8 groupings is the
+maximum.**
+
+**Area tolerance** applies to a room whose brief gives one area, not a minimum and a maximum. A gap
+within the tolerance counts as aligned. Leave it blank to use the brief's area band exactly. Until a
+brief is accepted, the help says **Accept a brief on Areas before setting a tolerance.**
+
+**Save** writes the draft of that area check. Published group membership and numbers stay until
+you publish that area check.
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="What if Mapping review says the page is out of date">
+    The line is **Page out of date. Reload to see the latest draft.** Select **Reload page**, then
+    Accept or Dismiss. Those buttons stay unavailable until the page reloads.
+  </Accordion>
+</AccordionGroup>

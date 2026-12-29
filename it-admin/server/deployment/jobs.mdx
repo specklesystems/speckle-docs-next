@@ -21,6 +21,9 @@ This page covers everything the job system needs. It assumes the setup of the [K
 | File imports: IFC, Revit, Navisworks, SketchUp, DWG, DGN, STEP and the other formats | `conversion-`        | Converter image          |
 | Viewer data for a publish that arrives without it                                    | `datgen-`            | Converter image          |
 | Workspace file processing: documents, spreadsheets and images                        | `fileproc-`          | The Speckle server image |
+| Workflow runs, when the server runs them as Jobs                                     | `wfrun-`             | Workflow runner image    |
+
+A workflow run executes a saved workflow, such as an [area or equipment check](/requirements/overview). By default, it runs inside the server pod. When the server runs workflows as Jobs, each run gets its own Job, and a run that fails is not retried. This guide does not cover how to turn that on.
 
 Some other features, such as version comparisons, also run their Jobs on this pool.
 

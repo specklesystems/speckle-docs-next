@@ -206,8 +206,36 @@ Measurement types:
 - **Angle** — an angle between points you pick on the model.
 - **Area** — the area of a polygon you click out on the model.
 
-Choose the display unit from the unit dropdown in the tool options. To remove one measurement,
-select it and press Delete.
+Choose the display unit from the unit dropdown in the tool options.
+
+### Adjust or delete a measurement
+
+Drag a point to correct one of your measurements, instead of measuring again.
+
+{/* IMAGE_PLACEHOLDER: 3D canvas — a selected Point to point measurement with both points highlighted, and the bar above the toolbar with its name, Undo, and Delete measurement. */}
+
+<Steps>
+  <Step title="Leave the tool">
+    If **Measure** is on, press Esc. While the tool is on, a click on a line places a new point.
+  </Step>
+  <Step title="Select the measurement">
+    Click its label, its line, or one of its points. A bar above the toolbar names the measurement.
+  </Step>
+  <Step title="Drag a point">
+    Drag a point to its new position. It snaps to the model, and the value updates as you drag.
+  </Step>
+</Steps>
+
+- **Undo:** select **Undo** on the bar, or press Cmd+Z on macOS or Ctrl+Z elsewhere.
+- **Delete:** select **Delete measurement** on the bar, or press Delete. The message **Measurement
+  deleted** has an **Undo** button.
+- **Finish:** press Esc to clear the selection. If you press it during a drag, the point goes back.
+
+You can drag the points of **Point to point**, **Angle**, and **Area** measurements. A corner of an
+area stays on the area's plane. To change a **Perpendicular** measurement, delete it and measure
+again. You can change only your own measurements.
+
+When other people can see the view, a measurement you adjusted shows **Edited** on its label.
 
 Measurements stay on the canvas for the session. If you can save views, they are stored on the
 saved view with sketches, and the eye control on a view card shows or hides them. Without that

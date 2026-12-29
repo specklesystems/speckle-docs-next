@@ -77,24 +77,33 @@ checks. You turn it on for each workspace, whatever its plan. The grant needs th
 characters in the `workflows_run_token_secret` entry of the [`server-vars`
 Secret](/it-admin/server/configuration/environment-variables#workflows-signing-secret). Keep the
 value out of `values.yaml`. Without that secret, the server refuses to start. While the module is
-off, **Requirements** on **Feature grants** is **Not available**. Starting and editing a check also
-needs [Intelligence](/it-admin/server/deployment/enterprise-license#enable-intelligence) and the
-workflow harness (`workflows.harness.enabled`). Sandboxes run in the jobs namespace
-(`jobSystem.namespace`). The chart default is `conversion`. The [job
-system](/it-admin/server/deployment/jobs) guide uses `speckle-jobs`. Create that namespace before
-you turn the harness on.
+off, **Requirements** on **Feature grants** is **Not available**. The check editor and the
+assistant need [Intelligence](/it-admin/server/deployment/enterprise-license#enable-intelligence)
+and the workflow harness (`workflows.harness.enabled`). **New** can still create a draft without
+the assistant. Sandboxes run in the jobs namespace (`jobSystem.namespace`). The chart default is
+`conversion`. The [job system](/it-admin/server/deployment/jobs) guide uses `speckle-jobs`. Create
+that namespace before you turn the harness on.
 
 The chart mounts the server ServiceAccount token only when `featureFlags.jobRunnerEnabled` is on.
 The server needs that token to create sandboxes. The chart does not ship the agent-sandbox
 controller and its CRDs. Install those on the cluster before you turn the harness on.
 
+<Warning>
+  Leave `workflows.runBackend` at the chart default `thread` and saved workflow SQL, JavaScript, and
+  Python run in a worker thread of the server pod. Set it to `job` so each run is a `workflow-run`
+  Job. `job` needs `featureFlags.jobRunnerEnabled`; without the job system the server refuses to
+  start.
+</Warning>
+
 ```yaml
 featureFlags:
   workflowsModuleEnabled: true
+  jobRunnerEnabled: true
 workflows:
   runTokenSecret:
     secretName: server-vars
     secretKey: workflows_run_token_secret
+  runBackend: job
   harness:
     enabled: true
 ```
@@ -113,7 +122,7 @@ featureFlags:
   Review [who can access customer data and when](/it-admin/support-mode) first.
 </Warning>
 
-1. Store the signing secret. Merge the workflows module, the harness, the job system, Intelligence, and both grant settings into your Helm overrides, then [apply the update](/it-admin/server/upgrades/introduction#apply-the-update). Use the Intelligence values from [Enable Intelligence](#enable-intelligence) and the job settings from the [job system](/it-admin/server/deployment/jobs) guide. The YAML above does not include those two.
+1. Store the signing secret. Merge the workflows module, `runBackend: job`, the harness, the job system, Intelligence, and both grant settings into your Helm overrides, then [apply the update](/it-admin/server/upgrades/introduction#apply-the-update). Use the Intelligence values from [Enable Intelligence](#enable-intelligence) and the remaining job settings from the [job system](/it-admin/server/deployment/jobs) guide. The YAML above sets `jobRunnerEnabled` and `runBackend`. It does not include Intelligence or the rest of `jobs.yaml`.
 2. Sign in as a server administrator. Open **Server settings**, then **Workspaces**, and select the workspace.
 3. On the **Feature grants** tab, turn on **Requirements**. The description reads **Compare the design with a client brief in area and equipment checks. Granted per workspace, never part of a plan tier.**
 4. Open a project in that workspace. **Requirements** appears in the project sidebar, with **Areas**, **Equipment**, and **Settings**.

@@ -74,9 +74,14 @@ most 50 models. A compare reads at most 150 models.
 <Note>An Excel bind is kept, and the editor shows **Cannot show planned rooms**.</Note>
 
 <Note>
-  A compare reads `room_key`, `area_min_raw`, and `area_max_raw` from a bound CSV. Variance by
-  department, use, and count needs `room_key`. Without that column the page says **Brief has no room
-  keys**.
+  A compare reads `room_key`, `area_min_raw`, and `area_max_raw` from a bound CSV. A CSV that has
+  only those columns still shows **Brief columns not recognised**, because planned rooms need the
+  listing columns above.
+</Note>
+
+<Note>
+  Once planned rooms are listed, Variance by department, use, and count needs `room_key`. If that
+  column is missing or empty, the page says **Brief has no room keys**.
 </Note>
 
 When you bind a federation, the editor says **The compare reads this federation's members when it
@@ -105,6 +110,11 @@ room stays unmatched.
 <Note>
   Without a bound brief or design, publish fails. The toast is **Couldn't publish the area check.**
   and **Bind a brief or design models first.**
+</Note>
+
+<Note>
+  Publish can turn the check on with a bound brief or design. The room compare waits until you
+  accept the mapping on **Mapping review**.
 </Note>
 
 <Note>Turn the switch off and the tip reads **Off: later versions are not compared.**</Note>

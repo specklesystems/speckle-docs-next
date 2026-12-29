@@ -47,14 +47,11 @@ thing. Assign it, set a priority and due date, and track it until it is resolved
 </Steps>
 
 The issue stores the camera, filters, visibility, and selection at the moment you create it. With
-nothing selected, it stores the view only, and the issue has no tag on the model. To raise an issue
-that is not tied to a view, select **New issue** on the project's **Issues** page instead. That issue
-has no tag on the model either.
+nothing selected, it stores the view only, and the issue has no tag on the model.
 
 <AccordionGroup>
   <Accordion title="Can I create an issue without selecting an object?">
-    Yes. An issue raised with nothing selected stores the camera, filters, and visibility. An issue
-    created from the project's **Issues** page has no stored view.
+    Yes. An issue raised with nothing selected stores the camera, filters, and visibility.
   </Accordion>
   <Accordion title="How do I mark up the model for an issue?">
     Draw with [Sketch](/3d-viewer/markups) before you select **Create issue**. The issue's preview
@@ -129,14 +126,16 @@ are shared across all projects in the workspace.
 
 ### Replies
 
-Write a reply at the bottom of an issue, in the **Issues** panel or on the issue page. Press
-Cmd/Ctrl+Enter to send. Replies appear in order below the description. Anyone with the **Viewer**
-project role or higher can reply.
+Write a reply at the bottom of an issue, in the **Issues** panel or in the details that open from
+an [**Issues** card](#issues-on-model-and-project-pages). Press Cmd/Ctrl+Enter to send. Replies
+appear in order below the description. Anyone with the **Viewer** project role or higher can reply.
 
 ### Attachments
 
 - When you create an issue, select **Attach file** to add one file.
-- On the issue page, attach a file to a reply with the paperclip.
+- To attach a file to a reply, open the issue from an
+  [**Issues** card](#issues-on-model-and-project-pages) and select the paperclip. Replies in the
+  viewer's **Issues** panel are text only.
 
 Attachments help clarify problems visually and provide reference material for the fix.
 
@@ -258,26 +257,24 @@ workspace admin can turn tags off for everyone in the workspace. See
   </Accordion>
 </AccordionGroup>
 
-### Issues page in the project
+### Issues on model and project pages
 
-{/* IMAGE_PLACEHOLDER: Project issues page — issues across the project, New, and filters for status, priority, assignee, labels, model, and overdue. */}
+{/* IMAGE_PLACEHOLDER: Model page — the Issues card with status counts in its header, and one issue open beside it with Resolve issue, Open in viewer, and the reply box. */}
+
+A model's page has an **Issues** card with the latest issues on that model. A project's **Overview**
+can have the same card for the whole project. It is not there by default.
+
+Select a status count in the card's header to filter the list. Select an issue to open its details
+beside the page. There you can change its fields, reply, or select **Open in viewer** to go to the
+stored view.
 
 To create an issue, open the model first. On **Data**, select the model, then **Open in 3D**. In
 the viewer, open **Issues** (Shift+I) and select **New issue**.
 
-The project issues page lists issues across the models in the project. **Issues** is not a sidebar
-row. A default project home does not show a control that opens this page.
-
-When the project home includes the **Open issues** stat, that stat opens the project issues page.
-On that page, **New** creates an issue. Filter by status, priority, assignee, labels, model, or
-overdue. **Open in viewer** returns to the stored view. A default home does not include the stat.
-From an issue in the viewer, **Copy link** copies a link to that issue. It does not open the project
-issues list.
-
 <AccordionGroup>
-  <Accordion title="What's the difference between the Issues panel and the Issues page?">
-    The **Issues** panel in the viewer shows issues for the models currently loaded. The project's
-    **Issues** page shows all issues across all models in the project.
+  <Accordion title="Where is the project's Issues page?">
+    Speckle Next has no separate **Issues** page. A link to an issue opens it in the viewer. If the
+    issue has no model, the link opens the project instead.
   </Accordion>
   <Accordion title="Can I export the issues list?">
     Not directly. Use the Issues widgets in Intelligence dashboards to build reports of your issues.
@@ -330,15 +327,16 @@ Add Issues widgets to your [dashboards](/analytics/intelligence-dashboards) to r
 This is useful for project managers tracking team progress or identifying bottlenecks in the review
 process.
 
-### Issues from Data Validation
+### Issues from check results
 
-{/* IMAGE_PLACEHOLDER: Project Issues page — a Data Validation issue selected, showing the Data Validation label and the Open in check results button. */}
+{/* IMAGE_PLACEHOLDER: One model in a check — a row selected in the object table and New issue in the table's header. */}
 
-Issues raised from a Data Validation result reference the objects that failed a rule and carry the
-**Data Validation** label. Opened in the viewer, they frame those objects with the rule as a filter.
-On the project's **Issues** page, select **Open in check results** to go back to the rule, with the
-grouping, filters and selection the issue was raised from. See [Raise issues from
-failures](/analytics/data-validation/viewing-results#raise-issues-from-failures).
+On a model's results in a [check](/checks/read-check-results), select an object in the table, then
+**New issue**. The form opens with a title and a description that name the rule and the object.
+
+This issue has no model or view stored with it. It has no tag, and it is not listed in the viewer.
+Find it in the **Issues** card on the project's **Overview**, when the page has that card. To raise
+an issue that shows the object, [create it in the viewer](#create-an-issue-in-the-viewer).
 
 ## Issues and model versions
 

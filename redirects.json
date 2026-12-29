@@ -33,31 +33,47 @@
   },
   {
     "source": "/analytics/model-checker",
-    "destination": "/analytics/data-validation/overview"
+    "destination": "/checks/make-a-check"
   },
   {
     "source": "/analytics/model-checker/overview",
-    "destination": "/analytics/data-validation/overview"
+    "destination": "/checks/make-a-check"
   },
   {
     "source": "/analytics/model-checker/rules-and-rulesets",
-    "destination": "/analytics/data-validation/checks"
+    "destination": "/checks/rule-reference"
   },
   {
     "source": "/analytics/model-checker/viewing-results",
-    "destination": "/analytics/data-validation/viewing-results"
+    "destination": "/checks/read-check-results"
   },
   {
     "source": "/analytics/model-checker/getting-started-automated-validation",
-    "destination": "/analytics/data-validation/overview"
+    "destination": "/checks/make-a-check"
+  },
+  {
+    "source": "/analytics/data-validation/overview",
+    "destination": "/checks/make-a-check"
+  },
+  {
+    "source": "/analytics/data-validation/checks",
+    "destination": "/checks/rule-reference"
+  },
+  {
+    "source": "/analytics/data-validation/viewing-results",
+    "destination": "/checks/read-check-results"
+  },
+  {
+    "source": "/analytics/data-validation/standards",
+    "destination": "/checks/rule-reference"
   },
   {
     "source": "/analytics/data-validation/rules-and-rulesets",
-    "destination": "/analytics/data-validation/checks"
+    "destination": "/checks/rule-reference"
   },
   {
     "source": "/analytics/data-validation/getting-started-automated-validation",
-    "destination": "/analytics/data-validation/overview"
+    "destination": "/checks/make-a-check"
   },
   {
     "source": "/workspaces/workspaces",
@@ -253,7 +269,7 @@
   },
   {
     "source": "/classic/analytics/model-checker/getting-started-automated-validation",
-    "destination": "/analytics/data-validation/overview"
+    "destination": "/checks/make-a-check"
   },
   {
     "source": "/legacy/user/overview",
@@ -917,7 +933,7 @@
   },
   {
     "source": "/next/analytics/data-validation/overview",
-    "destination": "/analytics/data-validation/overview"
+    "destination": "/checks/make-a-check"
   },
   {
     "source": "/next/analytics/intelligence",

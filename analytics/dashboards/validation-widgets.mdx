@@ -1,7 +1,7 @@
 ---
 title: 'Validation Widgets in Dashboards'
 sidebarTitle: 'Validation Widgets'
-description: 'Check model data with the Property checker widget in a dashboard, and know when to use a saved Data Validation check instead.'
+description: 'Check model data with the Property checker widget in a dashboard, and know when to use a saved check instead.'
 ---
 
 Use this page when your validation work happens inside **Intelligence dashboards** with widgets.
@@ -12,12 +12,12 @@ This is a focused sub-guide of [Common workflows](/analytics/dashboards/common-w
 
 - **Dashboard widget path**: a **Property checker** widget shows a pass rate for one rule on a
   dashboard, next to your other charts.
-- **Data Validation path**: a saved check in the dedicated Data Validation area runs many rules on
-  tracked models and keeps a history of results.
+- **Check path**: a check, under **Checks** in the project sidebar, runs many rules on the models you
+  choose and keeps its recent runs.
 
 <Info>
   If you want a quick pass/fail view on a dashboard, start here. If you need saved rules that run on
-  every new version, use [Data Validation](/analytics/data-validation/overview).
+  every new version, [make a check](/checks/make-a-check).
 </Info>
 
 ## Check a rule with Property checker
@@ -59,20 +59,31 @@ cover existence, comparison, pattern matching, and numeric ranges. See
 ## Move rules from a Model Validation widget
 
 The **Model Validation** widget is retired: you can't add it to a dashboard. Use a **Property
-checker** for a pass rate on a dashboard, and a Data Validation check for rulesets. To bring an
-existing ruleset across, open **Model validation (beta)** in the sidebar of a dashboard that has
-the widget, export the ruleset as JSON, then select **Import Speckle** in a new Data Validation
-check. See [Import rules from IDS, COBie, or
-Speckle](/analytics/data-validation/checks#import-rules-from-ids-cobie-or-speckle).
+checker** for a pass rate on a dashboard, and a check for a set of rules.
 
-## When to move to a Data Validation check
+<Steps>
+  <Step title="Export the ruleset">
+    On a dashboard that has the widget, open **Model validation (beta)** in the sidebar and export
+    the ruleset as JSON.
+  </Step>
+  <Step title="Import it into a check">
+    [Start a check](/checks/make-a-check), then import the file. See [Import
+    rules](/checks/rule-reference#import-rules-from-ids-cobie-or-speckle) for what the import leaves
+    out.
+  </Step>
+</Steps>
 
-Use a Data Validation check when you need:
+The export does not include values from [lookup tables](/analytics/dashboards/lookup-tables), and
+checks do not read those tables. Correct every imported rule that took its values from one.
 
-- many rules evaluated together, with severity and messages
-- results tracked over time for each model version
-- checks that run automatically on every new version
-- BCF export of failing elements
+## When to use a check instead
+
+Make a check when you need:
+
+- many rules judged together
+- a new result each time a model gets a new version
+- the results of earlier runs
+- a BCF file of the failing elements
 
 See [Validate incoming models automatically](/situations/validate-incoming-models-automatically) for
-the end-to-end pattern.
+an example.

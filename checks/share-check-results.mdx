@@ -1,0 +1,84 @@
+---
+title: Send check results to other people
+sidebarTitle: Share results
+description: Share a check's score table with a link, export the objects to Excel, or export the failures as BCF.
+tag: 'Next'
+---
+
+<Badge>Beta</Badge>
+
+Choose how to send a result by what the other person needs:
+
+| They need                                   | Use                                                     |
+| ------------------------------------------- | ------------------------------------------------------- |
+| To see which rules failed on which models   | [A link](#share-a-link)                                 |
+| A list of the objects                       | [An Excel file](#export-the-objects)                    |
+| The failing objects in their own issue tool | [A BCF file](#export-bcf)                               |
+| To track a fix in Speckle                   | [An issue](/3d-viewer/issues#issues-from-check-results) |
+
+To understand the result yourself first, see [Read check results](/checks/read-check-results).
+
+## Share a link
+
+{/* IMAGE_PLACEHOLDER: Share check dialog — Expires at, password, Create link, and the created link with Copy link. */}
+
+Anyone with the link can read the result without signing in.
+
+<Steps>
+  <Step title="Open Share">
+    Open the check. In the **…** menu (**Check actions**), select **Share…**. It is there once a run
+    has finished.
+  </Step>
+  <Step title="Protect the link">
+    Set a date under **Expires at**, a password, or both. They are optional. Without a date, the
+    link keeps working until you revoke it.
+  </Step>
+  <Step title="Create and copy it">
+    Select **Create link**, then **Copy link**. Copy it now: Speckle does not show the link again.
+  </Step>
+</Steps>
+
+The page shows the check's name, the models with their pass rates, and how many objects passed or failed each rule. It has no 3D view and does not list the objects.
+
+The link stays on the run you shared. After a newer run, create a new link.
+
+<Note>You need permission to publish to the project, and access to every model in the result.</Note>
+
+To revoke a link, open **Project settings**, then **Links**.
+
+## Export the objects
+
+{/* IMAGE_PLACEHOLDER: One model in a check — the object table with Export, the grouping menu, and an added property column. */}
+
+<Steps>
+  <Step title="Open a model">On the check, select the model in the results table.</Step>
+  <Step title="Choose what to list">
+    Select a rule, or leave all of them. Set **Verdicts** to **To fix**, **Failing**, or **All**.
+    Add a column for each property you want in the file.
+  </Step>
+  <Step title="Export">
+    Select **Export**. The Excel file has the object, category, rule, status, and message, then your
+    columns.
+  </Step>
+</Steps>
+
+<Warning>
+  The file has only the rows loaded so far. Scroll to the end of the table first to get all of them.
+</Warning>
+
+## Export BCF
+
+{/* IMAGE_PLACEHOLDER: Export BCF dialog — Include elements that pass, Open 3D and export, and Export. */}
+
+A BCF file opens in other coordination tools. It has one topic for each rule that did not pass, with the objects it found.
+
+<Steps>
+  <Step title="Open a model">On the check, select the model in the results table.</Step>
+  <Step title="Open the export">In the **…** menu, select **Export BCF…**.</Step>
+  <Step title="Choose what to include">
+    Tick **Include elements that pass** to add them too. For a picture of each rule, select **Open
+    3D and export**. **Export** leaves the pictures out when the 3D is not open.
+  </Step>
+</Steps>
+
+Each file covers one model.

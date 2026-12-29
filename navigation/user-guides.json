@@ -190,7 +190,12 @@
     {
       "group": "Checks",
       "tag": "Next",
-      "pages": ["checks/make-a-check", "checks/read-check-results"]
+      "pages": [
+        "checks/make-a-check",
+        "checks/rule-reference",
+        "checks/read-check-results",
+        "checks/share-check-results"
+      ]
     },
     {
       "group": "Transforms",
@@ -229,16 +234,7 @@
             "analytics/dashboards/filters",
             "analytics/dashboards/lookup-tables",
             "analytics/dashboards/calculated-fields",
-            "analytics/dashboards/common-workflows"
-          ]
-        },
-        {
-          "group": "Data Validation",
-          "pages": [
-            "analytics/data-validation/overview",
-            "analytics/data-validation/checks",
-            "analytics/data-validation/standards",
-            "analytics/data-validation/viewing-results",
+            "analytics/dashboards/common-workflows",
             "analytics/dashboards/validation-widgets"
           ]
         },

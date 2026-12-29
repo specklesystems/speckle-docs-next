@@ -1,0 +1,237 @@
+---
+title: Write check rules by hand
+sidebarTitle: Rule reference
+description: Import rules from a file, pick operators, compare related objects and calculated values, and write SQL rules.
+tag: 'Next'
+---
+
+<Badge>Beta</Badge>
+
+The chat can write a check's rules for you. Use this page when you want to build or change a rule yourself, or to see what a rule can test.
+
+Start and publish the check on [Make a check](/checks/make-a-check). That page also covers [groups and negation](/checks/make-a-check#edit-rule-conditions), [file and model values](/checks/make-a-check#check-the-file-or-model), and [rule priority](/checks/make-a-check#set-rule-priority).
+
+## Open the rule builder
+
+{/* IMAGE_PLACEHOLDER: Check editor — the rules card with its … menu open on Edit rules by hand, Add a SQL rule, and Import a rules file…. */}
+
+<Steps>
+  <Step title="Edit the check">Open the check from **Checks** and select **Edit**.</Step>
+  <Step title="Open the rules">
+    In the rules card, open the **…** menu (**Rule actions**) and select **Edit rules by hand**.
+  </Step>
+  <Step title="Add a rule">
+    Select **Specify rule**, name the rule, and set its conditions. Select **Done** to go back to
+    the rule list.
+  </Step>
+</Steps>
+
+Choose a model to try the rules on first. The builder then suggests the properties and values that model has.
+
+Changes stay in the draft until you publish. The published check keeps running its last published version until then.
+
+## Parts of a rule
+
+| Part      | What it does                                                                  |
+| --------- | ----------------------------------------------------------------------------- |
+| **scope** | Chooses the elements the rule judges. A rule can have several scope rows.     |
+| **check** | The last row. Each element in scope passes when it matches, and fails if not. |
+| **with**  | A [related object](#compare-with-a-related-object) the other rows can read.   |
+
+A rule with no scope row judges every element. **Add condition** adds a scope row. Drag the rows to change their order: the last row is always the check.
+
+To limit every rule at once, open **Scope** above the rules and select **Add scope filter**. These filters do not apply to SQL rules.
+
+## Import rules from IDS, COBie, or Speckle
+
+{/* IMAGE_PLACEHOLDER: Rule builder with no rules — Import IDS, Import COBie, and Import Speckle above Specify rule. */}
+
+In the rules card, open the **…** menu and select **Import a rules file…**. The rules are added after the ones the check already has. The chat can also take the file when it asks whether you have your rules written down.
+
+| File        | Types                   | What you get                                                     |
+| ----------- | ----------------------- | ---------------------------------------------------------------- |
+| **IDS**     | `.ids`, `.xml`          | One rule for each property or attribute a specification requires |
+| **COBie**   | `.xlsx`, `.xls`         | One rule for each COBie field on the sheets in the file          |
+| **Speckle** | `.json`, `.tsv`, `.csv` | The rules of a ruleset exported from a dashboard                 |
+
+<Warning>
+  An import leaves out what it cannot convert and does not list it. Compare the number of rules in
+  the message with your file, then run the rules on a model before you publish.
+</Warning>
+
+### Check an IDS import
+
+- Rules read IFC properties, such as `properties.Property Sets.Pset_WallCommon.FireRating`. They match models that came from an IFC file.
+- Requirements on classification, material, entity, or part-of are left out.
+- A pattern becomes **Contains** with the pattern as its text. Change the operator to **Matches** and turn on regex.
+- A limit that excludes its end value becomes **Between**, which includes it.
+
+### Check a COBie import
+
+- Rules come from the **Type**, **Component**, **Space**, **Floor**, and **System** sheets.
+- A field with a pick list of up to 100 values becomes **In list**. Every other field becomes **Exists**.
+- An optional field has **(recommended)** in its name. It fails elements like any other rule, so remove the ones you do not need.
+- **Type** and **Component** rules have no scope, so they judge every element. Add a scope row.
+
+### Check a Speckle import
+
+- The severity in the file is not kept. Set a [priority](/checks/make-a-check#set-rule-priority) instead.
+- Rules whose check is **not exists**, **not in list**, or **does not contain** are left out. The same conditions are dropped from a scope, so the rule judges more elements than it did.
+
+To write one of these again, use **Exists**, **In list**, or **Contains** and [negate it](/checks/make-a-check#negate-a-condition).
+
+## Operators
+
+| Operator            | Passes when the value                                       |
+| ------------------- | ----------------------------------------------------------- |
+| **Equals**          | Is exactly this text, number, `true`, or `false`            |
+| **Equals property** | Is the same as another property of the element              |
+| **Equals template** | Is the same as text built from other properties             |
+| **Not equals**      | Is present and different                                    |
+| **Greater than**    | Is above the number                                         |
+| **At least**        | Is the number or above                                      |
+| **Less than**       | Is below the number                                         |
+| **At most**         | Is the number or below                                      |
+| **In list**         | Is one of the values you pick                               |
+| **Between**         | Is from the lower number to the upper number, both included |
+| **Contains**        | Has this text anywhere in it                                |
+| **Matches**         | Fits a wildcard or regex pattern                            |
+| **Exists**          | Is there at all, even if it is empty                        |
+
+An element without the property fails all of these, **Not equals** included. Text comparisons are case-sensitive. **Contains** and **Matches** read text, so a number fails them.
+
+### Match a pattern
+
+**Matches** tests the whole value. `*` stands for any text and `?` for one character, so `Wall*` matches every value that starts with `Wall`.
+
+Select `.*` beside the value to use a regular expression instead. It must also fit the whole value: `^(Wall|Door)` matches only `Wall` and `Door`, and `^(Wall|Door).*` matches values that start with them. To ignore case, write it as `/pattern/i`. Lookahead, lookbehind, and backreferences are not supported.
+
+### Build the expected text from other properties
+
+**Equals template** compares a value with text you put together. Write each part as `{{token}}` and pick the property it stands for. Select `.*` to treat the template as a regular expression.
+
+### Allow a small difference
+
+Numbers from different tools can differ in the last decimals. Select the ruler button on the row and set a number of decimal places. `2` accepts a difference of up to 0.01, and `0` turns it off.
+
+It works with **Equals**, **Equals property**, **At least**, **At most**, and **Between**.
+
+### Find a property on any path
+
+{/* IMAGE_PLACEHOLDER: Rule row — the path-matching button showing =, *.x, and .* on a Fire Rating condition. */}
+
+The same property can sit in a different place on each family or type. Select the button at the end of the row to change how the path is matched:
+
+| Button | Matches                                                        |
+| ------ | -------------------------------------------------------------- |
+| `=`    | The exact path you picked                                      |
+| `*.x`  | Every path that ends with what you type, such as `Fire Rating` |
+| `.*`   | Every path that fits a regular expression                      |
+
+When an element has several matching properties, every one of them must pass. **Equals property** and **Equals template** always use exact paths.
+
+## Compare with a related object
+
+{/* IMAGE_PLACEHOLDER: Rule builder — a with row for @host, relation Host element, its arrow, all or any, and where. */}
+
+A rule can test an element against something it is connected to, such as a door against the wall that hosts it.
+
+<Steps>
+  <Step title="Add the related object">
+    Select **Add related object** and name it, for example `host`. Pick the relation, such as **Host
+    element**, **Sub-elements**, **Room**, **Bounded room**, **Assembly**, or **Connected element**.
+    The list has only the relations your model has.
+  </Step>
+  <Step title="Use it in a row">
+    Pick one of its properties in a scope or check row. It shows with its name, such as `@host`.
+  </Step>
+</Steps>
+
+- **The arrow** sets the direction: from a door to its host wall, or from a wall to what it hosts.
+- **all** or **any** sets how many related objects must pass the check. **all** is the default. A scope row always needs only one.
+- **where** narrows the related objects, for example to walls only. Select **Narrow related objects** to add a filter.
+- **of** appears when you add a second related object. Set it to the first one to go a step further, such as the room beside a door's host wall.
+
+An element with no related object fails the check. To leave it out instead, add a scope row that a property of the related object **Exists**.
+
+<Note>
+  **Add related object** is turned off when the model has no relations. Publish it again with a
+  current connector.
+</Note>
+
+## Compare values that are written differently
+
+{/* IMAGE_PLACEHOLDER: Equals property row — the comparison popover with Compare, This value maps, Other value maps, and Add mapping. */}
+
+Two properties can say the same thing in different words, such as `60 MIN` and `1 HR`. Map both to one value before the rule compares them.
+
+<Steps>
+  <Step title="Open the comparison">
+    On an **Equals property** row, select the `=` button after the second property.
+  </Step>
+  <Step title="Map each side">
+    Under **This value maps** and **Other value maps**, select **Add mapping**. Pick the value in
+    the model and type what it maps to, such as `60`. A value you do not map stays as it is.
+  </Step>
+  <Step title="Choose the comparison">
+    Set **Compare** to equals, at least, or at most. At least and at most need a number on both
+    sides.
+  </Step>
+</Steps>
+
+<Tip>
+  **Seed known values** adds a row for each value the model has. It shows when there are 50 or fewer
+  left to add.
+</Tip>
+
+## Check a calculated value
+
+{/* IMAGE_PLACEHOLDER: Rule row with a Σ Span-to-depth ratio, its popover open on the description, Unit, SQL, and Edit SQL. */}
+
+A rule can test a number that no property holds, such as the length of a beam divided by its depth. Ask the chat for it. Say which properties to use, how to combine them, their units, and the limit:
+
+```text
+Add a rule: for structural framing, the span-to-depth ratio must be at most 20. Divide Length by the
+depth, which is the second number in the type name (300x600 is 300 mm wide and 600 mm deep).
+Length is in metres.
+```
+
+The rule shows the calculation as **Σ** and its name. You can change the operator and the limit like any other row.
+
+To change the calculation, ask the chat, or select it and then **Edit SQL**. Select **Preview** to see the range of values, how many elements were checked, and how many have no value. **Apply** is available after a preview of the current SQL, once you tick the box that the description, unit, and limit still fit.
+
+<Note>
+  The preview shows that the calculation runs, not that the formula is right. Compare the range with
+  what you expect.
+</Note>
+
+An element whose inputs are missing or unreadable has no value and fails the check. To leave it out instead, ask the chat to judge only elements where the value can be calculated.
+
+The calculation must give each element one value. If it gives any element more than one, the rule judges no elements in that model.
+
+## Write a SQL rule
+
+Use a SQL rule for a test the builder cannot express, or when you want a rule to give **Warning** or **Review**. A rule from the builder only passes or fails.
+
+Open the **…** menu in the rules card and select **Add a SQL rule**. The editor starts with a working example. The query is one `SELECT` that returns three columns:
+
+| Column         | Value                                 |
+| -------------- | ------------------------------------- |
+| `object_index` | The element, from the `objects` view  |
+| `status`       | `pass`, `fail`, `warn`, or `review`   |
+| `message`      | Text to show in the result, or `NULL` |
+
+An element the query does not return is not judged. You can also ask the chat to write the query.
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="How do I require that a property is filled in, not only present">
+    **Exists** passes an empty value. For a text property, use **Matches** with `?*` instead, which
+    needs at least one character.
+  </Accordion>
+  <Accordion title="How do I use the same rules on another project">
+    If your workspace has the Library, select **Add from Library** on **Checks** to add a check that
+    is published there. Otherwise, import the same rules file in each project.
+  </Accordion>
+</AccordionGroup>

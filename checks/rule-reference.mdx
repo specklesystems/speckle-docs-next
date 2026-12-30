@@ -48,25 +48,36 @@ To limit every rule at once, open **Scope** above the rules and select **Add sco
 
 In the rules card, open the **…** menu and select **Import a rules file…**. The rules are added after the ones the check already has. The chat can also take the file when it asks whether you have your rules written down.
 
-| File        | Types                   | What you get                                                     |
-| ----------- | ----------------------- | ---------------------------------------------------------------- |
-| **IDS**     | `.ids`, `.xml`          | One rule for each property or attribute a specification requires |
-| **COBie**   | `.xlsx`, `.xls`         | One rule for each COBie field on the sheets in the file          |
-| **Speckle** | `.json`, `.tsv`, `.csv` | The rules of a ruleset exported from a dashboard                 |
+| File        | Types                   | What you get                                             |
+| ----------- | ----------------------- | -------------------------------------------------------- |
+| **IDS**     | `.ids`, `.xml`          | One rule for each requirement on a property or attribute |
+| **COBie**   | `.xlsx`, `.xls`         | One rule for each COBie field on the sheets in the file  |
+| **Speckle** | `.json`, `.tsv`, `.csv` | The rules of a ruleset exported from a dashboard         |
 
 <Warning>
-  An import leaves out what it cannot convert and does not list it. Compare the number of rules in
-  the message with your file, then run the rules on a model before you publish.
+  An import can change or leave out parts of a file. A notice above the rules then lists them under
+  **Changed, check these rules** and **Left out, nothing checks these**. Read it before you leave or
+  reload the page, which clears it.
 </Warning>
+
+The chat gives the same list when it takes the file, and shortens a long one. Run the rules on a model before you publish. If you import a file again, its rules are added a second time.
 
 ### Check an IDS import
 
 - Rules read IFC properties, such as `properties.Property Sets.Pset_WallCommon.FireRating`. They match models that came from an IFC file.
-- Requirements on classification, material, entity, or part-of are left out.
-- Every requirement is imported as required. For a **prohibited** one, [negate](/checks/make-a-check#negate-a-condition) the check, or it passes the elements it should fail. For an **optional** one, add a scope row that the same property **Exists**.
-- A specification that says how many elements the model must have is not checked for that number.
-- A pattern becomes **Contains** with the pattern as its text. Change the operator to **Matches** and turn on regex.
-- A limit that excludes its end value becomes **Between**, which includes it.
+- A **prohibited** requirement becomes a negated check with **no** in its name, such as `Walls: no IsExternal`. Do not negate it again.
+- An **optional** requirement judges only the elements that have the property. If it sets no value, it makes no rule.
+- Requirements on classification, material, entity, or part-of are left out. So is a specification that does not allow its elements in the model at all.
+- A pattern becomes **Contains** with the pattern as its text. Change the operator to **Matches** and turn on regex. A prohibited pattern is left out.
+- A range that excludes an end value becomes **Between**, which includes it.
+
+The import does not check whether the model has the elements a specification asks for, or the data type of a property. The notice does not always say so.
+
+<Note>
+  An earlier version of this import read every requirement as required, and the rules it made keep
+  that meaning. If your file has prohibited or optional requirements, or a specification that does
+  not allow its elements, delete those rules and import the file again.
+</Note>
 
 ### Check a COBie import
 

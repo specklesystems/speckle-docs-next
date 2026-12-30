@@ -65,20 +65,36 @@ On **Data**, select **Upload** to add a brief file to the project's files.
 
 A brief needs at least one of these. It does not need a list of rooms.
 
-| The brief states      | For example                          | Compared with                                     |
-| --------------------- | ------------------------------------ | ------------------------------------------------- |
-| Rooms                 | Room 101, Café, 56.7 to 62.7 m²      | The design room you match it to                   |
-| Room counts           | 14 rooms with the use Live/Work Unit | The number of design rooms with that use          |
-| Department allowances | 650 to 700 m² in total for Workplace | The total area of design rooms in that department |
+| The brief states      | For example                          | Compared with                                         |
+| --------------------- | ------------------------------------ | ----------------------------------------------------- |
+| Rooms                 | Room 101, Café, 56.7 to 62.7 m²      | The design room you match it to                       |
+| Room counts           | 14 rooms with the use Live/Work Unit | The number of design rooms with that use              |
+| Department allowances | 650 to 700 m² in total for Workplace | A total room area, which depends on your room mapping |
 
-Counts and allowances are matched by name and need no room mapping. Write the use or department as
-it is written in the model.
+Counts and allowances are matched by name. Write each use as it is written in the model.
+
+Which rooms count towards a department allowance depends on whether you accepted a
+[room mapping](#follow-changes-and-match-rooms):
+
+- **Mapping accepted:** the area is the total of the design rooms matched to brief rooms in that
+  department. Write the department exactly the same way beside the rooms and the allowance.
+- **No mapping:** the area is the total of the design rooms that have that department in the model.
+  Write the department exactly as it is written in the model, including capital letters.
+
+If no rooms are found for a department, it shows **No measured figure**.
+
+<Warning>
+  If your brief lists rooms with a use and also states a count for that use, **Counts** uses the
+  number of rooms listed, not the count you stated. The check can say **On brief** when rooms are
+  missing. Make sure the list and the count agree before you accept the brief.
+</Warning>
 
 ### How the assistant reads a file
 
 The assistant looks for the pages that state areas, counts, or allowances. If it can use a table in
 the PDF, CSV, or Excel file, it copies the rows from that table. If there is no table it can use, it
-types the figures from the text and should say so in the chat.
+types the figures from the text and should say so in the chat. Tables cannot be copied from a PDF
+that has very little text on its pages.
 
 <Note>
   **Brief review** does not mark which figures were copied and which were typed. Read the
@@ -172,8 +188,8 @@ brief. The proposal waits on **Brief review**. Only a person can accept it.
     ft².** Any other line is covered in [Area units](#area-units).
   </Step>
   <Step title="Check the figures against the source">
-    Select the file name to open the file. In a PDF brief, select the page beside a figure, such as
-    **Page 4**, to open that page. You should see the same figure there.
+    Select the file name to open the file. In a PDF brief, select the page or pages beside a figure,
+    such as **Page 4** or **Pages 2–3**, to open them. You should see the same figure there.
   </Step>
   <Step title="Accept the brief">
     Edit a room, its use, its department, or its area, then select **Accept**. **Dismiss** drops the

@@ -1,21 +1,32 @@
 ---
 title: Compare the design with a client brief in Requirements
 sidebarTitle: Overview
-description: Open Requirements on a project to compare design rooms with an area brief, or placed equipment with an equipment list.
+description: See whether design rooms match an area brief, or whether placed equipment matches an equipment list.
 tag: 'Next'
 ---
 
-**Requirements** in the project sidebar compares the design with a client brief. An **area check**
-matches design rooms to planned rooms and areas. An **equipment check** counts planned quantities
-of each type against elements placed in the models.
+**Requirements** compares the design in a project with a client brief. Use it when you need to know
+whether the rooms and areas in the models match the brief, or whether the equipment placed in the
+models matches the planned list.
 
-The same workspace grant turns on both checks. [Checks](/checks/make-a-check) run saved rules on
-model properties. Requirements reads a brief or an equipment list.
+When a check finishes, you can read the gaps. An **area check** shows which planned rooms are
+aligned, short, or over the brief area, including rooms the design is missing. An **equipment
+check** shows which equipment types are as planned, short, over, or only in the model.
+
+In the chat picker, **Area check** starts an area check. That is the Requirements spaces compare.
+[Checks](/checks/make-a-check) run saved rules on model properties. Requirements reads a brief or an
+equipment list.
+
+{/* IMAGE_PLACEHOLDER: Project chat picker — Ask, Report, Check, Transform, and Area check listed. */}
 
 <Note>
-  Speckle turns on Requirements for each workspace. When **Requirements** is not in the project
-  sidebar, [contact Speckle support](mailto:support@speckle.systems) to enable it on yours.
+  Speckle turns on Requirements, including area checks and equipment checks, for each workspace. No
+  plan includes it. When **Requirements** is not in the project sidebar, or chat says area checks or
+  equipment checks are off, [contact Speckle support](mailto:support@speckle.systems) to enable it
+  on yours.
 </Note>
+
+<Note>**Clash** is turned on separately. Turning Clash on does not turn Requirements on.</Note>
 
 <Note>
   The assistant is available on hosted workspaces. On self-hosted Speckle Next, a server
@@ -23,25 +34,41 @@ model properties. Requirements reads a brief or an equipment list.
   Intelligence](/it-admin/server/deployment/enterprise-license#enable-intelligence).
 </Note>
 
-<Note>
-  Starting a check needs the **Editor** or **Owner** role on the project. A **Viewer** can open the
-  lists and a check beside the list.
-</Note>
+## What you can achieve
 
-<Note>
-  Changing **Settings**, turning a check on or off, **Accept**, and **Publish** need **Editor** or
-  **Owner**.
-</Note>
+| Check                                             | You start with                      | You can then see                                              |
+| ------------------------------------------------- | ----------------------------------- | ------------------------------------------------------------- |
+| [Area check](/requirements/area-checks)           | A room brief and design models      | Which rooms align with the brief, and how the areas differ    |
+| [Equipment check](/requirements/equipment-checks) | An equipment list and design models | Which types are short, over, as planned, or only in the model |
 
-<Note>
-  Without the assistant, **New area check** and **New check** still start a draft, then the editor
-  returns you to **Overview**. A check's full page does the same. The lists, **Settings**, and the
-  peek beside a list still open.
-</Note>
+A published check can run again when a later model version arrives. You read the latest result on
+the check. You do not have to rebuild the compare by hand after every publish.
 
-<Note>On a project with no model version, **Overview** sends you to **Data**.</Note>
+## What you need
 
-## Open the three screens
+- **Requirements** in the project sidebar.
+- At least one model version in the project. With no version, **Overview** sends you to **Data**.
+- The **Editor** or **Owner** role to start a check, accept a proposal, publish, change
+  **Settings**, or turn a check on or off. A **Viewer** can open the lists and a check beside the
+  list.
+- The assistant, for the full path. Without it, **New area check** and **New check** still start a
+  draft, then the editor returns you to **Overview**. A check's full page does the same. The lists,
+  **Settings**, and the peek beside a list still open.
+
+For an area check, you also need a brief and models that contain rooms. For an equipment check, you
+also need an `.xlsx` or `.csv` list in the project's files, and models that contain the placed
+equipment. Each check page lists what you need before the steps.
+
+## What happens
+
+1. You open **Requirements** and choose **Areas** or **Equipment**.
+2. You start a check. It begins as a draft.
+3. You give the check the brief or the list, and the design models.
+4. The assistant proposes how the brief or the list matches the models. You accept that proposal.
+5. You publish the check. The check then shows the compare or the count.
+6. While the check stays on, a later model version starts the compare or the count again.
+
+## Open Requirements
 
 {/* IMAGE_PRERELEASE: main@dbfa5aef7a — recheck against the released UI. */}
 
@@ -54,8 +81,9 @@ model properties. Requirements reads a brief or an equipment list.
 
 <Steps>
   <Step title="Open Requirements">
-    In the project sidebar, select **Requirements**. The row is listed when the workspace has the
-    grant. You should see **Areas**, **Equipment**, and **Settings** under it.
+    In the project sidebar, select **Requirements**. The row is listed when Speckle has turned
+    Requirements on for the workspace. You should see **Areas**, **Equipment**, and **Settings**
+    under it.
   </Step>
   <Step title="Choose the check you need">
     **Areas** lists area checks. **Equipment** lists equipment checks. **Settings** holds grouping
@@ -66,3 +94,4 @@ model properties. Requirements reads a brief or an equipment list.
 
 Start an [area check](/requirements/area-checks) when the brief is rooms and areas. Start an
 [equipment check](/requirements/equipment-checks) when the brief is a list of types and quantities.
+On the project chat, **Area check** is listed only when Requirements is on.

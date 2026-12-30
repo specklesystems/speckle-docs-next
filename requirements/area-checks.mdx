@@ -1,15 +1,20 @@
 ---
 title: Compare design rooms and areas with a client brief
 sidebarTitle: Area checks
-description: Bind a client area brief and the design, accept the proposed room mapping, publish the area check, and read aligned rooms and variance.
+description: Give an area check the brief and the design, accept the room mapping, then read which rooms align and how the areas differ.
 tag: 'Next'
 ---
 
-An area check compares design rooms with a client area brief. You give the assistant the brief,
-bind design models or a federation, accept the brief and the room mapping, then publish. Publish
-turns a runnable check on. While it stays on, it compares again when a later version arrives.
+An area check compares the rooms in the design with a client area brief. When it finishes, you can
+see which planned rooms align, which areas are short or over the brief, and which brief rooms the
+design is missing.
 
-Open [Requirements](/requirements/overview) first if the sidebar row is missing.
+You give the assistant the brief, bind the design models or a federation, accept the brief and the
+room mapping, then publish. Publish turns a runnable check on. While it stays on, it compares again
+when a later version arrives.
+
+Open [Requirements](/requirements/overview) first if the sidebar row is missing, or if chat says
+area checks are off. Speckle can turn Requirements on for the workspace.
 
 <Note>
   The assistant is available on hosted workspaces. On self-hosted Speckle Next, a server
@@ -17,14 +22,65 @@ Open [Requirements](/requirements/overview) first if the sidebar row is missing.
   Intelligence](/it-admin/server/deployment/enterprise-license#enable-intelligence).
 </Note>
 
-<Note>Starting a check needs the **Editor** or **Owner** role on the project.</Note>
+## What an area check can do
 
-<Note>
-  Without the assistant, **New area check** still starts a draft, then the editor returns you to
-  **Overview**. Select the check on **Areas** to open it beside the list.
-</Note>
+When the compare finishes, you can:
 
-<Note>On a project with no model version, **Overview** sends you to **Data**.</Note>
+- See which planned rooms align with the brief, and which areas are short or over.
+- See brief rooms the design is missing.
+- Read variance by department, use, and count.
+- Colour rooms in the model as **On brief**, **Shortfall**, or **Surplus**.
+- Open **Findings** and **Needs a look** for rooms that need attention.
+- Leave the check on so a later model version starts the compare again.
+
+Property rules stay on a [Check](/checks/make-a-check). Equipment counts stay on an
+[equipment check](/requirements/equipment-checks). Clashes stay on **Clash**. The check labels
+areas in m² and does not convert them.
+
+## What you need
+
+- **Requirements** in the project sidebar, and the **Editor** or **Owner** role to start the check.
+- At least one model version. With no version, **Overview** sends you to **Data**.
+- A brief that lists the planned rooms. That can be a note in chat, or a file in the project's
+  files. A CSV brief needs the columns in [Use a CSV as the brief](#use-a-csv-as-the-brief).
+- Design models, or a federation, that contain rooms. Area compare uses the room areas in those
+  models.
+- The assistant, for the full path. Without it, **New area check** still starts a draft, then the
+  editor returns you to **Overview**. Select the check on **Areas** to open it beside the list.
+
+On **Data**, select **Upload** to add a brief file to the project's files.
+
+## What happens
+
+1. You start an area check. It begins as a draft.
+2. You give the assistant the brief. It proposes the planned rooms. You accept that brief.
+3. You bind the design models or a federation.
+4. The assistant proposes how brief rooms match design rooms. You accept that mapping.
+5. You publish the check. The check page then shows aligned rooms and area variance.
+6. While the check stays on, a later model version starts the compare again.
+
+## Use a CSV as the brief
+
+A CSV brief is a planned-room list. It needs these columns: `room_number`, `room_name`, `room_type`,
+`department`, `level`, and `required_count`. If one is missing, the editor shows **Brief columns not
+recognised** and lists what it needs.
+
+Those columns list the rooms, but they hold no areas. To compare areas from the same CSV, give each
+planned room its own row, and also add these columns:
+
+| Column                            | What it holds                                                                                                          |
+| --------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `room_key`                        | A unique ID for each planned room.                                                                                     |
+| `area_min_raw` and `area_max_raw` | The smallest and largest area allowed. A row is left out of the compare unless both are plain numbers, such as `12.5`. |
+| `required_area_raw`               | The target area. A cell can be empty: the brief area is then midway between the two areas.                             |
+
+Use the same unit as the room areas in your models. The check labels areas in m² and does not convert
+them.
+
+The compare fails if one of these columns is missing. If `room_key` is missing or empty, the
+**Data** card also says **Brief has no room keys**.
+
+<Note>An Excel bind is kept, and the editor shows **Cannot show planned rooms**.</Note>
 
 ## Start an area check
 
@@ -84,29 +140,6 @@ The model limit depends on how you bind the design:
   Bind the design on the editor. The chat can still ask you to bind a design rooms table. Use **Bind
   a design source** instead.
 </Note>
-
-### Use a CSV as the brief
-
-A CSV brief is a planned-room list. It needs these columns: `room_number`, `room_name`, `room_type`,
-`department`, `level`, and `required_count`. If one is missing, the editor shows **Brief columns not
-recognised** and lists what it needs.
-
-Those columns list the rooms, but they hold no areas. To compare areas from the same CSV, give each
-planned room its own row, and also add these columns:
-
-| Column                            | What it holds                                                                                                          |
-| --------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| `room_key`                        | A unique ID for each planned room.                                                                                     |
-| `area_min_raw` and `area_max_raw` | The smallest and largest area allowed. A row is left out of the compare unless both are plain numbers, such as `12.5`. |
-| `required_area_raw`               | The target area. A cell can be empty: the brief area is then midway between the two areas.                             |
-
-Use the same unit as the room areas in your models. The check labels areas in m² and does not convert
-them.
-
-The compare fails if one of these columns is missing. If `room_key` is missing or empty, the
-**Data** card also says **Brief has no room keys**.
-
-<Note>An Excel bind is kept, and the editor shows **Cannot show planned rooms**.</Note>
 
 ### Follow changes and match rooms
 
@@ -234,8 +267,12 @@ you publish that area check.
 ## FAQ
 
 <AccordionGroup>
-  <Accordion title="What if Mapping review says the page is out of date">
+  <Accordion title="What if Mapping review says the page is out of date?">
     The line is **Page out of date. Reload to see the latest draft.** Select **Reload page**, then
     Accept or Dismiss. Those buttons stay unavailable until the page reloads.
+  </Accordion>
+  <Accordion title="What if a brief room has no matching design room?">
+    That brief room stays unmatched. The compare can still finish. **Findings** and **Needs a look**
+    show rooms that are unassessed or in deviation.
   </Accordion>
 </AccordionGroup>

@@ -5,9 +5,10 @@ description: Give an area check the brief and the design, accept the room mappin
 tag: 'Next'
 ---
 
-An area check compares the rooms in the design with a client area brief. When it finishes, you can
-see which planned rooms align, which areas are short or over the brief, and which brief rooms the
-design is missing.
+An area check compares the rooms in the design with a client area brief. The brief can list rooms,
+say how many rooms of each use are needed, or give each department a total area. When the check
+finishes, you can see which planned rooms align, which areas are short or over the brief, and which
+brief rooms the design is missing.
 
 You give the assistant the brief, bind the design models or a federation, accept the brief and the
 room mapping, then publish. Publish turns a runnable check on. While it stays on, it compares again
@@ -34,15 +35,14 @@ When the compare finishes, you can:
 - Leave the check on so a later model version starts the compare again.
 
 Property rules stay on a [Check](/checks/make-a-check). Equipment counts stay on an
-[equipment check](/requirements/equipment-checks). Clashes stay on **Clash**. The check labels
-areas in m² and does not convert them.
+[equipment check](/requirements/equipment-checks). Clashes stay on **Clash**.
 
 ## What you need
 
 - **Requirements** in the project sidebar, and the **Editor** or **Owner** role to start the check.
 - At least one model version. With no version, **Overview** sends you to **Data**.
-- A brief that lists the planned rooms. That can be a note in chat, or a file in the project's
-  files. A CSV brief needs the columns in [Use a CSV as the brief](#use-a-csv-as-the-brief).
+- A brief that states rooms and their areas, room counts, or department allowances. That can be a
+  note in chat, or a PDF, CSV, or Excel file in the project's files.
 - Design models, or a federation, that contain rooms. Area compare uses the room areas in those
   models.
 - The assistant, for the full path. Without it, **New area check** still starts a draft, then the
@@ -53,17 +53,61 @@ On **Data**, select **Upload** to add a brief file to the project's files.
 ## What happens
 
 1. You start an area check. It begins as a draft.
-2. You give the assistant the brief. It proposes the planned rooms. You accept that brief.
+2. You give the assistant the brief. It proposes the rooms, counts, and department allowances it
+   found. You check them and accept that brief.
 3. You bind the design models or a federation.
-4. The assistant proposes how brief rooms match design rooms. You accept that mapping.
+4. When the brief names rooms, the assistant proposes how they match design rooms. You accept that
+   mapping.
 5. You publish the check. The check page then shows aligned rooms and area variance.
 6. While the check stays on, a later model version starts the compare again.
 
+## What the brief can state
+
+A brief needs at least one of these. It does not need a list of rooms.
+
+| The brief states      | For example                          | Compared with                                     |
+| --------------------- | ------------------------------------ | ------------------------------------------------- |
+| Rooms                 | Room 101, Café, 56.7 to 62.7 m²      | The design room you match it to                   |
+| Room counts           | 14 rooms with the use Live/Work Unit | The number of design rooms with that use          |
+| Department allowances | 650 to 700 m² in total for Workplace | The total area of design rooms in that department |
+
+Counts and allowances are matched by name and need no room mapping. Write the use or department as
+it is written in the model.
+
+### How the assistant reads a file
+
+The assistant looks for the pages that state areas, counts, or allowances. If it can use a table in
+the PDF, CSV, or Excel file, it copies the rows from that table. If there is no table it can use, it
+types the figures from the text and should say so in the chat.
+
+<Note>
+  **Brief review** does not mark which figures were copied and which were typed. Read the
+  assistant's reply, and check the figures against your file before you accept them.
+</Note>
+
+A copy takes tables only. The assistant should name anything it found outside those tables. You can
+add missing counts and allowances after you accept. A new proposal replaces the one that is waiting.
+
+### Area units
+
+A brief has one area unit, m² or ft², or none stated. **Brief review** says which.
+
+- **Unit stated:** model areas are converted to the brief's unit, and the results show that unit. A
+  room stays unassessed when its area in the model has no known unit.
+- **No unit stated:** the areas are compared as plain numbers, and the check page shows no unit.
+
+<Warning>
+  If the brief is in ft² and the model is in m², a brief with no stated unit gives wrong results.
+  When **Brief review** says **Area unit is not stated.**, tell the assistant which unit the brief
+  uses, ask for a new proposal, and check that line again.
+</Warning>
+
 ## Use a CSV as the brief
 
-A CSV brief is a planned-room list. It needs these columns: `room_number`, `room_name`, `room_type`,
-`department`, `level`, and `required_count`. If one is missing, the editor shows **Brief columns not
-recognised** and lists what it needs.
+The assistant can copy rows from a CSV with any column names. To use the CSV itself as the brief,
+with no proposal to review, set it out as a planned-room list with these columns: `room_number`,
+`room_name`, `room_type`, `department`, `level`, and `required_count`. If one is missing, the editor
+shows **Brief columns not recognised** and lists what it needs.
 
 Those columns list the rooms, but they hold no areas. To compare areas from the same CSV, give each
 planned room its own row, and also add these columns:
@@ -74,13 +118,16 @@ planned room its own row, and also add these columns:
 | `area_min_raw` and `area_max_raw` | The smallest and largest area allowed. A row is left out of the compare unless both are plain numbers, such as `12.5`. |
 | `required_area_raw`               | The target area. A cell can be empty: the brief area is then midway between the two areas.                             |
 
-Use the same unit as the room areas in your models. The check labels areas in m² and does not convert
-them.
+Use the same unit as the room areas in your models. A CSV used this way has no stated unit, so its
+areas are compared as plain numbers.
 
 The compare fails if one of these columns is missing. If `room_key` is missing or empty, the
 **Data** card also says **Brief has no room keys**.
 
-<Note>An Excel bind is kept, and the editor shows **Cannot show planned rooms**.</Note>
+<Note>
+  An Excel bind is kept, and the editor shows **Cannot show planned rooms**. To see the rooms, ask
+  the assistant to copy them from the Excel file and propose them instead.
+</Note>
 
 ## Start an area check
 
@@ -112,10 +159,39 @@ also starts the check.
 
 ## Bind the brief and the design
 
-Give the assistant the brief, such as a note or a file in the project. It proposes planned rooms.
-On **Brief review**, edit a room, its use, its department, or its area, then select **Accept**.
-**Dismiss** drops that proposal. After you accept, you can still edit the brief and select **Save
-brief**.
+Give the assistant the brief, such as a note or a file in the project, and ask it to propose the
+brief. The proposal waits on **Brief review**. Only a person can accept it.
+
+<Steps>
+  <Step title="Read the reply in chat">
+    Look for the rows the assistant could not use, and anything it left out. You should see the same
+    file name in the reply and on **Brief review**.
+  </Step>
+  <Step title="Check the area unit">
+    Read the line under **Brief review**. You should see **Areas are in m².** or **Areas are in
+    ft².** Any other line is covered in [Area units](#area-units).
+  </Step>
+  <Step title="Check the figures against the source">
+    Select the file name to open the file. In a PDF brief, select the page beside a figure, such as
+    **Page 4**, to open that page. You should see the same figure there.
+  </Step>
+  <Step title="Accept the brief">
+    Edit a room, its use, its department, or its area, then select **Accept**. **Dismiss** drops the
+    proposal. You should see the accepted figures under **Brief**.
+  </Step>
+</Steps>
+
+<Frame>
+  <img
+    src="/images/requirements/area-checks/editor-brief-review.png"
+    alt="Brief review in a draft area check. It says 5 proposed rooms and Areas are in m², and names the source file sample-area-brief.pdf above Dismiss and Accept. Five rooms are listed with Use, Department, Minimum area, and Maximum area. Counts lists 4 Studio Unit and 14 Live/Work Unit, compared with room types. Allowances lists Food and beverage, Workplace, and Residential, compared with departments."
+  />
+</Frame>
+
+Counts and allowances cannot be edited on **Brief review**. After you accept, change them under
+**Brief**, or select **Add count** or **Add allowance**, then select **Save brief**.
+
+### Bind the design
 
 Bind the design on the editor. Select **Bind a design source**, choose **Models** or
 **Federation**, then **Save**. A bound source shows **Change the design source**.
@@ -127,13 +203,6 @@ The model limit depends on how you bind the design:
 | **Models** in **Bind a design source**     | 150, the most a compare reads   |
 | **Federation** in **Bind a design source** | 50, the most a federation holds |
 | Models named in chat                       | 100                             |
-
-<Frame>
-  <img
-    src="/images/requirements/area-checks/editor-brief-review.png"
-    alt="Area check editor beside the chat Edit this area check. The editor says This area check has no design source, above Bind a design source. Brief review lists 9 proposed rooms with Room, Use, Department, Minimum area, and Maximum area, and has Dismiss and Accept."
-  />
-</Frame>
 
 <Note>
   Bind the design on the editor. The chat can still ask you to bind a design rooms table. Use **Bind
@@ -203,7 +272,7 @@ that mapping.
 <Frame>
   <img
     src="/images/requirements/area-checks/check-variance.png"
-    alt="Snowdon Towers area check v3, Succeeded, at 94%, with a sparkline and 51 of 54 rooms aligned. Rooms is 54, Brief area is 57,085 m², and Current area is 56,377.89 m². Variance lists Departments, Uses, and Counts. The model is coloured by On brief, Shortfall, and Surplus."
+    alt="Snowdon Towers area check v3, Succeeded, at 94%, with a sparkline and 51 of 54 rooms aligned. Rooms is 54, Brief area is 57,085, and Current area is 56,377.89, with no unit shown. Variance lists Departments, Uses, and Counts. Beside them is the model, under a key for On brief, Shortfall, and Surplus. Most of the rooms in view are green, for On brief."
   />
 </Frame>
 
@@ -216,6 +285,9 @@ also says how much of it is mapped to the brief. The next card has **Variance**,
 **Measured**. Variance by department, use, and count uses the panes **Departments**, **Uses**, and
 **Counts**. The first pane title follows the saved grouping name. **Uses** and **Counts** stay as
 they are.
+
+When the brief has no named rooms, there are no room results. Read its counts and department
+allowances in these panes.
 
 On the variance model, **Colour is each room against its own band.** The key is **On brief**,
 **Shortfall**, and **Surplus**. **Findings** lists each planned room with its observed area. Filter
@@ -249,8 +321,9 @@ That name is saved with the draft and does not add an Areas heading. **8 groupin
 maximum.**
 
 **Area tolerance** applies to a room whose brief gives one area, not a minimum and a maximum. A gap
-within the tolerance counts as aligned. Leave it blank to use the brief's area band exactly. Until a
-brief is accepted, the help says **Accept a brief on Areas before setting a tolerance.**
+within the tolerance counts as aligned. Enter it in m², even when the brief is in ft². If the brief
+states no unit, the number is used as it is. Leave it blank to use the brief's area band exactly.
+Until a brief is accepted, the help says **Accept a brief on Areas before setting a tolerance.**
 
 **Save** writes the draft of that area check. Published group membership and numbers stay until
 you publish that area check.
@@ -258,6 +331,31 @@ you publish that area check.
 ## FAQ
 
 <AccordionGroup>
+  <Accordion title="Why are some figures missing from the proposal?">
+    A room is left out when its number or name is blank, or when its area is not a number, such as
+    **TBC**. A count is left out when it is not a whole number above zero. Correct the file, then
+    ask the assistant to propose the brief again.
+  </Accordion>
+  <Accordion title="What if the assistant cannot copy my table?">
+    One copy holds up to 2,000 rooms, counts, and allowances together, and each room number can
+    appear once. Past either limit nothing is copied, and a proposal that is already waiting stays
+    as it is. Remove the repeated rooms or shorten the list, then ask again.
+  </Accordion>
+  <Accordion title="What happens when someone uploads a newer version of the brief?">
+    For a CSV or Excel file, or a PDF whose tables Speckle recognised, **Brief review** and the
+    accepted brief say that the file has a newer version. Your figures and results do not change.
+    Ask the assistant to read the new version, then accept the new proposal. Other PDFs show no
+    message, so check the file yourself.
+  </Accordion>
+  <Accordion title="Why does a figure have no page link?">
+    Page links open PDF pages only. A figure from a CSV or Excel file has none, and neither does a
+    figure whose page was not recorded. **Source file not available** means the file was deleted or
+    you cannot open it.
+  </Accordion>
+  <Accordion title="What does Kept, not compared mean?">
+    The brief keeps the figure, but the check does not use it. Counts are compared by use, and
+    allowances by department. A count for a department, or an allowance for a use, is kept only.
+  </Accordion>
   <Accordion title="What if Mapping review says the page is out of date?">
     The line is **Page out of date. Reload to see the latest draft.** Select **Reload page**, then
     Accept or Dismiss. Those buttons stay unavailable until the page reloads.

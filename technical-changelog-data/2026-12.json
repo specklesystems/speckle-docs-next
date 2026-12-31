@@ -436,7 +436,7 @@
       "kind": "feature",
       "area": "Web app",
       "component": "Reports",
-      "text": "An [alert](/alerts/hear-when-a-run-needs-you) email has a one-click unsubscribe, checked again when it is sent. Queued alert emails stop after 4 in an hour or 15 in a day for that person. The in-app notification still arrives.",
+      "text": "An [alert](/alerts/hear-when-a-run-needs-you) email has a one-click unsubscribe that mutes only that alert, and your notification settings list the alerts you muted. After 4 alert emails in an hour or 15 in a day, the rest arrive in an hourly summary. The in-app notification still arrives.",
       "date": "2026-12-17"
     },
     {
@@ -1275,6 +1275,204 @@
       "component": "Reports",
       "text": "You can add a Library block to a [report](/reports/make-a-report).",
       "date": "2026-12-18"
+    },
+    {
+      "sourceHash": "b8267f66d51ed21dc688776a3ad59c30b9e712ba21ac7d7de39e2208ddd193e0",
+      "status": "landed",
+      "kind": "feature",
+      "area": "Web app",
+      "component": "AI Chat",
+      "text": "Where your workspace has Clash, you can ask for a clash check in any project chat, not only one started from Clash.",
+      "date": "2026-12-18"
+    },
+    {
+      "sourceHash": "94ed8e46f69b8c88ebd879c6a55cc64ece10e6d999e04b70b89f2b79e03f0cbe",
+      "status": "available",
+      "kind": "feature",
+      "area": "Web app",
+      "component": "Data Validation",
+      "text": "You can export a model's check result as a [BCF file](/checks/share-check-results#export-bcf).",
+      "date": "2026-12-18"
+    },
+    {
+      "sourceHash": "16b29dd8395b34e165e0ad84da65daa83daf480ab5ac3fe5997dc3c2ce602cc5",
+      "status": "available",
+      "kind": "feature",
+      "area": "Web app",
+      "component": "Data Validation",
+      "text": "Where your workspace has the Library, you can add a whole check set to a project, and pick the model for each check.",
+      "date": "2026-12-18"
+    },
+    {
+      "sourceHash": "239e059b98569f847a952aa276017925a2efe77df2da221149ce08b293775fa2",
+      "status": "available",
+      "kind": "improvement",
+      "area": "Web app",
+      "component": "Projects, Models and Versions",
+      "text": "Pages open faster on a first visit, because the 3D viewer downloads only when a page needs it.",
+      "date": "2026-12-18"
+    },
+    {
+      "sourceHash": "4e699fdf3fe464e400201543fb5f3de88c7268a35013ad7acb3c4c192af0cc99",
+      "status": "available",
+      "kind": "fix",
+      "area": "Web app",
+      "component": "Projects, Models and Versions",
+      "text": "A search or filter on Data leaves Recent or Trash, so the page no longer says Trash above live files.",
+      "date": "2026-12-18"
+    },
+    {
+      "sourceHash": "fea65e20e40743bb372e3ecb0b40a2f758df429d0e9871a7751929e8e453a744",
+      "status": "available",
+      "kind": "fix",
+      "area": "Web app",
+      "component": "Projects, Models and Versions",
+      "text": "The workspace menu in the page path lists only workspace pages, and no longer starts a new agent.",
+      "date": "2026-12-18"
+    },
+    {
+      "sourceHash": "471532633e03f68960eaceea198f0b6a019bb48f4cf68a34347d4a1838f174e4",
+      "status": "landed",
+      "kind": "improvement",
+      "area": "Web app",
+      "component": "Workflows",
+      "text": "The Programme section is now called Requirements, in the sidebar, in reports and in the chat.",
+      "date": "2026-12-18"
+    },
+    {
+      "sourceHash": "19a0d95aac45eea02a42dba570961260a3fa9d12b767f7dfc6eba0219af78dcd",
+      "status": "available",
+      "kind": "improvement",
+      "area": "Web app",
+      "component": "AI Chat",
+      "text": "When a widget in a chat answer cannot show a federation, the answer names the widgets that can.",
+      "date": "2026-12-17"
+    },
+    {
+      "sourceHash": "6d4fdb7971e5d1550b46fcf9a521bd0eb457914c77bbeefd9e6eac2bc060ecf2",
+      "status": "available",
+      "kind": "fix",
+      "area": "Web app",
+      "component": "AI Chat",
+      "text": "Project chat says when you do not have access, instead of asking you to reconnect.",
+      "date": "2026-12-17"
+    },
+    {
+      "sourceHash": "ab19aecd92aa488b1f8eb3b2839c37b36ae73fd3c42f6f8d69eb34d2428d32c5",
+      "status": "available",
+      "kind": "removed",
+      "area": "Web app",
+      "component": "Issues and Markups",
+      "text": "The project Issues and Alerts pages are gone. An issue link opens the issue in the viewer, and an alert link opens the alerts of the report, check or transform it watches.",
+      "date": "2026-12-17"
+    },
+    {
+      "sourceHash": "e9bc2bafbd881760d865c0407dbc8ad3118c877e6fe41032f8a6fed826724aea",
+      "status": "landed",
+      "kind": "feature",
+      "area": "Web app",
+      "component": "Projects, Models and Versions",
+      "text": "Where your workspace has the Rust Revit drawings extractor, each schedule in a Revit file appears as an Excel file under that file, beside its drawings.",
+      "date": "2026-12-17"
+    },
+    {
+      "sourceHash": "212270899a9fd7491fdb26444d96637042013daf1129b21dfb0adad2f8ac6b7c",
+      "status": "available",
+      "kind": "improvement",
+      "area": "Web app",
+      "component": "Projects, Models and Versions",
+      "text": "The Drawings card on a model's page scrolls a long list, so the cards below it stay in reach.",
+      "date": "2026-12-17"
+    },
+    {
+      "sourceHash": "927b6b8bf93127c9d67acf1bb8495c8c3d8a200ea2ad70510006ff7aecddc47d",
+      "status": "available",
+      "kind": "improvement",
+      "area": "Web app",
+      "component": "Projects, Models and Versions",
+      "text": "Drawings from a Revit file in an EU project appear sooner after their run finishes.",
+      "date": "2026-12-17"
+    },
+    {
+      "sourceHash": "e0d3ce69361e3557676b214ec1513834d17f29bcadc39df74e98d018a504aca0",
+      "status": "available",
+      "kind": "improvement",
+      "area": "Web app",
+      "component": "Projects, Models and Versions",
+      "text": "Uploads to an EU project finish sooner.",
+      "date": "2026-12-17"
+    },
+    {
+      "sourceHash": "52c819f0398dbe6864fa4afdec33be85e051cdf7c6b6d65925d330d0b87e5126",
+      "status": "available",
+      "kind": "improvement",
+      "area": "Web app",
+      "component": "Projects, Models and Versions",
+      "text": "Drawings have the same icon across the app.",
+      "date": "2026-12-17"
+    },
+    {
+      "sourceHash": "3ba24745b0beffcb5980aaeaf7db9419a6803b2345f820bf9feb27af7948b2e1",
+      "status": "available",
+      "kind": "feature",
+      "area": "Web app",
+      "component": "Reports",
+      "text": "Where your workspace has the Library, an admin can publish a report block into it, and a project owner can ask for one to be published.",
+      "date": "2026-12-17"
+    },
+    {
+      "sourceHash": "a6fe61550147d3875ef74281cb9e82b61cd13eda4f84405d9b56557404c1178b",
+      "status": "available",
+      "kind": "fix",
+      "area": "Web app",
+      "component": "Workflows",
+      "text": "A Speckle update no longer fails the workflow runs in progress.",
+      "date": "2026-12-17"
+    },
+    {
+      "sourceHash": "f56d9c28e491d2669afc276a4827461379e18768fd7f6e6f664925a09666673f",
+      "status": "available",
+      "kind": "fix",
+      "area": "Web app",
+      "component": "Model Viewer",
+      "text": "Hovering or picking an element on a drawing fills its whole shape, not only its outline.",
+      "date": "2026-12-25"
+    },
+    {
+      "sourceHash": "19584152af21086b3d2aa7630bca6ecf7323ddd19d160baba4e0902c702f8f77",
+      "status": "available",
+      "kind": "fix",
+      "area": "Web app",
+      "component": "Model Viewer",
+      "text": "A model loads in the viewer when its file name contains a quotation mark.",
+      "date": "2026-12-25"
+    },
+    {
+      "sourceHash": "e3f944f79f59b6535a447e530594bd0857a39f0d37af125f4f816a83f72222f6",
+      "status": "landed",
+      "kind": "feature",
+      "area": "Web app",
+      "component": "Projects, Models and Versions",
+      "text": "Where your workspace has it, you can [download a model as IFC](/workspaces/download-ifc). Revit elements get an IFC class and location, and lines, text and points are included.",
+      "date": "2026-12-25"
+    },
+    {
+      "sourceHash": "3c38711346e04839ae974d663785867d6156081b5bae7ff4382970d1da20c36e",
+      "status": "landed",
+      "kind": "feature",
+      "area": "Web app",
+      "component": "Projects, Models and Versions",
+      "text": "Where your workspace has the Rust Revit drawings extractor, a drawing page shows its sheet's revision and View/Sheet Sets, and you can narrow the drawings to one set.",
+      "date": "2026-12-24"
+    },
+    {
+      "sourceHash": "569eeb9ef302ac304cb9d00ea7b43f595ed38ddcd6d462cf7a7d0435ce0eee64",
+      "status": "available",
+      "kind": "feature",
+      "area": "Web app",
+      "component": "Projects, Models and Versions",
+      "text": "You can filter Data by a file's attributes.",
+      "date": "2026-12-24"
     }
   ]
 }

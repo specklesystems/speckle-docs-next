@@ -1372,7 +1372,7 @@
       "kind": "feature",
       "area": "Web app",
       "component": "Projects, Models and Versions",
-      "text": "Where your workspace has the Rust Revit drawings extractor, each schedule in a Revit file appears as an Excel file under that file, beside its drawings.",
+      "text": "Where Speckle has turned it on for your workspace, each schedule in a Revit file appears as an Excel file under that file, beside its drawings.",
       "date": "2026-12-17"
     },
     {
@@ -1462,7 +1462,7 @@
       "kind": "feature",
       "area": "Web app",
       "component": "Projects, Models and Versions",
-      "text": "Where your workspace has the Rust Revit drawings extractor, a drawing page shows its sheet's revision and View/Sheet Sets, and you can narrow the drawings to one set.",
+      "text": "Where Speckle has turned it on for your workspace, a drawing page shows its sheet's revision and View/Sheet Sets, and you can narrow the drawings to one set.",
       "date": "2026-12-24"
     },
     {

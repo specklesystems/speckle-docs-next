@@ -1336,7 +1336,7 @@
       "kind": "improvement",
       "area": "Web app",
       "component": "Workflows",
-      "text": "The Programme section is now called Requirements, in the sidebar, in reports and in the chat.",
+      "text": "Where your workspace has the Programme section, it is now called Requirements, in the sidebar, in reports and in the chat.",
       "date": "2026-12-18"
     },
     {
@@ -1363,7 +1363,7 @@
       "kind": "removed",
       "area": "Web app",
       "component": "Issues and Markups",
-      "text": "The project Issues and Alerts pages are gone. An issue link opens the issue in the viewer, and an alert link opens the alerts of the report, check or transform it watches.",
+      "text": "The project Issues and Alerts pages are gone. An issue link opens the issue in the viewer. A new alert link opens the alerts of the report, check or transform it watches, and a link in an older message opens Reports.",
       "date": "2026-12-17"
     },
     {

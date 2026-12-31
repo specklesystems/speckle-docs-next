@@ -5,7 +5,7 @@ description: Add an alert so a report, a check, or a transform messages you when
 tag: 'Next'
 ---
 
-An alert messages the people you name when a run matches a rule. You then see it in three places only: **Needs you** on **Overview**, the Alerts page, and **Notifications**.
+An alert messages the people you name when a run matches a rule. In Speckle, you then see it in two places: **Needs you** on **Overview**, and **Notifications**.
 
 Make the [report](/reports/make-a-report), [check](/checks/make-a-check), or [transform](/transforms/make-a-transform) first.
 
@@ -92,20 +92,34 @@ The card and the form both show the word you pick.
 
 {/* IMAGE_PLACEHOLDER: Project Overview — Needs you with Warning and Error alerts, and the folded count of alerts for your info. */}
 
-{/* IMAGE_PLACEHOLDER: Notifications bell — an alert row — and the Alerts page it opens, titled Alerts, with Needs you. The sidebar has no Alerts row. */}
+{/* IMAGE_PLACEHOLDER: Notifications bell — an alert row — and the list titled Alerts that it opens on the report, check, or transform. */}
 
 On **Overview**, **Warning** and **Error** show under **Needs you**. **Info** is folded there. The fold reads the count, then **for your info**. Open it to read those alerts.
 
-**Info**, **Warning**, and **Error** all show under **Needs you** on the Alerts page, and in **Notifications**.
+Every severity shows in **Notifications**.
 
-**Alerts** is not in the sidebar. Open **Notifications** and select the row. The title says the alert triggered in the project, and the row opens the Alerts page. On the message, **View alert** and **Manage alerts** open that page too.
+A project has no page for all its alerts. Each report, check, and transform has its own list. Open **Notifications** and select the row. The title says the alert triggered in the project, and you should see the list titled **Alerts** for that report, check, or transform. In the email, **Manage alerts** opens that list too.
 
-The Alerts page lists every alert under **Checks**, **Transforms**, **Reports**, and **Off**. **Off** reads **Not checking runs**.
+The list shows the rule, the people it notifies, and the last check of each alert. An alert that is turned off is marked **Off**.
 
-When nothing needs you, **Overview** says **All clear** and **Nothing needs you in this project right now.** The Alerts page says **Nothing needs you**.
+When nothing needs you, **Overview** says **All clear** and **Nothing needs you in this project right now.**
 
-A failed run is marked **Failed**. When an alert cannot read that failed run, the Alerts page shows **Can't check**.
+A failed run is marked **Failed**. When an alert cannot read that failed run, the alert's own page says **Can't check**.
 
 <Note>
   On a report, a skipped run shows **Skipped** and why it did not run. The mark is not a pass.
+</Note>
+
+## Mute the emails from one alert
+
+You can stop the emails from one alert and keep the others. This changes only your own emails, and the alert still shows in Speckle.
+
+- In the email, select **Mute this alert**, then confirm it in your notification settings. The unsubscribe button in your mail app mutes that alert too.
+- In the list titled **Alerts**, open the **…** menu of the alert and select **Mute emails for me**.
+
+To get the emails again, open your **Notifications** settings and expand **Alerts**. Under **Muted alerts**, select **Unmute** next to the alert.
+
+<Note>
+  After 4 alert emails in an hour or 15 in a day, the rest arrive together in an hourly summary.
+  Unsubscribing from a summary stops all your alert emails.
 </Note>

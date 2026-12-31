@@ -12,6 +12,8 @@ The Speckle Next changelog starts here, with changes from 1 December 2026.
 
 - **Feature:** You can pick a [drawing](/drawings/read-a-sheet) from the composer's @ menu and ask about that sheet.
 
+- **Feature:** Where your workspace has Clash, you can ask for a clash check in any project chat, not only one started from Clash.
+
 - **Feature:** Instructions and Skills live in the Library. An admin can open their history, restore an earlier revision, and archive one before deleting it.
 
 - **Feature:** You can choose how hard the assistant thinks, beside the model, for that conversation. The choice stops at Extra high and says what each level is for.
@@ -46,6 +48,8 @@ The Speckle Next changelog starts here, with changes from 1 December 2026.
 
 - **Improvement:** A new conversation uses the reasoning effort you last picked.
 
+- **Improvement:** When a widget in a chat answer cannot show a federation, the answer names the widgets that can.
+
 - **Improvement:** Agents opens a new agent instead of a list, and the sidebar groups agents by day.
 
 - **Improvement:** You can send a message while an attached file is still being read.
@@ -70,6 +74,8 @@ The Speckle Next changelog starts here, with changes from 1 December 2026.
 
 - **Fix:** DeepSeek looks up the model before it finishes a chat turn.
 
+- **Fix:** Project chat says when you do not have access, instead of asking you to reconnect.
+
 - **Fix:** Escape stops the current turn, a chat that failed to open can be retried, and a check card shows the same pass rate as its editor.
 
 - **Fix:** A Windows-1252 text file is read, and a paste too long to send is attached instead.
@@ -92,7 +98,9 @@ The Speckle Next changelog starts here, with changes from 1 December 2026.
 
 - **Feature:** You can add a Library block to a [report](/reports/make-a-report).
 
-- **Feature:** An [alert](/alerts/hear-when-a-run-needs-you) email has a one-click unsubscribe, checked again when it is sent. Queued alert emails stop after 4 in an hour or 15 in a day for that person. The in-app notification still arrives.
+- **Feature:** An [alert](/alerts/hear-when-a-run-needs-you) email has a one-click unsubscribe that mutes only that alert, and your notification settings list the alerts you muted. After 4 alert emails in an hour or 15 in a day, the rest arrive in an hourly summary. The in-app notification still arrives.
+
+- **Feature:** Where your workspace has the Library, an admin can publish a report block into it, and a project owner can ask for one to be published.
 
 - **Feature:** Alerts can measure change over time and escalate; alert severity is Info or Needs attention.
 
@@ -110,7 +118,15 @@ The Speckle Next changelog starts here, with changes from 1 December 2026.
 
 ### Projects, Models and Versions
 
+- **Feature:** Where your workspace has it, you can [download a model as IFC](/workspaces/download-ifc). Revit elements get an IFC class and location, and lines, text and points are included.
+
+- **Feature:** You can filter Data by a file's attributes.
+
+- **Feature:** Where Speckle has turned it on for your workspace, a drawing page shows its sheet's revision and View/Sheet Sets, and you can narrow the drawings to one set.
+
 - **Feature:** The [drawings](/drawings/read-a-sheet) list groups views by type, expands a sheet to the views on it, and a 3D drawing card can open the drawing.
+
+- **Feature:** Where Speckle has turned it on for your workspace, each schedule in a Revit file appears as an Excel file under that file, beside its drawings.
 
 - **Feature:** The workspace sidebar shows Library instead of Documents, and a Documents address opens the Library documents section.
 
@@ -123,6 +139,16 @@ The Speckle Next changelog starts here, with changes from 1 December 2026.
 - **Improvement:** Add data groups Sync from a CDE, Warehouses, Publish from a design app, and Take data out.
 
 - **Improvement:** The sidebar lists Google Drive, SharePoint and Trimble Connect under Data when the project has files from them.
+
+- **Improvement:** Pages open faster on a first visit, because the 3D viewer downloads only when a page needs it.
+
+- **Improvement:** The Drawings card on a model's page scrolls a long list, so the cards below it stay in reach.
+
+- **Improvement:** Drawings have the same icon across the app.
+
+- **Improvement:** Drawings from a Revit file in an EU project appear sooner after their run finishes.
+
+- **Improvement:** Uploads to an EU project finish sooner.
 
 - **Improvement:** Several models dropped on Data upload together, and their progress stays visible when a filter hides their rows.
 
@@ -137,6 +163,10 @@ The Speckle Next changelog starts here, with changes from 1 December 2026.
 - **Fix:** A connector name stays readable in a narrow list.
 
 - **Fix:** Download is offered for a synced or mirrored version.
+
+- **Fix:** A search or filter on Data leaves Recent or Trash, so the page no longer says Trash above live files.
+
+- **Fix:** The workspace menu in the page path lists only workspace pages, and no longer starts a new agent.
 
 - **Fix:** The Revit link check stays on screen while a cloud model is read, and you can skip it.
 
@@ -196,6 +226,10 @@ The Speckle Next changelog starts here, with changes from 1 December 2026.
 
 - **Improvement:** The viewer shows a ring on the point an orbit turns around.
 
+- **Fix:** A model loads in the viewer when its file name contains a quotation mark.
+
+- **Fix:** Hovering or picking an element on a drawing fills its whole shape, not only its outline.
+
 - **Fix:** If Snow fails to start, the saved Snow choice is kept for the next visit.
 
 - **Fix:** Saving a drawing keeps labels other people added, and a filter shows every match.
@@ -209,6 +243,8 @@ The Speckle Next changelog starts here, with changes from 1 December 2026.
 ### Issues and Markups
 
 - **Feature:** You can raise an issue from the current selection in the 3D viewer by right-clicking.
+
+- **Removal:** The project Issues and Alerts pages are gone. An issue link opens the issue in the viewer. A new alert link opens the alerts of the report, check or transform it watches, and a link in an older message opens Reports.
 
 ### Presentations and Sharing
 
@@ -228,7 +264,11 @@ The Speckle Next changelog starts here, with changes from 1 December 2026.
 
 - **Feature:** A [check](/checks/make-a-check) rule can group conditions with and, or and not.
 
+- **Feature:** Where your workspace has the Library, you can add a whole check set to a project, and pick the model for each check.
+
 - **Feature:** In the Library, Data standards shows check sets, checks and rules side by side.
+
+- **Feature:** You can export a model's check result as a [BCF file](/checks/share-check-results#export-bcf).
 
 - **Feature:** A [check](/checks/read-check-results) that did not judge every model reads Partial, its card says how many models have a result, a share link is created only when that result is whole for you, and an alert on that run is not a pass.
 
@@ -272,9 +312,13 @@ The Speckle Next changelog starts here, with changes from 1 December 2026.
 
 - **Improvement:** An area check or equipment check tool says it is not that kind of check, without an internal name.
 
+- **Improvement:** Where your workspace has the Programme section, it is now called Requirements, in the sidebar, in reports and in the chat.
+
 - **Improvement:** The assistant says when a workflow run is partial for the person reading it.
 
 - **Fix:** A workflow file downloads instead of opening as a page in the browser.
+
+- **Fix:** A Speckle update no longer fails the workflow runs in progress.
 
 - **Fix:** One model change starts one run of a workflow, even when that change touches several federations.
 

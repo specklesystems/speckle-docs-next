@@ -19,7 +19,7 @@ save. Select **Report** at the top of the zone model's page to open it. The repo
 <Frame caption="The zone report: totals, then a plan of each storey">
   <img
     src="/images/requirements/zones/reports/zone-report.png"
-    alt="Zone report with three cards reading Zones 10, Floor area 7,292.999738 m² and Volume 27,057.065683 m³. Below them, a plan of the storey Parking and a plan of the storey L1 - Block 35, each with its zones in colour and named."
+    alt="Zone report. A line at the top reads 242 gaps, 327.81 m². Floor outside the zones is not counted. Three cards read Zones 10, Floor area 7,293 m² and Volume 27,057.07 m³. Below them, a plan of the storey Parking and a plan of the storey L1 - Block 35, each with its zones in colour and named."
   />
 </Frame>
 
@@ -99,6 +99,11 @@ you pick the models. Those people still see the zones.
 ## FAQ
 
 <AccordionGroup>
+  <Accordion title="Why are elements still in no zone after I filled the gaps?">
+    A gap is floor that zones enclose. Floor outside the zones is not a gap, such as a notch along
+    the outer edge of a building or the ground around it, so a fill leaves it alone. An element that
+    stands only there is **In no zone**. Draw a zone over that floor to count it.
+  </Accordion>
   <Accordion title="Why does the report say none of a model is in a zone?">
     The report says **None of** the model **is in a zone** when the model has elements with a shape
     and every one of them is outside all zones. The model may not share its coordinates with the

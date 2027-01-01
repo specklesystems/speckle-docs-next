@@ -89,7 +89,7 @@ storey you are on, and the panel says how high that storey is. Both have to stay
 <Frame caption="The panel of a selected zone: its heights and the storeys it is on">
   <img
     src="/images/requirements/zones/draw-and-edit-zones/zone-panel.png"
-    alt="Plan of storey L2 with the zone Restaurant selected. Its panel shows the name, the area, the fields Bottom (m) and Top (m), a line saying the heights are above the floor of L2, a Storeys list with L1 - Block 35 and L2 ticked, and a Delete from L2 button."
+    alt="Plan of storey L2 with the zone Restaurant selected. Its panel shows a colour swatch, the name with a pencil beside it, the area, the fields Bottom (m) and Top (m), a line saying the heights are above the floor of L2, a Storeys list with L1 - Block 35 and L2 ticked, and a Delete from L2 button."
   />
 </Frame>
 
@@ -102,8 +102,17 @@ the same for the storey you are on.
 
 ### Rename or recolour a zone
 
-A zone gets its name and colour when it is made. To change either, [ask
-chat](/requirements/zones/ask-in-chat). The panel shows the name and does not change it.
+A zone gets its name and colour when it is made. Change either on the panel of the selected zone.
+
+- **Name:** select the name, type the new name in **Zone name** and press
+  **Enter**. **Esc** brings the old name back. A name holds up to 200 characters and cannot be
+  empty.
+- **Colour:** select the colour swatch beside the name, then one of the colours offered, or pick
+  your own below them.
+
+The name and the colour belong to the whole zone, so they change on every storey the zone is on.
+Each change is one step for **Undo**, and is unsaved until you select **Save**. To rename many zones
+at once, [ask chat](/requirements/zones/ask-in-chat).
 
 ## Find and fill gaps
 
@@ -141,7 +150,7 @@ The line under the plan says what the fill did, such as **Filled 52 gaps on L2, 
 a zone beside them, 2 wider ones are now in Filled gap 1 and Filled gap 2**. A gap that joins a
 zone takes the height that zone has beside it. A **Filled gap** zone runs the height of the storey,
 and carries on in the same zone where one stands directly above or below, so a shaft becomes one
-zone from bottom to top. A **Filled gap** zone is a zone like any other: combine it with a neighbour, or [rename it](#rename-or-recolour-a-zone).
+zone from bottom to top. A **Filled gap** zone is a zone like any other: combine it with a neighbour, or [rename it](#rename-or-recolour-a-zone). A later fill keeps its name and colour.
 
 When you erase or delete floor, the line under the plan says **That floor is now in no zone**.
 Floor at the outer edge of the zones is not a gap, so no figure shows it.

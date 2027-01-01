@@ -41,8 +41,9 @@ rooms it says **This model has no rooms.** and starts empty.
     differs for every room, such as an area, gives a zone for nearly every room.
   </Step>
   <Step title="Read what will be made">
-    The form says how many zones this makes, and what it did with rooms that do not fit: rooms
-    without the property, sloped rooms, and rooms that overlapped.
+    The form says how many zones this makes, how many gaps between the rooms it filled, and what it
+    did with rooms that do not fit: rooms without the property, sloped rooms, and rooms that
+    overlapped.
   </Step>
   <Step title="Create">
     Leave **Also publish the zones as a model** ticked to get a [Speckle
@@ -50,6 +51,13 @@ rooms it says **This model has no rooms.** and starts empty.
     zone model is saved as version 1 and its page opens.
   </Step>
 </Steps>
+
+<Frame caption="The form after the rooms are read: what will be made, before you create it">
+  <img
+    src="/images/requirements/zones/make-a-zone-model/new-zone-model-form.png"
+    alt="New zone model form. Name is Snowdon by department and Model is Snowdon Towers Sample Architectural.rvt. Start from is set to Rooms in the model, 54 rooms. Zones is set to Group rooms by a property, with the property Occupancy, 39 rooms. Below, the form says this makes 20 zones, that 241 gaps the rooms left are filled, and what happened to rooms without the property, sloped rooms and overlapping rooms. Also publish the zones as a model is ticked."
+  />
+</Frame>
 
 ## How zones are made from rooms
 
@@ -61,6 +69,10 @@ rooms it says **This model has no rooms.** and starts empty.
 - **Rooms without the property** go into one zone together when you group by a property. It is
   named **No** and the property, such as **No Occupancy**.
 - **Rooms that cannot be read** are left out, and the form names them.
+- **Gaps between the rooms are filled.** Rooms leave the inside of walls, shafts and columns in no
+  zone. A narrow gap joins the zone beside it, and a wider one between several zones becomes a
+  zone named **Filled gap** with a number. See [Find and fill
+  gaps](/requirements/zones/draw-and-edit-zones#find-and-fill-gaps).
 
 Grouping by a property gives one zone for each value, on every storey where a room has that value.
 
@@ -76,6 +88,11 @@ Grouping by a property gives one zone for each value, on every storey where a ro
   <Accordion title="What if one zone per room makes too many zones?">
     Group the rooms by a property instead, or start empty and draw. A model with more than 1,000
     rooms cannot start with one zone per room.
+  </Accordion>
+  <Accordion title="The form says gaps are not filled. What now?">
+    Filling would take the zone model past 1,000 zones or 25,000 corners. The form says how much
+    floor the rooms leave in gaps. Group the rooms by a property to make fewer, simpler zones, or
+    create the zone model and use **Fill gaps** on its page, one storey at a time.
   </Accordion>
   <Accordion title="The form says the rooms could not be read. What now?">
     It says **The rooms of this model could not be read. You can start with Empty.** Start empty and

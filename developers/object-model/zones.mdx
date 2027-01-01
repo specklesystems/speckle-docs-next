@@ -69,7 +69,7 @@ reshape and a combine that it survives. Use it to match zones across versions, o
 zone = model.object_by_application_id("group-1")
 ```
 
-The id is set when the zone is made and does not say what the zone is now. A zone made from rooms when the zone model was created has an id such as `room-12`, `group-3` or `no-value`. Every other zone has a UUID: one drawn by hand, the new side of a split, and zones that chat made again from the rooms.
+The id is set when the zone is made and does not say what the zone is now. A zone made from rooms when the zone model was created has an id such as `room-12`, `group-3` or `no-value`. A zone made by filling a gap has an id such as `gap-2`. Every other zone has a UUID: one drawn by hand, the new side of a split, and zones that chat made again from the rooms.
 Treat the id as opaque.
 
 The message of each version says which version of the zones it shows, in the form

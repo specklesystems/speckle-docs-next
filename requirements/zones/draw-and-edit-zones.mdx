@@ -79,6 +79,8 @@ Use **Erase area** inside a zone. Draw the outline of the hole and finish it as 
 zone. The line at the bottom of the plan says how much went, such as **Removed 55.55 m² from Zone 1
 on L2**. An outline that crosses the edge of a zone takes a bite out of it instead.
 
+A hole that a zone encloses counts as a [gap](#find-and-fill-gaps). **Fill gaps** on that storey closes it again.
+
 ### Set the height of a zone
 
 Select a zone to open its panel. **Bottom (m)** and **Top (m)** are measured above the floor of the
@@ -103,6 +105,47 @@ the same for the storey you are on.
 A zone gets its name and colour when it is made. To change either, [ask
 chat](/requirements/zones/ask-in-chat). The panel shows the name and does not change it.
 
+## Find and fill gaps
+
+A gap is an area that zones enclose and no zone covers: the thickness of a wall between two zones,
+a shaft, a column, or a hole in a zone. Gaps never stop a save. The page measures them so that you
+can decide whether they should be there.
+
+**Gaps**, above the list of zones, counts the gaps on the storey you are on and in the whole zone
+model, with their area. The plan hatches each gap, and the **Storey** picker says how much floor
+is in gaps on each storey.
+
+<Frame caption="Gaps on a storey: the figure, and each gap hatched on the plan">
+  <img
+    src="/images/requirements/zones/draw-and-edit-zones/gaps.png"
+    alt="Zone model page on storey L2. The Storey picker reads L2, 88.9 m² in gaps. Below it, Gaps reads L2: 52 gaps, 88.9 m², then Zone model: 242 gaps, 327.81 m², then Floor outside the zones is not counted, with a button Fill gaps on L2. On the plan, a hole in the zone Courtyard and strips between other zones are hatched."
+  />
+</Frame>
+
+<Note>
+  Only floor that zones enclose is measured. **Floor outside the zones is not counted**, so **0
+  gaps** does not mean that the whole building is in a zone.
+</Note>
+
+To close the gaps, select **Fill gaps on** and the storey's name. The menu beside it holds **Fill
+gaps on all storeys**. Each fill is one step that **Undo** takes back. Where a gap goes depends on
+its width:
+
+| The gap                                 | Goes to                                                   |
+| --------------------------------------- | --------------------------------------------------------- |
+| Is nowhere 1 m wide, such as a wall     | The zone it shares the longest wall with                  |
+| Is wider and has one zone beside it     | That zone                                                 |
+| Is wider and lies between several zones | A new zone of its own, named **Filled gap** with a number |
+
+The line under the plan says what the fill did, such as **Filled 52 gaps on L2, 88.9 m²: 50 joined
+a zone beside them, 2 wider ones are now in Filled gap 1 and Filled gap 2**. A gap that joins a
+zone takes the height that zone has beside it. A **Filled gap** zone runs the height of the storey,
+and carries on in the same zone where one stands directly above or below, so a shaft becomes one
+zone from bottom to top. A **Filled gap** zone is a zone like any other: combine it with a neighbour, or [rename it](#rename-or-recolour-a-zone).
+
+When you erase or delete floor, the line under the plan says **That floor is now in no zone**.
+Floor at the outer edge of the zones is not a gap, so no figure shows it.
+
 ## Undo a change
 
 **Undo** and **Redo** step through what you did since you opened the page or last saved, up to 200 steps, including a change from chat that you kept. Saving, discarding your changes, restoring a version and leaving the page all end that history. To go further back, open an earlier
@@ -122,6 +165,16 @@ chat](/requirements/zones/ask-in-chat). The panel shows the name and does not ch
     and **Save** is off, with the reason **Keep or discard the proposed change first**. Select
     **Keep** or **Discard** in the bar above the plan, then carry on. See [Ask chat to change
     zones](/requirements/zones/ask-in-chat).
+  </Accordion>
+  <Accordion title="Why are some gaps left after a fill?">
+    A zone model holds 1,000 zones. When it is full, a wider gap that needs a zone of its own is
+    left, and the line under the plan says so. A fill that would take the zone model past its limit
+    of corners changes nothing. Combine zones that touch, then fill again.
+  </Accordion>
+  <Accordion title="Why is the Fill gaps button off?">
+    Hover over it for the reason. You are in the middle of drawing, a change from chat is waiting
+    for **Keep** or **Discard**, you are looking at a saved version, or the zone model is being
+    saved.
   </Accordion>
   <Accordion title="Can I move a whole zone, or copy one?">
     No tool moves or copies a zone. Drag its corners and edges, or draw it again. To have the same

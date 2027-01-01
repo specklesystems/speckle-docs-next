@@ -1,0 +1,89 @@
+---
+title: Read the zones of a zone model from a script
+sidebarTitle: Zones model
+description: What the model published from a zone model holds for each zone, and how to read the names, storeys, areas and volumes with specklepy.
+---
+
+A [zone model](/requirements/zones/overview) can publish its zones as a Speckle model. That model
+is the way to read zones from a script: it holds one object for each zone, and it gets a new
+version each time the zones are saved. This page lists what each object carries.
+
+<Note>
+  The model exists only when the zone model is published. See [Use the zones as a
+  model](/requirements/zones/published-model). It is named after the zone model as it was called
+  then, with `zones` at the end.
+</Note>
+
+## List the zones
+
+This example prints the id, name, storeys, floor area and volume of each zone. It assumes `account`,
+`project_id`, `model_id` and `version_id` are set, as in [Load a
+model](/developers/sdks/python/migrate-to-2026-9#load-a-model). `model_id` is the id of the
+published zones model, which is in the address of its page.
+
+```python lines icon="python"
+from specklepy.api import operations
+
+with operations.receive3(account, project_id, model_id, version_id) as model:
+    zones = [o for o in model.objects if o.get_string("category") == "Zones"]
+
+    for zone in zones:
+        storeys = zone.get_string("Storeys")
+        area = zone.get_double("Area")
+        volume = zone.get_double("Volume")
+        print(zone.application_id, zone.name, storeys, area, volume)
+```
+
+Each line of the output is one zone:
+
+```text
+group-1 Restaurant L1 - Block 35, L2 374.960591 1404.702185
+```
+
+## What each zone holds
+
+Every object in the model is a zone. The model has no collections, levels or other objects.
+
+| Read                               | Gives                                                                     |
+| ---------------------------------- | ------------------------------------------------------------------------- |
+| `zone.name`                        | The zone's name                                                           |
+| `zone.application_id`              | The zone's id in the zone model                                           |
+| `zone.get_string("category")`      | `Zones`, for every zone                                                   |
+| `zone.get_string("Storeys")`       | The names of the storeys the zone is on, separated by a comma and a space |
+| `zone.get_double("Area")`          | Floor area over all its storeys, in m²                                    |
+| `zone.get_double("Volume")`        | Volume, in m³                                                             |
+| `zone.geometries`                  | The zone's volume as geometry, in metres                                  |
+| `zone.geometries[0].material.name` | The zone's colour as a hex code, such as `#3366cc`                        |
+
+`Area` and `Volume` are plain numbers, so read them with `get_double`. They are not objects with a
+`value` and a `units` field.
+
+A zone has one entry in `geometries` for each of its pieces: one for each storey where its outline differs, and one for each separate outline. They all carry the same colour. A zone with the same outline on storeys stacked on each other is one piece. It is listed under one storey, the one that holds most of its height, and its area is counted once.
+
+## Follow a zone between versions
+
+A zone keeps its `application_id` from one version of the model to the next, through a rename, a
+reshape and a combine that it survives. Use it to match zones across versions, or to find one zone:
+
+```python lines icon="python"
+zone = model.object_by_application_id("group-1")
+```
+
+The id is set when the zone is made and does not say what the zone is now. A zone made from rooms when the zone model was created has an id such as `room-12`, `group-3` or `no-value`. Every other zone has a UUID: one drawn by hand, the new side of a split, and zones that chat made again from the rooms.
+Treat the id as opaque.
+
+The message of each version says which version of the zones it shows, in the form
+`<zone model name>, zones version <n>`.
+
+## What the model leaves out
+
+- **The building.** The model holds the zones only. Load the model the zones divide as well to see
+  or read the building.
+- **What stands in each zone.** That is the report [What is in each
+  zone](/requirements/zones/reports#what-is-in-each-zone). Download its **Elements** table to read
+  it from a script.
+- **Unsaved changes.** The model follows saved versions of the zones.
+
+The model is read-only in practice. Changes go into the zone model on the Zones page, and the next
+save publishes them. A version sent to this model from a script is not read back into the zone
+model.

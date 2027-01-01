@@ -244,7 +244,19 @@
           "pages": [
             "requirements/overview",
             "requirements/area-checks",
-            "requirements/equipment-checks"
+            "requirements/equipment-checks",
+            {
+              "group": "Zones",
+              "pages": [
+                "requirements/zones/overview",
+                "requirements/zones/make-a-zone-model",
+                "requirements/zones/draw-and-edit-zones",
+                "requirements/zones/save-and-versions",
+                "requirements/zones/reports",
+                "requirements/zones/published-model",
+                "requirements/zones/ask-in-chat"
+              ]
+            }
           ]
         },
         {

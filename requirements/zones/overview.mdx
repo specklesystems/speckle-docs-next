@@ -1,0 +1,93 @@
+---
+title: Divide a model into named zones
+sidebarTitle: Overview
+description: Draw named zones over one model, storey by storey, then report on them, see what stands in each, and use them as a Speckle model.
+tag: 'Next'
+---
+
+A zone model divides one of a project's models into named zones. Each zone is an outline in plan
+on one or more storeys, with a bottom and a top, so it is a volume you can measure and look inside.
+
+You decide what the zones stand for. One zone model might follow fire compartments, another the
+areas each contractor works in, another the parts of a building handed over at different times. A
+project can hold as many zone models as you need, and each one stays on the model it was made for.
+
+Once the zones are saved, you can:
+
+- Read the floor area and volume of every zone, storey by storey.
+- List the elements of one or more models by the zone they stand in.
+- Open the zones as a Speckle model beside the building.
+- Ask chat to combine, rename, recolour or delete zones, or to make them from the rooms.
+
+<Frame caption="A zone model: the zones of one storey in plan, and all zones in 3D">
+  <img
+    src="/images/requirements/zones/overview/zone-model-page.png"
+    alt="Zone model page for Snowdon by occupancy. On the left, the Storey picker set to L2 and a list of ten zones with a colour and an area each. In the middle, the plan of L2 with zones named Restaurant, Outdoor Public, Residential, No Occupancy, Commercial and Courtyard. On the right, the same zones in 3D over the building. Save, Model, Versions, What is in each zone and Report are at the top."
+  />
+</Frame>
+
+<Note>
+  **Zones** is in the project sidebar under **Requirements** when it is on for your server. It is
+  turned on separately from area and equipment checks, so either can be there without the other.
+</Note>
+
+<Note>
+  On self-hosted Speckle Next, a server administrator turns Zones on. See
+  [Zones](/it-admin/server/deployment/enterprise-license#optional-zones).
+</Note>
+
+## Where to start
+
+| You want to                                        | Read                                                            |
+| -------------------------------------------------- | --------------------------------------------------------------- |
+| Start a zone model, empty or from the rooms        | [Make a zone model](/requirements/zones/make-a-zone-model)      |
+| Draw, reshape, split and combine zones             | [Draw and edit zones](/requirements/zones/draw-and-edit-zones)  |
+| Save, go back to a version, work with other people | [Save and versions](/requirements/zones/save-and-versions)      |
+| Read areas, volumes and what stands in each zone   | [Reports](/requirements/zones/reports)                          |
+| See the zones in 3D with other models              | [Use the zones as a model](/requirements/zones/published-model) |
+| Change zones by asking                             | [Ask chat to change zones](/requirements/zones/ask-in-chat)     |
+
+## Find your zone models
+
+Open a project and select **Requirements**, then **Zones**. The list shows each zone model with the model it divides, its number of zones, and who saved it last and when. Select a row to open the zone model beside the list, where you can work on it as well. Double-click it to open its own page.
+
+Right-click a row for **Open**, **Open in new tab**, **Rename…**, **Duplicate…** and **Delete…**.
+A duplicate starts as **Copy of** the name and is not published as a model. **Delete…** removes the
+zone model, its zones, its saved versions and its report for everyone in the project. It cannot be
+undone. A model the zones were published as stays in the project and is no longer updated.
+
+A row marked **Newer model version** was drawn on an earlier version of its model. See [Move to a
+newer model version](/requirements/zones/save-and-versions#move-to-a-newer-model-version).
+
+## Who can see and change a zone model
+
+What you can do follows your role in the project and your access to the model the zones divide.
+
+| You                                                   | Can                                                   |
+| ----------------------------------------------------- | ----------------------------------------------------- |
+| Can open the project and the model                    | Open the zone model, its versions and its report      |
+| Are an **Editor** or **Owner** and can open the model | Also make, change, save, rename, duplicate and delete |
+| Cannot open the model                                 | Not find the zone model at all, in lists or by link   |
+
+A zone model made from rooms holds the room outlines of its model. That is why someone who cannot
+open the model is not shown the zone model either. A link they follow says **You can't open this
+zone model, or it no longer exists. Ask the person who sent the link.**
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="Why does a name I can't see count as taken?">
+    Names are shared across the project's zone models and reports, including the ones you cannot
+    open. For a name you cannot see, the form says only that the name is used in this project. Pick
+    a different name.
+  </Accordion>
+  <Accordion title="What happens to a zone model when its model is deleted?">
+    The zone model stays, but only people who can open every model in the project still find it. For
+    everyone else it is gone from lists and links.
+  </Accordion>
+  <Accordion title="Can one zone model cover two models?">
+    No. A zone model divides one model and stays on it. To list the elements of other models by
+    zone, add those models to [What is in each
+    zone](/requirements/zones/reports#what-is-in-each-zone).
+  </Accordion>
+</AccordionGroup>

@@ -1,0 +1,98 @@
+---
+title: Make a zone model, empty or from the rooms
+sidebarTitle: Make a zone model
+description: Start a zone model on one model, with no zones, one zone per room, or the rooms grouped by a property.
+tag: 'Next'
+---
+
+A zone model is made for one model in the project and stays on it. You can start with no zones and
+draw them yourself, or let Speckle make the first zones from the rooms in the model. Either way you
+can change every zone afterwards.
+
+You need the **Editor** or **Owner** role in the project, and a model you can open.
+
+## Choose how to start
+
+| Start                         | You get                                                          | Use it when                                              |
+| ----------------------------- | ---------------------------------------------------------------- | -------------------------------------------------------- |
+| **Empty**                     | The model's storeys and no zones                                 | The zones do not follow the rooms, or there are no rooms |
+| **One zone per room**         | A zone for each room, named after it                             | You want to combine and adjust room by room              |
+| **Group rooms by a property** | A zone for each value of one room property, over all its storeys | The rooms already carry what you want to zone by         |
+
+Rooms are Revit rooms and IFC spaces. The form counts the rooms it finds. For a model without
+rooms it says **This model has no rooms.** and starts empty.
+
+## Make the zone model
+
+<Steps>
+  <Step title="Open the form">
+    In the project, select **Requirements**, then **Zones**, then **New**. In a project with no zone
+    model yet, the button reads **New zone model**.
+  </Step>
+  <Step title="Name it and pick the model">
+    Give the zone model a name and choose the model under **Model**. Pick the model of the building.
+    The zones are drawn on its latest version.
+  </Step>
+  <Step title="Choose where the zones come from">
+    Once a model is picked, the form reads its rooms. Under **Start from**, select **Rooms in the
+    model** or **Empty**. For rooms, choose **One zone per room** or **Group rooms by a property**
+    under **Zones**, and pick the **Property**. Each property says how many rooms carry it. Pick one
+    that several rooms share a value of, such as a department or an occupancy. A property that
+    differs for every room, such as an area, gives a zone for nearly every room.
+  </Step>
+  <Step title="Read what will be made">
+    The form says how many zones this makes, and what it did with rooms that do not fit: rooms
+    without the property, sloped rooms, and rooms that overlapped.
+  </Step>
+  <Step title="Create">
+    Leave **Also publish the zones as a model** ticked to get a [Speckle
+    model](/requirements/zones/published-model) of the zones as well, then select **Create**. The
+    zone model is saved as version 1 and its page opens.
+  </Step>
+</Steps>
+
+## How zones are made from rooms
+
+- **Storeys** come from the model's levels, lowest first. When the model has rooms, the storeys are the levels that rooms stand on, and levels less than 2.2 m apart count as one storey. Without rooms, every level is a storey unless it is less than 0.5 m above the one below. A model without levels gets one storey, **Whole model**.
+- **Walls are shared.** Each room takes its half of the wall, so neighbouring zones touch with no
+  gap between them.
+- **Sloped or stepped rooms are flattened** to the height of their storey.
+- **Rooms that overlap are cut back.** The smaller room keeps the space.
+- **Rooms without the property** go into one zone together when you group by a property. It is
+  named **No** and the property, such as **No Occupancy**.
+- **Rooms that cannot be read** are left out, and the form names them.
+
+Grouping by a property gives one zone for each value, on every storey where a room has that value.
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="How large can a zone model be?">
+    A zone model holds up to 1,000 zones on up to 200 storeys, with up to 25,000 corners over all
+    its outlines, and its names and outlines together can take up to 1 MB. A name has at most 200
+    characters. Past a limit, the tools say **Nothing changed: this zone model holds no more zones
+    or corners**, or the page says the zone model is too large to be kept and names the limit.
+  </Accordion>
+  <Accordion title="What if one zone per room makes too many zones?">
+    Group the rooms by a property instead, or start empty and draw. A model with more than 1,000
+    rooms cannot start with one zone per room.
+  </Accordion>
+  <Accordion title="The form says the rooms could not be read. What now?">
+    It says **The rooms of this model could not be read. You can start with Empty.** Start empty and
+    draw the zones, or try again later.
+  </Accordion>
+  <Accordion title="Why is there no model to choose?">
+    The project has no model you can open. The list says **Add a model first**, and **Go to Data**
+    takes you to where models are added.
+  </Accordion>
+  <Accordion title="Can I move a zone model to another model?">
+    No. A zone model stays on the model it was made for. It can move to a [newer version of that
+    model](/requirements/zones/save-and-versions#move-to-a-newer-model-version). For another model,
+    make a new zone model.
+  </Accordion>
+  <Accordion title="Why can I not tick Also publish the zones as a model?">
+    The model would be made in the same folder as the model you picked, and the form says **You
+    can't add models to this folder.** Create the zone model without it, and ask someone who can add
+    models there to publish it later.
+  </Accordion>
+</AccordionGroup>

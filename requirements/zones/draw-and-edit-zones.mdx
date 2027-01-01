@@ -1,0 +1,130 @@
+---
+title: Draw and edit zones in plan
+sidebarTitle: Draw and edit zones
+description: Draw zones on a storey, reshape, split and combine them, cut holes, set heights, and put a zone on other storeys.
+tag: 'Next'
+---
+
+You draw zones in plan, one storey at a time. The page shows the plan of the storey you picked in
+the middle and every zone in 3D on the right. The list on the left names every zone, with its floor area on that storey, or a dash when the zone is not on it.
+
+Nothing you draw is shared until you save. While you have changes, the page says **Unsaved changes,
+only you see them**. See [Save and versions](/requirements/zones/save-and-versions).
+
+You need the **Editor** or **Owner** role in the project to change zones. Other people who can open the zone model can look at it. The drawing tools, **Save** and **Restore** are not shown to them.
+
+## Pick a storey
+
+Choose the storey under **Storey** at the top left. The plan, the list of zones and the areas
+follow it. The storeys come from the model's levels when the zone model is made. A model without
+levels has one storey, **Whole model**.
+
+Scroll to zoom the plan. **Show all zones**, at the bottom right of the plan, fits every zone of
+the storey back into view.
+
+## Draw a zone
+
+<Steps>
+  <Step title="Pick the Draw tool">
+    Select **Draw** in the toolbar, or press **P**. A hint at the bottom of the plan tells you what
+    the next click does.
+  </Step>
+  <Step title="Click each corner">
+    Click the corners of the zone in order. **Backspace** takes back the last corner, and **Esc**
+    cancels the outline.
+  </Step>
+  <Step title="Finish the outline">
+    Press **Enter**, or click the first corner again. The zone appears in the list as **Zone 1**,
+    and a line at the bottom of the plan gives its area, such as **Drew Zone 1 on L2, 293.29 m²**.
+  </Step>
+</Steps>
+
+<Frame caption="Drawing a zone: each click adds a corner">
+  <img
+    src="/images/requirements/zones/draw-and-edit-zones/draw-zone.png"
+    alt="Plan of storey L2 with the Draw tool on. A new outline with four corners is being drawn beside a zone named Courtyard that has a square hole in it. The hint at the bottom reads: Click each corner of the new zone. Enter or a click on the first corner finishes it. Esc cancels."
+  />
+</Frame>
+
+The new zone fills its storey from floor to top. Where its outline covers a zone that is already
+there, the new zone takes that space and the other zone gives it up, so zones never overlap.
+
+## Change a zone
+
+Pick a tool from the toolbar or press its key. The tools are icons: hover over one for its name and key. **Changes apply to** beside the tools sets how far a change reaches: only the storey you are on, or **All storeys of this zone**. It is off while the selected zone is on one storey only.
+
+| Tool           | Key     | What it does                                                                             |
+| -------------- | ------- | ---------------------------------------------------------------------------------------- |
+| **Select**     | **V**   | Click a zone to select it. Drag a corner or an edge to reshape it.                       |
+| **Draw**       | **P**   | Draws a new zone.                                                                        |
+| **Erase area** | **X**   | Draw an outline. Whatever zones lie inside it lose that area.                            |
+| **Split**      | **K**   | Select one zone, then click two points. The zone is cut along the line through them.     |
+| **Combine**    | **J**   | Select two or more zones. The first takes the others, and zones that touched become one. |
+| **Undo**       | **⌘Z**  | Takes back the last change.                                                              |
+| **Redo**       | **⌘⇧Z** | Brings it back.                                                                          |
+
+To select more than one zone, hold **Shift**, **⌘** or **Ctrl** and click each one. **Backspace**
+or **Delete** removes the selected zones from the storey, or from all their storeys when **Changes
+apply to** says so.
+
+When you drag a wall that two zones share, the neighbour follows: your zone takes what its outline
+gained, and the neighbour takes what your zone gave up.
+
+After a split, the larger side keeps the zone's name and the other side becomes a new zone, listed
+straight after it.
+
+### Cut a hole in a zone
+
+Use **Erase area** inside a zone. Draw the outline of the hole and finish it as you would a new
+zone. The line at the bottom of the plan says how much went, such as **Removed 55.55 m² from Zone 1
+on L2**. An outline that crosses the edge of a zone takes a bite out of it instead.
+
+### Set the height of a zone
+
+Select a zone to open its panel. **Bottom (m)** and **Top (m)** are measured above the floor of the
+storey you are on, and the panel says how high that storey is. Both have to stay inside the storey, with the top above the bottom. In a workspace that measures in feet, the panel and the lines under the plan use feet. The list of zones always gives m².
+
+<Frame caption="The panel of a selected zone: its heights and the storeys it is on">
+  <img
+    src="/images/requirements/zones/draw-and-edit-zones/zone-panel.png"
+    alt="Plan of storey L2 with the zone Restaurant selected. Its panel shows the name, the area, the fields Bottom (m) and Top (m), a line saying the heights are above the floor of L2, a Storeys list with L1 - Block 35 and L2 ticked, and a Delete from L2 button."
+  />
+</Frame>
+
+### Put a zone on other storeys
+
+In the zone's panel, tick the storeys under **Storeys**. On a storey it gains, the zone takes the
+outline it has on the nearest storey it was already on, looking below first, and other zones there
+give the space up. Untick a storey to take the zone off it. The last storey stays ticked, because a zone is on at least one storey. **Delete from** the storey's name does
+the same for the storey you are on.
+
+### Rename or recolour a zone
+
+A zone gets its name and colour when it is made. To change either, [ask
+chat](/requirements/zones/ask-in-chat). The panel shows the name and does not change it.
+
+## Undo a change
+
+**Undo** and **Redo** step through what you did since you opened the page or last saved, up to 200 steps, including a change from chat that you kept. Saving, discarding your changes, restoring a version and leaving the page all end that history. To go further back, open an earlier
+[version](/requirements/zones/save-and-versions#go-back-to-an-earlier-version).
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="Why did nothing change when I used a tool?">
+    The line at the bottom of the plan says why. **That outline has no area**, **There is no zone
+    there to erase** and **The line does not cross the zone** mean the clicks missed. **Nothing
+    changed: the outline would cross itself** means the shape you asked for folds over itself. Draw
+    or drag again.
+  </Accordion>
+  <Accordion title="Why have the drawing tools gone?">
+    Chat has proposed a change that is still waiting. Until you decide, the drawing tools are hidden
+    and **Save** is off, with the reason **Keep or discard the proposed change first**. Select
+    **Keep** or **Discard** in the bar above the plan, then carry on. See [Ask chat to change
+    zones](/requirements/zones/ask-in-chat).
+  </Accordion>
+  <Accordion title="Can I move a whole zone, or copy one?">
+    No tool moves or copies a zone. Drag its corners and edges, or draw it again. To have the same
+    outline on another storey, tick that storey in the zone's panel.
+  </Accordion>
+</AccordionGroup>

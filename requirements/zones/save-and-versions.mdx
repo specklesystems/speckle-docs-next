@@ -1,0 +1,135 @@
+---
+title: Save a zone model and go back to a version
+sidebarTitle: Save and versions
+description: Save your zones for everyone, restore an earlier version, work on a zone model with other people, and move it to a newer model version.
+tag: 'Next'
+---
+
+Your changes to a zone model are yours until you save. Saving makes a numbered version that
+everyone who can open the zone model sees, and updates its report. Every version stays, so you can
+look at an earlier one and bring it back.
+
+## Save your changes
+
+While you have changes the page says **Unsaved changes, only you see them**. They are kept for you
+as you work, so you can close the page and carry on later. Other people keep seeing the last saved
+version.
+
+Select **Save** to share them. The page says **Updating the report** while the [zone
+report](/requirements/zones/reports) is made again, or **Updating the report and the model** when
+the zones are also [published as a model](/requirements/zones/published-model). With nothing to save, **Save** is off and its tooltip says **No changes to save.**
+
+To drop your changes instead, open the menu beside the unsaved changes line and select **Discard
+changes…**. The dialog names the version you go back to. Your unsaved changes are lost.
+
+<Note>
+  Renaming a zone model and starting to publish it as a model each save a new version too.
+</Note>
+
+## Fix what a save refuses
+
+A save checks the zones first. When something is wrong, nothing is saved, your changes are kept, and
+a bar above the plan says **Not saved.** with the first problem. **Previous** and **Next** step
+through the problems and show each one on the plan.
+
+| The bar says                                                  | What to do                                                    |
+| ------------------------------------------------------------- | ------------------------------------------------------------- |
+| Two zones **overlap on** a storey                             | Reshape one of them, or erase the shared area from one.       |
+| **The outline of** a zone **crosses itself**                  | Drag the corners so no edge crosses another.                  |
+| **An outline of** a zone **has no area**                      | Delete that part of the zone, or draw it again.               |
+| **The top of** a zone **is not above its bottom**             | Set **Bottom (m)** and **Top (m)** in the zone's panel.       |
+| **The outlines cross each other in too many places to check** | Simplify the outlines, starting with the most detailed zones. |
+
+Zones overlap when they share more than 0.01 m² in plan over more than 10 mm of height. Zones that
+only touch along a wall do not overlap.
+
+## Go back to an earlier version
+
+<Steps>
+  <Step title="Open the version">
+    Select **Versions**, then a version under **Saved versions**. Each one names who saved it and
+    when. The page shows that version and says **Nothing here can be changed.**
+  </Step>
+  <Step title="Restore it">
+    Select **Restore**. The zones of that version become your unsaved changes. If you already had
+    unsaved changes, the page asks first, because restoring replaces them.
+  </Step>
+  <Step title="Save">
+    Select **Save**. The restored zones become the newest version. The versions in between stay in
+    the list.
+  </Step>
+</Steps>
+
+To leave a version without restoring it, select **Back to the latest**, or **Back to mine** when you have unsaved changes.
+
+## Work on a zone model with other people
+
+Several people can change the same zone model. Each person's unsaved changes are their own, and the
+first save wins.
+
+When someone saves while you have unsaved changes, the page tells you who saved and which version,
+with **Look at it** to see theirs. Your changes stay. When you then save, a dialog says they saved
+first and gives you three ways on:
+
+- **Save mine as a copy** makes a new zone model from your changes, under the name you give it. The
+  original stays as it was last saved, and the page moves you to the copy.
+- **Discard mine and open theirs…** drops your changes and shows the saved version.
+- **Cancel** closes the dialog and keeps your changes unsaved.
+
+The two sets of changes are not merged. To bring them together, redraw your part in the saved zone
+model, or theirs in your copy.
+
+## Move to a newer model version
+
+A zone model is drawn on one version of its model. When the model gets a newer version, the list
+marks the zone model **Newer model version** and its page says which version the zones were drawn
+on and which one is newer.
+
+<Steps>
+  <Step title="Preview the newer version">
+    Select **Preview on version** with the newer number. The building changes under the zones. The
+    zones do not move.
+  </Step>
+  <Step title="Check the zones">
+    Go through the storeys and reshape any zone the new building no longer fits. To stop, select
+    **Back to version** with the earlier number.
+  </Step>
+  <Step title="Save">
+    Select **Save**. The zones are now linked to the newer model version. Their shapes stay as you
+    left them.
+  </Step>
+</Steps>
+
+Zones never follow the model on their own. Rooms that moved in the newer version do not move the
+zones that were made from them.
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="What does it mean when a zone model is too large to be kept?">
+    The zone model has passed one of its [limits](/requirements/zones/make-a-zone-model#faq): the
+    number of zones, the number of corners, or its size as a whole. The page names which. Until the
+    zone model fits again, your latest changes are on the open page only, so keep it open. Combine
+    or delete zones, or simplify outlines, then save.
+  </Accordion>
+  <Accordion title="The page says my latest changes could not be kept. What now?">
+    Your unsaved changes did not reach Speckle. They are on the open page only. Keep the page open
+    and select **Try again**.
+  </Accordion>
+  <Accordion title="The report could not be made. Are my zones saved?">
+    Yes. The page says **The report could not be made. Your zones are saved.** Select **Try again**
+    to make the report.
+  </Accordion>
+  <Accordion title="What if the model version my zones were drawn on was deleted?">
+    The zones are shown without the building. When the model has a newer version, select **Preview
+    on version**, check the zones against it, and save. That links the zones to a version that
+    exists. Do this before you rename the zone model or change whether it is published.
+  </Accordion>
+  <Accordion title="Why does the page ask me to reload?">
+    The zone model was saved by a newer release of Speckle than the one your page is running. Reload
+    the page to open it.
+  </Accordion>
+  <Accordion title="Can I delete a version?">
+    No. Versions are removed only when the zone model is deleted.
+  </Accordion>
+</AccordionGroup>

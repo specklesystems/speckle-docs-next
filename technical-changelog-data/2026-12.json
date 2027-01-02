@@ -1514,7 +1514,7 @@
       "kind": "fix",
       "area": "Web app",
       "component": "Data Validation",
-      "text": "A number typed with a comma in a check rule, such as 2,5, is saved as 2.5. Before, the rule could store another number or fail, so check any rule you typed that way.",
+      "text": "A number typed with a comma in a check rule that compares numbers, such as 2,5, is saved as 2.5. Before, the rule could store another number or fail, so check any rule you typed that way.",
       "date": "2026-12-31"
     },
     {
@@ -1820,7 +1820,7 @@
       "kind": "removed",
       "area": "Web app",
       "component": "Projects, Models and Versions",
-      "text": "Download USDZ, and Download IFC where the workspace has it, now need a role on the project. Visitors to a public project see them unavailable, and people with a share link do not see them.",
+      "text": "Download USDZ, and Download IFC where the workspace has it, are now offered only to people with a role on the project. Visitors to a public project see them unavailable, and people with a share link do not see them.",
       "date": "2026-12-27"
     },
     {

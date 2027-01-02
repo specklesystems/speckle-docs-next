@@ -10,6 +10,8 @@ The Speckle Next changelog starts here, with changes from 1 December 2026.
 
 ### AI Chat
 
+- **Feature:** You can ask the project chat to [make a design option](/3d-viewer/make-a-design-option). It publishes a new model that opens on the current design, with the new option in the Design options tab.
+
 - **Feature:** You can pick a [drawing](/drawings/read-a-sheet) from the composer's @ menu and ask about that sheet.
 
 - **Feature:** Where your workspace has Clash, you can ask for a clash check in any project chat, not only one started from Clash.
@@ -46,6 +48,10 @@ The Speckle Next changelog starts here, with changes from 1 December 2026.
 
 - **Feature:** You can keep typing while the project chat works: a message sent mid-answer waits as a card, and Steer hands it to the running answer.
 
+- **Improvement:** In a model or federation viewer, a report made in the chat opens in a new tab, so the 3D view keeps your selection.
+
+- **Improvement:** When the assistant asks for a file and you attach a PDF, it can read that PDF's tables in the same answer.
+
 - **Improvement:** A new conversation uses the reasoning effort you last picked.
 
 - **Improvement:** When a widget in a chat answer cannot show a federation, the answer names the widgets that can.
@@ -71,6 +77,10 @@ The Speckle Next changelog starts here, with changes from 1 December 2026.
 - **Improvement:** Project chat answers say when the data they read was cut off.
 
 - **Improvement:** The new-agent screen no longer asks you to pick Ask, Workflow or Check before you start.
+
+- **Fix:** A rate typed as 1,5 in a table the assistant asks you to fill in is sent as 1.5. It was sent as 15, so check any answer that used a rate typed with a comma.
+
+- **Fix:** The composer's @ menu scrolls as you move through it with the arrow keys.
 
 - **Fix:** DeepSeek looks up the model before it finishes a chat turn.
 
@@ -108,6 +118,10 @@ The Speckle Next changelog starts here, with changes from 1 December 2026.
 
 - **Improvement:** A From Library card names the Library block it takes updates from.
 
+- **Fix:** An alert limit typed as 1,5 is saved as 1.5. It was saved as 15, so check any limit you typed with a comma.
+
+- **Fix:** An alert on a change of exactly its limit follows its rule, so "more than 10%" stays quiet at 10% and "at least 10%" sends. The message gives the limit in full.
+
 - **Fix:** An open report follows its agent's preview, and a new report can start from its page.
 
 - **Fix:** Updating a From Library copy keeps each output on the right name when a revision reuses a suffix.
@@ -117,6 +131,12 @@ The Speckle Next changelog starts here, with changes from 1 December 2026.
 - **Fix:** Mirrored change reports stay off unless that mirror is turned on, and a disabled mirror does not queue emails.
 
 ### Projects, Models and Versions
+
+- **Feature:** Where your workspace has IFC download, an admin can [import a mapping file](/workspaces/ifc-class-mappings#import-a-mapping-file) from Revit or Civil 3D into an IFC class mapping.
+
+- **Feature:** Where your workspace has IFC download, an admin can set up [IFC class mappings](/workspaces/ifc-class-mappings) for Revit categories and CAD layers, and downloads use them.
+
+- **Feature:** Where your workspace has IFC download, you can download a model as a [zipped IFC](/workspaces/download-ifc#choose-standard-or-zipped) (.ifczip).
 
 - **Feature:** Where your workspace has it, you can [download a model as IFC](/workspaces/download-ifc). Revit elements get an IFC class and location, and lines, text and points are included.
 
@@ -133,6 +153,20 @@ The Speckle Next changelog starts here, with changes from 1 December 2026.
 - **Feature:** Dropping a folder on the Data page uploads its files, shows what will be converted, and keeps the folder hierarchy.
 
 - **Feature:** You can download several selected files from Data as one ZIP archive, named by model or project, and drawing PDFs are named by sheet.
+
+- **Improvement:** Counts, file sizes and alert readings are written the way your browser writes numbers, such as 1.234,5 in German.
+
+- **Improvement:** Number boxes, such as those in filters, alerts and project metadata, read a point or a comma as the decimal mark, whatever your browser's language. When 1.250 could mean two numbers, the box asks which one and saves nothing until you choose.
+
+- **Improvement:** A drawing's page path shows its model and folders, and a model whose drawings are still being made no longer looks as if it is converting.
+
+- **Improvement:** The menu on an item in Data, and on a project, report, check or transform, has Open in new tab.
+
+- **Improvement:** Where your workspace has IFC download, a Revit element gets the IFC class set for it in Revit, before one based on its category.
+
+- **Improvement:** Where your workspace has IFC download, the file is smaller, because a repeated shape or point is written once.
+
+- **Improvement:** Where your workspace has IFC download, Civil 3D and Plant 3D parts get an IFC class, such as IfcPipeSegment for a pipe.
 
 - **Improvement:** Drawings and schedules from a run appear one by one, and a failed run keeps the files already published.
 
@@ -156,6 +190,10 @@ The Speckle Next changelog starts here, with changes from 1 December 2026.
 
 - **Improvement:** A filter in column view keeps the columns and lets you pick models across subfolders.
 
+- **Fix:** The preview of a CSV file that ends in empty rows counts only the rows with data.
+
+- **Fix:** Open in 3D is unavailable, with the reason, for a model that has no versions. The sidebar on an error page has working links.
+
 - **Fix:** A file that became a model opens the model page.
 
 - **Fix:** An NWD lists its source models under the file again.
@@ -172,7 +210,11 @@ The Speckle Next changelog starts here, with changes from 1 December 2026.
 
 - **Fix:** A new folder opens as soon as it is created.
 
+- **Removal:** Visitors to a public project and people with a share link no longer see Download USDZ, or Download IFC where the workspace has it.
+
 ### Workspace administration
+
+- **Feature:** You can find a setting by name from the sidebar of the workspace, project, account and server settings.
 
 - **Feature:** A workspace admin can turn on Gemini and DeepSeek for the project chat; both stay off until then.
 
@@ -194,6 +236,8 @@ The Speckle Next changelog starts here, with changes from 1 December 2026.
 
 ### Model Viewer
 
+- **Feature:** You can [adjust a measurement](/3d-viewer/exploration#adjust-or-delete-a-measurement) by dragging its points, and undo a change or a delete.
+
 - **Feature:** A Revit model with [design options](/3d-viewer/design-options) opens on its primary options, and the Design options tab picks others.
 
 - **Feature:** The Health panel shows Revit model counts, including views, sheets and design options.
@@ -214,6 +258,8 @@ The Speckle Next changelog starts here, with changes from 1 December 2026.
 
 - **Feature:** A Revit host model can be opened in 3D without its linked models.
 
+- **Improvement:** Selection, hover and drawing labels, the Elements table and Geometry detail write numbers the way your browser does, with decimals that suit the unit. In Selection, Show exact value gives the stored number.
+
 - **Improvement:** A 3D drawing card shows a stored thumbnail when the drawings run saved one.
 
 - **Improvement:** A snowflake in the 3D view turns Snow on or off for this visit.
@@ -225,6 +271,18 @@ The Speckle Next changelog starts here, with changes from 1 December 2026.
 - **Improvement:** On phones and tablets you can measure by touch, and menus open full screen.
 
 - **Improvement:** The viewer shows a ring on the point an orbit turns around.
+
+- **Fix:** A filter reads 1,5 as 1.5. It matched on 15, so check any saved filter you typed with a comma.
+
+- **Fix:** The view cube and loading notices no longer cover the 3D toolbar when the view is narrow.
+
+- **Fix:** Comparing two versions of an IFC model gives the heights of its levels in the unit of the comparison. An IFC saved again in another unit no longer shows its levels as moved.
+
+- **Fix:** Walk puts you on the right floors of an IFC in feet, yards or another unit, when the file was uploaded after 27 December 2026.
+
+- **Fix:** Deleting the last measurement in a saved view keeps the view. A change you are not allowed to save shows an error, instead of looking saved.
+
+- **Fix:** Saved views and placements sit at the right distance in a model in yards.
 
 - **Fix:** A model loads in the viewer when its file name contains a quotation mark.
 
@@ -241,6 +299,8 @@ The Speckle Next changelog starts here, with changes from 1 December 2026.
 - **Fix:** A double tap no longer moves the camera while a tool is in use.
 
 ### Issues and Markups
+
+- **Feature:** Issues raised on an object show as [tags on the model](/3d-viewer/issues#issues-panel-in-the-viewer), and selecting a tag opens the issue. You can hide the tags from the Issues panel, and a workspace admin can turn them off.
 
 - **Feature:** You can raise an issue from the current selection in the 3D viewer by right-clicking.
 
@@ -290,6 +350,10 @@ The Speckle Next changelog starts here, with changes from 1 December 2026.
 
 - **Improvement:** A check's results name the federation it ran on and the model version each result judged.
 
+- **Fix:** A number typed with a comma in a check rule, such as 2,5, is saved as 2.5. Before, the rule could store another number or fail, so check any rule you typed that way.
+
+- **Fix:** An IDS import reads prohibited and optional requirements. Before, a prohibited property became a required one. If your file has either, delete the rules an earlier import made and import it again. After any rules import, a notice lists what was changed or left out.
+
 - **Fix:** The On switch on Checks, Transforms and related lists stays clear of the row actions.
 
 - **Fix:** Reloading a draft keeps the model version it started on, and a save over a newer draft is refused.
@@ -306,15 +370,33 @@ The Speckle Next changelog starts here, with changes from 1 December 2026.
 
 ### Workflows
 
+- **Feature:** Where your workspace has Requirements, an area check on a room schedule can compare minimum ceiling heights, and lists rooms missing from the model and model rooms that are not in the brief.
+
+- **Feature:** Where your workspace has Requirements, an area check compares the room counts, size ranges and total areas a brief states. A count or total stays unassessed when a model could not be read.
+
+- **Feature:** Where your workspace has Requirements, the assistant can copy the rooms, counts and allowances of an area brief from a table in a PDF or spreadsheet, for you to review and accept.
+
+- **Feature:** Where your workspace has Requirements, a figure in an area brief links to the PDF page it came from, and the brief says when its file has a newer version.
+
 - **Feature:** An equipment check compares one project table (xlsx or csv) with the models and shows which types are short.
 
 - **Feature:** Clash shows what a new version changed between a project's models, what to look at first, and you can ask about that run. A workspace admin can hide Clash from the project menu.
+
+- **Improvement:** Where your workspace has Clash, clash distances follow the workspace's default measurement unit, and you can type one with its unit, such as 25 mm or 6 ft.
+
+- **Improvement:** Where your workspace has Requirements, an area check with no tolerance set accepts an area up to 2% either side of a single target. Existing checks do this from their next run. Enter 0 for an exact match.
+
+- **Improvement:** Where your workspace has Requirements, area checks and their reports show areas in ft² or m², to match the workspace's default measurement unit.
+
+- **Improvement:** Where your workspace has Requirements, an area check saves and runs a brief with up to 2,000 rooms, 2,000 counts and 2,000 allowances.
 
 - **Improvement:** An area check or equipment check tool says it is not that kind of check, without an internal name.
 
 - **Improvement:** Where your workspace has the Programme section, it is now called Requirements, in the sidebar, in reports and in the chat.
 
 - **Improvement:** The assistant says when a workflow run is partial for the person reading it.
+
+- **Fix:** Where your workspace has Requirements, an area check plans the room count the brief states, also when the brief lists rooms with that use.
 
 - **Fix:** A workflow file downloads instead of opening as a page in the browser.
 
@@ -348,6 +430,10 @@ The Speckle Next changelog starts here, with changes from 1 December 2026.
 
 ### Direct uploads
 
+- **Feature:** [STL and DXF files](/connectors/direct-uploads/introduction#supported-file-formats) can be uploaded.
+
+- **Feature:** A zipped IFC file (.ifczip) can be [uploaded](/connectors/direct-uploads/introduction#ifc).
+
 - **Feature:** Archicad `.pla` and `.pln` files can be uploaded.
 
 ### Cloud integrations
@@ -362,6 +448,8 @@ The Speckle Next changelog starts here, with changes from 1 December 2026.
 
 ### Custom apps
 
+- **Feature:** The Speckle connection can compare two versions of a model and list what changed.
+
 - **Feature:** The Speckle connection can download a project document through a signed link.
 
 - **Feature:** The Speckle connection can download a drawing PDF through a short-lived link.
@@ -371,5 +459,7 @@ The Speckle Next changelog starts here, with changes from 1 December 2026.
 - **Feature:** The Speckle connection can list publishing activity, contributors and version history for the projects you can see.
 
 - **Feature:** A self-hosted Speckle Next server can pin the sign-in address for its Speckle connection.
+
+- **Improvement:** The Speckle connection can query a model's data without opening a viewer first.
 
 - **Fix:** Pinned viewers come back, and the connection says when Speckle needs to be connected again.

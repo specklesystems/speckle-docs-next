@@ -77,8 +77,8 @@ The two routes serve different purposes. Uploads read a file, so they cover form
 ## Supported file formats
 
 <Warning>
-  The upload path does not accept **STL**, **3MF**, **3DS**, **AMF**, **DXF**, **X**, **IGS/IGES**,
-  **FBX**, or **SLDPRT** files. Move affected workflows to a supported format.
+  The upload path does not accept **3MF**, **3DS**, **AMF**, **X**, **IGS/IGES**, **FBX**, or
+  **SLDPRT** files. Move affected workflows to a supported format.
 </Warning>
 
 The format rules apply to drag-and-drop uploads in the web app and to uploads through the API.
@@ -94,35 +94,37 @@ without them. Trimble Connect syncs additionally accept the
 formats Trimble Connect converts to TrimBIM; see [Sync models from Trimble
 Connect](/connectors/cloud-integrations/trimble-connect#supported-file-formats).
 
-| Format                             | Extensions                                                   | Support       |
-| ---------------------------------- | ------------------------------------------------------------ | ------------- |
-| IFC                                | .ifc, .ifczip                                                | Supported     |
-| Revit                              | .rvt                                                         | Supported     |
-| Navisworks                         | .nwc, .nwd                                                   | Supported     |
-| AutoCAD                            | .dwg                                                         | Supported     |
-| Rhino                              | .3dm                                                         | Supported     |
-| Wavefront                          | .obj                                                         | Supported     |
-| SketchUp                           | .skp                                                         | Supported     |
-| STEP                               | .step, .stp                                                  | Supported     |
-| MicroStation                       | .dgn                                                         | Supported     |
-| Vectorworks                        | .vwx                                                         | Supported     |
-| Solibri                            | .smc                                                         | Supported     |
-| TrimBIM                            | .trb                                                         | Supported     |
-| ETABS                              | .edb                                                         | Supported     |
-| Tekla Structural Designer          | .tsmd                                                        | Supported     |
-| AVEVA Review                       | .rvm                                                         | Supported     |
-| GeoPackage                         | .gpkg                                                        | Supported     |
-| GeoJSON                            | .geojson, .geojsonl                                          | Supported     |
-| KML                                | .kml                                                         | Supported     |
-| Shapefile (zipped)                 | .shp.zip                                                     | Supported     |
-| File geodatabase (zipped)          | .gdb.zip                                                     | Supported     |
-| QGIS project                       | .qgz, .qgs                                                   | Supported     |
-| Archicad                           | .pla, .pln                                                   | Beta          |
-| Point cloud                        | .las, .laz, .e57, .ply, .pcd, .pts, .ptx, .xyz               | Beta          |
-| ReCap scan                         | .rcs                                                         | Beta          |
-| ReCap project (zipped)             | .rcp.zip                                                     | Beta          |
-| Tekla Structures                   | .tekla, .db1                                                 | Where enabled |
-| Other mesh and interchange formats | .stl, .3mf, .3ds, .amf, .dxf, .x, .igs, .iges, .fbx, .sldprt | Not supported |
+| Format                             | Extensions                                       | Support       |
+| ---------------------------------- | ------------------------------------------------ | ------------- |
+| IFC                                | .ifc, .ifczip                                    | Supported     |
+| Revit                              | .rvt                                             | Supported     |
+| Navisworks                         | .nwc, .nwd                                       | Supported     |
+| AutoCAD                            | .dwg                                             | Supported     |
+| DXF                                | .dxf                                             | Supported     |
+| Rhino                              | .3dm                                             | Supported     |
+| Wavefront                          | .obj                                             | Supported     |
+| STL                                | .stl                                             | Supported     |
+| SketchUp                           | .skp                                             | Supported     |
+| STEP                               | .step, .stp                                      | Supported     |
+| MicroStation                       | .dgn                                             | Supported     |
+| Vectorworks                        | .vwx                                             | Supported     |
+| Solibri                            | .smc                                             | Supported     |
+| TrimBIM                            | .trb                                             | Supported     |
+| ETABS                              | .edb                                             | Supported     |
+| Tekla Structural Designer          | .tsmd                                            | Supported     |
+| AVEVA Review                       | .rvm                                             | Supported     |
+| GeoPackage                         | .gpkg                                            | Supported     |
+| GeoJSON                            | .geojson, .geojsonl                              | Supported     |
+| KML                                | .kml                                             | Supported     |
+| Shapefile (zipped)                 | .shp.zip                                         | Supported     |
+| File geodatabase (zipped)          | .gdb.zip                                         | Supported     |
+| QGIS project                       | .qgz, .qgs                                       | Supported     |
+| Archicad                           | .pla, .pln                                       | Beta          |
+| Point cloud                        | .las, .laz, .e57, .ply, .pcd, .pts, .ptx, .xyz   | Beta          |
+| ReCap scan                         | .rcs                                             | Beta          |
+| ReCap project (zipped)             | .rcp.zip                                         | Beta          |
+| Tekla Structures                   | .tekla, .db1                                     | Where enabled |
+| Other mesh and interchange formats | .3mf, .3ds, .amf, .x, .igs, .iges, .fbx, .sldprt | Not supported |
 
 <Note>
   If your Autodesk (or other) software can export a Navisworks Cache file (`.nwc`) or a Navisworks
@@ -145,10 +147,12 @@ Speckle detects and preserves the source units for these formats:
 
 Other formats have a different behaviour:
 
-| **Format** | **Behaviour**                                                                                                                     |
-| ---------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| DWG        | Preserves the drawing unit. Civil 3D files use AEC Drawing Units; other DWGs use `INSUNITS`. Unitless DWGs are treated as metres. |
-| OBJ        | Treated as millimetres by the Rhino-based importer.                                                                               |
+| **Format** | **Behaviour**                                                                                                                                          |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| DWG        | Preserves the drawing unit. Civil 3D files use AEC Drawing Units; other DWGs use `INSUNITS`. Unitless DWGs are treated as metres.                      |
+| DXF        | Preserves the unit in the file. A DXF with no unit is treated as millimetres. The conversion fails if the unit is not mm, cm, m, km, in, ft, yd or mi. |
+| STL        | Treated as millimetres, because an STL file has no unit.                                                                                               |
+| OBJ        | Treated as millimetres by the Rhino-based importer.                                                                                                    |
 
 ## File format details
 
@@ -734,7 +738,7 @@ Known limitations:
 
 ## Formats the upload path does not accept
 
-The upload path does not accept STL, 3MF, 3DS, AMF, DXF, X, IGS/IGES, FBX, or SLDPRT.
+The upload path does not accept 3MF, 3DS, AMF, X, IGS/IGES, FBX, or SLDPRT.
 Export to a supported format or publish through a supported desktop connector. Check the resulting
 model before switching your workflow: uploads and connector publishing can produce different
 geometry and properties. See [Uploads and connectors produce different

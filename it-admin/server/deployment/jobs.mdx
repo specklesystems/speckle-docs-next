@@ -253,7 +253,7 @@ Each setting below adds keys to `jobs.yaml`. Merge them into the blocks the file
 
 ### Rhino conversion for 3dm and obj
 
-`3dm` and `obj` files convert through Rhino under McNeel's core-hour billing, with a token you supply. Generate a core-hour billing token in the [McNeel licenses portal](https://www.rhino3d.com/licenses) for your own Rhino account or team, so usage bills to your organization.
+`3dm`, `obj`, `stl` and `dxf` files convert through Rhino under McNeel's core-hour billing, with a token you supply. Generate a core-hour billing token in the [McNeel licenses portal](https://www.rhino3d.com/licenses) for your own Rhino account or team, so usage bills to your organization.
 
 Use a protected file with no trailing newline to create the Secret in the server namespace. Follow the [server Secret instructions](/it-admin/server/configuration/environment-variables#create-the-secret) to set `SECRET_DIR`.
 
@@ -275,7 +275,7 @@ modelIngestion:
       secretKey: rhino_token
 ```
 
-Set both together. A token without the flag does not enable the formats. With the flag on and no token, `3dm` and `obj` imports fail with a configuration error.
+Set both together. A token without the flag does not enable the formats. With the flag on and no token, imports of these formats fail with a configuration error. Older servers do not accept `stl` and `dxf`: update the server if only those two are rejected.
 
 <Warning>
   Anyone who can read Rhino Job pod specifications can read the billing token. Anyone who can upload
@@ -401,7 +401,7 @@ Every time you update the chart, also update `converterImage` to the newest conv
     Secret](#create-the-jobs-namespace-and-its-pull-secret). It must pull both the converter image and
     the Speckle server image.
   </Accordion>
-  <Accordion title="IFC imports work, but 3dm and obj files are rejected. Why?">
+  <Accordion title="IFC imports work, but 3dm, obj, stl and dxf files are rejected. Why?">
     Rhino conversion is off. Set `featureFlags.rhinoConversionEnabled` together with the token, as
     in [Rhino conversion for 3dm and obj](#rhino-conversion-for-3dm-and-obj).
   </Accordion>

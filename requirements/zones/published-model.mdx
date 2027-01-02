@@ -85,13 +85,16 @@ When the model is behind, both pages say so:
 | **The model** and its name **does not show the zones yet.**                                                     | Select **Update the model**.                                                                 |
 | **Saving won't update the model** and its name. **You can't change it. Ask one of its editors.**                | Ask an editor of the published model to save the zone model, or to let you change the model. |
 | **Saving won't update the model. You can't open the model the zones are published as. Ask one of its editors.** | Ask an editor of the published model for access.                                             |
+| **Updating the model.** or **The model is waiting to be updated.**                                              | Nothing. The model is on its way.                                                            |
+| **Making the model.** or **The model is waiting to be made.**                                                   | Nothing. The model is on its way.                                                            |
 | **The model was deleted. The report is up to date.**                                                            | Select **Publish as a model** to make it again, or leave it.                                 |
 
 ## Stop publishing
 
 Select **Model**, then **Stop publishing the model…**, and confirm with **Stop publishing**. The
-model stays in the project and is no longer updated. Its page then says since when. Delete the
-model yourself if you no longer want it.
+model stays in the project and is no longer updated. Its page then says since when. A version that
+was already being written to the model can still arrive. Delete the model yourself if you no longer
+want it.
 
 To start again, select **Model**, then **Publish as a model**.
 
@@ -99,9 +102,9 @@ To start again, select **Model**, then **Publish as a model**.
 
 <AccordionGroup>
   <Accordion title="Can I change the zones in the published model?">
-    No. Change them in the zone model and save. Do not upload or publish a version to the published
-    model from a connector or a file, even where the model's page offers it. The zone model does not
-    read the model back.
+    No. Change them in the zone model and save. While the zones are published, the model's page
+    takes no uploads. Do not publish to the model from a connector or a script either: the next save
+    puts a new version over yours, and the zone model does not read it back.
   </Accordion>
   <Accordion title="Why is a copy of my zone model not published?">
     A duplicate starts without a model, and so does the copy you get from **Save mine as a copy**.
@@ -110,14 +113,15 @@ To start again, select **Model**, then **Publish as a model**.
   </Accordion>
   <Accordion title="What happens to the model when I delete the zone model?">
     The model stays in the project and is no longer updated. Its page says it was made from a zone
-    model that was deleted.
+    model that was deleted, or that you can't open, and which version of the zones it shows.
   </Accordion>
-  <Accordion title="Why does the model page say it was made from a zone model I can't open?">
-    You can open the published model but not the zone model, because you cannot open the model the
-    zones divide. The published model still shows you its zones.
+  <Accordion title="Why does the model page say I can't open the zone model?">
+    The page shows one message for two cases: the zone model was deleted, or you cannot open the
+    model its zones divide. Ask whoever made the zones which it is. The published model still shows
+    you its zones.
   </Accordion>
   <Accordion title="Can I make a zone model from a published zones model?">
-    The form lists published zones models with the project's other models, but a zones model has no
-    rooms or levels to start from. Pick the model of the building.
+    No. The form leaves out models made from a zone model, even after publishing is stopped. Pick
+    the model of the building.
   </Accordion>
 </AccordionGroup>

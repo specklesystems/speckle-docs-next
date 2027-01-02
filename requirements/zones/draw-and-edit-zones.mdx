@@ -11,7 +11,9 @@ the middle and every zone in 3D on the right. The list on the left names every z
 Nothing you draw is shared until you save. While you have changes, the page says **Unsaved changes,
 only you see them**. See [Save and versions](/requirements/zones/save-and-versions).
 
-You need the **Editor** or **Owner** role in the project to change zones. Other people who can open the zone model can look at it. The drawing tools, **Save** and **Restore** are not shown to them.
+To change zones you need the **Editor** or **Owner** role in the project, and
+[Requirements](/requirements/overview) turned on for the workspace. Other people who can open the
+zone model can look at it. The drawing tools, **Save** and **Restore** are not shown to them.
 
 ## Pick a storey
 
@@ -39,10 +41,12 @@ the storey back into view.
   </Step>
 </Steps>
 
-<Frame caption="Drawing a zone: each click adds a corner">
+{/* IMAGE_PLACEHOLDER: Zone model page, Draw tool on — a new outline with four corners being drawn beside another zone, no zone selected, and the hint at the bottom. Replaces draw-zone.png. */}
+
+<Frame caption="The Draw tool, with its hint at the bottom of the plan">
   <img
     src="/images/requirements/zones/draw-and-edit-zones/draw-zone.png"
-    alt="Plan of storey L2 with the Draw tool on. A new outline with four corners is being drawn beside a zone named Courtyard that has a square hole in it. The hint at the bottom reads: Click each corner of the new zone. Enter or a click on the first corner finishes it. Esc cancels."
+    alt="Plan of storey L2 with the Draw tool on. The zone Restaurant is selected and its panel is open, with its bottom, top and storeys. Beside the building is a zone named Courtyard that has a square hole in it. The hint at the bottom reads: Click each corner of the new zone. Enter or a click on the first corner finishes it. Esc cancels."
   />
 </Frame>
 
@@ -155,6 +159,26 @@ zone from bottom to top. A **Filled gap** zone is a zone like any other: combine
 When you erase or delete floor, the line under the plan says **That floor is now in no zone**.
 Floor at the outer edge of the zones is not a gap, so no figure shows it.
 
+## Check the walls a zone model was started from
+
+When the zones were made [from walls and
+floors](/requirements/zones/make-a-zone-model#make-zones-from-walls-and-floors), **Started from** at
+the left of the page says which walls and floors were chosen to divide.
+
+{/* IMAGE_PLACEHOLDER: Zone model page started from walls and floors — the Started from block at the left, and the bar Walls against the zones open above the plan with a chosen wall that does not divide marked. */}
+
+Select **Check the walls against the zones**. A bar above the plan lists the chosen walls that do
+not divide, and the walls with no value that stand inside a zone. Step through each list with the
+arrows to see the wall on the plan. It changes no zone.
+
+After you edit the zones, the bar says **The zones have changed since this was worked out.** Select
+**Work out again**.
+
+<Note>
+  This is not a complete check. It looks only at these walls, where both sides of a wall can be
+  seen, and it does not list a wall that divides along part of its length.
+</Note>
+
 ## Undo a change
 
 **Undo** and **Redo** step through what you did since you opened the page or last saved, up to 200 steps, including a change from chat that you kept. Saving, discarding your changes, restoring a version and leaving the page all end that history. To go further back, open an earlier
@@ -179,6 +203,10 @@ Floor at the outer edge of the zones is not a gap, so no figure shows it.
     A zone model holds 1,000 zones. When it is full, a wider gap that needs a zone of its own is
     left, and the line under the plan says so. A fill that would take the zone model past its limit
     of corners changes nothing. Combine zones that touch, then fill again.
+
+    A fill can also fail. The line then says **Nothing changed**, and what to try: fill one storey
+    at a time, or draw zones over the gaps.
+
   </Accordion>
   <Accordion title="Why is the Fill gaps button off?">
     Hover over it for the reason. You are in the middle of drawing, a change from chat is waiting

@@ -17,7 +17,8 @@ Once the zones are saved, you can:
 - Read the floor area and volume of every zone, storey by storey.
 - List the elements of one or more models by the zone they stand in.
 - Open the zones as a Speckle model beside the building.
-- Ask chat to combine, rename, recolour or delete zones, or to make them from the rooms.
+- Ask chat to change zones, fill gaps, or make zones from the rooms, the walls and floors, or the
+  façade.
 
 <Frame caption="A zone model: the zones of one storey in plan, and all zones in 3D">
   <img
@@ -27,12 +28,13 @@ Once the zones are saved, you can:
 </Frame>
 
 <Note>
-  **Zones** is in the project sidebar under **Requirements** when it is on for your server. It is
-  turned on separately from area and equipment checks, so either can be there without the other.
+  **Zones** is part of **Requirements**, with area checks and equipment checks. Speckle turns
+  Requirements on for each workspace. When **Requirements** is not in the project sidebar, [contact
+  Speckle support](mailto:support@speckle.systems) to enable it on yours.
 </Note>
 
 <Note>
-  On self-hosted Speckle Next, a server administrator turns Zones on. See
+  On self-hosted Speckle Next, a server administrator turns Requirements on for your workspace. See
   [Zones](/it-admin/server/deployment/enterprise-license#optional-zones).
 </Note>
 
@@ -40,7 +42,7 @@ Once the zones are saved, you can:
 
 | You want to                                        | Read                                                            |
 | -------------------------------------------------- | --------------------------------------------------------------- |
-| Start a zone model, empty or from the rooms        | [Make a zone model](/requirements/zones/make-a-zone-model)      |
+| Start a zone model, empty or from the building     | [Make a zone model](/requirements/zones/make-a-zone-model)      |
 | Draw, reshape, split and combine zones             | [Draw and edit zones](/requirements/zones/draw-and-edit-zones)  |
 | Save, go back to a version, work with other people | [Save and versions](/requirements/zones/save-and-versions)      |
 | Read areas, volumes and what stands in each zone   | [Reports](/requirements/zones/reports)                          |
@@ -51,10 +53,18 @@ Once the zones are saved, you can:
 
 Open a project and select **Requirements**, then **Zones**. The list shows each zone model with the model it divides, its number of zones, and who saved it last and when. Select a row to open the zone model beside the list, where you can work on it as well. Double-click it to open its own page.
 
-Right-click a row for **Open**, **Open in new tab**, **Rename…**, **Duplicate…** and **Delete…**.
-A duplicate starts as **Copy of** the name and is not published as a model. **Delete…** removes the
-zone model, its zones, its saved versions and its report for everyone in the project. It cannot be
-undone. A model the zones were published as stays in the project and is no longer updated.
+Right-click a row for **Open**, **Open in new tab**, **Rename…**, **Duplicate…** and **Delete…**. A
+duplicate starts as **Copy of** the name and is not published as a model. A model the zones were
+published as stays in the project when you delete the zone model, and is no longer updated.
+
+<Warning>
+  **Delete…** removes the zone model, its zones, its saved versions, its report and its **What is in
+  each zone** reports for everyone in the project, including any of those reports you can't see. It
+  cannot be undone.
+</Warning>
+
+When another report uses the zone model or one of its reports, nothing is deleted and the page names
+that report. Delete it or change what it reads, then try again.
 
 A row marked **Newer model version** was drawn on an earlier version of its model. See [Move to a
 newer model version](/requirements/zones/save-and-versions#move-to-a-newer-model-version).
@@ -68,6 +78,11 @@ What you can do follows your role in the project and your access to the model th
 | Can open the project and the model                    | Open the zone model, its versions and its report      |
 | Are an **Editor** or **Owner** and can open the model | Also make, change, save, rename, duplicate and delete |
 | Cannot open the model                                 | Not find the zone model at all, in lists or by link   |
+
+Making and changing zones also needs Requirements to be on for the workspace. If it is turned off
+later, **Zones** leaves the sidebar, and reports and published models are no longer updated. People
+can still open the zone models they could open before from a link, and an editor can still delete
+them.
 
 A zone model made from rooms holds the room outlines of its model. That is why someone who cannot
 open the model is not shown the zone model either. A link they follow says **You can't open this

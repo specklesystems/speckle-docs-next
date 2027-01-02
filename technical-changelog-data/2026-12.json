@@ -1820,7 +1820,7 @@
       "kind": "removed",
       "area": "Web app",
       "component": "Projects, Models and Versions",
-      "text": "Visitors to a public project and people with a share link no longer see Download USDZ, or Download IFC where the workspace has it.",
+      "text": "Download USDZ, and Download IFC where the workspace has it, now need a role on the project. Visitors to a public project see them unavailable, and people with a share link do not see them.",
       "date": "2026-12-27"
     },
     {

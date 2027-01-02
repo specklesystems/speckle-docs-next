@@ -275,7 +275,9 @@ modelIngestion:
       secretKey: rhino_token
 ```
 
-Set both together. A token without the flag does not enable the formats. With the flag on and no token, imports of these formats fail with a configuration error. Older servers do not accept `stl` and `dxf`: update the server if only those two are rejected.
+Set both together. A token without the flag does not enable the formats. With the flag on and no token, imports of these formats fail with a configuration error. If only `stl` and `dxf` are rejected or fail, update the server and the converter image together.
+
+A server that already converts `3dm` and `obj` also accepts `stl` and `dxf` after an upgrade, and those conversions use your core-hours too.
 
 <Warning>
   Anyone who can read Rhino Job pod specifications can read the billing token. Anyone who can upload

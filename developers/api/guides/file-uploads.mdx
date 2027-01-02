@@ -444,8 +444,8 @@ The script prints the ingestion ID. To follow the conversion, use it as in Step 
 <AccordionGroup>
   <Accordion title="Which file formats can I upload?">
     <Warning>
-      Speckle Next does not accept **STL**, **3MF**, **3DS**, **AMF**, **DXF**, **X**,
-      **IGS/IGES**, **FBX**, or **SLDPRT**.
+      Speckle Next does not accept **3MF**, **3DS**, **AMF**, **X**, **IGS/IGES**, **FBX**, or
+      **SLDPRT**.
     </Warning>
 
     [next.speckle.systems](https://next.speckle.systems) supports IFC, RVT, NWC, NWD, DWG, 3DM, and
@@ -453,7 +453,7 @@ The script prints the ingestion ID. To follow the conversion, use it as in Step 
     the formats that changed in 2026.9.
 
     The list differs between servers. For example, [app.speckle.systems](https://app.speckle.systems)
-    accepts `.stl`, `.dxf` and `.amf`, but not `.pla` or `.pln`. To read the list of the server you upload to, query
+    accepts `.amf`, but not `.pla` or `.pln`. To read the list of the server you upload to, query
     `serverInfo { configuration { acceptedIngestionFileTypes } }`.
 
     On self-hosted Speckle Next, the available formats depend on your converter image, settings and credentials.

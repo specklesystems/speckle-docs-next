@@ -72,6 +72,65 @@ To turn IFC downloads off for a workspace, turn both settings on again and turn 
 
 [Saved views](/3d-viewer/saved-views) are on by default. If they aren't available on your server, check whether your overrides disable `featureFlags.savedViewsEnabled` and whether the user has permission to save a view in the project.
 
+## (Optional) Zones
+
+[Zones](/requirements/zones/overview) lets a person divide one model into named zones, report on them and publish them as a model. It is part of **Requirements**, which you turn on for each workspace, and it needs the workflows module. Turning Requirements on also gives the workspace [area checks](/requirements/area-checks) and [equipment checks](/requirements/equipment-checks).
+
+1. Add a key of at least 32 characters to the Kubernetes Secret that `workflows.runTokenSecret.secretName` names, under the key `workflows_run_token_secret`. When `secretName` is empty, the chart reads your main Secret. The server does not start without this key while the workflows module is on.
+2. Merge the settings below into your Helm overrides and [apply the update](/it-admin/server/upgrades/introduction#apply-the-update).
+3. Sign in as a server administrator. Open **Server settings**, then **Workspaces**, and select the workspace.
+4. On the **Feature grants** tab, turn on **Requirements**.
+5. Open a project in that workspace and check that **Zones** is listed under **Requirements** in the sidebar.
+6. Set `overridePlanFeatures` and `adminSupportModeEnabled` back to `false` if you don't need them for anything else, and apply the update again. The workspace keeps Requirements. Any server administrator who joined a workspace in the meantime stays an admin there until someone removes them.
+
+```yaml
+featureFlags:
+  workflowsModuleEnabled: true
+  overridePlanFeatures: true
+  adminSupportModeEnabled: true
+```
+
+<Warning>
+  While `adminSupportModeEnabled` is on, server administrators and accounts with the server role
+  **Support** can read workspace data. Server administrators can also join workspaces as admins.
+  Review [who can access customer data and when](/it-admin/support-mode) first.
+</Warning>
+
+<Warning>
+  `workflowsModuleEnabled` applies to the whole server, not only to the workspace that gets
+  Requirements. Project editors in any workspace can then save workflows that hold their own SQL,
+  JavaScript or Python, and by default that code runs inside the server pod. Unless you trust every
+  editor on the server, use `workflows.runBackend: job`, shown below, from the start.
+</Warning>
+
+That is enough for the Zones page, the zone report and **What is in each zone**. The other two parts of Zones each need more:
+
+| Part                                                   | What it needs                                                                                                                                                                                                                                                                                                          |
+| ------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Zone report and **What is in each zone**               | Nothing more. By default, they run inside the server pod.                                                                                                                                                                                                                                                              |
+| [Published model](/requirements/zones/published-model) | Workflow runs as Jobs: the [job system](/it-admin/server/deployment/jobs) with `featureFlags.jobRunnerEnabled: true`, `workflows.runBackend: job`, and a job pool whose `jobSystem.poolClasses` includes `workflow`, which the default does. The job system also builds the viewer data for each version of the model. |
+| [Chat](/requirements/zones/ask-in-chat)                | Intelligence, and the **AI Chat** grant on the workspace. See [Enable Intelligence](#enable-intelligence).                                                                                                                                                                                                             |
+
+```yaml
+featureFlags:
+  jobRunnerEnabled: true
+workflows:
+  runBackend: job
+```
+
+Each workflow run then starts one Job from the workflow runner image. To use the image of your release, leave `workflows.runner.image` out of your overrides. To use a copy in your own registry, set it to the full path of that copy.
+
+These Jobs can reach any network address your cluster allows. To limit them, set `jobSystem.untrusted.networkPolicy.enabled: true` and say how they reach the server under `jobSystem.untrusted.networkPolicy.server`: `cidrs` or `peers` when Jobs use the server's public address, which is the default, or `releasePods: true` when they use its in-cluster address. With the wrong one, every workflow run is blocked. The setting has no effect unless your cluster's network plugin enforces NetworkPolicy.
+
+With `workflows.runBackend` left at `thread`, people can still tick **Also publish the zones as a model**, but no model is made and the page says **Couldn't make the model** after each save.
+
+To take Zones away from a workspace, turn `overridePlanFeatures` and `adminSupportModeEnabled` on again and turn off **Requirements**. Then set each setting back to `false` if you don't need it for anything else, and remove any server administrator who joined a workspace in the meantime and should not stay. This also turns off area and equipment checks there. Nobody can then make or change zones, reports and published models are no longer updated, and **Zones** leaves the sidebar. People who could open a zone model still can from a link, and editors can still delete it.
+
+<Warning>
+  Do not roll back to a release from before Zones after people have used it. That release lists each
+  project's zone models, room outlines included, to everyone who can read the project.
+</Warning>
+
 ## Enable Intelligence
 
 Before enabling Speckle Intelligence Chat, review which project and file data your organization permits sending to external model providers. If your OpenRouter key enforces zero data retention, set `ai.provider.openrouter.modelHosts` to `any`.

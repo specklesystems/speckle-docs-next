@@ -65,7 +65,8 @@
             "developers/object-model/relations",
             "developers/object-model/version-metadata",
             "developers/object-model/geometry-encoding",
-            "developers/object-model/ifc"
+            "developers/object-model/ifc",
+            "developers/object-model/zones"
           ]
         },
         {

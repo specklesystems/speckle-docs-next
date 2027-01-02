@@ -1,0 +1,159 @@
+---
+title: Ask chat to change zones
+sidebarTitle: Ask chat to change zones
+description: Open chat beside a zone model, ask it to change zones or make new ones from the building, then keep or discard what it proposes.
+tag: 'Next'
+---
+
+Chat can change a zone model for you when the change is easier to say than to draw: combine all the
+zones of one kind, rename a set of zones, fill the gaps, or make the zones again from the building.
+
+Chat proposes and you decide. A proposed change is shown on the plan and in the list, and nothing
+in your zones changes until you select **Keep**. After that it is an unsaved change like any other,
+and you save it yourself.
+
+<Note>
+  The assistant is available on hosted workspaces. On self-hosted Speckle Next, a server
+  administrator enables the assistant and configures the provider. See [Enable
+  Intelligence](/it-admin/server/deployment/enterprise-license#enable-intelligence).
+</Note>
+
+## Open chat beside the zone model
+
+Chat changes the zone model that is open on the page beside it, so open it from that page. You need
+a window wide enough to hold chat beside the page: in a narrow one the button is not there. Chat can
+read and change zones only while [Requirements](/requirements/overview) is on for the workspace.
+
+<Steps>
+  <Step title="Open the zone model on its own page">
+    In **Requirements**, select **Zones**, then double-click the zone model.
+  </Step>
+  <Step title="Select Ask an agent">
+    Select **Ask an agent** at the top of the page, beside **Report**. Chat takes the place of the
+    sidebar, and the zone model stays open beside it.
+  </Step>
+</Steps>
+
+Select **Ask an agent** again, or **Back** above the chat, to bring the sidebar back. Search offers the same thing: press **⌘K**, type **agent** and select **Open the agent beside this page**.
+
+<Note>
+  **⌘J**, **New agent** and a chat under **Agents** in the sidebar all leave the page. A chat
+  started that way does not have the zone model, and cannot change it.
+</Note>
+
+### Start from a suggestion
+
+An empty chat asks **How should this model be divided into zones?** and offers starting points that
+chat can do on this model. Selecting one puts the request in the message box, so you can change it
+before you send it.
+
+| Starting point                               | Asks for                                                                                                        |
+| -------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| **Fill gaps on** a storey, **Fill all gaps** | The gaps to be filled                                                                                           |
+| **Coordination zones**                       | Zones from the rooms, by department when the rooms carry one                                                    |
+| **Quadrants plus façade**                    | A façade zone with quadrants inside it, on every storey                                                         |
+| **Fire zones**                               | The property that holds the fire rating of the walls and floors, and its values, so you can choose which divide |
+
+<Frame caption="An empty chat and the starting points it offers for this zone model">
+  <img
+    src="/images/requirements/zones/ask-in-chat/empty-chat.png"
+    alt="Chat open beside the zone model Snowdon by occupancy, on storey L2 with one gap. It asks: How should this model be divided into zones? Below are the starting points Fill gaps on L2, Coordination zones, Quadrants plus façade, and Fire zones, then the message box. The zone list, the plan, and the 3D view stay open beside it."
+  />
+</Frame>
+
+## Ask for a change
+
+<Steps>
+  <Step title="Say what you want">
+    Name the zones as the list names them, such as "Combine Residential and Residential Two Story"
+    or "Rename Courtyard to Atrium". Chat reads the zones, your unsaved changes included, and works
+    out the change.
+  </Step>
+  <Step title="Look at the proposal">
+    A bar above the plan says **Proposed change, not in your zones yet** and counts the zones
+    changed and removed. Zones the proposal touches are marked **Proposed** in the list. Select
+    **Show changes** for a line on each one.
+  </Step>
+  <Step title="Keep or discard it">
+    Select **Keep** to put the change into your zones, or **Discard** to drop it. While a proposal
+    waits, the drawing tools are hidden and **Save** is off.
+  </Step>
+  <Step title="Save">
+    Select **Save** when the zones are as you want them. Until then the kept change is unsaved, and
+    **Undo** takes it back.
+  </Step>
+</Steps>
+
+<Frame caption="A change proposed by chat, waiting for Keep or Discard">
+  <img
+    src="/images/requirements/zones/ask-in-chat/ask-in-chat.png"
+    alt="Chat at the left of a zone model page, with the message Rename Courtyard to Atrium and the steps Read the zones and Worked out zone changes. The Ask an agent button at the top of the page is pressed. Above the plan a bar reads: Proposed change, not in your zones yet. 1 zone changed, with Show changes, Keep and Discard. In the list of zones, Atrium is marked Proposed."
+  />
+</Frame>
+
+## What chat can change
+
+| Chat can                                                                                           | Chat cannot                          |
+| -------------------------------------------------------------------------------------------------- | ------------------------------------ |
+| Combine zones                                                                                      | Draw a new outline                   |
+| Rename a zone                                                                                      | Reshape a zone or move a wall        |
+| Change the colour of a zone                                                                        | Split a zone                         |
+| Delete a zone                                                                                      | Erase an area or cut a hole          |
+| Put a zone on other storeys, or take it off one                                                    | Change the bottom or top of a zone   |
+| Fill the gaps on one storey or on all of them                                                      | Save, publish or delete a zone model |
+| Make the zones again from the rooms: one per room, or grouped by a property, also storey by storey |                                      |
+| Make the zones again from the walls and floors you choose                                          |                                      |
+| Make a façade zone, or one for each side of the building                                           |                                      |
+| Divide storeys into quadrants                                                                      |                                      |
+
+For the changes in the right-hand column, use the [tools on the
+page](/requirements/zones/draw-and-edit-zones). You can also rename and recolour one zone there.
+
+<Warning>
+  Making zones from the rooms or from walls and floors replaces every zone of the zone model.
+  Quadrants replace every zone on the storeys they cover, and a façade takes its strip out of the
+  zones there. Read the bar above the plan before you select **Keep**: it says how many zones go.
+</Warning>
+
+### Ask for a façade or quadrants
+
+Ask for a façade as one zone or one for each side of the building, and for quadrants on their own or
+inside the façade. Name the storeys if you do not want all of them. A storey gets up to four
+quadrants.
+
+The sides and quadrants are named from true north, or from project north when the model gives no
+true north. The proposal says which. Where no wall is found along the edge, the façade is taken as
+25 cm deep, and the proposal says where.
+
+### Ask for zones from walls and floors
+
+Name the property that says which walls divide. Chat lists its values and how many walls carry each,
+and you say which ones divide zones. Floors you do not mention all divide. This is the same start as
+[the form offers](/requirements/zones/make-a-zone-model#make-zones-from-walls-and-floors), and the
+same caution applies: zones made from fire ratings are not a check of a fire requirement.
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="Why can chat not see some of my zones?">
+    Chat reads up to 300 zones of a zone model at a time, and fewer when the zones span many
+    storeys. It can still tell you how many zones there are in total. To change a zone that chat
+    cannot read, edit it on the Zones page. Making zones from the rooms, from walls and floors, or
+    as a façade or quadrants is not limited in this way.
+  </Accordion>
+  <Accordion title="Why is there no Ask an agent button on the page?">
+    The button is there in a window wide enough to hold chat beside the page, on a server where the
+    assistant is on and your workspace may use it. Widen the window. The entry in search appears and
+    disappears with the button.
+  </Accordion>
+  <Accordion title="Why will chat not change the zones I am looking at?">
+    Chat changes your own zones only. While you look at a saved version it says **You are looking at
+    a saved version. Go back to your own zones to change them.** Select **Back to the latest**, or
+    **Back to mine** when you have unsaved changes. It also waits while the zone model is being
+    saved.
+  </Accordion>
+  <Accordion title="How much can I ask for in one message?">
+    Chat makes up to 50 changes in one step. For a larger job it adds further steps to the proposal
+    that is waiting, so look at **Show changes** before you keep it.
+  </Accordion>
+</AccordionGroup>

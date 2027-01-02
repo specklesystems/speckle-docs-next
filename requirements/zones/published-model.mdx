@@ -1,0 +1,132 @@
+---
+title: Use the zones as a Speckle model
+sidebarTitle: Use the zones as a model
+description: Publish the zones of a zone model as a model in the project, so you can view them in 3D with other models and read them from scripts.
+tag: 'Next'
+---
+
+A zone model can publish its zones as a Speckle model. The model holds one object for each zone,
+shaped as the zone's volume, in the zone's colour. It sits in the project with your other models,
+so you can open it in the 3D viewer, add it to a federation beside the building, or read it with an
+SDK.
+
+The model follows the zone model. Every save of the zones adds a version to it. You change zones in
+the zone model, never in the published model.
+
+<Frame caption="The zones of a zone model, published and opened in the 3D viewer">
+  <img
+    src="/images/requirements/zones/published-model/published-model.png"
+    alt="3D viewer showing the model Snowdon by occupancy zones at version 3. Ten translucent coloured volumes stand where the storeys of a building would be, with a flat volume that has a square hole in it beside them. The Models panel lists the model with 10 objects."
+  />
+</Frame>
+
+<Note>
+  On self-hosted Speckle Next, publishing the zones needs more than the Zones page does. A server
+  administrator sets it up. See
+  [Zones](/it-admin/server/deployment/enterprise-license#optional-zones).
+</Note>
+
+## Publish the zones
+
+When you [make a zone model](/requirements/zones/make-a-zone-model), **Also publish the zones as a
+model** is ticked. Leave it ticked and the model is made with the zone model.
+
+To publish a zone model that is not published yet:
+
+<Steps>
+  <Step title="Save or discard your changes">
+    Publishing starts from the saved zones. With unsaved changes, the menu says **Save or discard
+    your changes first.**
+  </Step>
+  <Step title="Publish">
+    On the zone model's page, select **Model**, then **Publish as a model**. The page says
+    **Updating the report and the model**. This saves a new version of the zones.
+  </Step>
+  <Step title="Open the model">Select **Model**, then **Open model**.</Step>
+</Steps>
+
+The model is named after the zone model, with **zones** at the end: the zone model **Snowdon by
+occupancy** publishes **Snowdon by occupancy zones**. When that name is taken, a number is added. Renaming the zone model later does not rename the model. It is made in the same folder as the model the zones divide and starts with the same access. To publish, you need to be able to add models to
+that folder.
+
+<Warning>
+  A restriction added to the original model later does not reach the published model. People you
+  shut out of the original can still see its zones there, so restrict both.
+</Warning>
+
+<Note>
+  The published model joins the project's other models. A check or a report that reads every model
+  in the project will include it.
+</Note>
+
+## What the model holds
+
+Each zone is one object. Its name is the zone's name, its category is **Zones**, and it carries
+three properties:
+
+| Property    | Holds                                                                  |
+| ----------- | ---------------------------------------------------------------------- |
+| **Storeys** | The names of the storeys the zone is on, as the zone report lists them |
+| **Area**    | The zone's floor area as the zone report totals it, in m²              |
+| **Volume**  | The zone's volume, in m³                                               |
+
+Each version of the model says which version of the zones it shows, such as **Snowdon by occupancy,
+zones version 6**. A zone is the same object from one version to the next, so a comparison of two
+versions shows which zones changed. Developers can read more in [Zones
+model](/developers/object-model/zones).
+
+## Keep the model up to date
+
+There is nothing to do. Each save of the zone model updates the model, and the model's page says
+which zone model it was made from, with **Open zone model** to go there.
+
+When the model is behind, both pages say so:
+
+| The page says                                                                                                   | What to do                                                                                   |
+| --------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| **Couldn't update the model. It still shows version** N **of the zones.**                                       | You saved, and the model did not follow. The report is up to date. Select **Try again**.     |
+| **Couldn't make the model. The report is ready.**                                                               | You saved, and the model was not made. Select **Try again**.                                 |
+| **The model shows version** N **of the zones.** The zone model has changed since.                               | Someone else's save did not reach the model. Select **Update the model**.                    |
+| **The model** and its name **does not show the zones yet.**                                                     | Select **Update the model**.                                                                 |
+| **Saving won't update the model** and its name. **You can't change it. Ask one of its editors.**                | Ask an editor of the published model to save the zone model, or to let you change the model. |
+| **Saving won't update the model. You can't open the model the zones are published as. Ask one of its editors.** | Ask an editor of the published model for access.                                             |
+| **Updating the model.** or **The model is waiting to be updated.**                                              | Nothing. The model is on its way.                                                            |
+| **Making the model.** or **The model is waiting to be made.**                                                   | Nothing. The model is on its way.                                                            |
+| **The model was deleted. The report is up to date.**                                                            | Select **Publish as a model** to make it again, or leave it.                                 |
+
+## Stop publishing
+
+Select **Model**, then **Stop publishing the model…**, and confirm with **Stop publishing**. The
+model stays in the project and is no longer updated. Its page then says since when. A version that
+was already being written to the model can still arrive. Delete the model yourself if you no longer
+want it.
+
+To start again, select **Model**, then **Publish as a model**.
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="Can I change the zones in the published model?">
+    No. Change them in the zone model and save. While the zones are published, the model's page
+    takes no uploads. Do not publish to the model from a connector or a script either: the next save
+    puts a new version over yours, and the zone model does not read it back.
+  </Accordion>
+  <Accordion title="Why is a copy of my zone model not published?">
+    A duplicate starts without a model, and so does the copy you get from **Save mine as a copy**.
+    The page says **This copy is not published as a model.** Select **Publish as a model** to give
+    the copy a model of its own.
+  </Accordion>
+  <Accordion title="What happens to the model when I delete the zone model?">
+    The model stays in the project and is no longer updated. Its page says it was made from a zone
+    model that was deleted, or that you can't open, and which version of the zones it shows.
+  </Accordion>
+  <Accordion title="Why does the model page say I can't open the zone model?">
+    The page shows one message for two cases: the zone model was deleted, or you cannot open the
+    model its zones divide. Ask whoever made the zones which it is. The published model still shows
+    you its zones.
+  </Accordion>
+  <Accordion title="Can I make a zone model from a published zones model?">
+    No. The form leaves out models made from a zone model, even after publishing is stopped. Pick
+    the model of the building.
+  </Accordion>
+</AccordionGroup>

@@ -23,7 +23,7 @@ This page covers everything the job system needs. It assumes the setup of the [K
 | Workspace file processing: documents, spreadsheets and images                        | `fileproc-`          | The Speckle server image |
 | Workflow runs, when the server runs them as Jobs                                     | `wfrun-`             | Workflow runner image    |
 
-A workflow run executes a saved workflow, such as an [area or equipment check](/requirements/overview). By default, it runs inside the server pod. When the server runs workflows as Jobs, each run gets its own Job, and a run that fails is not retried. This guide does not cover how to turn that on.
+A workflow run executes a saved workflow, such as an [area or equipment check](/requirements/overview). By default, it runs inside the server pod. When the server runs workflows as Jobs, each run gets its own Job, and a run that fails is not retried. To turn that on, see [Zones](/it-admin/server/deployment/enterprise-license#optional-zones) in the license guide.
 
 Some other features, such as version comparisons, also run their Jobs on this pool.
 
@@ -152,7 +152,7 @@ kubectl -n speckle-jobs create secret generic speckle-registry \
   --from-file=.dockerconfigjson="$HELM_REGISTRY_CONFIG"
 ```
 
-The Secret must pull two images: the converter image and the Speckle server image, which file processing runs. When you rotate the registry token, update the Secret in both namespaces.
+The Secret must pull the converter image and the Speckle server image, which file processing runs. If you run workflows as Jobs, it must also pull the workflow runner image, `ghcr.io/specklesystems/speckle-next/speckle-workflow-runner`, unless you set another in `workflows.runner.image`. When you rotate the registry token, update the Secret in both namespaces.
 
 <Note>
   Keep `jobSystem.createNamespace` off. You created the namespace with `kubectl`, so a chart that

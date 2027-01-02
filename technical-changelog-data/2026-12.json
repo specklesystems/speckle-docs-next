@@ -92,7 +92,7 @@
       "kind": "feature",
       "area": "Web app",
       "component": "AI Chat",
-      "text": "Instructions and Skills live in the Library, with a history an admin can restore from.",
+      "text": "Where your workspace has the Library, Instructions and Skills live in it, with a history an admin can restore from.",
       "date": "2026-12-16"
     },
     {
@@ -110,7 +110,7 @@
       "kind": "improvement",
       "area": "Web app",
       "component": "AI Chat",
-      "text": "Answers list the PDF pages they used, name a model version as v3, and say when the data they read was cut off.",
+      "text": "Answers list the PDF pages they used, name a model version by its number, such as v3, and say when the data they read was cut off.",
       "date": "2026-12-11"
     },
     {
@@ -164,7 +164,7 @@
       "kind": "feature",
       "area": "Web app",
       "component": "Reports",
-      "text": "An alert email has a one-click unsubscribe that mutes only that alert. After 4 alert emails in an hour or 15 in a day, the rest arrive in an hourly summary.",
+      "text": "An alert email has a one-click unsubscribe that mutes only that alert. After 4 alert emails in an hour or 15 in a day, the rest arrive in an hourly summary. The in-app notification still arrives.",
       "date": "2026-12-17"
     },
     {
@@ -182,7 +182,7 @@
       "kind": "feature",
       "area": "Web app",
       "component": "Projects, Models and Versions",
-      "text": "Where your workspace has it, you can [download a model as IFC](/workspaces/download-ifc), also zipped, and an admin can set up or import [IFC class mappings](/workspaces/ifc-class-mappings).",
+      "text": "Where your workspace has it, you can [download a model as IFC](/workspaces/download-ifc), also zipped. An admin can set up [IFC class mappings](/workspaces/ifc-class-mappings) for it, or import a mapping file from Revit or Civil 3D.",
       "date": "2026-12-25"
     },
     {
@@ -218,7 +218,7 @@
       "kind": "feature",
       "area": "Web app",
       "component": "Projects, Models and Versions",
-      "text": "The workspace sidebar shows Library instead of Documents.",
+      "text": "Where your workspace has the Library, the sidebar shows it instead of Documents. Your documents are in its documents section, and a Documents address opens it.",
       "date": "2026-12-16"
     },
     {
@@ -227,7 +227,7 @@
       "kind": "improvement",
       "area": "Web app",
       "component": "Projects, Models and Versions",
-      "text": "Numbers are written the way your browser writes them, such as 1.234,5 in German, and number boxes read a point or a comma as the decimal mark.",
+      "text": "Counts, file sizes, alert readings and viewer values are written the way your browser writes numbers, such as 1.234,5 in German. Number boxes read a point or a comma as the decimal mark. When 1.250 could mean two numbers, the box asks which one and saves nothing until you choose.",
       "date": "2026-12-31"
     },
     {
@@ -245,7 +245,7 @@
       "kind": "fix",
       "area": "Web app",
       "component": "Projects, Models and Versions",
-      "text": "A number typed with a comma, such as 1,5, is read as 1.5. It was read as 15 in a chat table, an alert limit or a viewer filter, and a check rule could store another number or fail. Check any you typed that way.",
+      "text": "A number typed with a comma, such as 1,5, is read as 1.5. It was read as 15 in a table the assistant asks you to fill in, an alert limit or a viewer filter, and a check rule that compares numbers could store another number or fail. Check any alert limit, saved filter or check rule you typed that way, and any chat answer that used such a number.",
       "date": "2026-12-31"
     },
     {
@@ -326,7 +326,7 @@
       "kind": "feature",
       "area": "Web app",
       "component": "Model Viewer",
-      "text": "Hovering an object can show up to eight of its properties in the [3D view](/3d-viewer/exploration), and one on a [drawing](/drawings/read-a-sheet).",
+      "text": "Hovering an object can show up to eight of its properties in the [3D view](/3d-viewer/exploration), and one on a [drawing](/drawings/read-a-sheet). On a drawing you can also save labels for the elements a filter matched.",
       "date": "2026-12-17"
     },
     {
@@ -362,7 +362,7 @@
       "kind": "fix",
       "area": "Web app",
       "component": "Model Viewer",
-      "text": "For an IFC in feet, yards or another unit, comparing versions gives level heights in the unit of the comparison, and Walk puts you on the right floors when the file was uploaded after 27 December 2026.",
+      "text": "For an IFC in feet, yards or another unit, comparing versions gives level heights in the unit of the comparison, and an IFC saved again in another unit no longer shows its levels as moved. Walk puts you on the right floors when the file was uploaded after 27 December 2026. Saved views and placements sit at the right distance in a model in yards.",
       "date": "2026-12-31"
     },
     {
@@ -371,7 +371,7 @@
       "kind": "fix",
       "area": "Web app",
       "component": "Model Viewer",
-      "text": "Deleting the last measurement in a saved view keeps the view, and saving a drawing keeps labels other people added.",
+      "text": "Deleting the last measurement in a saved view keeps the view, and a change you are not allowed to save shows an error instead of looking saved. Saving a drawing keeps labels other people added, and a filter on a drawing shows every match.",
       "date": "2026-12-29"
     },
     {
@@ -425,7 +425,7 @@
       "kind": "feature",
       "area": "Web app",
       "component": "Data Validation",
-      "text": "Where your workspace has the Library, an admin can write checks and group them into sets, and you can add a whole set to a project.",
+      "text": "Where your workspace has the Library, a workspace admin can write checks in it and group them into sets, and you can add a whole set to a project.",
       "date": "2026-12-18"
     },
     {
@@ -497,7 +497,7 @@
       "kind": "feature",
       "area": "Web app",
       "component": "Workflows",
-      "text": "Where your workspace has Requirements, an [area check](/requirements/area-checks) compares the room counts, size ranges, total areas and minimum ceiling heights a brief states, and lists rooms missing from the model.",
+      "text": "Where your workspace has Requirements, an [area check](/requirements/area-checks) compares the room counts, size ranges and total areas a brief states. On a room schedule it can also compare minimum ceiling heights, and it lists rooms missing from the model. A count or total stays unassessed when a model could not be read.",
       "date": "2026-12-31"
     },
     {
@@ -524,7 +524,7 @@
       "kind": "feature",
       "area": "Web app",
       "component": "Workflows",
-      "text": "Clash shows what a new version changed between a project's models and what to look at first, and you can ask about that run.",
+      "text": "Clash shows what a new version changed between a project's models and what to look at first, and you can ask the chat about the result.",
       "date": "2026-12-13"
     },
     {
@@ -615,6 +615,15 @@
       "area": "Developer platform",
       "component": "Custom apps",
       "text": "A self-hosted Speckle Next server can pin the sign-in address for its Speckle connection.",
+      "date": "2026-12-14"
+    },
+    {
+      "sourceHash": "233de1c1bfd46864fb564d6911d9b6e22d2fa52a9bb45fe7197fbd6e74a8933b",
+      "status": "available",
+      "kind": "fix",
+      "area": "Web app",
+      "component": "Data Validation",
+      "text": "Saving a check over a newer draft is refused, and reloading a draft keeps the model version it started on.",
       "date": "2026-12-14"
     }
   ]

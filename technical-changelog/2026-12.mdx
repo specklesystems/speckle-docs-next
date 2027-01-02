@@ -14,7 +14,7 @@ The Speckle Next changelog starts here, with changes from 1 December 2026.
 
 - **Feature:** Where your workspace has Clash, you can ask for a clash check in any project chat.
 
-- **Feature:** Instructions and Skills live in the Library, with a history an admin can restore from.
+- **Feature:** Where your workspace has the Library, Instructions and Skills live in it, with a history an admin can restore from.
 
 - **Feature:** You can choose how hard the assistant thinks for each conversation, and send a message while it is still answering.
 
@@ -26,7 +26,7 @@ The Speckle Next changelog starts here, with changes from 1 December 2026.
 
 - **Improvement:** Chat opens beside the report, check or transform you are on, and answers arrive with fewer pauses.
 
-- **Improvement:** Answers list the PDF pages they used, name a model version as v3, and say when the data they read was cut off.
+- **Improvement:** Answers list the PDF pages they used, name a model version by its number, such as v3, and say when the data they read was cut off.
 
 - **Fix:** Deleting a project or workspace also deletes its AI conversations.
 
@@ -36,7 +36,7 @@ The Speckle Next changelog starts here, with changes from 1 December 2026.
 
 - **Feature:** You can arrange a [report](/reports/read-and-arrange-a-report) page by hand and change what a card shows by asking the chat.
 
-- **Feature:** An alert email has a one-click unsubscribe that mutes only that alert. After 4 alert emails in an hour or 15 in a day, the rest arrive in an hourly summary.
+- **Feature:** An alert email has a one-click unsubscribe that mutes only that alert. After 4 alert emails in an hour or 15 in a day, the rest arrive in an hourly summary. The in-app notification still arrives.
 
 - **Feature:** Where your workspace has the Library, you can add its blocks to a [report](/reports/make-a-report), and update them from a later revision. An admin can publish new ones.
 
@@ -46,21 +46,21 @@ The Speckle Next changelog starts here, with changes from 1 December 2026.
 
 ### Projects, Models and Versions
 
-- **Feature:** Where your workspace has it, you can [download a model as IFC](/workspaces/download-ifc), also zipped, and an admin can set up or import [IFC class mappings](/workspaces/ifc-class-mappings).
+- **Feature:** Where your workspace has it, you can [download a model as IFC](/workspaces/download-ifc), also zipped. An admin can set up [IFC class mappings](/workspaces/ifc-class-mappings) for it, or import a mapping file from Revit or Civil 3D.
 
 - **Feature:** Where Speckle has turned it on for your workspace, a drawing shows its sheet's revision and View/Sheet Sets, and each schedule in a Revit file appears as an Excel file under that file.
 
 - **Feature:** Drawings are grouped under the model they came from, and you can find a [drawing](/drawings/read-a-sheet) by title or sheet number.
 
-- **Feature:** The workspace sidebar shows Library instead of Documents.
+- **Feature:** Where your workspace has the Library, the sidebar shows it instead of Documents. Your documents are in its documents section, and a Documents address opens it.
 
 - **Feature:** On the Data page you can drop a whole folder, filter by a file's attributes, and download several files as one ZIP archive.
 
-- **Improvement:** Numbers are written the way your browser writes them, such as 1.234,5 in German, and number boxes read a point or a comma as the decimal mark.
+- **Improvement:** Counts, file sizes, alert readings and viewer values are written the way your browser writes numbers, such as 1.234,5 in German. Number boxes read a point or a comma as the decimal mark. When 1.250 could mean two numbers, the box asks which one and saves nothing until you choose.
 
 - **Improvement:** Uploads to an EU project finish sooner, several models dropped on Data upload together, and pages open faster on a first visit.
 
-- **Fix:** A number typed with a comma, such as 1,5, is read as 1.5. It was read as 15 in a chat table, an alert limit or a viewer filter, and a check rule could store another number or fail. Check any you typed that way.
+- **Fix:** A number typed with a comma, such as 1,5, is read as 1.5. It was read as 15 in a table the assistant asks you to fill in, an alert limit or a viewer filter, and a check rule that compares numbers could store another number or fail. Check any alert limit, saved filter or check rule you typed that way, and any chat answer that used such a number.
 
 - **Removal:** Download USDZ, and Download IFC where the workspace has it, are now offered only to people with a role on the project. Visitors to a public project see them unavailable, and people with a share link do not see them.
 
@@ -84,7 +84,7 @@ The Speckle Next changelog starts here, with changes from 1 December 2026.
 
 - **Feature:** The 3D view offers Snow as a view mode.
 
-- **Feature:** Hovering an object can show up to eight of its properties in the [3D view](/3d-viewer/exploration), and one on a [drawing](/drawings/read-a-sheet).
+- **Feature:** Hovering an object can show up to eight of its properties in the [3D view](/3d-viewer/exploration), and one on a [drawing](/drawings/read-a-sheet). On a drawing you can also save labels for the elements a filter matched.
 
 - **Feature:** You can walk through a model with a mouse and keyboard, and section planes can fill the cut faces of solids.
 
@@ -92,9 +92,9 @@ The Speckle Next changelog starts here, with changes from 1 December 2026.
 
 - **Feature:** A Revit host model can be opened in 3D without its linked models.
 
-- **Fix:** For an IFC in feet, yards or another unit, comparing versions gives level heights in the unit of the comparison, and Walk puts you on the right floors when the file was uploaded after 27 December 2026.
+- **Fix:** For an IFC in feet, yards or another unit, comparing versions gives level heights in the unit of the comparison, and an IFC saved again in another unit no longer shows its levels as moved. Walk puts you on the right floors when the file was uploaded after 27 December 2026. Saved views and placements sit at the right distance in a model in yards.
 
-- **Fix:** Deleting the last measurement in a saved view keeps the view, and saving a drawing keeps labels other people added.
+- **Fix:** Deleting the last measurement in a saved view keeps the view, and a change you are not allowed to save shows an error instead of looking saved. Saving a drawing keeps labels other people added, and a filter on a drawing shows every match.
 
 ### Issues and Markups
 
@@ -116,7 +116,7 @@ The Speckle Next changelog starts here, with changes from 1 December 2026.
 
 - **Feature:** A [check](/checks/make-a-check) rule can group conditions with and, or and not, and be ranked High, Medium or Low, from the editor or the chat.
 
-- **Feature:** Where your workspace has the Library, an admin can write checks and group them into sets, and you can add a whole set to a project.
+- **Feature:** Where your workspace has the Library, a workspace admin can write checks in it and group them into sets, and you can add a whole set to a project.
 
 - **Feature:** You can export a model's check result as a [BCF file](/checks/share-check-results#export-bcf).
 
@@ -128,19 +128,21 @@ The Speckle Next changelog starts here, with changes from 1 December 2026.
 
 - **Fix:** An IDS import reads prohibited and optional requirements. Before, a prohibited property became a required one. If your file has either, delete the rules an earlier import made and import it again. After any rules import, a notice lists what was changed or left out.
 
+- **Fix:** Saving a check over a newer draft is refused, and reloading a draft keeps the model version it started on.
+
 ### Parameter Updater
 
 - **Feature:** A [transform](/transforms/make-a-transform) can run on an earlier version of its model, fill several related properties in steps, and offer up to 500 values in a choice.
 
 ### Workflows
 
-- **Feature:** Where your workspace has Requirements, an [area check](/requirements/area-checks) compares the room counts, size ranges, total areas and minimum ceiling heights a brief states, and lists rooms missing from the model.
+- **Feature:** Where your workspace has Requirements, an [area check](/requirements/area-checks) compares the room counts, size ranges and total areas a brief states. On a room schedule it can also compare minimum ceiling heights, and it lists rooms missing from the model. A count or total stays unassessed when a model could not be read.
 
 - **Feature:** Where your workspace has Requirements, the assistant can copy an area brief from a table in a PDF or spreadsheet for you to review, and a figure links to the PDF page it came from.
 
 - **Feature:** An [equipment check](/requirements/equipment-checks) compares one project table (xlsx or csv) with the models and shows which types are short.
 
-- **Feature:** Clash shows what a new version changed between a project's models and what to look at first, and you can ask about that run.
+- **Feature:** Clash shows what a new version changed between a project's models and what to look at first, and you can ask the chat about the result.
 
 - **Improvement:** Area checks and clash distances follow the workspace's default measurement unit, where your workspace has them.
 

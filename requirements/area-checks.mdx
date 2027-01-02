@@ -409,8 +409,9 @@ publish it.
 
 Usually the assistant copies the rows from your file and you review them. You can instead ask it to
 bind the file itself as the brief, with no proposal to review. The file then needs these column
-names. To change the brief, upload a new version of the file, then select **Run now** in **Area
-check actions**. The upload does not start a compare, so the earlier results stay until you do.
+names. To change the brief, upload a new version of the file. Once the upload has finished
+processing, select **Run now** in **Area check actions**. The upload does not start a compare, so
+the earlier results stay until you do.
 
 | To state              | Fill in these columns                                                                                                              |
 | --------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
@@ -452,7 +453,8 @@ has no room keys** means the file has no `room_key` column, so it names no rooms
     The model probably uses another name. In **Findings**, read the line that starts **In the model,
     not matched to a use in the brief**. Select **Edit the brief**, add that name under **Other
     names in the model, one per line**, save, publish, and run the check again. For a bound CSV or
-    Excel file, write the same name in the file, upload it again, then select **Run now**.
+    Excel file, write the same name in the file and upload it again. Once the upload has finished
+    processing, select **Run now**.
   </Accordion>
   <Accordion title="Why are some figures missing from the proposal?">
     A room is left out when its number or name is blank, or when its area is not a number, such as

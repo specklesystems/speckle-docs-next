@@ -191,12 +191,10 @@ brief. The proposal waits on **Brief review**. Only a person can accept it.
   </Step>
 </Steps>
 
-{/* IMAGE_PLACEHOLDER: Area check editor, Brief review — rooms with a minimum ceiling height, then Counts and Allowances lines that name Use, Department, or Whole project, with Accept and Dismiss. Replaces editor-brief-review.png. */}
-
 <Frame>
   <img
     src="/images/requirements/area-checks/editor-brief-review.png"
-    alt="Brief review in a draft area check. It says 5 proposed rooms and Areas are in m², and names the source file sample-area-brief.pdf above Dismiss and Accept. Five rooms are listed with Use, Department, Minimum area, and Maximum area. Counts lists 4 Studio Unit and 14 Live/Work Unit, compared with room types. Allowances lists Food and beverage, Workplace, and Residential, compared with departments."
+    alt="Brief review in an area check. It says 5 proposed rooms, and that areas are shown in m² and the brief is in ft², above Dismiss and Accept. Five rooms are listed with Use, Department, Minimum area, and Maximum area, and three of them have a minimum ceiling height. Counts lists 4 Studio Unit and 14 Live/Work Unit, each for a Use. Allowances lists Residential and Commercial, each for a Department, and Whole project."
   />
 </Frame>
 
@@ -263,7 +261,12 @@ review**, in up to three groups:
 - **Undecided:** the assistant could not tell. If you accept, the room stays unassessed until a new
   mapping.
 
-{/* IMAGE_PLACEHOLDER: Area check editor, Mapping review — matched, undecided, and no model room groups, with one caution such as The model room is numbered 102, and Accept and Dismiss. */}
+<Frame>
+  <img
+    src="/images/requirements/area-checks/editor-mapping-review.png"
+    alt="Mapping review in an area check, with Dismiss and Accept above three groups. 4 matched lists brief rooms 101, 106, 200, and K1, each with its model room and a reason. K1 Café Kitchen has the caution The model room is numbered 102. 1 undecided lists C1 Commercial/Retail. 1 with no model room lists B1 Bicycle Store."
+  />
+</Frame>
 
 Read the cautions beside each match, such as a model room with a different number or an area outside
 the brief. Number cautions appear once the check has a finished run that read the model. Select
@@ -323,18 +326,19 @@ After more than one compare, a sparkline shows the recent trend.
 ### Findings
 
 **Findings** lists counts and allowances first, each with what the brief asks for and what the model
-has. Named rooms follow, beside the model. Filter the rooms by aligned, deviation, or unassessed.
+has. Named rooms follow, beside the model, or above it in a narrow window. Filter the rooms by
+aligned, deviation, or unassessed.
 
-{/* IMAGE_PLACEHOLDER: Area check page, Findings — Counts and totals with one aligned, one not meeting the brief, and one unassessed entry, the line In the model, not matched to a use in the brief, then the room list beside the 3D model. Replaces check-findings.png. */}
-
-<Frame caption="Findings, filtered to deviation">
+<Frame caption="Findings in a narrow window, with rooms filtered to deviation">
   <img
     src="/images/requirements/area-checks/check-findings.png"
-    alt="Findings filtered to deviation, 3 rooms. The table lists 106, 401, and R103 with Observed area, beside the coloured model. Needs a look lists the same three rooms."
+    alt="Findings for an area check. Live/Work Unit is Not meeting the brief, with 14 of 16 rooms found. Plant Room is Unassessed, and Studio Unit is Aligned. A line names uses in the model that are not matched to a use in the brief, such as Corridor and Commercial/Retail, with a link to edit the brief. Below, the rooms are filtered to deviation and list room 106, 88.54 m², with the reason Area outside the brief."
   />
 </Frame>
 
-A room that does not align says why:
+The **Reason** column says why a room does not align. It is hidden when the room list is too narrow,
+as it is beside the model. If you do not see it, make the browser window narrower until the rooms are
+above the model and **Reason** appears.
 
 | Reason                                                                   | What to do                                                      |
 | ------------------------------------------------------------------------ | --------------------------------------------------------------- |
@@ -351,12 +355,10 @@ no brief room** lists the model rooms the mapping did not use.
 
 ### Variance, Planned, and Measured
 
-{/* IMAGE_PLACEHOLDER: Area check page, Variance tab — summary that counts rooms, counts, and totals together, then Departments, Uses, and Counts beside the model with the current key. Replaces check-variance.png. */}
-
 <Frame>
   <img
     src="/images/requirements/area-checks/check-variance.png"
-    alt="Snowdon Towers area check v3, Succeeded, at 94%, with a sparkline and 51 of 54 rooms aligned. Rooms is 54, Brief area is 57,085, and Current area is 56,377.89, with no unit shown. Variance lists Departments, Uses, and Counts. Beside them is the model, under a key for On brief, Shortfall, and Surplus. Most of the rooms in view are green, for On brief."
+    alt="Variance tab of an area check. Departments, Uses, and Counts each list entries marked Shortfall, Surplus, or On brief. Entries with a shortfall or surplus show planned and measured figures, and On brief counts show only the number of rooms. Residential is short by 22.17 m², and Live/Work Unit is short by 2 rooms. Beside them is the model, under a key for On brief, Shortfall, and Surplus that says colours cover 54 of 54 compared rooms. The rooms in view are green, for On brief."
   />
 </Frame>
 

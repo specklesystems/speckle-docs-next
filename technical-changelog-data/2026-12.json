@@ -1,6 +1,6 @@
 {
   "month": "2026-12",
-  "intro": "The Speckle Next changelog starts here, with changes from 1 December 2026.",
+  "intro": "What changed in Speckle Next. This first page covers 1 December 2026 to 2 January 2027.",
   "runs": [
     {
       "week": "2026-W50",
@@ -38,7 +38,7 @@
       "kind": "feature",
       "area": "Web app",
       "component": "AI Chat",
-      "text": "You can ask the project chat to [make a design option](/3d-viewer/make-a-design-option). It publishes a new model that opens on the current design.",
+      "text": "Ask the project chat for a [design option](/3d-viewer/make-a-design-option) and describe the change. It publishes a new model that opens on the current design, and you switch to the new option in the **Design options** tab.",
       "date": "2026-12-27"
     },
     {
@@ -47,7 +47,7 @@
       "kind": "feature",
       "area": "Web app",
       "component": "AI Chat",
-      "text": "Project chat reads more of your project: every sheet of an Excel workbook, the relevant pages of long or scanned PDFs, drawings, and files you attach in the composer.",
+      "text": "The project chat can read your Excel workbooks, drawings and PDFs, including scanned ones, and lists the PDF pages an answer came from. You can also attach a file in the chat, for the whole project or only that conversation.",
       "date": "2026-12-15"
     },
     {
@@ -56,7 +56,7 @@
       "kind": "feature",
       "area": "Web app",
       "component": "AI Chat",
-      "text": "A chat answer or a report can show its figures as one table, with tabs, a total and a download of every row to Excel.",
+      "text": "When a chat answer or a report contains figures, you can see them as one table and download every row to Excel.",
       "date": "2026-12-12"
     },
     {
@@ -65,17 +65,8 @@
       "kind": "feature",
       "area": "Web app",
       "component": "AI Chat",
-      "text": "The assistant can isolate, hide, show, select or colour every object with a given property value across all models of a federation.",
+      "text": "Ask the chat to show, hide, isolate or colour objects by a property, for example every door with the same fire rating. It works across all the models you have open together.",
       "date": "2026-12-03"
-    },
-    {
-      "sourceHash": "b8267f66d51ed21dc688776a3ad59c30b9e712ba21ac7d7de39e2208ddd193e0",
-      "status": "landed",
-      "kind": "feature",
-      "area": "Web app",
-      "component": "AI Chat",
-      "text": "Where your workspace has Clash, you can ask for a clash check in any project chat.",
-      "date": "2026-12-18"
     },
     {
       "sourceHash": "2f160918cea4fb6d9136a275bf7391d7b8b6b31b6506b84392ed1da4b018d2f1",
@@ -83,35 +74,8 @@
       "kind": "feature",
       "area": "Web app",
       "component": "AI Chat",
-      "text": "You can choose how hard the assistant thinks for each conversation, and send a message while it is still answering.",
+      "text": "You can choose how hard the assistant thinks in each conversation, and send another message while it is still answering.",
       "date": "2026-12-15"
-    },
-    {
-      "sourceHash": "f87bafc71c8535964c0d2b500e000bce33d83b4bded0437e50718e1ec3e4f797",
-      "status": "available",
-      "kind": "feature",
-      "area": "Web app",
-      "component": "AI Chat",
-      "text": "Where your workspace has the Library, Instructions and Skills live in it, with a history an admin can restore from.",
-      "date": "2026-12-16"
-    },
-    {
-      "sourceHash": "db546839fd972af9cb7356b56eb03ea1be60f36cc8a7a342e0581d2e24e09bca",
-      "status": "available",
-      "kind": "improvement",
-      "area": "Web app",
-      "component": "AI Chat",
-      "text": "Chat opens beside the report, check or transform you are on, and answers arrive with fewer pauses.",
-      "date": "2026-12-12"
-    },
-    {
-      "sourceHash": "d1f5fb2242a51be8186224b4798f24b9229e08a9e9ccadf351cd59d0643d0519",
-      "status": "available",
-      "kind": "improvement",
-      "area": "Web app",
-      "component": "AI Chat",
-      "text": "Answers list the PDF pages they used, name a model version by its number, such as v3, and say when the data they read was cut off.",
-      "date": "2026-12-11"
     },
     {
       "sourceHash": "8e90320723053793282a5dd7ec6d00bcd6d76361077644452fad0bc6cfc1258c",
@@ -119,17 +83,8 @@
       "kind": "fix",
       "area": "Web app",
       "component": "AI Chat",
-      "text": "Deleting a project or workspace also deletes its AI conversations.",
+      "text": "Deleting a project or a workspace also deletes its chat conversations.",
       "date": "2026-12-08"
-    },
-    {
-      "sourceHash": "0b1a5eb0dd5c551253cdb31fe9b44fc9170632eefd9f9a710256032318557b45",
-      "status": "available",
-      "kind": "removed",
-      "area": "Web app",
-      "component": "AI Chat",
-      "text": "Project chat no longer runs the build value check.",
-      "date": "2026-12-14"
     },
     {
       "sourceHash": "9705efd2247c1252323e9f42210ba13eaf3eab8eb48b894901a8e3154708c83b",
@@ -137,17 +92,8 @@
       "kind": "feature",
       "area": "Web app",
       "component": "Reports",
-      "text": "You can arrange a [report](/reports/read-and-arrange-a-report) page by hand and change what a card shows by asking the chat.",
+      "text": "You can arrange a [report](/reports/read-and-arrange-a-report) page by hand, and ask the chat to change what a card on it shows.",
       "date": "2026-12-22"
-    },
-    {
-      "sourceHash": "3ba24745b0beffcb5980aaeaf7db9419a6803b2345f820bf9feb27af7948b2e1",
-      "status": "available",
-      "kind": "feature",
-      "area": "Web app",
-      "component": "Reports",
-      "text": "Where your workspace has the Library, you can add its blocks to a [report](/reports/make-a-report), and update them from a later revision. An admin can publish new ones.",
-      "date": "2026-12-17"
     },
     {
       "sourceHash": "706c28740f98f3158789581d8788546d94513320a0624754809e2f9ba2100252",
@@ -155,26 +101,8 @@
       "kind": "feature",
       "area": "Web app",
       "component": "Reports",
-      "text": "[Alerts](/alerts/hear-when-a-run-needs-you) can measure change over time and escalate, and the project chat can set them up and test-send them.",
+      "text": "An [alert](/alerts/hear-when-a-run-needs-you) can message you when a number changes by more than you allow, since the last run or over a number of days. You can set one up in the chat, and mute it from its email.",
       "date": "2026-12-02"
-    },
-    {
-      "sourceHash": "1560cc7a6b8222282c637ac4e73413a9c5e2dfcd5246d604291223c44f822167",
-      "status": "available",
-      "kind": "feature",
-      "area": "Web app",
-      "component": "Reports",
-      "text": "An alert email has a one-click unsubscribe that mutes only that alert. After 4 alert emails in an hour or 15 in a day, the rest arrive in an hourly summary. The in-app notification still arrives.",
-      "date": "2026-12-17"
-    },
-    {
-      "sourceHash": "9913cfaca865c6c646a461c3a3901531dbb72d77420e0e50f4e6804eff40897c",
-      "status": "available",
-      "kind": "fix",
-      "area": "Web app",
-      "component": "Reports",
-      "text": "An alert on a change of exactly its limit follows its rule, so \"more than 10%\" stays quiet at 10% and \"at least 10%\" sends.",
-      "date": "2026-12-31"
     },
     {
       "sourceHash": "e3f944f79f59b6535a447e530594bd0857a39f0d37af125f4f816a83f72222f6",
@@ -182,7 +110,7 @@
       "kind": "feature",
       "area": "Web app",
       "component": "Projects, Models and Versions",
-      "text": "Where your workspace has it, you can [download a model as IFC](/workspaces/download-ifc), also zipped. An admin can set up [IFC class mappings](/workspaces/ifc-class-mappings) for it, or import a mapping file from Revit or Civil 3D.",
+      "text": "Where your workspace has it, you can [download a model as IFC](/workspaces/download-ifc), and an admin can decide [which IFC class](/workspaces/ifc-class-mappings) each kind of object gets.",
       "date": "2026-12-25"
     },
     {
@@ -191,17 +119,8 @@
       "kind": "feature",
       "area": "Web app",
       "component": "Projects, Models and Versions",
-      "text": "Drawings are grouped under the model they came from, and you can find a [drawing](/drawings/read-a-sheet) by title or sheet number.",
+      "text": "[Drawings](/drawings/read-a-sheet) are listed under the model they came from, and you can find one by title or sheet number.",
       "date": "2026-12-18"
-    },
-    {
-      "sourceHash": "3c38711346e04839ae974d663785867d6156081b5bae7ff4382970d1da20c36e",
-      "status": "landed",
-      "kind": "feature",
-      "area": "Web app",
-      "component": "Projects, Models and Versions",
-      "text": "Where Speckle has turned it on for your workspace, a drawing shows its sheet's revision and View/Sheet Sets, and each schedule in a Revit file appears as an Excel file under that file.",
-      "date": "2026-12-24"
     },
     {
       "sourceHash": "40453f5b337bea7fa4acaf7a0c58c12df34c2b5808fefb659412a85563a5a7ea",
@@ -209,7 +128,7 @@
       "kind": "feature",
       "area": "Web app",
       "component": "Projects, Models and Versions",
-      "text": "On the Data page you can drop a whole folder, filter by a file's attributes, and download several files as one ZIP archive.",
+      "text": "On the Data page you can drop in a whole folder, filter your files, and download several at once as a ZIP.",
       "date": "2026-12-11"
     },
     {
@@ -218,7 +137,7 @@
       "kind": "feature",
       "area": "Web app",
       "component": "Projects, Models and Versions",
-      "text": "Where your workspace has the Library, the sidebar shows it instead of Documents. Your documents are in its documents section, and a Documents address opens it.",
+      "text": "Where your workspace has the Library, it replaces Documents in the sidebar. It holds your documents and what your team reuses: parts of reports, sets of checks, and written instructions for the assistant.",
       "date": "2026-12-16"
     },
     {
@@ -227,17 +146,8 @@
       "kind": "improvement",
       "area": "Web app",
       "component": "Projects, Models and Versions",
-      "text": "Counts, file sizes, alert readings and viewer values are written the way your browser writes numbers, such as 1.234,5 in German. Number boxes read a point or a comma as the decimal mark. When 1.250 could mean two numbers, the box asks which one and saves nothing until you choose.",
+      "text": "Numbers are written the way your browser writes them, such as 1.234,5 in German. If a number you type could mean two things, such as 1.250, Speckle asks which one you meant.",
       "date": "2026-12-31"
-    },
-    {
-      "sourceHash": "e0d3ce69361e3557676b214ec1513834d17f29bcadc39df74e98d018a504aca0",
-      "status": "available",
-      "kind": "improvement",
-      "area": "Web app",
-      "component": "Projects, Models and Versions",
-      "text": "Uploads to an EU project finish sooner, several models dropped on Data upload together, and pages open faster on a first visit.",
-      "date": "2026-12-17"
     },
     {
       "sourceHash": "8f842ec3a98be463667148adb24c3c1c778b2b52c0c4f88a54257e58a1d53403",
@@ -245,7 +155,7 @@
       "kind": "fix",
       "area": "Web app",
       "component": "Projects, Models and Versions",
-      "text": "A number typed with a comma, such as 1,5, is read as 1.5. It was read as 15 in a table the assistant asks you to fill in, an alert limit or a viewer filter, and a check rule that compares numbers could store another number or fail. Check any alert limit, saved filter or check rule you typed that way, and any chat answer that used such a number.",
+      "text": "A number typed with a decimal comma, such as 1,5, was read as 15 in some places. Check any alert limit, saved filter or check rule you typed that way, and any chat answer that used such a number.",
       "date": "2026-12-31"
     },
     {
@@ -254,7 +164,7 @@
       "kind": "removed",
       "area": "Web app",
       "component": "Projects, Models and Versions",
-      "text": "Download USDZ, and Download IFC where the workspace has it, are now offered only to people with a role on the project. Visitors to a public project see them unavailable, and people with a share link do not see them.",
+      "text": "You now need a role on a project to download its models as USDZ or IFC. Visitors to a public project, and people with a share link, no longer can.",
       "date": "2026-12-27"
     },
     {
@@ -263,17 +173,8 @@
       "kind": "feature",
       "area": "Web app",
       "component": "Workspace administration",
-      "text": "A workspace admin can turn on Gemini and DeepSeek for the project chat; both stay off until then.",
+      "text": "A workspace admin can let the project chat use Gemini and DeepSeek models.",
       "date": "2026-12-22"
-    },
-    {
-      "sourceHash": "9d92826892eeb3705522c02841ed76cc956fd13f0382fdb6e29bc97f38002691",
-      "status": "available",
-      "kind": "feature",
-      "area": "Web app",
-      "component": "Workspace administration",
-      "text": "A server admin can join a workspace as its admin from Team.",
-      "date": "2026-12-17"
     },
     {
       "sourceHash": "ec05e031a77044439719391b79e93e60509b144777bd7fc273c475898a3be604",
@@ -281,17 +182,8 @@
       "kind": "feature",
       "area": "Web app",
       "component": "Workspace administration",
-      "text": "You can find a setting by name from the sidebar of the workspace, project, account and server settings.",
+      "text": "You can search the settings of a workspace, a project, your account or the server by name.",
       "date": "2026-12-30"
-    },
-    {
-      "sourceHash": "a99dcd35ad3f1cdf013cd91aea67aee28547e9223500a0fc6faa078e3a5a7396",
-      "status": "available",
-      "kind": "fix",
-      "area": "Web app",
-      "component": "Identity and access",
-      "text": "Authorizing an app sends the session token in a header, not in the page address.",
-      "date": "2026-12-23"
     },
     {
       "sourceHash": "2b651abb183ab2cc0f3a8ac333df0e467f7f7db19c21f60d51018b855487c7d2",
@@ -299,7 +191,7 @@
       "kind": "feature",
       "area": "Web app",
       "component": "Model Viewer",
-      "text": "A Revit model with [design options](/3d-viewer/design-options) opens on its primary options, and the Design options tab picks others.",
+      "text": "A Revit model with [design options](/3d-viewer/design-options) opens on its primary options, and you can switch to the others in the viewer.",
       "date": "2026-12-20"
     },
     {
@@ -308,7 +200,7 @@
       "kind": "feature",
       "area": "Web app",
       "component": "Model Viewer",
-      "text": "You can [adjust a measurement](/3d-viewer/exploration#adjust-or-delete-a-measurement) by dragging its points, and measure by touch on phones and tablets.",
+      "text": "You can [adjust a measurement](/3d-viewer/exploration#adjust-or-delete-a-measurement) by dragging its points, and measure by touch on a phone or tablet.",
       "date": "2026-12-29"
     },
     {
@@ -317,7 +209,7 @@
       "kind": "feature",
       "area": "Web app",
       "component": "Model Viewer",
-      "text": "You can walk through a model with a mouse and keyboard, and section planes can fill the cut faces of solids.",
+      "text": "Select **Walk** to move through a model with a mouse and keyboard. When you cut through a model, the cut faces of solid objects can be filled in.",
       "date": "2026-12-12"
     },
     {
@@ -326,7 +218,7 @@
       "kind": "feature",
       "area": "Web app",
       "component": "Model Viewer",
-      "text": "Hovering an object can show up to eight of its properties in the [3D view](/3d-viewer/exploration), and one on a [drawing](/drawings/read-a-sheet). On a drawing you can also save labels for the elements a filter matched.",
+      "text": "Turn on **Show on hover** in the viewer to read an object's properties by pointing at it. On a [drawing](/drawings/read-a-sheet) you can also save labels on the sheet.",
       "date": "2026-12-17"
     },
     {
@@ -335,7 +227,7 @@
       "kind": "feature",
       "area": "Web app",
       "component": "Model Viewer",
-      "text": "The Elements table remembers its columns, and a project can save named column sets for everyone on it.",
+      "text": "The table of a model's elements remembers the columns you choose, and you can save a set of columns for everyone on the project.",
       "date": "2026-12-11"
     },
     {
@@ -344,17 +236,8 @@
       "kind": "feature",
       "area": "Web app",
       "component": "Model Viewer",
-      "text": "A Revit host model can be opened in 3D without its linked models.",
+      "text": "You can open a Revit model in 3D without the models linked into it.",
       "date": "2026-12-09"
-    },
-    {
-      "sourceHash": "09f97701352821a5f8b8482520d5cfce710c57157dc964952182b1d36a8ea0af",
-      "status": "available",
-      "kind": "feature",
-      "area": "Web app",
-      "component": "Model Viewer",
-      "text": "The 3D view offers Snow as a view mode.",
-      "date": "2026-12-18"
     },
     {
       "sourceHash": "a22d6fdff3fb80da88e0aa21d27e00dcbbae3c3534efc2e18f1fbc13daa56c24",
@@ -362,17 +245,8 @@
       "kind": "fix",
       "area": "Web app",
       "component": "Model Viewer",
-      "text": "For an IFC in feet, yards or another unit, comparing versions gives level heights in the unit of the comparison, and an IFC saved again in another unit no longer shows its levels as moved. Walk puts you on the right floors when the file was uploaded after 27 December 2026. Saved views and placements sit at the right distance in a model in yards.",
+      "text": "In an IFC model in feet, yards or another unit, level heights are right when you compare two versions, and **Walk** puts you on the right floor. A model in yards, which came in about 9% too large, now has the right size. Upload these files again if you uploaded them on or before 27 December 2026.",
       "date": "2026-12-31"
-    },
-    {
-      "sourceHash": "c824bad28e2ad63d490da3b6c1cdfc4037994d8977672a21c465df421cba4587",
-      "status": "available",
-      "kind": "fix",
-      "area": "Web app",
-      "component": "Model Viewer",
-      "text": "Deleting the last measurement in a saved view keeps the view, and a change you are not allowed to save shows an error instead of looking saved. Saving a drawing keeps labels other people added, and a filter on a drawing shows every match.",
-      "date": "2026-12-29"
     },
     {
       "sourceHash": "1fc77399379360edae5d6b46f5e43855497535d8ac12fe370bc4a8b72861bae8",
@@ -380,7 +254,7 @@
       "kind": "feature",
       "area": "Web app",
       "component": "Issues and Markups",
-      "text": "Issues raised on an object show as [tags on the model](/3d-viewer/issues#issues-panel-in-the-viewer), and you can raise one by right-clicking a selection in the 3D viewer.",
+      "text": "[Issues](/3d-viewer/issues#issues-panel-in-the-viewer) raised on an object show as tags on the model, and you can raise one by right-clicking an object in the 3D viewer.",
       "date": "2026-12-29"
     },
     {
@@ -389,7 +263,7 @@
       "kind": "removed",
       "area": "Web app",
       "component": "Issues and Markups",
-      "text": "The project Issues and Alerts pages are gone. An issue link opens the issue in the viewer. A new alert link opens the alerts of the report, check or transform it watches, and a link in an older message opens Reports.",
+      "text": "Issues and Alerts no longer have their own pages in a project. Find issues in the 3D viewer, and alerts on the report, check or transform they watch.",
       "date": "2026-12-17"
     },
     {
@@ -398,7 +272,7 @@
       "kind": "feature",
       "area": "Web app",
       "component": "Presentations and Sharing",
-      "text": "Saved views can be private or shared with the project, and a toggle sets which kind a new view is.",
+      "text": "You can keep a saved view private or share it with the project.",
       "date": "2026-12-08"
     },
     {
@@ -407,7 +281,7 @@
       "kind": "feature",
       "area": "Web app",
       "component": "Model Health",
-      "text": "On a Revit model, Model health lists families, families without instances, and the largest family.",
+      "text": "For a Revit model, Model health lists the families in it, the ones that are never placed, and the largest.",
       "date": "2026-12-19"
     },
     {
@@ -416,17 +290,8 @@
       "kind": "feature",
       "area": "Web app",
       "component": "Data Validation",
-      "text": "A [check](/checks/make-a-check) rule can group conditions with and, or and not, and be ranked High, Medium or Low, from the editor or the chat.",
+      "text": "A [check](/checks/make-a-check) tests your models against rules you set. A rule can now combine conditions with and, or and not, and have a priority.",
       "date": "2026-12-21"
-    },
-    {
-      "sourceHash": "16b29dd8395b34e165e0ad84da65daa83daf480ab5ac3fe5997dc3c2ce602cc5",
-      "status": "available",
-      "kind": "feature",
-      "area": "Web app",
-      "component": "Data Validation",
-      "text": "Where your workspace has the Library, a workspace admin can write checks in it and group them into sets, and you can add a whole set to a project.",
-      "date": "2026-12-18"
     },
     {
       "sourceHash": "b6cfbec90f99377202948c4eeef79564bcc557bf2e8ad4169230d0e129dedd69",
@@ -434,17 +299,8 @@
       "kind": "feature",
       "area": "Web app",
       "component": "Data Validation",
-      "text": "A check or report can run on a saved federation, and runs again when a followed model gets a new version or the federation's members change.",
+      "text": "A check or a report can cover a saved group of models, and runs again when a model the group follows gets a new version.",
       "date": "2026-12-04"
-    },
-    {
-      "sourceHash": "a59da9212744cc70b36ae62f43976400d54e632fa2e05097bdb98854ab57c21a",
-      "status": "available",
-      "kind": "feature",
-      "area": "Web app",
-      "component": "Data Validation",
-      "text": "A check can judge a model by its file name and other version facts.",
-      "date": "2026-12-22"
     },
     {
       "sourceHash": "94ed8e46f69b8c88ebd879c6a55cc64ece10e6d999e04b70b89f2b79e03f0cbe",
@@ -452,26 +308,8 @@
       "kind": "feature",
       "area": "Web app",
       "component": "Data Validation",
-      "text": "You can export a model's check result as a [BCF file](/checks/share-check-results#export-bcf).",
+      "text": "You can [export check results as a BCF file](/checks/share-check-results#export-bcf).",
       "date": "2026-12-18"
-    },
-    {
-      "sourceHash": "898eab75b0aa62e225d4b0ec5be2aefa61185853a79cefb9f9069eaec65c8c95",
-      "status": "available",
-      "kind": "feature",
-      "area": "Web app",
-      "component": "Data Validation",
-      "text": "A [check](/checks/read-check-results) that did not judge every model reads Partial, and its card says how many models have a result.",
-      "date": "2026-12-17"
-    },
-    {
-      "sourceHash": "3f4f15c9439f7030ce02eb8e6f6e8f5e4af6afe78891e4361ddc82bf1988278a",
-      "status": "available",
-      "kind": "improvement",
-      "area": "Web app",
-      "component": "Data Validation",
-      "text": "A check runs on up to 150 models, and its results name the model version each one judged.",
-      "date": "2026-12-21"
     },
     {
       "sourceHash": "3632296e61356c20a39585cd62a0821a0554cfc32e7f5204ed4e35f8c5a5399c",
@@ -479,7 +317,7 @@
       "kind": "fix",
       "area": "Web app",
       "component": "Data Validation",
-      "text": "An IDS import reads prohibited and optional requirements. Before, a prohibited property became a required one. If your file has either, delete the rules an earlier import made and import it again. After any rules import, a notice lists what was changed or left out.",
+      "text": "Importing check rules from an IDS file, which states what an IFC model must contain, now handles prohibited and optional requirements. If your file has either, delete the rules you imported before and import it again.",
       "date": "2026-12-30"
     },
     {
@@ -488,7 +326,7 @@
       "kind": "feature",
       "area": "Web app",
       "component": "Parameter Updater",
-      "text": "A [transform](/transforms/make-a-transform) can run on an earlier version of its model, fill several related properties in steps, and offer up to 500 values in a choice.",
+      "text": "A [transform](/transforms/make-a-transform) fills in or cleans up properties on a model. It can now run on an earlier version, and fill several related properties one after another.",
       "date": "2026-12-15"
     },
     {
@@ -497,17 +335,8 @@
       "kind": "feature",
       "area": "Web app",
       "component": "Workflows",
-      "text": "Where your workspace has Requirements, an [area check](/requirements/area-checks) compares the room counts, size ranges and total areas a brief states. On a room schedule it can also compare minimum ceiling heights, and it lists rooms missing from the model. A count or total stays unassessed when a model could not be read.",
+      "text": "Where your workspace has Requirements, an [area check](/requirements/area-checks) compares the rooms in a model with your brief: how many, their sizes and their total areas. The assistant can copy the brief from a PDF or spreadsheet. Where the brief gives one target area, a room passes within 2% of it, unless you set a tolerance. Enter 0 for an exact match.",
       "date": "2026-12-31"
-    },
-    {
-      "sourceHash": "dbdc577738a2dbd9cdd93464c9d19d862e2b271a31fa1f912a78f00b9afb9764",
-      "status": "landed",
-      "kind": "feature",
-      "area": "Web app",
-      "component": "Workflows",
-      "text": "Where your workspace has Requirements, the assistant can copy an area brief from a table in a PDF or spreadsheet for you to review, and a figure links to the PDF page it came from.",
-      "date": "2026-12-30"
     },
     {
       "sourceHash": "40cbe27ab8fbc3caf1a69dfd206745169c97a152ef3fe959e3ac4221a21b463b",
@@ -515,7 +344,7 @@
       "kind": "feature",
       "area": "Web app",
       "component": "Workflows",
-      "text": "An [equipment check](/requirements/equipment-checks) compares one project table (xlsx or csv) with the models and shows which types are short.",
+      "text": "Where your workspace has Requirements, an [equipment check](/requirements/equipment-checks) compares your equipment list, in Excel or CSV, with the models and shows which types are short.",
       "date": "2026-12-15"
     },
     {
@@ -524,35 +353,8 @@
       "kind": "feature",
       "area": "Web app",
       "component": "Workflows",
-      "text": "Clash shows what a new version changed between a project's models and what to look at first, and you can ask the chat about the result.",
+      "text": "Where your workspace has Clash, it finds where objects in your models run into each other. When a model gets a new version, it shows what changed and what to look at first. You can also ask for a clash check in the project chat.",
       "date": "2026-12-13"
-    },
-    {
-      "sourceHash": "694c349220a6d54fb633209cf93ab26a13b71b207a6f6afc4fd862c74da6e117",
-      "status": "landed",
-      "kind": "improvement",
-      "area": "Web app",
-      "component": "Workflows",
-      "text": "Where your workspace has Requirements, an area check with no tolerance set accepts an area up to 2% either side of a single target. Existing checks do this from their next run. Enter 0 for an exact match.",
-      "date": "2026-12-31"
-    },
-    {
-      "sourceHash": "2d586845aab1096a7ccf6384d3851dbe68e25627ab9fad9656e563ec18c69deb",
-      "status": "landed",
-      "kind": "improvement",
-      "area": "Web app",
-      "component": "Workflows",
-      "text": "Area checks and clash distances follow the workspace's default measurement unit, where your workspace has them.",
-      "date": "2026-12-31"
-    },
-    {
-      "sourceHash": "471532633e03f68960eaceea198f0b6a019bb48f4cf68a34347d4a1838f174e4",
-      "status": "landed",
-      "kind": "improvement",
-      "area": "Web app",
-      "component": "Workflows",
-      "text": "The Programme section, where your workspace has it, is now called Requirements.",
-      "date": "2026-12-18"
     },
     {
       "sourceHash": "feee98bdf26478045856a94987097fb31e669a463cb61ae400931620d5f7ebc2",
@@ -560,17 +362,8 @@
       "kind": "fix",
       "area": "Web app",
       "component": "Workflows",
-      "text": "A workflow run opens only for a viewer who can read every model it read, and starting a workflow from chat respects project permissions.",
+      "text": "In a project, the results of a report, check or transform open only for people who can see every model it read. A check result you share by link still opens for anyone with the link.",
       "date": "2026-12-11"
-    },
-    {
-      "sourceHash": "6ff447e9975c15b23eae00b573f22f8fc83574a9373a2ee881d50bf6cff22233",
-      "status": "landed",
-      "kind": "fix",
-      "area": "Server",
-      "component": "File sync",
-      "text": "A file in a synced folder counts as a new revision when its size or modified time changes, not by a content hash.",
-      "date": "2026-12-14"
     },
     {
       "sourceHash": "3017d9d17a3249544369714b8698f3d2b405597127c2660712bebb650c8b6930",
@@ -578,7 +371,7 @@
       "kind": "feature",
       "area": "Integrations",
       "component": "Direct uploads",
-      "text": "[STL, DXF, zipped IFC (.ifczip) and Archicad](/connectors/direct-uploads/introduction#supported-file-formats) `.pla` and `.pln` files can be uploaded.",
+      "text": "You can [upload STL, DXF, zipped IFC and Archicad files](/connectors/direct-uploads/introduction#supported-file-formats).",
       "date": "2026-12-27"
     },
     {
@@ -587,7 +380,7 @@
       "kind": "feature",
       "area": "Integrations",
       "component": "Cloud integrations",
-      "text": "Google Drive sync (Beta) brings Google Drive files into a project on workspaces it is enabled for; on Enterprise workspaces an admin decides whether members may use it, with Google accounts from the workspace's verified domains.",
+      "text": "Google Drive sync (Beta) brings files from Google Drive into a project, on workspaces it is enabled for. On an Enterprise workspace, an admin must turn it on, and only Google accounts from the workspace's verified domains can connect.",
       "date": "2026-12-04"
     },
     {
@@ -596,7 +389,7 @@
       "kind": "fix",
       "area": "Integrations",
       "component": "Cloud integrations",
-      "text": "ProjectWise sync lists only the latest version of a document, and detects a change by the file's modified time.",
+      "text": "ProjectWise sync lists only the latest version of each document. Before, earlier versions were listed too, so check that your syncs do not follow one of them.",
       "date": "2026-12-14"
     },
     {
@@ -605,26 +398,17 @@
       "kind": "feature",
       "area": "Developer platform",
       "component": "Custom apps",
-      "text": "The Speckle connection can compare two versions of a model, query its data, upload a file, download documents and drawings, and list publishing activity for the projects you can see.",
+      "text": "If you connect an AI app such as ChatGPT or Claude to Speckle, it can now compare two versions of a model, upload a file, and download documents and drawings.",
       "date": "2026-12-31"
     },
     {
-      "sourceHash": "b15c03e0bec35913abb2b2326358f39013ee99fa276e54a9c27016c2f901674e",
-      "status": "landed",
-      "kind": "feature",
-      "area": "Developer platform",
-      "component": "Custom apps",
-      "text": "A self-hosted Speckle Next server can pin the sign-in address for its Speckle connection.",
-      "date": "2026-12-14"
-    },
-    {
-      "sourceHash": "233de1c1bfd46864fb564d6911d9b6e22d2fa52a9bb45fe7197fbd6e74a8933b",
+      "sourceHash": "295aedd820ff0c7a372d18b363f98e294767ba6cc84ede9f8d5f5b1bffdfbd5a",
       "status": "available",
-      "kind": "fix",
+      "kind": "feature",
       "area": "Web app",
-      "component": "Data Validation",
-      "text": "Saving a check over a newer draft is refused, and reloading a draft keeps the model version it started on.",
-      "date": "2026-12-14"
+      "component": "Workflows",
+      "text": "Where your workspace has Requirements, you can divide a building into named [zones](/requirements/zones/overview), such as fire compartments or handover areas. Draw them on a floor plan or ask the chat, then read the area, volume and contents of each.",
+      "date": "2027-01-02"
     }
   ]
 }

@@ -4,176 +4,122 @@ description: 'Speckle Next changes for December 2026.'
 sidebarTitle: 'December 2026'
 ---
 
-The Speckle Next changelog starts here, with changes from 1 December 2026.
+What changed in Speckle Next. This first page covers 1 December 2026 to 2 January 2027.
 
 ## Web app
 
 ### AI Chat
 
-- **Feature:** You can ask the project chat to [make a design option](/3d-viewer/make-a-design-option). It publishes a new model that opens on the current design.
+- **Feature:** Ask the project chat for a [design option](/3d-viewer/make-a-design-option) and describe the change. It publishes a new model that opens on the current design, and you switch to the new option in the **Design options** tab.
 
-- **Feature:** Where your workspace has Clash, you can ask for a clash check in any project chat.
+- **Feature:** You can choose how hard the assistant thinks in each conversation, and send another message while it is still answering.
 
-- **Feature:** Where your workspace has the Library, Instructions and Skills live in it, with a history an admin can restore from.
+- **Feature:** The project chat can read your Excel workbooks, drawings and PDFs, including scanned ones, and lists the PDF pages an answer came from. You can also attach a file in the chat, for the whole project or only that conversation.
 
-- **Feature:** You can choose how hard the assistant thinks for each conversation, and send a message while it is still answering.
+- **Feature:** When a chat answer or a report contains figures, you can see them as one table and download every row to Excel.
 
-- **Feature:** Project chat reads more of your project: every sheet of an Excel workbook, the relevant pages of long or scanned PDFs, drawings, and files you attach in the composer.
+- **Feature:** Ask the chat to show, hide, isolate or colour objects by a property, for example every door with the same fire rating. It works across all the models you have open together.
 
-- **Feature:** A chat answer or a report can show its figures as one table, with tabs, a total and a download of every row to Excel.
-
-- **Feature:** The assistant can isolate, hide, show, select or colour every object with a given property value across all models of a federation.
-
-- **Improvement:** Chat opens beside the report, check or transform you are on, and answers arrive with fewer pauses.
-
-- **Improvement:** Answers list the PDF pages they used, name a model version by its number, such as v3, and say when the data they read was cut off.
-
-- **Fix:** Deleting a project or workspace also deletes its AI conversations.
-
-- **Removal:** Project chat no longer runs the build value check.
+- **Fix:** Deleting a project or a workspace also deletes its chat conversations.
 
 ### Reports
 
-- **Feature:** You can arrange a [report](/reports/read-and-arrange-a-report) page by hand and change what a card shows by asking the chat.
+- **Feature:** You can arrange a [report](/reports/read-and-arrange-a-report) page by hand, and ask the chat to change what a card on it shows.
 
-- **Feature:** An alert email has a one-click unsubscribe that mutes only that alert. After 4 alert emails in an hour or 15 in a day, the rest arrive in an hourly summary. The in-app notification still arrives.
-
-- **Feature:** Where your workspace has the Library, you can add its blocks to a [report](/reports/make-a-report), and update them from a later revision. An admin can publish new ones.
-
-- **Feature:** [Alerts](/alerts/hear-when-a-run-needs-you) can measure change over time and escalate, and the project chat can set them up and test-send them.
-
-- **Fix:** An alert on a change of exactly its limit follows its rule, so "more than 10%" stays quiet at 10% and "at least 10%" sends.
+- **Feature:** An [alert](/alerts/hear-when-a-run-needs-you) can message you when a number changes by more than you allow, since the last run or over a number of days. You can set one up in the chat, and mute it from its email.
 
 ### Projects, Models and Versions
 
-- **Feature:** Where your workspace has it, you can [download a model as IFC](/workspaces/download-ifc), also zipped. An admin can set up [IFC class mappings](/workspaces/ifc-class-mappings) for it, or import a mapping file from Revit or Civil 3D.
+- **Feature:** Where your workspace has it, you can [download a model as IFC](/workspaces/download-ifc), and an admin can decide [which IFC class](/workspaces/ifc-class-mappings) each kind of object gets.
 
-- **Feature:** Where Speckle has turned it on for your workspace, a drawing shows its sheet's revision and View/Sheet Sets, and each schedule in a Revit file appears as an Excel file under that file.
+- **Feature:** [Drawings](/drawings/read-a-sheet) are listed under the model they came from, and you can find one by title or sheet number.
 
-- **Feature:** Drawings are grouped under the model they came from, and you can find a [drawing](/drawings/read-a-sheet) by title or sheet number.
+- **Feature:** Where your workspace has the Library, it replaces Documents in the sidebar. It holds your documents and what your team reuses: parts of reports, sets of checks, and written instructions for the assistant.
 
-- **Feature:** Where your workspace has the Library, the sidebar shows it instead of Documents. Your documents are in its documents section, and a Documents address opens it.
+- **Feature:** On the Data page you can drop in a whole folder, filter your files, and download several at once as a ZIP.
 
-- **Feature:** On the Data page you can drop a whole folder, filter by a file's attributes, and download several files as one ZIP archive.
+- **Improvement:** Numbers are written the way your browser writes them, such as 1.234,5 in German. If a number you type could mean two things, such as 1.250, Speckle asks which one you meant.
 
-- **Improvement:** Counts, file sizes, alert readings and viewer values are written the way your browser writes numbers, such as 1.234,5 in German. Number boxes read a point or a comma as the decimal mark. When 1.250 could mean two numbers, the box asks which one and saves nothing until you choose.
+- **Fix:** A number typed with a decimal comma, such as 1,5, was read as 15 in some places. Check any alert limit, saved filter or check rule you typed that way, and any chat answer that used such a number.
 
-- **Improvement:** Uploads to an EU project finish sooner, several models dropped on Data upload together, and pages open faster on a first visit.
-
-- **Fix:** A number typed with a comma, such as 1,5, is read as 1.5. It was read as 15 in a table the assistant asks you to fill in, an alert limit or a viewer filter, and a check rule that compares numbers could store another number or fail. Check any alert limit, saved filter or check rule you typed that way, and any chat answer that used such a number.
-
-- **Removal:** Download USDZ, and Download IFC where the workspace has it, are now offered only to people with a role on the project. Visitors to a public project see them unavailable, and people with a share link do not see them.
+- **Removal:** You now need a role on a project to download its models as USDZ or IFC. Visitors to a public project, and people with a share link, no longer can.
 
 ### Workspace administration
 
-- **Feature:** You can find a setting by name from the sidebar of the workspace, project, account and server settings.
+- **Feature:** You can search the settings of a workspace, a project, your account or the server by name.
 
-- **Feature:** A workspace admin can turn on Gemini and DeepSeek for the project chat; both stay off until then.
-
-- **Feature:** A server admin can join a workspace as its admin from Team.
-
-### Identity and access
-
-- **Fix:** Authorizing an app sends the session token in a header, not in the page address.
+- **Feature:** A workspace admin can let the project chat use Gemini and DeepSeek models.
 
 ### Model Viewer
 
-- **Feature:** You can [adjust a measurement](/3d-viewer/exploration#adjust-or-delete-a-measurement) by dragging its points, and measure by touch on phones and tablets.
+- **Feature:** You can [adjust a measurement](/3d-viewer/exploration#adjust-or-delete-a-measurement) by dragging its points, and measure by touch on a phone or tablet.
 
-- **Feature:** A Revit model with [design options](/3d-viewer/design-options) opens on its primary options, and the Design options tab picks others.
+- **Feature:** A Revit model with [design options](/3d-viewer/design-options) opens on its primary options, and you can switch to the others in the viewer.
 
-- **Feature:** The 3D view offers Snow as a view mode.
+- **Feature:** Turn on **Show on hover** in the viewer to read an object's properties by pointing at it. On a [drawing](/drawings/read-a-sheet) you can also save labels on the sheet.
 
-- **Feature:** Hovering an object can show up to eight of its properties in the [3D view](/3d-viewer/exploration), and one on a [drawing](/drawings/read-a-sheet). On a drawing you can also save labels for the elements a filter matched.
+- **Feature:** Select **Walk** to move through a model with a mouse and keyboard. When you cut through a model, the cut faces of solid objects can be filled in.
 
-- **Feature:** You can walk through a model with a mouse and keyboard, and section planes can fill the cut faces of solids.
+- **Feature:** The table of a model's elements remembers the columns you choose, and you can save a set of columns for everyone on the project.
 
-- **Feature:** The Elements table remembers its columns, and a project can save named column sets for everyone on it.
+- **Feature:** You can open a Revit model in 3D without the models linked into it.
 
-- **Feature:** A Revit host model can be opened in 3D without its linked models.
-
-- **Fix:** For an IFC in feet, yards or another unit, comparing versions gives level heights in the unit of the comparison, and an IFC saved again in another unit no longer shows its levels as moved. Walk puts you on the right floors when the file was uploaded after 27 December 2026. Saved views and placements sit at the right distance in a model in yards.
-
-- **Fix:** Deleting the last measurement in a saved view keeps the view, and a change you are not allowed to save shows an error instead of looking saved. Saving a drawing keeps labels other people added, and a filter on a drawing shows every match.
+- **Fix:** In an IFC model in feet, yards or another unit, level heights are right when you compare two versions, and **Walk** puts you on the right floor. A model in yards, which came in about 9% too large, now has the right size. Upload these files again if you uploaded them on or before 27 December 2026.
 
 ### Issues and Markups
 
-- **Feature:** Issues raised on an object show as [tags on the model](/3d-viewer/issues#issues-panel-in-the-viewer), and you can raise one by right-clicking a selection in the 3D viewer.
+- **Feature:** [Issues](/3d-viewer/issues#issues-panel-in-the-viewer) raised on an object show as tags on the model, and you can raise one by right-clicking an object in the 3D viewer.
 
-- **Removal:** The project Issues and Alerts pages are gone. An issue link opens the issue in the viewer. A new alert link opens the alerts of the report, check or transform it watches, and a link in an older message opens Reports.
+- **Removal:** Issues and Alerts no longer have their own pages in a project. Find issues in the 3D viewer, and alerts on the report, check or transform they watch.
 
 ### Presentations and Sharing
 
-- **Feature:** Saved views can be private or shared with the project, and a toggle sets which kind a new view is.
+- **Feature:** You can keep a saved view private or share it with the project.
 
 ### Model Health
 
-- **Feature:** On a Revit model, Model health lists families, families without instances, and the largest family.
+- **Feature:** For a Revit model, Model health lists the families in it, the ones that are never placed, and the largest.
 
 ### Data Validation
 
-- **Feature:** A check can judge a model by its file name and other version facts.
+- **Feature:** A [check](/checks/make-a-check) tests your models against rules you set. A rule can now combine conditions with and, or and not, and have a priority.
 
-- **Feature:** A [check](/checks/make-a-check) rule can group conditions with and, or and not, and be ranked High, Medium or Low, from the editor or the chat.
+- **Feature:** You can [export check results as a BCF file](/checks/share-check-results#export-bcf).
 
-- **Feature:** Where your workspace has the Library, a workspace admin can write checks in it and group them into sets, and you can add a whole set to a project.
+- **Feature:** A check or a report can cover a saved group of models, and runs again when a model the group follows gets a new version.
 
-- **Feature:** You can export a model's check result as a [BCF file](/checks/share-check-results#export-bcf).
-
-- **Feature:** A [check](/checks/read-check-results) that did not judge every model reads Partial, and its card says how many models have a result.
-
-- **Feature:** A check or report can run on a saved federation, and runs again when a followed model gets a new version or the federation's members change.
-
-- **Improvement:** A check runs on up to 150 models, and its results name the model version each one judged.
-
-- **Fix:** An IDS import reads prohibited and optional requirements. Before, a prohibited property became a required one. If your file has either, delete the rules an earlier import made and import it again. After any rules import, a notice lists what was changed or left out.
-
-- **Fix:** Saving a check over a newer draft is refused, and reloading a draft keeps the model version it started on.
+- **Fix:** Importing check rules from an IDS file, which states what an IFC model must contain, now handles prohibited and optional requirements. If your file has either, delete the rules you imported before and import it again.
 
 ### Parameter Updater
 
-- **Feature:** A [transform](/transforms/make-a-transform) can run on an earlier version of its model, fill several related properties in steps, and offer up to 500 values in a choice.
+- **Feature:** A [transform](/transforms/make-a-transform) fills in or cleans up properties on a model. It can now run on an earlier version, and fill several related properties one after another.
 
 ### Workflows
 
-- **Feature:** Where your workspace has Requirements, an [area check](/requirements/area-checks) compares the room counts, size ranges and total areas a brief states. On a room schedule it can also compare minimum ceiling heights, and it lists rooms missing from the model. A count or total stays unassessed when a model could not be read.
+- **Feature:** Where your workspace has Requirements, you can divide a building into named [zones](/requirements/zones/overview), such as fire compartments or handover areas. Draw them on a floor plan or ask the chat, then read the area, volume and contents of each.
 
-- **Feature:** Where your workspace has Requirements, the assistant can copy an area brief from a table in a PDF or spreadsheet for you to review, and a figure links to the PDF page it came from.
+- **Feature:** Where your workspace has Requirements, an [area check](/requirements/area-checks) compares the rooms in a model with your brief: how many, their sizes and their total areas. The assistant can copy the brief from a PDF or spreadsheet. Where the brief gives one target area, a room passes within 2% of it, unless you set a tolerance. Enter 0 for an exact match.
 
-- **Feature:** An [equipment check](/requirements/equipment-checks) compares one project table (xlsx or csv) with the models and shows which types are short.
+- **Feature:** Where your workspace has Requirements, an [equipment check](/requirements/equipment-checks) compares your equipment list, in Excel or CSV, with the models and shows which types are short.
 
-- **Feature:** Clash shows what a new version changed between a project's models and what to look at first, and you can ask the chat about the result.
+- **Feature:** Where your workspace has Clash, it finds where objects in your models run into each other. When a model gets a new version, it shows what changed and what to look at first. You can also ask for a clash check in the project chat.
 
-- **Improvement:** Area checks and clash distances follow the workspace's default measurement unit, where your workspace has them.
-
-- **Improvement:** Where your workspace has Requirements, an area check with no tolerance set accepts an area up to 2% either side of a single target. Existing checks do this from their next run. Enter 0 for an exact match.
-
-- **Improvement:** The Programme section, where your workspace has it, is now called Requirements.
-
-- **Fix:** A workflow run opens only for a viewer who can read every model it read, and starting a workflow from chat respects project permissions.
-
-## Server
-
-### File sync
-
-- **Fix:** A file in a synced folder counts as a new revision when its size or modified time changes, not by a content hash.
+- **Fix:** In a project, the results of a report, check or transform open only for people who can see every model it read. A check result you share by link still opens for anyone with the link.
 
 ## Integrations
 
 ### Direct uploads
 
-- **Feature:** [STL, DXF, zipped IFC (.ifczip) and Archicad](/connectors/direct-uploads/introduction#supported-file-formats) `.pla` and `.pln` files can be uploaded.
+- **Feature:** You can [upload STL, DXF, zipped IFC and Archicad files](/connectors/direct-uploads/introduction#supported-file-formats).
 
 ### Cloud integrations
 
-- **Feature:** Google Drive sync (Beta) brings Google Drive files into a project on workspaces it is enabled for; on Enterprise workspaces an admin decides whether members may use it, with Google accounts from the workspace's verified domains.
+- **Feature:** Google Drive sync (Beta) brings files from Google Drive into a project, on workspaces it is enabled for. On an Enterprise workspace, an admin must turn it on, and only Google accounts from the workspace's verified domains can connect.
 
-- **Fix:** ProjectWise sync lists only the latest version of a document, and detects a change by the file's modified time.
+- **Fix:** ProjectWise sync lists only the latest version of each document. Before, earlier versions were listed too, so check that your syncs do not follow one of them.
 
 ## Developer platform
 
 ### Custom apps
 
-- **Feature:** The Speckle connection can compare two versions of a model, query its data, upload a file, download documents and drawings, and list publishing activity for the projects you can see.
-
-- **Feature:** A self-hosted Speckle Next server can pin the sign-in address for its Speckle connection.
+- **Feature:** If you connect an AI app such as ChatGPT or Claude to Speckle, it can now compare two versions of a model, upload a file, and download documents and drawings.

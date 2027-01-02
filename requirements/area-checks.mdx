@@ -357,6 +357,13 @@ These views show how far the areas are from the brief, by **Departments**, **Use
 They show a difference, not a result. Until you set a tolerance, they do not apply the 2%, so a room
 that aligns in **Findings** can still read as a small **Shortfall** or **Surplus** here.
 
+Once a room mapping is accepted, **Departments** and **Uses** add up only the rooms in the mapping.
+**Findings** adds up every model room with that use or department, so the two totals can differ. Use
+**Findings** to judge an allowance.
+
+If the brief lists rooms with a use and also states a count for it, write the use exactly the same
+way in both. Otherwise **Counts** here adds the two together and shows too many planned rooms.
+
 On the model, **Colour is each room's area against its own band.** The key is **On brief**,
 **Shortfall**, and **Surplus**.
 
@@ -408,7 +415,9 @@ a department, the count is for that use in that department, and the total is for
 Several rows can count the same use, and they are added together when their size ranges match. State
 every other figure once: a repeated total, or a repeated count for a department, is unassessed.
 
-Enter plain numbers, such as `12.5`. A room with only one of its two areas is unassessed.
+Enter plain numbers, such as `12.5`. A room with only one of its two areas is unassessed. A room can
+also have `required_area_raw`, a target area that **Brief area** and the area difference use in
+place of the midpoint of the two areas.
 
 <Warning>
   A file bound this way has no stated unit, so its areas are compared as plain numbers. Use the same
@@ -423,7 +432,8 @@ Enter plain numbers, such as `12.5`. A room with only one of its two areas is un
 **Planned rooms** lists a bound CSV only when it also has all of these columns: `room_number`,
 `room_name`, `room_type`, `department`, `level`, and `required_count`. Without them it says **Cannot
 list planned rooms**, and the check still compares what the file states. An Excel file is compared
-too, but its rooms are not listed there.
+too, but its rooms are not listed there, and the editor says **Cannot show planned rooms**. **Brief
+has no room keys** means the file has no `room_key` column, so it names no rooms to compare.
 
 ## FAQ
 

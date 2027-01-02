@@ -1,0 +1,130 @@
+---
+title: Report on zones and what stands in each
+sidebarTitle: Reports
+description: Read the floor area and volume of every zone, and list the elements of one or more models by the zone they stand in.
+tag: 'Next'
+---
+
+A zone model has two kinds of report. The **zone report** measures the zones: how many there are,
+and the floor area and volume of each on every storey. **What is in each zone** lists the elements
+of the models you pick by the zone they stand in.
+
+Both read the last saved version of the zones. Unsaved changes are not in them.
+
+## Read the zone report
+
+Every zone model has one zone report. It is made when the zone model is created and again on every
+save. Select **Report** at the top of the zone model's page to open it. The report opens under **Reports** in the sidebar. Use the browser's back button to return to the zone model.
+
+<Frame caption="The zone report: totals, then a plan of each storey">
+  <img
+    src="/images/requirements/zones/reports/zone-report.png"
+    alt="Zone report. A line at the top reads 242 gaps, 327.81 m². Floor outside the zones is not counted. Three cards read Zones 10, Floor area 7,293 m² and Volume 27,057.07 m³. Below them, a plan of the storey Parking and a plan of the storey L1 - Block 35, each with its zones in colour and named."
+  />
+</Frame>
+
+The report opens with the version of the zones it shows and who saved it, and the number and area of
+the [gaps](/requirements/zones/draw-and-edit-zones#find-and-fill-gaps) in that version. A version
+saved before gaps were recorded says **Gaps were not measured for this version.** Below that:
+
+- **Zones**, **Floor area** and **Volume** give the totals for the whole zone model.
+- A plan for each storey that has a zone shows the zones in their colours, with their names. In a
+  very large zone model some storeys have no plan, and the card **Storeys without a plan** lists
+  them. The **Zones** table always has them all.
+- The **Zones** table has a row for each zone on each storey, with **Bottom**, **Top**, **Floor
+  area** and **Volume**, and a **Total** row. **Bottom** and **Top** are heights in the model here, not heights above the floor of the storey as in the zone's panel. **Download Excel** saves the table.
+- **Model** shows the model the zones divide.
+
+The floor area of a zone on a storey is the area of its outline there, less any holes. The volume is that area times the height between its bottom and its top.
+
+A zone that has the same outline on storeys stacked on each other is one piece. It gets one row, on the storey that holds most of its height, with its **Bottom** and **Top** spanning the storeys and its floor area counted once.
+
+## What is in each zone
+
+This report takes one or more models and says, for every element, which zone it stands in. The
+models do not have to be the one the zones were drawn on. You can list a structural or a services
+model by the zones of the architectural one.
+
+<Steps>
+  <Step title="Start a report">
+    On the zone model's page, select **What is in each zone**. When the zone model already has one
+    of these reports, the menu lists them. Select **New…** to add another.
+  </Step>
+  <Step title="Pick the models">
+    Give the report a name, then tick the models under **Take elements from**. The model the zones
+    divide is ticked already.
+  </Step>
+  <Step title="Create it">
+    Select **Create**. The report opens, and fills in when its first run finishes.
+  </Step>
+</Steps>
+
+<Frame caption="What is in each zone: the count for each zone, then every element">
+  <img
+    src="/images/requirements/zones/reports/contents-report.png"
+    alt="Report named Contents of Snowdon by occupancy. A card titled What is in each zone lists each zone with its number of elements, such as Restaurant with 386 elements and 39 more that reach in from other zones, then In no zone with 923 elements and No shape in the model with 436 elements. Beside it is the model in 3D, and below a card titled How elements are counted."
+  />
+</Frame>
+
+The report has four parts:
+
+- **What is in each zone** lists the zones with the number of elements counted in each, and how
+  many more reach in from other zones. Select a zone to show only its elements on the page, and **Clear all** at the top to show everything again.
+- **Model** shows the models in 3D.
+- **How elements are counted** states the rule, and how many elements of each model are in no zone.
+- **Elements** has a row for every element: **Name**, **Category**, **Model**, **Counted in** and
+  **Also in**. **Download Excel** saves the table.
+
+The report is made again when the zones are saved and when one of its models gets a new version. To
+change which models it reads, open the menu under **What is in each zone** on the zone model's page
+and select **Change models…**. If the report could not be made, the zone model's page names it, with
+**Open** and **Try again**.
+
+### How elements are counted
+
+An element is counted once, in the zone that holds the largest part of it. The largest part is
+measured on the element's surface, so a part with more detail counts for more.
+
+| The report says           | It means                                                             |
+| ------------------------- | -------------------------------------------------------------------- |
+| **Counted in** a zone     | That zone holds the largest part of the element.                     |
+| **Also in** a zone        | The element reaches more than 10 mm into that zone as well.          |
+| **In no zone**            | No part of the element is inside any zone.                           |
+| **No shape in the model** | The model holds no geometry for the element, so it cannot be placed. |
+
+A zone that an element only touches counts only when no zone holds any of it. When two zones hold
+nearly the same part of an element, it is counted in the one that comes first in the zone model.
+
+### Who can open the report
+
+The report follows the zone model: people who cannot open the zone model do not find the report.
+It is also kept from anyone who cannot open one of the models it reads, and the form says so when
+you pick the models. Those people still see the zones.
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="Why are elements still in no zone after I filled the gaps?">
+    A gap is floor that zones enclose. Floor outside the zones is not a gap, such as a notch along
+    the outer edge of a building or the ground around it, so a fill leaves it alone. An element that
+    stands only there is **In no zone**. Draw a zone over that floor to count it.
+  </Accordion>
+  <Accordion title="Why does the report say none of a model is in a zone?">
+    The report says **None of** the model **is in a zone** when the model has elements with a shape
+    and every one of them is outside all zones. The model may not share its coordinates with the
+    model the zones were drawn on. Check that the two models line up in the 3D viewer.
+  </Accordion>
+  <Accordion title="Why is a slab or a wall counted in only one zone?">
+    Every element is counted once so that the counts add up to the number of elements. An element
+    that spans several zones is counted in the one that holds the largest part of it, and **Also
+    in** names the other zones it reaches into.
+  </Accordion>
+  <Accordion title="Why is an element that wraps a zone not in it?">
+    The rule reads the element's surface. An element that encloses a whole zone without any of its
+    surface inside, such as a shell around the building, is not in that zone.
+  </Accordion>
+  <Accordion title="Can I count by something other than the number of elements?">
+    Not in this report. Download the **Elements** table and work from it, or publish the zones as a
+    model and read them with the [Python SDK](/developers/object-model/zones).
+  </Accordion>
+</AccordionGroup>

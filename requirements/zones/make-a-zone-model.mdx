@@ -1,0 +1,179 @@
+---
+title: Make a zone model and its first zones
+sidebarTitle: Make a zone model
+description: Start a zone model on one model, with no zones, with zones from its rooms, or with zones from its walls and floors.
+tag: 'Next'
+---
+
+A zone model is made for one model in the project and stays on it. You can start with no zones and
+draw them yourself, or let Speckle make the first zones from the rooms or from the walls and floors
+of the model. You can change every zone afterwards.
+
+You need the **Editor** or **Owner** role in the project, a model you can open, and
+[Requirements](/requirements/overview) turned on for the workspace.
+
+## Choose how to start
+
+| Start                         | You get                                                              | Use it when                                                                          |
+| ----------------------------- | -------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| **Empty**                     | The model's storeys and no zones                                     | The zones do not follow the rooms, or there are no rooms                             |
+| **One zone per room**         | A zone for each room, named after it                                 | You want to combine and adjust room by room                                          |
+| **Group rooms by a property** | A zone for each value of one room property, over all its storeys     | The rooms already carry what you want to zone by                                     |
+| **Walls and floors**          | A zone for each space that the walls and floors you choose close off | The zones follow walls, such as the walls around a department, or there are no rooms |
+
+Rooms are Revit rooms and IFC spaces. The form counts the rooms it finds. For a model without rooms
+it says **This model has no rooms.** and selects **Empty**. You can choose **Walls and floors**
+instead.
+
+## Make the zone model
+
+<Steps>
+  <Step title="Open the form">
+    In the project, select **Requirements**, then **Zones**, then **New**. In a project with no zone
+    model yet, the button reads **New zone model**.
+  </Step>
+  <Step title="Name it and pick the model">
+    Give the zone model a name and choose the model under **Model**. Pick the model of the building.
+    Models made from zone models are not listed. You should see **Start from** once the model is
+    read.
+  </Step>
+  <Step title="Choose where the zones come from">
+    Under **Start from**, select **Rooms in the model**, **Walls and floors** or **Empty**. [Walls
+    and floors](#make-zones-from-walls-and-floors) has choices of its own. For rooms, choose **One
+    zone per room** or **Group rooms by a property** under **Zones**, and pick the **Property**.
+    Each property says how many rooms carry it. Pick one that several rooms share a value of, such
+    as a department or an occupancy. A property that differs for every room, such as an area, gives
+    a zone for nearly every room.
+  </Step>
+  <Step title="Read what will be made">
+    The form says how many zones this makes and how many gaps it filled. For rooms, it also says
+    what it did with rooms that do not fit: rooms without the property, sloped rooms, and rooms that
+    overlapped.
+  </Step>
+  <Step title="Create">
+    Leave **Also publish the zones as a model** ticked to get a [Speckle
+    model](/requirements/zones/published-model) of the zones as well, then select **Create**. The
+    zone model is saved as version 1 and its page opens.
+  </Step>
+</Steps>
+
+<Frame caption="The form after the rooms are read: what will be made, before you create it">
+  <img
+    src="/images/requirements/zones/make-a-zone-model/new-zone-model-form.png"
+    alt="New zone model form. Name is Snowdon zones by occupancy and Model is Snowdon Towers Sample Architectural.rvt. Start from is set to Rooms in the model, 54 rooms, above Walls and floors and Empty. Zones is set to Group rooms by a property, with the property Occupancy, 39 rooms. Below, the form says this makes 20 zones, that 241 gaps the rooms left are filled, and what happened to rooms without the property, sloped rooms and overlapping rooms. Also publish the zones as a model is ticked."
+  />
+</Frame>
+
+## How zones are made from rooms
+
+- **Storeys** come from the model's levels, lowest first. When the model has rooms, the storeys are the levels that rooms stand on, and levels less than 2.2 m apart count as one storey. Without rooms, every level is a storey unless it is less than 0.5 m above the one below. A model without levels gets one storey, **Whole model**.
+- **Walls are shared.** Each room takes its half of the wall, so neighbouring zones touch with no
+  gap between them.
+- **Sloped or stepped rooms are flattened** to the height of their storey.
+- **Rooms that overlap are cut back.** The smaller room keeps the space.
+- **Rooms without the property** go into one zone together when you group by a property. It is
+  named **No** and the property, such as **No Occupancy**.
+- **Rooms that cannot be read** are left out, and the form names them.
+- **Gaps between the rooms are filled.** Rooms leave the inside of walls, shafts and columns in no
+  zone. A narrow gap joins the zone beside it, and a wider one between several zones becomes a
+  zone named **Filled gap** with a number. See [Find and fill
+  gaps](/requirements/zones/draw-and-edit-zones#find-and-fill-gaps).
+
+Grouping by a property gives one zone for each value, on every storey where a room has that value.
+
+## Make zones from walls and floors
+
+Choose **Walls and floors** when the zones follow walls, or when the model has no rooms. The form
+widens and shows a plan, one storey at a time. You choose which walls and floors divide zones, and
+each space they close off becomes a zone.
+
+<Frame caption="Walls chosen by a property, with the zones they make on the plan">
+  <img
+    src="/images/requirements/zones/make-a-zone-model/walls-and-floors-form.png"
+    alt="New zone model form with Start from set to Walls and floors. Walls with values I tick is selected, with the property Fire Rating and the values 2 HR, 4 HR, 1 HR and 1 HR Smoke ticked, each with its number of walls. Floors that divide zones is set to All floors and roofs. The plan shows storey Parking with 11 zones. Below it, the form says this makes 77 zones, and To look at lists 5 chosen walls that do not divide and 49 walls with no Fire Rating inside a zone."
+  />
+</Frame>
+
+<Steps>
+  <Step title="Choose the walls">
+    Under **Walls that divide zones**, select **All walls** or **Walls with values I tick**. For
+    values, pick a property and tick the values that matter. Hover over a value and you should see
+    its walls light up on the plan.
+  </Step>
+  <Step title="Choose the floors">
+    Under **Floors that divide zones**, select **All floors and roofs** or **Floors with values I
+    tick**. Where a floor does not divide, a zone goes on through it to the storey above. You should
+    see the plan change as you choose.
+  </Step>
+  <Step title="Look at what it found">
+    Read the line under the plan, which says how many zones this makes. Under **To look at**, select
+    a storey beside a line to go to it. For a line about walls, you should see them marked on the
+    plan.
+  </Step>
+  <Step title="Create">
+    Select **Create**. The zone model is saved as version 1 and its page opens.
+  </Step>
+</Steps>
+
+**To look at** points out places where the zones may not be what you meant:
+
+- Chosen walls that do not divide, because the same zone is on both sides.
+- Walls with no value for the property that stand inside a zone.
+- Small spaces, under 2 m², that joined the space beside them.
+- Storeys with no floor found under them, so nothing runs through.
+
+Walls are shared, as they are for rooms, and gaps of up to 300 mm between walls are closed. A zone
+takes its name from the rooms in it. A zone with no room in it is named **Space** with a number and
+its storey.
+
+<Warning>
+  The result is a starting point, not a check. Speckle uses the values as the model holds them.
+  Zones made from walls with a fire rating do not show that a building meets a fire requirement.
+</Warning>
+
+To compare the walls with the zones later, see [Check the walls a zone model was started
+from](/requirements/zones/draw-and-edit-zones#check-the-walls-a-zone-model-was-started-from).
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="How large can a zone model be?">
+    A zone model holds up to 1,000 zones on up to 200 storeys, with up to 25,000 corners over all
+    its outlines, and its names and outlines together can take up to 1 MB. A name has at most 200
+    characters. Past a limit, the tools say **Nothing changed: this zone model holds no more zones
+    or corners**, or the page says the zone model is too large to be kept and names the limit.
+  </Accordion>
+  <Accordion title="What if one zone per room makes too many zones?">
+    Group the rooms by a property instead, or start empty and draw. A model with more than 1,000
+    rooms cannot start with one zone per room.
+  </Accordion>
+  <Accordion title="The form says gaps are not filled. What now?">
+    Either filling would take the zone model past 1,000 zones or 25,000 corners, or the fill failed.
+    The form says which. Group the rooms by a property to make fewer, simpler zones, or create the
+    zone model and use **Fill gaps** on its page, one storey at a time.
+  </Accordion>
+  <Accordion title="The form says the rooms could not be read. What now?">
+    It says **The rooms of this model could not be read. You can start with Empty.** Start from
+    **Walls and floors**, start empty and draw the zones, or try again later.
+  </Accordion>
+  <Accordion title="Why can I not start from walls and floors?">
+    The form says why. **This model has no walls.** and **This model's walls and floors cannot be
+    read.** mean you start from the rooms or empty instead. **Tick the values of the walls that
+    divide zones.** means no value is ticked yet.
+  </Accordion>
+  <Accordion title="Why is there no model to choose?">
+    The project has no model you can open. The list says **Add a model first**, and **Go to Data**
+    takes you to where models are added. If every model was made from a zone model, **New** is off.
+    Add the model of the building first.
+  </Accordion>
+  <Accordion title="Can I move a zone model to another model?">
+    No. A zone model stays on the model it was made for. It can move to a [newer version of that
+    model](/requirements/zones/save-and-versions#move-to-a-newer-model-version). For another model,
+    make a new zone model.
+  </Accordion>
+  <Accordion title="Why can I not tick Also publish the zones as a model?">
+    The model would be made in the same folder as the model you picked, and the form says **You
+    can't add models to this folder.** Create the zone model without it, and ask someone who can add
+    models there to publish it later.
+  </Accordion>
+</AccordionGroup>

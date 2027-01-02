@@ -1,0 +1,224 @@
+---
+title: Draw and edit zones in plan
+sidebarTitle: Draw and edit zones
+description: Draw zones on a storey, reshape, split and combine them, cut holes, set heights, and put a zone on other storeys.
+tag: 'Next'
+---
+
+You draw zones in plan, one storey at a time. The page shows the plan of the storey you picked in
+the middle and every zone in 3D on the right. The list on the left names every zone, with its floor area on that storey, or a dash when the zone is not on it.
+
+Nothing you draw is shared until you save. While you have changes, the page says **Unsaved changes,
+only you see them**. See [Save and versions](/requirements/zones/save-and-versions).
+
+To change zones you need the **Editor** or **Owner** role in the project, and
+[Requirements](/requirements/overview) turned on for the workspace. Other people who can open the
+zone model can look at it. The drawing tools, **Save** and **Restore** are not shown to them.
+
+## Pick a storey
+
+Choose the storey under **Storey** at the top left. The plan, the list of zones and the areas
+follow it. The storeys come from the model's levels when the zone model is made. A model without
+levels has one storey, **Whole model**.
+
+Scroll to zoom the plan. **Show all zones**, at the bottom right of the plan, fits every zone of
+the storey back into view.
+
+## Draw a zone
+
+<Steps>
+  <Step title="Pick the Draw tool">
+    Select **Draw** in the toolbar, or press **P**. A hint at the bottom of the plan tells you what
+    the next click does.
+  </Step>
+  <Step title="Click each corner">
+    Click the corners of the zone in order. **Backspace** takes back the last corner, and **Esc**
+    cancels the outline.
+  </Step>
+  <Step title="Finish the outline">
+    Press **Enter**, or click the first corner again. The zone appears in the list as **Zone 1**,
+    and a line at the bottom of the plan gives its area, such as **Drew Zone 1 on L2, 293.29 m²**.
+  </Step>
+</Steps>
+
+<Frame caption="The Draw tool, with its hint at the bottom of the plan">
+  <img
+    src="/images/requirements/zones/draw-and-edit-zones/draw-zone.png"
+    alt="Plan of storey L2 with the Draw tool on and no zone selected. A new outline with four corners placed stands below the zone Outdoor Public. A solid line runs from the last corner to the pointer, and a dashed line runs from there back to the first corner. The zones of the storey are listed at the left. The hint at the bottom reads: Click each corner of the new zone. Enter or a click on the first corner finishes it. Esc cancels."
+  />
+</Frame>
+
+The new zone fills its storey from floor to top. Where its outline covers a zone that is already
+there, the new zone takes that space and the other zone gives it up, so zones never overlap.
+
+## Change a zone
+
+Pick a tool from the toolbar or press its key. The tools are icons: hover over one for its name and key. **Changes apply to** beside the tools sets how far a change reaches: only the storey you are on, or **All storeys of this zone**. It is off while the selected zone is on one storey only.
+
+| Tool           | Key     | What it does                                                                             |
+| -------------- | ------- | ---------------------------------------------------------------------------------------- |
+| **Select**     | **V**   | Click a zone to select it. Drag a corner or an edge to reshape it.                       |
+| **Draw**       | **P**   | Draws a new zone.                                                                        |
+| **Erase area** | **X**   | Draw an outline. Whatever zones lie inside it lose that area.                            |
+| **Split**      | **K**   | Select one zone, then click two points. The zone is cut along the line through them.     |
+| **Combine**    | **J**   | Select two or more zones. The first takes the others, and zones that touched become one. |
+| **Undo**       | **⌘Z**  | Takes back the last change.                                                              |
+| **Redo**       | **⌘⇧Z** | Brings it back.                                                                          |
+
+To select more than one zone, hold **Shift**, **⌘** or **Ctrl** and click each one. **Backspace**
+or **Delete** removes the selected zones from the storey, or from all their storeys when **Changes
+apply to** says so.
+
+When you drag a wall that two zones share, the neighbour follows: your zone takes what its outline
+gained, and the neighbour takes what your zone gave up.
+
+After a split, the larger side keeps the zone's name and the other side becomes a new zone, listed
+straight after it.
+
+### Cut a hole in a zone
+
+Use **Erase area** inside a zone. Draw the outline of the hole and finish it as you would a new
+zone. The line at the bottom of the plan says how much went, such as **Removed 55.55 m² from Zone 1
+on L2**. An outline that crosses the edge of a zone takes a bite out of it instead.
+
+A hole that a zone encloses counts as a [gap](#find-and-fill-gaps). **Fill gaps** on that storey closes it again.
+
+### Set the height of a zone
+
+Select a zone to open its panel. **Bottom (m)** and **Top (m)** are measured above the floor of the
+storey you are on, and the panel says how high that storey is. Both have to stay inside the storey, with the top above the bottom. In a workspace that measures in feet, the panel and the lines under the plan use feet. The list of zones always gives m².
+
+<Frame caption="The panel of a selected zone: its heights and the storeys it is on">
+  <img
+    src="/images/requirements/zones/draw-and-edit-zones/zone-panel.png"
+    alt="Plan of storey L2 with the zone Restaurant selected. Its panel shows a colour swatch, the name with a pencil beside it, the area, the fields Bottom (m) and Top (m), a line saying the heights are above the floor of L2, a Storeys list with L1 - Block 35 and L2 ticked, and a Delete from L2 button."
+  />
+</Frame>
+
+### Put a zone on other storeys
+
+In the zone's panel, tick the storeys under **Storeys**. On a storey it gains, the zone takes the
+outline it has on the nearest storey it was already on, looking below first, and other zones there
+give the space up. Untick a storey to take the zone off it. The last storey stays ticked, because a zone is on at least one storey. **Delete from** the storey's name does
+the same for the storey you are on.
+
+### Rename or recolour a zone
+
+A zone gets its name and colour when it is made. Change either on the panel of the selected zone.
+
+- **Name:** select the name, type the new name in **Zone name** and press
+  **Enter**. **Esc** brings the old name back. A name holds up to 200 characters and cannot be
+  empty.
+- **Colour:** select the colour swatch beside the name, then one of the colours offered, or pick
+  your own below them.
+
+The name and the colour belong to the whole zone, so they change on every storey the zone is on.
+Each change is one step for **Undo**, and is unsaved until you select **Save**. To rename many zones
+at once, [ask chat](/requirements/zones/ask-in-chat).
+
+## Find and fill gaps
+
+A gap is an area that zones enclose and no zone covers: the thickness of a wall between two zones,
+a shaft, a column, or a hole in a zone. Gaps never stop a save. The page measures them so that you
+can decide whether they should be there.
+
+**Gaps**, above the list of zones, counts the gaps on the storey you are on and in the whole zone
+model, with their area. The plan hatches each gap, and the **Storey** picker says how much floor
+is in gaps on each storey.
+
+<Frame caption="Gaps on a storey: the figure, and each gap hatched on the plan">
+  <img
+    src="/images/requirements/zones/draw-and-edit-zones/gaps.png"
+    alt="Zone model page on storey L2. The Storey picker reads L2, 88.9 m² in gaps. Below it, Gaps reads L2: 52 gaps, 88.9 m², then Zone model: 242 gaps, 327.81 m², then Floor outside the zones is not counted, with a button Fill gaps on L2. On the plan, a hole in the zone Courtyard and strips between other zones are hatched."
+  />
+</Frame>
+
+<Note>
+  Only floor that zones enclose is measured. **Floor outside the zones is not counted**, so **0
+  gaps** does not mean that the whole building is in a zone.
+</Note>
+
+To close the gaps, select **Fill gaps on** and the storey's name. When other storeys have
+gaps too, the menu beside it holds **Fill gaps on all storeys**. Each fill is one step that **Undo** takes back. Where a gap goes depends on
+its width:
+
+| The gap                                 | Goes to                                                   |
+| --------------------------------------- | --------------------------------------------------------- |
+| Is nowhere 1 m wide, such as a wall     | The zone it shares the longest wall with                  |
+| Is wider and has one zone beside it     | That zone                                                 |
+| Is wider and lies between several zones | A new zone of its own, named **Filled gap** with a number |
+
+The line under the plan says what the fill did, such as **Filled 52 gaps on L2, 88.9 m²: 50 joined
+a zone beside them, 2 wider ones are now in Filled gap 1 and Filled gap 2**. A gap that joins a
+zone takes the height that zone has beside it. A **Filled gap** zone runs the height of the storey,
+and carries on in the same zone where one stands directly above or below, so a shaft becomes one
+zone from bottom to top. A **Filled gap** zone is a zone like any other: combine it with a neighbour, or [rename it](#rename-or-recolour-a-zone). A later fill keeps its name and colour.
+
+When you erase floor, the line under the plan says **That floor is now in no zone**. When you delete
+a zone, it says **Its floor is now in no zone**. Floor at the outer edge of the zones is not a gap,
+so no figure shows it.
+
+## Check the walls a zone model was started from
+
+When the zones were made [from walls and
+floors](/requirements/zones/make-a-zone-model#make-zones-from-walls-and-floors), **Started from** at
+the left of the page says which walls and floors were chosen to divide.
+
+<Frame caption="The first chosen wall that does not divide, marked in red on the plan">
+  <img
+    src="/images/requirements/zones/draw-and-edit-zones/wall-check.png"
+    alt="Zone model Snowdon by fire rating on storey L1 - Block 35. The bar above the plan says 5 chosen walls do not divide, at 1 of 5, in Café 101, and 49 walls with no Fire Rating stand inside a zone. At the left, Started from says walls with Fire Rating 2 HR, 4 HR, 1 HR and 1 HR Smoke, and all floors and roofs, were chosen to divide. On the plan, a dashed red line marks the wall inside the zone Café 101, whose panel is open."
+  />
+</Frame>
+
+Select **Check the walls against the zones**. A bar above the plan lists the chosen walls that do
+not divide, and the walls with no value that stand inside a zone. Step through each list with the
+arrows to see the wall on the plan. It changes no zone.
+
+After you edit the zones, the bar says **The zones have changed since this was worked out.** Select
+**Work out again**.
+
+<Note>
+  This is not a complete check. It looks only at these walls, where both sides of a wall can be
+  seen, and it does not list a wall that divides along part of its length.
+</Note>
+
+## Undo a change
+
+**Undo** and **Redo** step through what you did since you opened the page or last saved, up to 200 steps, including a change from chat that you kept. Saving, discarding your changes, restoring a version and leaving the page all end that history. To go further back, open an earlier
+[version](/requirements/zones/save-and-versions#go-back-to-an-earlier-version).
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="Why did nothing change when I used a tool?">
+    The line at the bottom of the plan says why. **That outline has no area**, **There is no zone
+    there to erase** and **The line does not cross the zone** mean the clicks missed. **Nothing
+    changed: the outline would cross itself** means the shape you asked for folds over itself. Draw
+    or drag again.
+  </Accordion>
+  <Accordion title="Why have the drawing tools gone?">
+    Chat has proposed a change that is still waiting. Until you decide, the drawing tools are hidden
+    and **Save** is off, with the reason **Keep or discard the proposed change first**. Select
+    **Keep** or **Discard** in the bar above the plan, then carry on. See [Ask chat to change
+    zones](/requirements/zones/ask-in-chat).
+  </Accordion>
+  <Accordion title="Why are some gaps left after a fill?">
+    A zone model holds 1,000 zones. When it is full, a wider gap that needs a zone of its own is
+    left, and the line under the plan says so. A fill that would take the zone model past its limit
+    of corners changes nothing. Combine zones that touch, then fill again.
+
+    A fill can also fail. The line then says **Nothing changed**, and what to try: fill one storey
+    at a time, or draw zones over the gaps.
+
+  </Accordion>
+  <Accordion title="Why is the Fill gaps button off?">
+    Hover over it for the reason. You are in the middle of drawing, a change from chat is waiting
+    for **Keep** or **Discard**, you are looking at a saved version, or the zone model is being
+    saved.
+  </Accordion>
+  <Accordion title="Can I move a whole zone, or copy one?">
+    No tool moves or copies a zone. Drag its corners and edges, or draw it again. To have the same
+    outline on another storey, tick that storey in the zone's panel.
+  </Accordion>
+</AccordionGroup>

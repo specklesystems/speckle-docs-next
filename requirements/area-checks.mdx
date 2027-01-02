@@ -1,18 +1,16 @@
 ---
 title: Compare design rooms and areas with a client brief
 sidebarTitle: Area checks
-description: Give an area check the brief and the design, accept the room mapping, then read which rooms align and how the areas differ.
+description: Give an area check the brief and the design, then see which rooms, room counts, and total areas meet the brief.
 tag: 'Next'
 ---
 
-An area check compares the rooms in the design with a client area brief. The brief can list rooms,
-say how many rooms of each use are needed, or give each department a total area. When the check
-finishes, you can see which planned rooms align, which areas are short or over the brief, and which
-brief rooms the design is missing.
+An area check tells you whether the design meets a client area brief. It compares the rooms in your
+models with what the brief asks for: named rooms, a number of rooms, or a total area. Each one comes
+back as aligned, not meeting the brief, or unassessed, with the reason.
 
-You give the assistant the brief, bind the design models or a federation, accept the brief and the
-room mapping, then publish. Publish turns a runnable check on. While it stays on, it compares again
-when a later version arrives.
+You give the assistant the brief, bind the design models or a federation, and publish. While the
+check stays on, it compares again when a later version arrives.
 
 Open [Requirements](/requirements/overview) first if the sidebar row is missing, or if chat says
 area checks are off. Speckle can turn Requirements on for the workspace.
@@ -27,11 +25,10 @@ area checks are off. Speckle can turn Requirements on for the workspace.
 
 When the compare finishes, you can:
 
-- See which planned rooms align with the brief, and which areas are short or over.
-- See brief rooms the design is missing.
-- Read variance by department, use, and count.
-- Colour rooms in the model as **On brief**, **Shortfall**, or **Surplus**.
-- Open **Findings** and **Needs a look** for rooms that need attention.
+- See which room counts and total areas meet the brief, and by how much the others miss.
+- See which named rooms align, and why each of the others does not.
+- Find brief rooms the design is missing, and model rooms the brief does not name.
+- Read the area difference by department and use, and colour the rooms in the model.
 - Leave the check on so a later model version starts the compare again.
 
 Property rules stay on a [Check](/checks/make-a-check). Equipment counts stay on an
@@ -41,70 +38,74 @@ Property rules stay on a [Check](/checks/make-a-check). Equipment counts stay on
 
 - **Requirements** in the project sidebar, and the **Editor** or **Owner** role to start the check.
 - At least one model version. With no version, **Overview** sends you to **Data**.
-- A brief that states rooms and their areas, room counts, or department allowances. That can be a
-  note in chat, or a PDF, CSV, or Excel file in the project's files.
-- Design models, or a federation, that contain rooms. Area compare uses the room areas in those
-  models.
+- A brief that states rooms and their areas, room counts, or total areas. That can be a note in
+  chat, or a PDF, CSV, or Excel file in the project's files. To add a file, select **Upload** on
+  **Data**.
+- Design models, or a federation, that contain rooms with areas.
 - The assistant, for the full path. Without it, **New area check** still starts a draft, then the
   editor returns you to **Overview**. Select the check on **Areas** to open it beside the list.
-
-On **Data**, select **Upload** to add a brief file to the project's files.
 
 ## What happens
 
 1. You start an area check. It begins as a draft.
-2. You give the assistant the brief. It proposes the rooms, counts, and department allowances it
-   found. You check them and accept that brief.
+2. You give the assistant the brief. It proposes the rooms, counts, and allowances it found. You
+   check them and accept that brief.
 3. You bind the design models or a federation.
-4. When the brief names rooms, the assistant proposes how they match design rooms. You accept that
-   mapping.
-5. You publish the check. The check page then shows aligned rooms and area variance.
-6. While the check stays on, a later model version starts the compare again.
+4. If the brief names rooms, the assistant proposes which model room each one is. You accept that
+   mapping. Counts and allowances do not need it.
+5. You publish the check, and the check page shows the results.
 
 ## What the brief can state
 
 A brief needs at least one of these. It does not need a list of rooms.
 
-| The brief states      | For example                          | Compared with                                         |
-| --------------------- | ------------------------------------ | ----------------------------------------------------- |
-| Rooms                 | Room 101, Café, 56.7 to 62.7 m²      | The design room you match it to                       |
-| Room counts           | 14 rooms with the use Live/Work Unit | The number of design rooms with that use              |
-| Department allowances | 650 to 700 m² in total for Workplace | A total room area, which depends on your room mapping |
+| The brief states | For example                          | Meets the brief when                                                                                   |
+| ---------------- | ------------------------------------ | ------------------------------------------------------------------------------------------------------ |
+| **A room**       | Room 101, Café, 56.7 to 62.7 m²      | The model room you matched it to has an area within the limits, and any minimum ceiling height is met. |
+| **A count**      | 14 rooms with the use Live/Work Unit | The model has exactly that number of rooms. If the brief gives a size range, every room is within it.  |
+| **An allowance** | 650 to 700 m² in total for Workplace | The areas of the matching model rooms add up to a total within the limits.                             |
 
-Counts and allowances are matched by name. Write each use as it is written in the model.
+A count or an allowance applies to a **Use**, a **Department**, or the **Whole project**. A design
+with more rooms than the count does not meet the brief either.
 
-If your brief lists rooms with a use and also states a count for that use, **Counts** compares the
-design with the count you stated. The listed rooms are not added to it. For example, a brief lists 4
-Corridor rooms and states a count of 5. A design with 4 Corridor rooms is then 1 room short. The
-stated count changes the number of rooms planned, not the areas.
+A room needs a minimum and a maximum area. For one target area, both are the same figure. An
+allowance can have a minimum alone, such as at least 200 m², or a maximum alone. A count needs no
+area. One size on a count, such as 14 units of 85 m², is a typical size and is not checked.
 
-Write the use exactly the same way beside the rooms and the count. If the capital letters or
-punctuation differ, **Counts** adds the listed rooms and the stated count together.
+One target area for a room, or one figure for an allowance, allows 2% either side.
+[Change that tolerance](#set-grouping-names-and-area-tolerance) for each area check.
 
-Which rooms count towards a department allowance depends on whether you accepted a
-[room mapping](#follow-changes-and-match-rooms):
+### How names match the model
 
-- **Mapping accepted:** the area is the total of the design rooms matched to brief rooms in that
-  department. Write the department exactly the same way beside the rooms and the allowance.
-- **No mapping:** the area is the total of the design rooms that have that department in the model.
-  Write the department exactly as it is written in the model, including capital letters.
+Counts and allowances find their rooms by the use or the department in the model. Capital letters,
+accents, punctuation, spaces, and simple English plurals do not matter, so **Live/Work Units**
+matches **live work unit**.
 
-If no rooms are found for a department, it shows **No measured figure**.
+When the model uses a different word, add it to the count or the allowance under **Other names in
+the model, one per line**, up to 20 names. When a count or an allowance falls short, **Findings**
+lists up to five uses or departments in the model that matched nothing in the brief, and says how
+many more there are.
 
-### How the assistant reads a file
+A room can count towards a use, its department, and the whole project at the same time. It cannot
+match two counts, or two allowances, that both apply to a use or both apply to a department. Both
+entries are then unassessed.
 
-The assistant looks for the pages that state areas, counts, or allowances. If it can use a table in
-the PDF, CSV, or Excel file, it copies the rows from that table. If there is no table it can use, it
-types the figures from the text and should say so in the chat. Tables cannot be copied from a PDF
-that has very little text on its pages.
+Rooms with no use in the model are left out of counts and allowances by use. The same applies to
+rooms with no department. The result says how many were left out, unless it is aligned. Rooms with no
+area still count towards a number of rooms.
 
-<Note>
-  **Brief review** does not mark which figures were copied and which were typed. Read the
-  assistant's reply, and check the figures against your file before you accept them.
-</Note>
+### Ceiling heights
 
-A copy takes tables only. The assistant should name anything it found outside those tables. You can
-add missing counts and allowances after you accept. A new proposal replaces the one that is waiting.
+When the brief states a minimum ceiling height with its unit, the assistant adds it to the room. You
+can read it on **Brief review** and under **Brief**. To change it, ask for a new proposal in chat.
+
+<Warning>
+  Accepting a proposal replaces the whole brief. Counts, allowances, and other names you added under
+  **Brief** are lost unless the proposal includes them. Compare it with **Brief** before you accept.
+</Warning>
+
+The check reads the **Ceiling Height** property of the model room. In Revit, **Unbounded Height** is
+a different property and is not used. A room with no ceiling height in the model is unassessed.
 
 ### Area units
 
@@ -122,32 +123,20 @@ A brief has one area unit, m² or ft², or none stated. **Brief review** says wh
   uses, ask for a new proposal, and check that line again.
 </Warning>
 
-## Use a CSV as the brief
+### How the assistant reads a file
 
-The assistant can copy rows from a CSV with any column names. To use the CSV itself as the brief,
-with no proposal to review, set it out as a planned-room list with these columns: `room_number`,
-`room_name`, `room_type`, `department`, `level`, and `required_count`. If one is missing, the editor
-shows **Brief columns not recognised** and lists what it needs.
-
-Those columns list the rooms, but they hold no areas. To compare areas from the same CSV, give each
-planned room its own row, and also add these columns:
-
-| Column                            | What it holds                                                                                                          |
-| --------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| `room_key`                        | A unique ID for each planned room.                                                                                     |
-| `area_min_raw` and `area_max_raw` | The smallest and largest area allowed. A row is left out of the compare unless both are plain numbers, such as `12.5`. |
-| `required_area_raw`               | The target area. A cell can be empty: the brief area is then midway between the two areas.                             |
-
-Use the same unit as the room areas in your models. A CSV used this way has no stated unit, so its
-areas are compared as plain numbers.
-
-The compare fails if one of these columns is missing. If `room_key` is missing or empty, the
-**Data** card also says **Brief has no room keys**.
+If the assistant can use a table in the PDF, CSV, or Excel file, it copies the rows from that table.
+The columns can have any names, and one cell can hold a range or a limit, such as `15-20 m2` or `min
+200`. If there is no table it can use, it types the figures from the text and should say so in the
+chat. Tables cannot be copied from a PDF that has very little text on its pages.
 
 <Note>
-  An Excel bind is kept, and the editor shows **Cannot show planned rooms**. To see the rooms, ask
-  the assistant to copy them from the Excel file and propose them instead.
+  **Brief review** does not mark which figures were copied and which were typed. Read the
+  assistant's reply, and check the figures against your file before you accept them.
 </Note>
+
+A copy takes tables only. The assistant should name anything it found outside those tables. You can
+add missing counts and allowances after you accept. A new proposal replaces the one that is waiting.
 
 ## Start an area check
 
@@ -202,6 +191,8 @@ brief. The proposal waits on **Brief review**. Only a person can accept it.
   </Step>
 </Steps>
 
+{/* IMAGE_PLACEHOLDER: Area check editor, Brief review — rooms with a minimum ceiling height, then Counts and Allowances lines that name Use, Department, or Whole project, with Accept and Dismiss. Replaces editor-brief-review.png. */}
+
 <Frame>
   <img
     src="/images/requirements/area-checks/editor-brief-review.png"
@@ -209,8 +200,32 @@ brief. The proposal waits on **Brief review**. Only a person can accept it.
   />
 </Frame>
 
+### Change counts and allowances
+
 Counts and allowances cannot be edited on **Brief review**. After you accept, change them under
-**Brief**, or select **Add count** or **Add allowance**, then select **Save brief**.
+**Brief**.
+
+<Steps>
+  <Step title="Add or open an entry">
+    Edit a count or an allowance that is listed, or select **Add count** or **Add allowance**. You
+    should see a label, the areas, and whether it applies to a use, a department, or the whole
+    project.
+  </Step>
+  <Step title="Enter what the brief states">
+    On a count, the area is for each room. On an allowance, it is one area for all of the rooms in
+    total. Leave a limit empty when the brief does not state it. You should see your entry repeated
+    in words below the boxes.
+  </Step>
+  <Step title="Save the brief">
+    Select **Save brief**. **Discard** drops your changes. You should see the saved figures under
+    **Brief**.
+  </Step>
+</Steps>
+
+<Tip>
+  If a row was read as a room but is a total, such as a department subtotal, select **Record as
+  aggregate** on that room.
+</Tip>
 
 ### Bind the design
 
@@ -226,20 +241,34 @@ The model limit depends on how you bind the design:
 | Models named in chat                       | 100                             |
 
 <Note>
-  Bind the design on the editor. The chat can still ask you to bind a design rooms table. Use **Bind
-  a design source** instead.
+  The chat can still ask you to bind a design rooms table. Use **Bind a design source** instead.
 </Note>
-
-### Follow changes and match rooms
 
 When you bind a federation, the editor says **The compare reads this federation's members when it
 runs, including rooms your saved filters hide.** and **A followed model's new version, or a change
 to the members, starts a compare. A pinned model's new version, a rename, or a filter edit leaves
 this compare as it is.**
 
-The assistant then proposes how brief rooms match design rooms. On **Mapping review**, select
-**Accept** to record the matches, or **Dismiss** to drop the proposal. A brief room with no design
-room stays unmatched.
+### Follow changes and match rooms
+
+Skip this part when the brief states only counts and allowances.
+
+When the brief names rooms, ask the assistant to propose a room mapping. It compares room numbers,
+names, and areas, and you decide whether each match is right. The proposal waits on **Mapping
+review**, in up to three groups:
+
+- **Matched:** the brief room and the model room it was matched to.
+- **No model room:** the assistant found no model room. If you accept, the room is reported as not
+  in the model.
+- **Undecided:** the assistant could not tell. If you accept, the room stays unassessed until a new
+  mapping.
+
+{/* IMAGE_PLACEHOLDER: Area check editor, Mapping review — matched, undecided, and no model room groups, with one caution such as The model room is numbered 102, and Accept and Dismiss. */}
+
+Read the cautions beside each match, such as a model room with a different number or an area outside
+the brief. Number cautions appear once the check has a finished run that read the model. Select
+**Accept** to record the matches. If one is wrong, select **Dismiss**, then ask for a new mapping in
+chat.
 
 ## Publish and leave later versions on
 
@@ -266,55 +295,37 @@ room stays unmatched.
 </Note>
 
 <Note>
-  Publish can turn the check on with a bound brief or design. The room compare waits until you
-  accept the mapping on **Mapping review**.
-</Note>
-
-<Note>Turn the switch off and the tip reads **Off: later versions are not compared.**</Note>
-
-<Note>
-  A draft with a brief or design bound says **Publish it to turn it on.** A draft that cannot run
-  yet says **Bind a brief or design models, then publish, to turn it on.**
+  You can publish before the room mapping is accepted. Counts and allowances are compared, and named
+  rooms stay unassessed until you accept a mapping.
 </Note>
 
 <Tip>The chat can also ask **Publish this area check?** Select **Publish area check**.</Tip>
 
 On the check page, open **Area check actions**. **Run now** compares now. **Turn on** and **Turn
-off** match the list switch. A check that is not ready says **Bind a brief or design models before
-this area check can run.**
+off** match the list switch.
 
 A later **Accept** on **Mapping review** publishes the check when the latest version already has
-the brief, the design, and a mapping that can compare. If Accept records the mapping on the draft
-but publish fails, the toast says **Mapping accepted, not published**. Publish the check to use
-that mapping.
+the brief, the design, and a mapping that can compare. If the toast says **Mapping accepted, not
+published**, publish the check to use that mapping.
 
 ## Read the compare
 
-<Frame>
-  <img
-    src="/images/requirements/area-checks/check-variance.png"
-    alt="Snowdon Towers area check v3, Succeeded, at 94%, with a sparkline and 51 of 54 rooms aligned. Rooms is 54, Brief area is 57,085, and Current area is 56,377.89, with no unit shown. Variance lists Departments, Uses, and Counts. Beside them is the model, under a key for On brief, Shortfall, and Surplus. Most of the rooms in view are green, for On brief."
-  />
-</Frame>
+The page opens with the percent that aligned, counting rooms, counts, and allowances together. The
+summary under it says how many aligned, how many do not meet the brief, and how many are unassessed.
+After more than one compare, a sparkline shows the recent trend.
 
-The page opens with the aligned-rooms percent. After more than one compare, a sparkline shows the
-recent trend. Its tooltip names how many recent compares it holds, for example **Rooms aligned on
-the last 2 compares**. The summary names how many rooms aligned.
+| Result                    | What it means                                                            |
+| ------------------------- | ------------------------------------------------------------------------ |
+| **Aligned**               | The design meets that part of the brief.                                 |
+| **Not meeting the brief** | The design was measured and misses it. Room lists call this a deviation. |
+| **Unassessed**            | The check could not decide, for example because a room has no area.      |
 
-The numbers under the summary are **Rooms**, **Brief area**, and **Current area**. **Current area**
-also says how much of it is mapped to the brief. The next card has **Variance**, **Planned**, and
-**Measured**. Variance by department, use, and count uses the panes **Departments**, **Uses**, and
-**Counts**. The first pane title follows the saved grouping name. **Uses** and **Counts** stay as
-they are.
+### Findings
 
-When the brief has no named rooms, there are no room results. Read its counts and department
-allowances in these panes.
+**Findings** lists counts and allowances first, each with what the brief asks for and what the model
+has. Named rooms follow, beside the model. Filter the rooms by aligned, deviation, or unassessed.
 
-On the variance model, **Colour is each room against its own band.** The key is **On brief**,
-**Shortfall**, and **Surplus**. **Findings** lists each planned room with its observed area. Filter
-it by aligned, deviation, or unassessed. **Needs a look** lists deviations and unassessed rooms.
-**Planned rooms** lists the accepted brief. **Provenance** names the brief, the design, the mapping,
-the last run, and the check.
+{/* IMAGE_PLACEHOLDER: Area check page, Findings — Counts and totals with one aligned, one not meeting the brief, and one unassessed entry, the line In the model, not matched to a use in the brief, then the room list beside the 3D model. Replaces check-findings.png. */}
 
 <Frame caption="Findings, filtered to deviation">
   <img
@@ -323,12 +334,54 @@ the last run, and the check.
   />
 </Frame>
 
+A room that does not align says why:
+
+| Reason                                                                   | What to do                                                      |
+| ------------------------------------------------------------------------ | --------------------------------------------------------------- |
+| **Area outside the brief**                                               | Change the design, or the brief if it is out of date.           |
+| **Ceiling height** in the model, then the height the brief asks for      | Change the design, or ask for a new brief proposal.             |
+| **Not in the model**                                                     | Add the room to the design, then ask for a new mapping.         |
+| **The model has a room with this number. Ask for a new mapping in chat** | Ask the assistant for a new mapping, and accept it.             |
+| **Not matched to a model room yet. Ask for a new mapping in chat**       | Ask the assistant for a new mapping, and accept it.             |
+| **No area in the model** or **No ceiling height in the model**           | Fill in the room in the authoring tool, then publish a version. |
+
+**Needs a look** lists only the rooms, counts, and allowances that do not meet the brief or are
+unassessed. When the design is models or a federation and a mapping is accepted, **Model rooms with
+no brief room** lists the model rooms the mapping did not use.
+
+### Variance, Planned, and Measured
+
+{/* IMAGE_PLACEHOLDER: Area check page, Variance tab — summary that counts rooms, counts, and totals together, then Departments, Uses, and Counts beside the model with the current key. Replaces check-variance.png. */}
+
+<Frame>
+  <img
+    src="/images/requirements/area-checks/check-variance.png"
+    alt="Snowdon Towers area check v3, Succeeded, at 94%, with a sparkline and 51 of 54 rooms aligned. Rooms is 54, Brief area is 57,085, and Current area is 56,377.89, with no unit shown. Variance lists Departments, Uses, and Counts. Beside them is the model, under a key for On brief, Shortfall, and Surplus. Most of the rooms in view are green, for On brief."
+  />
+</Frame>
+
+These views show how far the areas are from the brief, by **Departments**, **Uses**, and **Counts**.
+They show a difference, not a result. Until you set a tolerance, they do not apply the 2%, so a room
+that aligns in **Findings** can still read as a small **Shortfall** or **Surplus** here.
+
+Once a room mapping is accepted, **Departments** and **Uses** add up only the rooms in the mapping.
+**Findings** adds up every model room with that use or department, so the two totals can differ. Use
+**Findings** to judge an allowance.
+
+If the brief lists rooms with a use and also states a count for it, write the use exactly the same
+way in both. Otherwise **Counts** here adds the two together and shows too many planned rooms.
+
+On the model, **Colour is each room's area against its own band.** The key is **On brief**,
+**Shortfall**, and **Surplus**.
+
+Once a room mapping is accepted, **Rooms**, **Brief area**, and **Current area** appear above these
+views. **Planned rooms** lists the accepted brief. **Provenance** names the brief, the design, the
+mapping, the last run, and the check.
+
 ## Set grouping names and area tolerance
 
-**Settings** under Requirements applies to one area check. With no area check it says **No area
-checks yet.** and offers **Open Areas**. With more than one area check, **Area check** lists them.
-The picker placeholder is **Choose an area check**. Until you pick one, the page says **Choose an
-area check.**
+**Settings** under Requirements applies to one area check. With more than one, choose it in **Area
+check** first.
 
 <Frame>
   <img
@@ -337,23 +390,68 @@ area check.**
   />
 </Frame>
 
-**Departments** is the Areas heading. **Add a grouping** adds another name, such as Subdepartment.
-That name is saved with the draft and does not add an Areas heading. **8 groupings is the
-maximum.**
-
-**Area tolerance** applies to a room whose brief gives one area, not a minimum and a maximum. A gap
-within the tolerance counts as aligned. Enter it in the unit shown beside the box. If the brief
-states no unit, the number is used as it is. Leave it blank to allow 2% either side of that area, or
-enter 0 for an exact match. A minimum and a maximum are used as they are.
+**Area tolerance** applies where the brief gives one area, for a room or for an allowance. A minimum
+and a maximum that differ are used as they are, and so is a number of rooms. Leave the box blank to
+allow 2% either side, or enter 0 for an exact match. Enter it in the unit shown beside the box. If
+the brief states no unit, the number is used as it is.
 
 Until a brief is accepted, the help says **Accept a brief on Areas before setting a tolerance.**
 
-**Save** writes the draft of that area check. Published group membership and numbers stay until
-you publish that area check.
+**Departments** is the heading the check page uses. **Add a grouping** saves another name with the
+draft, such as Subdepartment, and does not add a heading. **8 groupings is the maximum.**
+
+**Save** writes the draft of that area check. The published results stay as they are until you
+publish it.
+
+## Use a CSV or Excel file as the brief
+
+Usually the assistant copies the rows from your file and you review them. You can instead ask it to
+bind the file itself as the brief, with no proposal to review. The file then needs these column
+names. To change the brief, upload a new version of the file, then select **Run now** in **Area
+check actions**. The upload does not start a compare, so the earlier results stay until you do.
+
+| To state              | Fill in these columns                                                                                                              |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| **A room**            | `room_key`, a unique ID for the room, with `area_min_raw` and `area_max_raw`                                                       |
+| **A number of rooms** | `required_count`, with `room_type` for a use or `department`. Add `area_min_raw` and `area_max_raw` for a size range for each room |
+| **A total area**      | `department` or `room_type`, with `allowance_area` for one figure, or `allowance_min` and `allowance_max` for limits               |
+| **The whole project** | `project` in the `grain` column, with the columns for a number of rooms or a total area                                            |
+
+Leave `room_key` empty on rows that state a number of rooms or a total. On a row with both a use and
+a department, the count is for that use in that department, and the total is for the department.
+
+Several rows can count the same use, and they are added together when their size ranges match. State
+every other figure once: a repeated total, or a repeated count for a department, is unassessed.
+
+Enter plain numbers, such as `12.5`. A room with only one of its two areas is unassessed. A room can
+also have `required_area_raw`, a target area that **Brief area** and the area difference use in
+place of the midpoint of the two areas.
+
+<Warning>
+  A file bound this way has no stated unit, so its areas are compared as plain numbers. Use the same
+  unit as the room areas in your models.
+</Warning>
+
+<Note>
+  A bound file always allows 2% either side of one target area or one total, and cannot state
+  ceiling heights. Ask the assistant to propose the rows instead when you need either one.
+</Note>
+
+**Planned rooms** lists a bound CSV only when it also has all of these columns: `room_number`,
+`room_name`, `room_type`, `department`, `level`, and `required_count`. Without them it says **Cannot
+list planned rooms**, and the check still compares what the file states. An Excel file is compared
+too, but its rooms are not listed there, and the editor says **Cannot show planned rooms**. **Brief
+has no room keys** means the file has no `room_key` column, so it names no rooms to compare.
 
 ## FAQ
 
 <AccordionGroup>
+  <Accordion title="Why does a count find no rooms when the model has them?">
+    The model probably uses another name. In **Findings**, read the line that starts **In the model,
+    not matched to a use in the brief**. Select **Edit the brief**, add that name under **Other
+    names in the model, one per line**, save, publish, and run the check again. For a bound CSV or
+    Excel file, write the same name in the file, upload it again, then select **Run now**.
+  </Accordion>
   <Accordion title="Why are some figures missing from the proposal?">
     A room is left out when its number or name is blank, or when its area is not a number, such as
     **TBC**. A count is left out when it is not a whole number above zero. Correct the file, then
@@ -380,16 +478,12 @@ you publish that area check.
     figure whose page was not recorded. **Source file not available** means the file was deleted or
     you cannot open it.
   </Accordion>
-  <Accordion title="Are department counts and use allowances compared?">
-    Yes. Counts and allowances are compared for a use or a department. If an earlier run does not
-    show them, run the area check again.
+  <Accordion title="Why does an earlier run show no counts or allowances?">
+    The page says **This run was made before counts and totals were checked. Run the check again to
+    see them.** Open **Area check actions** and select **Run now**.
   </Accordion>
   <Accordion title="What if Mapping review says the page is out of date?">
     The line is **Page out of date. Reload to see the latest draft.** Select **Reload page**, then
     Accept or Dismiss. Those buttons stay unavailable until the page reloads.
-  </Accordion>
-  <Accordion title="What if a brief room has no matching design room?">
-    That brief room stays unmatched. The compare can still finish. **Findings** and **Needs a look**
-    show rooms that are unassessed or in deviation.
   </Accordion>
 </AccordionGroup>

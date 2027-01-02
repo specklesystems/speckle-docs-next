@@ -186,6 +186,15 @@
       "date": "2026-12-30"
     },
     {
+      "sourceHash": "a99dcd35ad3f1cdf013cd91aea67aee28547e9223500a0fc6faa078e3a5a7396",
+      "status": "available",
+      "kind": "fix",
+      "area": "Web app",
+      "component": "Identity and access",
+      "text": "When you let another app use your Speckle account, Speckle no longer puts your sign-in token in a web address, where logs could keep it.",
+      "date": "2026-12-23"
+    },
+    {
       "sourceHash": "2b651abb183ab2cc0f3a8ac333df0e467f7f7db19c21f60d51018b855487c7d2",
       "status": "available",
       "kind": "feature",
@@ -335,7 +344,7 @@
       "kind": "feature",
       "area": "Web app",
       "component": "Workflows",
-      "text": "Where your workspace has Requirements, an [area check](/requirements/area-checks) compares the rooms in a model with your brief: how many, their sizes and their total areas. The assistant can copy the brief from a PDF or spreadsheet. Where the brief gives one target area, a room passes within 2% of it, unless you set a tolerance. Enter 0 for an exact match.",
+      "text": "Where your workspace has Requirements, an [area check](/requirements/area-checks) compares the rooms in a model with your brief: how many, their sizes and their total areas. The assistant can copy the brief from a PDF or spreadsheet. Where the brief gives one target area, a room passes within 2% of it. Set your own tolerance, or 0 for an exact match. Checks you already have do this from their next run.",
       "date": "2026-12-31"
     },
     {
@@ -349,7 +358,7 @@
     },
     {
       "sourceHash": "ef34746738c73c1c815c147867ab354c53ccdca44ced1dcf2797612f65cc2c5a",
-      "status": "available",
+      "status": "landed",
       "kind": "feature",
       "area": "Web app",
       "component": "Workflows",

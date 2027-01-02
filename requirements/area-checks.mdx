@@ -82,20 +82,27 @@ accents, punctuation, spaces, and simple English plurals do not matter, so **Liv
 matches **live work unit**.
 
 When the model uses a different word, add it to the count or the allowance under **Other names in
-the model, one per line**, up to 20 names. After a compare, **Findings** lists the uses and
-departments in the model that matched nothing in the brief.
+the model, one per line**, up to 20 names. When a count or an allowance falls short, **Findings**
+lists up to five uses or departments in the model that matched nothing in the brief, and says how
+many more there are.
 
 A room can count towards a use, its department, and the whole project at the same time. It cannot
 match two counts, or two allowances, that both apply to a use or both apply to a department. Both
 entries are then unassessed.
 
-Rooms with no use in the model are left out of counts and allowances by use, and the result says how
-many there are. The same applies to rooms with no department.
+Rooms with no use in the model are left out of counts and allowances by use. The same applies to
+rooms with no department. The result says how many were left out, unless it is aligned. Rooms with no
+area still count towards a number of rooms.
 
 ### Ceiling heights
 
 When the brief states a minimum ceiling height with its unit, the assistant adds it to the room. You
 can read it on **Brief review** and under **Brief**. To change it, ask for a new proposal in chat.
+
+<Warning>
+  Accepting a proposal replaces the whole brief. Counts, allowances, and other names you added under
+  **Brief** are lost unless the proposal includes them. Compare it with **Brief** before you accept.
+</Warning>
 
 The check reads the **Ceiling Height** property of the model room. In Revit, **Unbounded Height** is
 a different property and is not used. A room with no ceiling height in the model is unassessed.
@@ -400,7 +407,8 @@ publish it.
 
 Usually the assistant copies the rows from your file and you review them. You can instead ask it to
 bind the file itself as the brief, with no proposal to review. The file then needs these column
-names, and you change the brief by changing the file.
+names. To change the brief, upload a new version of the file, then select **Run now** in **Area
+check actions**. The upload does not start a compare, so the earlier results stay until you do.
 
 | To state              | Fill in these columns                                                                                                              |
 | --------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
@@ -442,7 +450,7 @@ has no room keys** means the file has no `room_key` column, so it names no rooms
     The model probably uses another name. In **Findings**, read the line that starts **In the model,
     not matched to a use in the brief**. Select **Edit the brief**, add that name under **Other
     names in the model, one per line**, save, publish, and run the check again. For a bound CSV or
-    Excel file, write the same name in the file.
+    Excel file, write the same name in the file, upload it again, then select **Run now**.
   </Accordion>
   <Accordion title="Why are some figures missing from the proposal?">
     A room is left out when its number or name is blank, or when its area is not a number, such as

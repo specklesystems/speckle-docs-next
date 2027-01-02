@@ -191,7 +191,7 @@
       "kind": "fix",
       "area": "Web app",
       "component": "Identity and access",
-      "text": "When you let another app use your Speckle account, Speckle no longer puts your sign-in token in a web address, where logs could keep it.",
+      "text": "When you let another app use your Speckle account, Speckle no longer puts your sign-in token in a web address.",
       "date": "2026-12-23"
     },
     {
@@ -344,7 +344,7 @@
       "kind": "feature",
       "area": "Web app",
       "component": "Workflows",
-      "text": "Where your workspace has Requirements, an [area check](/requirements/area-checks) compares the rooms in a model with your brief: how many, their sizes and their total areas. The assistant can copy the brief from a PDF or spreadsheet. Where the brief gives one target area, a room passes within 2% of it. Set your own tolerance, or 0 for an exact match. Checks you already have do this from their next run.",
+      "text": "Where your workspace has Requirements, an [area check](/requirements/area-checks) compares the rooms in a model with your brief: how many, their sizes and their total areas. The assistant can copy the brief from a PDF or spreadsheet. Where the brief gives one target area, a room passes within 2% of it, also in checks you already have. Set your own tolerance, or 0 for an exact match.",
       "date": "2026-12-31"
     },
     {

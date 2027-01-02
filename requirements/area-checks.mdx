@@ -110,7 +110,9 @@ add missing counts and allowances after you accept. A new proposal replaces the 
 
 A brief has one area unit, m² or ft², or none stated. **Brief review** says which.
 
-- **Unit stated:** model areas are converted to the brief's unit, and the results show that unit. A
+- **Unit stated:** model areas are converted to the brief's unit to compare them. The page shows
+  areas in ft² or m², to match your workspace's **Default measurement unit**. If that differs from
+  the brief, **Brief review** names both, such as **Areas are shown in ft². The brief is in m².** A
   room stays unassessed when its area in the model has no known unit.
 - **No unit stated:** the areas are compared as plain numbers, and the check page shows no unit.
 
@@ -186,8 +188,9 @@ brief. The proposal waits on **Brief review**. Only a person can accept it.
     file name in the reply and on **Brief review**.
   </Step>
   <Step title="Check the area unit">
-    Read the line under **Brief review**. You should see **Areas are in m².** or **Areas are in
-    ft².** Any other line is covered in [Area units](#area-units).
+    Read the line under **Brief review**. You should see **Areas are in m².**, **Areas are in
+    ft².**, or a line that names both the unit shown and the brief's unit. Any other line is covered
+    in [Area units](#area-units).
   </Step>
   <Step title="Check the figures against the source">
     Select the file name to open the file. In a PDF brief, select the page or pages beside a figure,
@@ -339,8 +342,10 @@ That name is saved with the draft and does not add an Areas heading. **8 groupin
 maximum.**
 
 **Area tolerance** applies to a room whose brief gives one area, not a minimum and a maximum. A gap
-within the tolerance counts as aligned. Enter it in m², even when the brief is in ft². If the brief
-states no unit, the number is used as it is. Leave it blank to use the brief's area band exactly.
+within the tolerance counts as aligned. Enter it in the unit shown beside the box. If the brief
+states no unit, the number is used as it is. Leave it blank to allow 2% either side of that area, or
+enter 0 for an exact match. A minimum and a maximum are used as they are.
+
 Until a brief is accepted, the help says **Accept a brief on Areas before setting a tolerance.**
 
 **Save** writes the draft of that area check. Published group membership and numbers stay until
@@ -375,9 +380,9 @@ you publish that area check.
     figure whose page was not recorded. **Source file not available** means the file was deleted or
     you cannot open it.
   </Accordion>
-  <Accordion title="What does Kept, not compared mean?">
-    The brief keeps the figure, but the check does not use it. Counts are compared by use, and
-    allowances by department. A count for a department, or an allowance for a use, is kept only.
+  <Accordion title="Are department counts and use allowances compared?">
+    Yes. Counts and allowances are compared for a use or a department. If an earlier run does not
+    show them, run the area check again.
   </Accordion>
   <Accordion title="What if Mapping review says the page is out of date?">
     The line is **Page out of date. Reload to see the latest draft.** Select **Reload page**, then

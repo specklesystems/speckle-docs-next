@@ -152,7 +152,7 @@ kubectl -n speckle-jobs create secret generic speckle-registry \
   --from-file=.dockerconfigjson="$HELM_REGISTRY_CONFIG"
 ```
 
-The Secret must pull the converter image and the Speckle server image, which file processing runs. If you run workflows as Jobs, it must also pull the workflow runner image, `speckle/speckle-workflow-runner` unless you set `workflows.runner.image`. When you rotate the registry token, update the Secret in both namespaces.
+The Secret must pull the converter image and the Speckle server image, which file processing runs. If you run workflows as Jobs, it must also pull the workflow runner image, `ghcr.io/specklesystems/speckle-next/speckle-workflow-runner`, unless you set another in `workflows.runner.image`. When you rotate the registry token, update the Secret in both namespaces.
 
 <Note>
   Keep `jobSystem.createNamespace` off. You created the namespace with `kubectl`, so a chart that

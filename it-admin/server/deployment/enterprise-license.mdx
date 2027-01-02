@@ -118,9 +118,9 @@ workflows:
   runBackend: job
 ```
 
-Each workflow run then starts one Job from the workflow runner image. Leave `workflows.runner.image` empty to use the image of your release, or set it to the full path of a copy in your own registry.
+Each workflow run then starts one Job from the workflow runner image. To use the image of your release, leave `workflows.runner.image` out of your overrides. To use a copy in your own registry, set it to the full path of that copy.
 
-These Jobs can reach any network address your cluster allows. To limit them, set `jobSystem.untrusted.networkPolicy.enabled: true` and say how they reach the server under `jobSystem.untrusted.networkPolicy.server`. The setting has no effect unless your cluster's network plugin enforces NetworkPolicy.
+These Jobs can reach any network address your cluster allows. To limit them, set `jobSystem.untrusted.networkPolicy.enabled: true` and say how they reach the server under `jobSystem.untrusted.networkPolicy.server`: `cidrs` or `peers` when Jobs use the server's public address, which is the default, or `releasePods: true` when they use its in-cluster address. With the wrong one, every workflow run is blocked. The setting has no effect unless your cluster's network plugin enforces NetworkPolicy.
 
 With `workflows.runBackend` left at `thread`, people can still tick **Also publish the zones as a model**, but no model is made and the page says **Couldn't make the model** after each save.
 
